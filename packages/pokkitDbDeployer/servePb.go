@@ -1,15 +1,16 @@
 package pokkitDbDeployer
 
 import (
-	"bufio"
 	"fmt"
-	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
+
+	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbUtils"
 )
 
 type ServePbResult struct {
@@ -36,21 +37,6 @@ func ServePb(pbFilePath string, pbPortNumber int, logFilePath string) (*ServePbR
 	dbUrl := fmt.Sprintf("http://0.0.0.0:%d", pbPortNumber)
 
 	cmd := exec.Command(pbFilePath, "serve", "--http="+dbServeUrl, "--dev")
-	stdout, err := cmd.StdoutPipe()
-	if err != nil {
-		logFile.Close()
-		return nil, fmt.Errorf("failed to cmd.StdoutPipe() in ServePb: %w", err)
-	}
-	stderr, err := cmd.StderrPipe()
-	if err != nil {
-		logFile.Close()
-		return nil, fmt.Errorf("failed to cmd.StderrPipe() in ServePb: %w", err)
-	}
-
-	if err := cmd.Start(); err != nil {
-		logFile.Close()
-		return nil, fmt.Errorf("failed to cmd.Start() in ServePb: %w", err)
-	}
 
 	var logMu sync.Mutex
 	writeLog := func(line string) {
@@ -59,64 +45,24 @@ func ServePb(pbFilePath string, pbPortNumber int, logFilePath string) (*ServePbR
 		_, _ = fmt.Fprintln(logFile, line)
 	}
 
-	started := make(chan struct{})
-	var startedOnce sync.Once
-	onLine := func(line string) {
+	var started atomic.Bool
+	err = pokkitDbUtils.ExecuteAndWaitCommand(cmd, 30*time.Second, func(line string, handlers pokkitDbUtils.CommandOutputHandlers) {
+		writeLog(line)
 		if strings.Contains(line, "Server started at") {
-			startedOnce.Do(func() { close(started) })
+			started.Store(true)
+			handlers.DoneWaiting()
 		}
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to ExecuteAndWaitCommand in ServePb: %w", err)
 	}
-
-	go copyPbOutput(stdout, writeLog, onLine)
-	go copyPbOutput(stderr, writeLog, onLine)
-
-	done := make(chan error, 1)
-	go func() {
-		done <- cmd.Wait()
-	}()
-
-	select {
-	case <-started:
-		return &ServePbResult{
-			Cmd:        cmd,
-			DbUrl:      dbUrl,
-			DbServeUrl: dbServeUrl,
-		}, nil
-	case err := <-done:
-		if err != nil {
-			return nil, fmt.Errorf("pocketbase exited before server started in ServePb: %w", err)
-		}
+	if !started.Load() {
 		return nil, fmt.Errorf("pocketbase exited before server started in ServePb")
-	case <-time.After(30 * time.Second):
-		cmd.Process.Kill()
-		return nil, fmt.Errorf("timed out waiting for pocketbase to start in ServePb")
 	}
-}
 
-func copyPbOutput(r io.Reader, writeLog func(string), onLine func(string)) error {
-	scanner := bufio.NewScanner(r)
-	err := scanner.Err()
-	if err != nil {
-		return fmt.Errorf("failed to scanner.Err() in copyPbOutput: %w", err)
-	}
-	for scanner.Scan() {
-		line := scanner.Text()
-		writeLog(line)
-		onLine(line)
-	}
-	return nil
-}
-
-func cmdOutputHandler(r io.Reader, writeLog func(string), onLine func(string)) error {
-	scanner := bufio.NewScanner(r)
-	err := scanner.Err()
-	if err != nil {
-		return fmt.Errorf("failed to scanner.Err() in copyPbOutput: %w", err)
-	}
-	for scanner.Scan() {
-		line := scanner.Text()
-		writeLog(line)
-		onLine(line)
-	}
-	return nil
+	return &ServePbResult{
+		Cmd:        cmd,
+		DbUrl:      dbUrl,
+		DbServeUrl: dbServeUrl,
+	}, nil
 }

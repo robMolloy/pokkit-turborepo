@@ -3,14 +3,17 @@ package pokkitDbUtils
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"log"
 	"os/exec"
 	"sync"
+	"sync/atomic"
+	"time"
 )
 
-type handlers struct {
-	doneWaiting func()
-	killProcess func()
+type CommandOutputHandlers struct {
+	DoneWaiting func()
+	KillProcess func()
 }
 
 func ExecuteBashCommand(bashCommand string) error {
@@ -29,11 +32,21 @@ func closeOnce(c chan<- struct{}) func() {
 
 func ExecuteAndWaitBashCommand(
 	bashCommand string,
-	handleOutputLine func(line string, handlers handlers),
+	handleOutputLine func(line string, handlers CommandOutputHandlers),
 ) error {
-	cmd := exec.Command("bash", "-c", bashCommand)
+	return ExecuteAndWaitCommand(exec.Command("bash", "-c", bashCommand), 0, handleOutputLine)
+}
 
+func ExecuteAndWaitCommand(
+	cmd *exec.Cmd,
+	timeout time.Duration,
+	handleOutputLine func(line string, handlers CommandOutputHandlers),
+) error {
 	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return err
+	}
+	stderr, err := cmd.StderrPipe()
 	if err != nil {
 		return err
 	}
@@ -45,30 +58,67 @@ func ExecuteAndWaitBashCommand(
 	done := make(chan struct{})
 	doneWaiting := closeOnce(done)
 	killProcess := func() {
-		_ = cmd.Process.Kill()
+		if cmd.Process != nil {
+			_ = cmd.Process.Kill()
+		}
 		doneWaiting()
 	}
-	handlers := handlers{
-		doneWaiting: doneWaiting,
-		killProcess: killProcess,
+	handlers := CommandOutputHandlers{
+		DoneWaiting: doneWaiting,
+		KillProcess: killProcess,
+	}
+
+	var timedOut atomic.Bool
+	if timeout > 0 {
+		go func() {
+			timer := time.NewTimer(timeout)
+			defer timer.Stop()
+			select {
+			case <-timer.C:
+				timedOut.Store(true)
+				killProcess()
+			case <-done:
+			}
+		}()
 	}
 
 	go func() {
-		scanner := bufio.NewScanner(stdout)
-
-		err := scanner.Err()
-		if err != nil {
-			log.Printf("error returned from bufio.NewScanner in ExecuteAndWaitBashCommand: %v", err)
-		}
-		for scanner.Scan() {
-			handleOutputLine(scanner.Text(), handlers)
-		}
-		handlers.doneWaiting()
+		var wg sync.WaitGroup
+		wg.Add(2)
+		go func() {
+			defer wg.Done()
+			scanCommandOutput(stdout, handleOutputLine, handlers)
+		}()
+		go func() {
+			defer wg.Done()
+			scanCommandOutput(stderr, handleOutputLine, handlers)
+		}()
+		wg.Wait()
+		doneWaiting()
 		_ = cmd.Wait()
 	}()
 
 	<-done
+	if timedOut.Load() {
+		return fmt.Errorf("timed out waiting for command output")
+	}
 	return nil
+}
+
+func scanCommandOutput(
+	r io.Reader,
+	handleOutputLine func(line string, handlers CommandOutputHandlers),
+	handlers CommandOutputHandlers,
+) {
+	scanner := bufio.NewScanner(r)
+	for scanner.Scan() {
+		if handleOutputLine != nil {
+			handleOutputLine(scanner.Text(), handlers)
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		log.Printf("error returned from bufio.Scanner in scanCommandOutput: %v", err)
+	}
 }
 
 func KillProcessByPortNumber(portNumber int) error {
