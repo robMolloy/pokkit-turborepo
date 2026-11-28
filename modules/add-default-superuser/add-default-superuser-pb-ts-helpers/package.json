@@ -6,6 +6,8 @@
   },
   "license": "MIT",
   "scripts": {
+    "test": "vitest",
+    "test-once": "vitest run",
     "tsc": "cd ../../.. && node_modules/.bin/tsc -p \"$OLDPWD\" --noEmit --watch"
   },
   "dependencies": {
@@ -27,7 +29,7 @@
     "fs-extra": "^11.3.3",
     "jsdom": "^28.1.0",
     "typescript": "5.9.2",
-    "vite": "^5.1.4",
+    "vite": "^7.2.4",
     "vitest": "^4.0.18"
   }
 }
