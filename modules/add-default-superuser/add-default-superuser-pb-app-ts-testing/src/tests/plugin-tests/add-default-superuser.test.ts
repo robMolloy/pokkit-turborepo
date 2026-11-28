@@ -51,6 +51,12 @@ describe("add-default-superuser", () => {
     });
   });
 
+  it("is connection healthy", async () => {
+    const pb = createPbConnection();
+    const isHealthy = await pb.health.check();
+    expect(isHealthy.code).toBe(200);
+  });
+
   it("allows default superuser to auth with password", async () => {
     const defaultSuperuserPb = createPbConnection();
     await defaultSuperuserPb
