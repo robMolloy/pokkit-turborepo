@@ -10,15 +10,16 @@ import {
 import fse from "fs-extra";
 import { beforeEach } from "node:test";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { PocketBase } from "../config/pocketbaseConfig";
-import { sourceTestBuildDirPath, superuserEmail, superuserPassword } from "./_testConstants";
-import { testsContext } from "./_testsContext";
+import { PocketBase } from "../../config/pocketbaseConfig";
+import { sourceTestBuildDirPath, superuserEmail, superuserPassword } from "../_testConstants";
+import { testsContext } from "../_testsContext";
 
 const testContext = testsContext.addDefaultSuperuser;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;
-const pbDirPath = `_sandboxes/${testSuiteName}`;
+const pbDirPath = `./.test-environments/_sandboxes/${testSuiteName}`;
+const logFilePath = `./test-environments/_logs/${testSuiteName}`;
 const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
@@ -33,7 +34,7 @@ describe("add-default-superuser", () => {
     fse.removeSync(pbDirPath);
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
 
-    await servePb({ pbFilePath, pbPortNumber, logFilePath: `_logs/${testSuiteName}` });
+    await servePb({ pbFilePath, pbPortNumber, logFilePath });
   });
 
   afterAll(async () => {
@@ -56,7 +57,7 @@ describe("add-default-superuser", () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("allows default superuser to log in", async () => {
+  it("allows default superuser to auth with password", async () => {
     const defaultSuperuserPb = createPbConnection();
     await defaultSuperuserPb
       .collection(superusersCollectionName)
@@ -64,7 +65,7 @@ describe("add-default-superuser", () => {
     expect(defaultSuperuserPb.authStore.isValid).toBe(true);
   });
 
-  it("allows default superuser to create superuser2 and then log in", async () => {
+  it("allows default superuser to create superuser2 and then auth with password", async () => {
     const defaultSuperuserPb = createPbConnection();
     const superuser2Pb = createPbConnection();
 
@@ -86,7 +87,7 @@ describe("add-default-superuser", () => {
     expect(superuser2Pb.authStore.isValid).toBe(true);
   });
 
-  it("rejects superuser from logging in but allows second superuser to login, once migration is reverted", async () => {
+  it("rejects superuser auth with password but allows second superuser to auth with password, once migration is reverted", async () => {
     const defaultSuperuserPb = createPbConnection();
     const superuser2Pb = createPbConnection();
 
