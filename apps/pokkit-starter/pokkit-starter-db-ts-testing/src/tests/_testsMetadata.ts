@@ -33,4 +33,8 @@ export const testsMetadata = {
     portNumber: 8133,
     name: "pokkitDbPermissionsServeWithoutCollectionsFile",
   },
+  authDefaultSuperuserWithEmailAndPassword: {
+    portNumber: 8134,
+    name: "authDefaultSuperuserWithEmailAndPassword",
+  },
 } as const satisfies { [k: string]: { portNumber: number; name: string } };
