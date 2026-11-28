@@ -4,11 +4,15 @@ export const superuserEmail = "admin@admin.com";
 export const superuserPassword = "admin@admin.com";
 export const superusersCollectionName = "_superusers";
 
-export const authSuperuserWithEmailAndPassword = (p: {
-  pb: PocketBase;
+export type TAuthSuperuserWithEmailAndPasswordData = {
   email?: string;
   password?: string;
+};
+
+export const authSuperuserWithEmailAndPassword = (p: {
+  pb: PocketBase;
+  data?: TAuthSuperuserWithEmailAndPasswordData;
 }) =>
   p.pb
     .collection(superusersCollectionName)
-    .authWithPassword(p.email ?? superuserEmail, p.password ?? superuserPassword);
+    .authWithPassword(p.data?.email ?? superuserEmail, p.data?.password ?? superuserPassword);
