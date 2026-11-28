@@ -8,8 +8,7 @@ import {
   truncatePbCollections,
 } from "@repo/pokkit-testing";
 import fse from "fs-extra";
-import { beforeEach } from "node:test";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, beforeAll, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath, superuserEmail, superuserPassword } from "../_testConstants";
 import { testsContext } from "../_testsContext";
