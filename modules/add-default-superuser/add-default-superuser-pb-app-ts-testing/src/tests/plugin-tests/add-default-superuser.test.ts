@@ -10,7 +10,7 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeEach, beforeAll, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
-import { superuserEmail, superuserPassword } from "add-default-superuser-pb-ts-api";
+import { superuserEmail, superuserPassword } from "add-default-superuser-pb-ts-helpers";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 

@@ -783,9 +783,9 @@ importers:
       '@repo/pokkit-utils':
         specifier: workspace:^
         version: link:../../../packages/pokkit-utils
-      add-default-superuser-pb-app-ts-api:
+      add-default-superuser-pb-ts-helpers:
         specifier: workspace:^
-        version: link:../add-default-superuser-pb-ts-api
+        version: link:../add-default-superuser-pb-ts-helpers
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
@@ -820,7 +820,7 @@ importers:
 
   modules/add-default-superuser/add-default-superuser-pb-plugin: {}
 
-  modules/add-default-superuser/add-default-superuser-pb-ts-api:
+  modules/add-default-superuser/add-default-superuser-pb-ts-helpers:
     dependencies:
       pocketbase:
         specifier: ^0.26.8

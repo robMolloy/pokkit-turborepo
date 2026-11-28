@@ -28,7 +28,7 @@
     "vitest": "^4.0.18"
   },
   "dependencies": {
-    "add-default-superuser-pb-app-ts-api": "workspace:^",
+    "add-default-superuser-pb-ts-helpers": "workspace:^",
     "@repo/pokkit-testing": "workspace:^",
     "@repo/pokkit-db-permissions-ts-helpers": "workspace:^",
     "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",
