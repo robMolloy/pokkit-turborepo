@@ -783,6 +783,9 @@ importers:
       '@repo/pokkit-utils':
         specifier: workspace:^
         version: link:../../../packages/pokkit-utils
+      add-default-superuser-pb-app-ts-api:
+        specifier: workspace:^
+        version: link:../add-default-superuser-pb-ts-api
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
