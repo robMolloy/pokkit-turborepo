@@ -9,14 +9,14 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 
 	// enable once you have at least one migration
+	addDefaultSuperuserPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/add-default-superuser/add-default-superuser-pb-plugin"
 	_ "github.com/robMolloy/pokkit-turborepo/modules/doctor-notify/doctor-notify-db/src/migrations"
-	pbPluginAddSuperuserMigration "github.com/robMolloy/pokkit-turborepo/modules/pb-plugin-add-superuser/pb-plugin-add-superuser-migration"
 )
 
 func main() {
 	app := pocketbase.New()
 
-	pbPluginAddSuperuserMigration.BindFunctions()
+	addDefaultSuperuserPbPlugin.BindMigration()
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
