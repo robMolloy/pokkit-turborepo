@@ -1,5 +1,5 @@
 {
-  "name": "add-default-superuser-pb-ts-helpers",
+  "name": "@repo/add-default-superuser-pb-ts-helpers",
   "version": "0.0.0",
   "exports": {
     ".": "./index.ts"
