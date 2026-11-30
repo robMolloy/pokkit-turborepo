@@ -2,7 +2,20 @@
 # https://github.com/firebase/firebase-tools
 
 name: Pokkit Whisper Deploy on Pull Request
-on: pull_request
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/pokkit-whisper-deploy-on-pull-request.yml"
+      - ".github/workflows/pokkit-whisper-deploy-on-merge.yml"
+      - "apps/pokkit-whisper/**"
+      - "packages/pokkit-shadcn/**"
+      - "packages/pokkit-components/**"
+      - "packages/pokkit-auth/**"
+      - "packages/ui/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - "package.json"
+      - "pnpm-lock.yaml"
 permissions:
   checks: write
   contents: read
