@@ -10,7 +10,7 @@ RUN go mod download
 COPY . .
 
 ENV CGO_ENABLED=0
-RUN go build -v -o /pocketbase ./apps/doctor-notify/doctor-notify-db/src
+RUN go build -v -o /pocketbase ./modules/doctor-notify/doctor-notify-db/src
 
 FROM alpine:3.20
 
