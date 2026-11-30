@@ -1,0 +1,117 @@
+---
+sidebar_position: 2
+---
+
+# Add the plugin to another PocketBase app
+
+Use this when you already have a Go PocketBase binary in `pokkit-turborepo` and want the same default superuser migration that `add-default-superuser-pb-app` uses.
+
+## What you get
+
+After migrations run **up**, PocketBase has a superuser in `_superusers`:
+
+| Field | Value |
+| --- | --- |
+| Email | `admin@admin.com` |
+| Password | `admin@admin.com` |
+
+Migrate **down** removes only that seeded record (other superusers you created stay).
+
+:::caution
+These credentials are for local dev and automated tests. Do not ship them unchanged to production.
+:::
+
+## 1. Wire the Go plugin in `main.go`
+
+The plugin lives at `modules/add-default-superuser/add-default-superuser-pb-plugin`. Import it using the monorepo module path and call `BindMigration()` **before** `migratecmd.MustRegister` and `app.Start()`.
+
+```go
+package main
+
+import (
+	"log"
+
+	"ganigeorgiev.com/pocketbase/pocketbase"
+	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
+
+	addDefaultSuperuserPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/add-default-superuser/add-default-superuser-pb-plugin"
+)
+
+func main() {
+	app := pocketbase.New()
+
+	addDefaultSuperuserPbPlugin.BindMigration()
+
+	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
+		Automigrate: osutils.IsProbablyGoRun(),
+	})
+
+	if err := app.Start(); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+### If your app already has other migrations
+
+Keep your existing blank imports for migration packages (for example `_ "…/src/migrations"`). Call `BindMigration()` in the same place as above. PocketBase runs registered migrations in order; register this plugin before `migratecmd.MustRegister` so the migrate command sees every registration.
+
+**Reference in this repo:** [`doctor-notify-db/src/main.go`](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/doctor-notify/doctor-notify-db/src/main.go) and [`add-default-superuser-pb-app/src/main.go`](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/add-default-superuser/add-default-superuser-pb-app/src/main.go).
+
+### Go module path
+
+Apps in this monorepo build against the root [`go.mod`](https://github.com/robMolloy/pokkit-turborepo/blob/main/go.mod) (`github.com/robMolloy/pokkit-turborepo`). Build from the repo root or ensure your app’s `go build` uses that module, same as other `modules/*` PocketBase apps.
+
+## 2. Run migrations
+
+- **Development (`go run`):** With `Automigrate: osutils.IsProbablyGoRun()`, migrations typically apply when you start the server with `go run`.
+- **Built binary:** Run your app’s migrate command (for example `./your-app migrate up`) against the data directory you serve, then `serve`.
+
+Confirm you can sign in to the PocketBase admin/API as `_superusers` with `admin@admin.com` / `admin@admin.com`.
+
+## 3. (Optional) TypeScript helpers for tests or clients
+
+Package `@repo/add-default-superuser-pb-ts-helpers` exports constants and a small auth helper aligned with the Go plugin:
+
+```ts
+import {
+  superuserEmail,
+  superuserPassword,
+  superusersCollectionName,
+  authDefaultSuperuserWithEmailAndPassword,
+} from "@repo/add-default-superuser-pb-ts-helpers";
+```
+
+In a workspace package under `modules/*`, `apps/*`, or `packages/*`, add:
+
+```json
+"@repo/add-default-superuser-pb-ts-helpers": "workspace:^"
+```
+
+Use these in Vitest integration tests the same way as [`add-default-superuser-pb-app-ts-testing`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/add-default-superuser/add-default-superuser-pb-app-ts-testing): build your PocketBase binary, serve it in `beforeAll`, then call `authDefaultSuperuserWithEmailAndPassword` or `authWithPassword` against `_superusers`.
+
+You do **not** need the TS package for the plugin to work at runtime; only Go `BindMigration()` is required.
+
+## 4. Checklist
+
+1. Import `add-default-superuser-pb-plugin` and call `BindMigration()` in `main.go`.
+2. Register `migratecmd` after `BindMigration()`.
+3. Rebuild the app and run migrations up on a fresh or existing data dir (test on a copy if unsure).
+4. Authenticate against `_superusers` with the default email and password.
+5. Optionally depend on `@repo/add-default-superuser-pb-ts-helpers` in TS tests.
+
+## Related packages
+
+| Package | Role |
+| --- | --- |
+| `add-default-superuser-pb-plugin` | Go `BindMigration()` |
+| `add-default-superuser-pb-app` | Minimal example PocketBase binary |
+| `add-default-superuser-pb-ts-helpers` | Shared credentials and auth helper for TS |
+| `add-default-superuser-pb-app-ts-testing` | Example Vitest suite |
+
+From the monorepo root, run the module’s own tests with:
+
+```bash
+pnpm add-default-superuser-test
+```

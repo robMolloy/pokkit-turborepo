@@ -4,4 +4,13 @@ sidebar_position: 1
 
 # Tools
 
-A full list of both TS tools as well as Go and Pocketbase modules
+Packages in `modules/add-default-superuser/`:
+
+| Name | Kind | Purpose |
+| --- | --- | --- |
+| `add-default-superuser-pb-plugin` | Go | Registers the default superuser migration (`BindMigration`) |
+| `add-default-superuser-pb-app` | Go PocketBase binary | Example app that loads the plugin |
+| `add-default-superuser-pb-ts-helpers` | TypeScript (`@repo/…`) | Credentials and auth helper for tests/clients |
+| `add-default-superuser-pb-app-ts-testing` | Vitest | Integration tests against the example app |
+
+To integrate the plugin into your own PocketBase app in this monorepo, see [Add the plugin to another PocketBase app](../skills/add-plugin-to-another-app).
