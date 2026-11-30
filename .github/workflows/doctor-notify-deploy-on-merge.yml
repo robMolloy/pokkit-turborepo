@@ -1,0 +1,58 @@
+name: Doctor Notify Deploy on Merge
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/doctor-notify-deploy-on-pull-request.yml"
+      - ".github/workflows/doctor-notify-deploy-on-merge.yml"
+      - "apps/doctor-notify/**"
+      - "modules/doctor-notify/**"
+      - "modules/add-default-superuser/add-default-superuser-pb-plugin/**"
+      - "go.mod"
+      - "go.sum"
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Docker build
+        run: |
+          docker build \
+            -f modules/doctor-notify/doctor-notify-db/dockerfiles/Dockerfile \
+            .
+
+      - name: Trigger Dokploy deployment
+        env:
+          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_DOCTOR_NOTIFY_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DOKPLOY_WEBHOOK_URL" ]; then
+            echo "DOKPLOY_DOCTOR_NOTIFY_WEBHOOK_URL is not set; skipping Dokploy deploy."
+            exit 0
+          fi
+
+          payload=$(jq -n \
+            --arg ref "${{ github.ref }}" \
+            --arg sha "${{ github.sha }}" \
+            --arg message "${{ github.event.head_commit.message }}" \
+            '{
+              ref: $ref,
+              head_commit: { id: $sha, message: $message }
+            }')
+
+          response=$(curl -s -o /tmp/dokploy-response.txt -w "%{http_code}" -X POST \
+            "$DOKPLOY_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-GitHub-Event: push" \
+            -d "$payload")
+
+          if [ "$response" -lt 200 ] || [ "$response" -ge 300 ]; then
+            echo "Dokploy deployment failed with HTTP status $response"
+            cat /tmp/dokploy-response.txt
+            exit 1
+          fi
+
+          echo "Dokploy deployment triggered for ${{ github.ref }}"
