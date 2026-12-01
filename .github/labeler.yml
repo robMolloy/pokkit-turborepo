@@ -1,0 +1,7 @@
+# Preview deployment labels (Dokploy). Add more entries here as needed.
+doctor-notify-db:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/doctor-notify/doctor-notify-db/**"
+          - ".github/labeler.yml"
+          - ".github/workflows/pull-request-labeler.yml"
