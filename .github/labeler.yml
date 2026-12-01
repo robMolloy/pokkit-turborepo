@@ -1,5 +1,5 @@
 # Preview deployment labels (Dokploy). Add more entries here as needed.
-"doctor notify DB":
+doctor-notify-db:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/doctor-notify/doctor-notify-db/**"
