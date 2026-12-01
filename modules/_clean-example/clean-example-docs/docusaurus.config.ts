@@ -64,7 +64,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: "Add default superuser",
+      title: "clean-example",
       logo: {
         alt: "Pokkit Logo",
         src: "img/logo.svg",
@@ -72,21 +72,15 @@ const config: Config = {
       items: [
         {
           type: "docSidebar",
-          sidebarId: "toolsSidebar",
+          sidebarId: "pluginSidebar",
           position: "left",
-          label: "Tools",
+          label: "Plugin",
         },
         {
           type: "docSidebar",
-          sidebarId: "skillsSidebar",
+          sidebarId: "tshelpersSidebar",
           position: "left",
-          label: "Skills",
-        },
-        {
-          type: "docSidebar",
-          sidebarId: "plansSidebar",
-          position: "left",
-          label: "Plans",
+          label: "TsHelpers",
         },
         {
           href: "https://github.com/robMolloy/pokkit-turborepo",
@@ -99,16 +93,12 @@ const config: Config = {
       style: "dark",
       links: [
         {
-          title: "Tools",
-          items: [{ label: "Tools", to: "/docs/tools" }],
+          title: "Plugin",
+          items: [{ label: "Plugin", to: "/docs/plugin" }],
         },
         {
-          title: "Skills",
-          items: [{ label: "Skills", to: "/docs/skills" }],
-        },
-        {
-          title: "Plans",
-          items: [{ label: "Plans", to: "/docs/plans" }],
+          title: "TsHelpers",
+          items: [{ label: "TsHelpers", to: "/docs/ts-helpers" }],
         },
       ],
       copyright: `Copyright © ${new Date().getFullYear()} Pokkit Starter, Inc. Built with Docusaurus.`,
