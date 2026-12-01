@@ -1,4 +1,12 @@
-## Create a migration - if there are no superusers create one
+# Todos
 
-- create the modules folder and use for new apps
-- use js testing
+List todos by app/module/package
+
+## Clean example
+
+- create a react frontend that can be reused for other projects
+
+## Doctor-notify
+
+- doctor-notify-db is deployed on any PR - use preview-labels for the preview deployments
+- create a react frontend
