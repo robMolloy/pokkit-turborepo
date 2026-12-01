@@ -7,7 +7,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-func RegisterCreateGlobalUserPermissionsCollectionMigration() {
+func init() {
 	m.Register(func(app core.App) error {
 		jsonData := `{
     "id": "pbc_2680520508",
