@@ -16,7 +16,7 @@ func main() {
 	app := pocketbase.New()
 
 	addDefaultSuperuserPbPlugin.BindMigration()
-	userPermissionsPbPlugin.BindMigration()
+	userPermissionsPbPlugin.BindMigrations()
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
