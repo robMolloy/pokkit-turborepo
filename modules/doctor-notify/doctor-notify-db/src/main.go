@@ -13,6 +13,7 @@ import (
 	_ "github.com/robMolloy/pokkit-turborepo/modules/doctor-notify/doctor-notify-db/src/migrations"
 )
 
+// Smoke check: trivial edit to verify doctor-notify-db CI/preview wiring.
 func main() {
 	app := pocketbase.New()
 
