@@ -1,18 +1,26 @@
 # Pokkit Turborepo
 
-## This is a turborepo monorepo that holds all "Pokkit" applications and packages
+Turborepo monorepo for all Pokkit applications and packages.
 
 ## Agent guidelines
 
-- Responses should be concise
-- Readability of code is always more important than performance
-- Always raise a PR!
-  - Even if changes are speculative, tentaive or suggestive do not wait to be told to raise a PR
-- Scope-creep is bad
-  - Only create the changes that have been requested, don't add anything else
-  - For required changes outside of scope
-    - Suggest addditional changes are made (do not write the code)
-    - Use the todos.md file (do not write the code)
-- Cursor does not need to take care of preview deployments;
-  - Deployments are set up in dokploy - not in this repo
-  - There are dockerfiles in this repo which are relevant to dokploy
+### Code and communication
+
+- Keep responses concise.
+- Prefer readable code over performance optimizations.
+
+### Pull requests
+
+- Always open a PR when you make changes.
+- Do not wait to be asked, including for speculative, tentative, or suggestive work.
+
+### Scope
+
+- Implement only what was requested; avoid scope creep.
+- When other work is required but out of scope, record it in `todos.md` and suggest it—do not implement it in the same change.
+
+### Deployments
+
+- Do not set up or manage preview deployments from this repo.
+- Previews run through Dokploy (configured outside this repo).
+- Dockerfiles in this repo are used by Dokploy.
