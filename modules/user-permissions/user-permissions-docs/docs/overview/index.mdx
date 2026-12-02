@@ -7,22 +7,8 @@ slug: /
 
 The **user-permissions** module adds global and organisation-scoped roles on top of PocketBase’s built-in `users` collection. It is made of a Go PocketBase plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
 
-## What you get
-
-| Piece | Package / path | Use it when |
-| --- | --- | --- |
-| PocketBase plugin | `user-permissions-pb-plugin` | You need migrations, collections, and API rules in your PocketBase app |
-| TS helpers | `user-permissions-ts-helpers` (`@repo/user-permissions-pb-ts-helpers`) | You need shared auth/collection helpers in TypeScript tests or clients |
-| Reference app | `user-permissions-pb-app` | You want a working wiring example in Go |
-
 Collections introduced by the plugin:
 
 - **`globalUserPermissions`** — global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`) per user
 - **`organisations`** — named groups for organisation-scoped access
 - **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin`, same status values; unique per user/org)
-
-## Where to go next
-
-- [Getting started](/docs/plugin/getting-started) — add the plugin to your PocketBase app and run migrations
-- [Plugin overview](/docs/plugin/) — what the plugin provides and rule templates for your collections
-- [TS Helpers](/docs/ts-helpers/) — TypeScript helpers for this module
