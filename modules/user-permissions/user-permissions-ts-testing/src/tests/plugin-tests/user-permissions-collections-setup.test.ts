@@ -1,22 +1,20 @@
 import {
-  pokkitDbPermissionsCollectionNames,
-  globalUserPermissionsCollectionName,
-  organisationUserPermissionsCollectionName,
-  organisationsCollectionName,
-  usersCollectionName,
-} from "@repo/pokkit-db-permissions-ts-helpers";
-import {
   getPbFilePath,
   getPbServeUrl,
   killPbInstance,
   servePb,
-  superusersCollectionName,
   truncatePbCollections,
 } from "@repo/pokkit-testing";
 import {
   authDefaultSuperuserWithEmailAndPassword,
+  globalUserPermissionsCollectionName,
+  organisationUserPermissionsCollectionName,
+  organisationsCollectionName,
   superuserEmail,
   superuserPassword,
+  superusersCollectionName,
+  userPermissionsCollectionNames,
+  usersCollectionName,
 } from "@repo/user-permissions-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -112,7 +110,7 @@ describe("user-permissions collections setup", () => {
     await authDefaultSuperuserWithEmailAndPassword({ pb });
     const collections = await pb.collections.getFullList();
 
-    for (const collectionName of pokkitDbPermissionsCollectionNames) {
+    for (const collectionName of userPermissionsCollectionNames) {
       expectCollectionPresent(collections, collectionName);
     }
   });
