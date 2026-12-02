@@ -71,20 +71,20 @@ const config: Config = {
       },
       items: [
         {
-          type: "docSidebar",
-          sidebarId: "overviewSidebar",
+          type: "doc",
+          docId: "overview/index",
           position: "left",
           label: "Overview",
         },
         {
-          type: "docSidebar",
-          sidebarId: "pluginSidebar",
+          type: "doc",
+          docId: "plugin/getting-started",
           position: "left",
           label: "Plugin",
         },
         {
-          type: "docSidebar",
-          sidebarId: "tshelpersSidebar",
+          type: "doc",
+          docId: "ts-helpers/index",
           position: "left",
           label: "TsHelpers",
         },
