@@ -1,0 +1,126 @@
+---
+sidebar_position: 2
+---
+
+# Collection permissions
+
+Access is determined by **global role** (`superadmin`, `admin`, `standard`) and **status** (`pending`, `approved`, `blocked`) on `globalUserPermissions`, and optionally by **organisation role** on `organisationUserPermissions`. Unless noted, tables describe PocketBase API rules on each collection.
+
+✅ = allowed · ❌ = denied · ⊝ = unchanged PocketBase default behaviour
+
+## `users`
+
+The plugin keeps the stock PocketBase `users` collection. Planned global-role rules (not yet enforced on `users`):
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | ✅ | ⊝ | ⊝ | ✅ | ✅ |
+| Superadmin | Approved | ✅ | ⊝ | ⊝ | ✅ | ✅ |
+| Superadmin | Blocked | ✅ | ⊝ | ⊝ | ✅ | ✅ |
+| Admin | Any | ⊝ | ⊝ | ⊝ | ⊝ | ⊝ |
+| Standard | Any | ⊝ | ⊝ | ⊝ | ⊝ | ⊝ |
+
+Today, admin and standard rows follow PocketBase defaults for authenticated users (typically full access to their own user record via “own” rules).
+
+## `globalUserPermissions`
+
+First registered user is provisioned as an **approved superadmin** in this collection.
+
+### Other users' records
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+### Own record
+
+Superadmins cannot change or remove their own row (lock-out protection). Approved admin and standard users may delete their own global permission row.
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Admin | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Standard | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
+
+## `organisations`
+
+Creating an organisation provisions the creator as an **approved organisation admin** in `organisationUserPermissions` for that org.
+
+### By global role
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+### By organisation membership (that organisation's records)
+
+`Create` is N/A here: a user cannot create an organisation record as a member of an org that does not exist yet.
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Admin | Pending | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | — | ✅ | ✅ | ✅ | ✅ |
+| Admin | Blocked | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+
+**Isolation:** an approved organisation admin cannot create, update, or delete a different organisation.
+
+## `organisationUserPermissions`
+
+### By global role (any org)
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+### By organisation role — same org, not own membership row
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+### By organisation role — not a member of that org
+
+All roles and statuses: **Create**, **View**, **List**, **Update**, and **Delete** are ❌.
+
+### Own membership row
+
+Organisation admins cannot update or delete their own membership (lock-out protection). Everyone can view and list their own row.
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Admin | Any | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Any | — | ✅ | ✅ | ❌ | ❌ |
+
+**Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies to global superadmins and organisation admins when update would otherwise be allowed.
