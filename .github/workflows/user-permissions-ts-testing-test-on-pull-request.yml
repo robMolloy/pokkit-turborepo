@@ -7,9 +7,12 @@ on:
       - synchronize
       - reopened
       - ready_for_review
+      - labeled
+      - unlabeled
 
 jobs:
   test:
+    if: contains(github.event.pull_request.labels.*.name, 'user-permissions-ts-testing')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

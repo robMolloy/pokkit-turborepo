@@ -8,3 +8,8 @@ user-permissions-docs:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/user-permissions/user-permissions-docs/**"
+
+user-permissions-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-ts-testing/**"
