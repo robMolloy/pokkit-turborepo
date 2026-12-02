@@ -8,3 +8,13 @@ user-permissions-docs:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/user-permissions/user-permissions-docs/**"
+
+# CI test labels
+user-permissions-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-ts-testing/**"
+          - "modules/user-permissions/user-permissions-pb-app/**"
+          - "modules/user-permissions/user-permissions-pb-plugin/**"
+          - "modules/user-permissions/user-permissions-ts-helpers/**"
+          - ".github/workflows/user-permissions-ts-testing-test-on-pull-request.yml"
