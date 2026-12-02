@@ -53,4 +53,8 @@ describe("user-permissions", () => {
     const isHealthy = await pb.health.check();
     expect(isHealthy.code).toBe(200);
   });
+
+  it("intentionally fails to observe CI pipeline behavior", () => {
+    expect(true).toBe(false);
+  });
 });
