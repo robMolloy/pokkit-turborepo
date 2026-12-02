@@ -1,6 +1,6 @@
-# Website
+# User Permissions Docs
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Documentation for the user-permissions PocketBase plugin, built with [Docusaurus](https://docusaurus.io/).
 
 ## Installation
 
