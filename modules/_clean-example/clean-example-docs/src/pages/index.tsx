@@ -17,6 +17,9 @@ function HomepageHeader() {
           {siteConfig.title}
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
+        <p className={styles.previewPill} role="status">
+          Preview deployment check — clean-example docs
+        </p>
         <div className={styles.buttons}>
           <Link className="button button--secondary button--lg" to="/docs/">
             Read the docs
