@@ -9,7 +9,6 @@ user-permissions-docs:
       - any-glob-to-any-file:
           - "modules/user-permissions/user-permissions-docs/**"
 
-# CI test labels
 user-permissions-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
