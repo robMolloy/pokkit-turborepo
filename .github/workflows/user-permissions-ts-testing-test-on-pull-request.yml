@@ -7,21 +7,6 @@ on:
       - synchronize
       - reopened
       - ready_for_review
-    paths:
-      - ".github/workflows/user-permissions-ts-testing-test-on-pull-request.yml"
-      - "modules/user-permissions/**"
-      - "modules/add-default-superuser/add-default-superuser-pb-plugin/**"
-      - "modules/add-default-superuser/add-default-superuser-pb-ts-helpers/**"
-      - "packages/pokkit-testing/**"
-      - "packages/pokkit-db-permissions-ts-helpers/**"
-      - "packages/pokkit-db-deployments-ts-helpers/**"
-      - "packages/pokkit-db-blog-ts-helpers/**"
-      - "packages/pokkit-utils/**"
-      - "go.mod"
-      - "go.sum"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "turbo.json"
 
 jobs:
   test:
