@@ -1,21 +1,42 @@
 # syntax=docker/dockerfile:1
 
-FROM node:20-alpine AS build
+# ---- Build stage ----
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
-COPY modules/user-permissions/user-permissions-docs/package.json \
-  modules/user-permissions/user-permissions-docs/package-lock.json ./
-RUN npm ci
+RUN corepack enable
 
-COPY modules/user-permissions/user-permissions-docs/ .
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY modules/user-permissions/user-permissions-docs/package.json ./modules/user-permissions/user-permissions-docs/
+RUN pnpm install --frozen-lockfile --filter user-permissions-docs
 
-RUN npm run build
+COPY modules/user-permissions/user-permissions-docs ./modules/user-permissions/user-permissions-docs
 
-FROM nginx:1.27-alpine
+WORKDIR /app/modules/user-permissions/user-permissions-docs
 
-COPY --from=build /app/build /usr/share/nginx/html
+ARG VITE_BASE_PATH
+ENV VITE_BASE_PATH=${VITE_BASE_PATH}
 
-EXPOSE 80
+ARG VITE_DEPLOYMENT_BY
+ENV VITE_DEPLOYMENT_BY=${VITE_DEPLOYMENT_BY}
 
-CMD ["nginx", "-g", "daemon off;"]
+RUN echo "VITE_BASE_PATH=[$VITE_BASE_PATH]"
+RUN echo "VITE_DEPLOYMENT_BY=[$VITE_DEPLOYMENT_BY]"
+
+RUN pnpm run build
+
+# ---- Serve stage ----
+FROM node:22-alpine
+
+WORKDIR /app
+
+RUN npm install -g serve
+
+COPY --from=build /app/modules/user-permissions/user-permissions-docs/build ./build
+
+USER node
+
+EXPOSE 3000
+
+CMD ["serve", "-s", "build", "-l", "3000"]
