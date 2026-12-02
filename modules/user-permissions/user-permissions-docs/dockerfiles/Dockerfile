@@ -7,11 +7,9 @@ WORKDIR /app
 
 RUN corepack enable
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY modules/user-permissions/user-permissions-docs/package.json ./modules/user-permissions/user-permissions-docs/
-RUN pnpm install --frozen-lockfile --filter user-permissions-docs
+COPY . .
 
-COPY modules/user-permissions/user-permissions-docs ./modules/user-permissions/user-permissions-docs
+RUN pnpm install --frozen-lockfile --filter user-permissions-docs
 
 WORKDIR /app/modules/user-permissions/user-permissions-docs
 
@@ -30,4 +28,4 @@ USER node
 
 EXPOSE 3000
 
-CMD ["serve", "-s", "build", "-l", "3000"]
+CMD ["serve", "-s", "build", "-l", "tcp://0.0.0.0:3000"]
