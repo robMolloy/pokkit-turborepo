@@ -48,7 +48,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            "https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/clean-example/clean-example-docs",
+            "https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-docs",
         },
         theme: {
           customCss: "./src/css/custom.css",
@@ -64,21 +64,27 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: "clean-example",
+      title: "Clean Example",
       logo: {
         alt: "Pokkit Logo",
         src: "img/logo.svg",
       },
       items: [
         {
-          type: "docSidebar",
-          sidebarId: "pluginSidebar",
+          type: "doc",
+          docId: "overview/index",
+          position: "left",
+          label: "Overview",
+        },
+        {
+          type: "doc",
+          docId: "plugin/getting-started",
           position: "left",
           label: "Plugin",
         },
         {
-          type: "docSidebar",
-          sidebarId: "tshelpersSidebar",
+          type: "doc",
+          docId: "ts-helpers/index",
           position: "left",
           label: "TsHelpers",
         },
@@ -93,12 +99,18 @@ const config: Config = {
       style: "dark",
       links: [
         {
+          title: "Overview",
+          items: [{ label: "Overview", to: "/docs/" }],
+        },
+        {
           title: "Plugin",
-          items: [{ label: "Plugin", to: "/docs/plugin" }],
+          items: [
+            { label: "Getting started", to: "/docs/plugin/getting-started" },
+          ],
         },
         {
           title: "TsHelpers",
-          items: [{ label: "TsHelpers", to: "/docs/ts-helpers" }],
+          items: [{ label: "TS Helpers", to: "/docs/ts-helpers" }],
         },
       ],
       copyright: `Copyright © ${new Date().getFullYear()} Pokkit Starter, Inc. Built with Docusaurus.`,
