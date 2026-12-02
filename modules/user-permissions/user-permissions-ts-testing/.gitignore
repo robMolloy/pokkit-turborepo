@@ -37,3 +37,4 @@ pocketbase/test-db/*
 _sandboxes
 _logs
 source-test-build
+test-results
