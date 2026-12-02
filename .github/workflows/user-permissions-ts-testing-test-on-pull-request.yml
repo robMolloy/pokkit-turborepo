@@ -12,7 +12,11 @@ on:
 
 jobs:
   test:
-    if: contains(github.event.pull_request.labels.*.name, 'user-permissions-ts-testing')
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'user-permissions-ts-testing')
+      || contains(github.event.pull_request.labels.*.name, 'user-permissions-pb-app')
+      || contains(github.event.pull_request.labels.*.name, 'user-permissions-pb-plugin')
+      || contains(github.event.pull_request.labels.*.name, 'user-permissions-ts-helpers')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
