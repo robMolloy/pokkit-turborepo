@@ -1,0 +1,33 @@
+---
+sidebar_position: 2
+---
+
+# `globalUserPermissions`
+
+First registered user is provisioned as an **approved superadmin** in this collection.
+
+## Other users' records
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## Own record
+
+Superadmins cannot change or remove their own row (lock-out protection). Approved admin and standard users may delete their own global permission row.
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Admin | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Standard | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |

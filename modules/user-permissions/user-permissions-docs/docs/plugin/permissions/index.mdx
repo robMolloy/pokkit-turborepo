@@ -1,0 +1,16 @@
+---
+sidebar_position: 2
+---
+
+# Collection permissions
+
+Access is determined by **global role** (`superadmin`, `admin`, `standard`) and **status** (`pending`, `approved`, `blocked`) on `globalUserPermissions`, and optionally by **organisation role** on `organisationUserPermissions`. Unless noted, tables describe PocketBase API rules on each collection.
+
+✅ = allowed · ❌ = denied · ⊝ = unchanged PocketBase default behaviour
+
+## Collections
+
+- [`users`](./users) — stock PocketBase auth collection (planned global-role rules)
+- [`globalUserPermissions`](./global-user-permissions) — global role and status per user
+- [`organisations`](./organisations) — named groups for organisation-scoped access
+- [`organisationUserPermissions`](./organisation-user-permissions) — per-user membership in an organisation

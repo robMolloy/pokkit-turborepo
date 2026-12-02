@@ -1,0 +1,45 @@
+---
+sidebar_position: 4
+---
+
+# `organisationUserPermissions`
+
+## By global role (any org)
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## By organisation role — same org, not own membership row
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## By organisation role — not a member of that org
+
+All roles and statuses: **Create**, **View**, **List**, **Update**, and **Delete** are ❌.
+
+## Own membership row
+
+Organisation admins cannot update or delete their own membership (lock-out protection). Everyone can view and list their own row.
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Admin | Any | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Any | — | ✅ | ✅ | ❌ | ❌ |
+
+**Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies to global superadmins and organisation admins when update would otherwise be allowed.
