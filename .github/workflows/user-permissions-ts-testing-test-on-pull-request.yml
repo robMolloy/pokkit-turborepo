@@ -13,7 +13,6 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  checks: write
 
 jobs:
   test:
@@ -45,21 +44,16 @@ jobs:
       - name: Run tests
         id: tests
         continue-on-error: true
-        run: |
-          pnpm run test-once --filter=user-permissions-ts-testing -- \
-            --reporter=junit \
-            --outputFile.junit=./test-results/junit.xml
+        run: pnpm run test-once --filter=user-permissions-ts-testing
 
-      - name: Publish test results on pull request
-        uses: EnricoMi/publish-unit-test-result-action@v2
-        if: >-
-          always()
-          && github.event.pull_request.head.repo.full_name == github.repository
-          && hashFiles('modules/user-permissions/user-permissions-ts-testing/test-results/junit.xml') != ''
+      - name: Comment test result on pull request
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        uses: peter-evans/create-or-update-comment@v4
         with:
-          files: modules/user-permissions/user-permissions-ts-testing/test-results/junit.xml
-          check_name: User Permissions TS Testing
-          comment_title: User Permissions TS Testing
+          issue-number: ${{ github.event.pull_request.number }}
+          comment-tag: user-permissions-ts-testing
+          body: |-
+            ${{ steps.tests.outcome == 'success' && '✅ **User Permissions TS Testing:** tests passed.' || '❌ **User Permissions TS Testing:** tests failed.' }}
 
       - name: Fail job if tests did not pass
         if: steps.tests.outcome == 'failure'
