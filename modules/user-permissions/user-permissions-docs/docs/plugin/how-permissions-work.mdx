@@ -6,7 +6,7 @@ sidebar_position: 3
 
 On install, migrations create the three collections and their API rules. See [Getting started](./getting-started) for wiring the plugin and running migrations.
 
-The first authenticated user receives an approved **superadmin** row in `globalUserPermissions`. Creating an organisation gives the creator an approved **admin** row in `organisationUserPermissions` for that org.
+The plugin does not auto-provision permission rows. You create `globalUserPermissions` and `organisationUserPermissions` records when you assign global or organisation roles.
 
 ## Roles and status
 
