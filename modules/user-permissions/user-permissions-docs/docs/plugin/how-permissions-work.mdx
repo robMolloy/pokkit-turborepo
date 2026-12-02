@@ -1,0 +1,26 @@
+---
+sidebar_position: 3
+---
+
+# How permissions work
+
+On install, migrations create the three collections and their API rules. See [Getting started](./getting-started) for wiring the plugin and running migrations.
+
+The first authenticated user receives an approved **superadmin** row in `globalUserPermissions`. Creating an organisation gives the creator an approved **admin** row in `organisationUserPermissions` for that org.
+
+## Roles and status
+
+Access is determined by **global role** (`superadmin`, `admin`, `standard`) and **status** (`pending`, `approved`, `blocked`) on `globalUserPermissions`, and optionally by **organisation role** on `organisationUserPermissions` (same role and status values; unique per user and org).
+
+## Permissions philosophy
+
+Global superadmins cannot update or delete their own `globalUserPermissions` row. Organisation admins cannot update or delete their own `organisationUserPermissions` row for that org. That reduces lock-out risk; the PocketBase superuser can still fix data in the admin UI if needed.
+
+## Permission matrices
+
+Per-collection **Create**, **View**, **List**, **Update**, and **Delete** rules by role live under [Collection permissions](./permissions):
+
+- [`users`](./permissions/users)
+- [`globalUserPermissions`](./permissions/global-user-permissions)
+- [`organisations`](./permissions/organisations)
+- [`organisationUserPermissions`](./permissions/organisation-user-permissions)

@@ -1,29 +1,14 @@
 ---
-sidebar_position: 1
+sidebar_position: 2
 ---
 
-# Plugin
+# Overview
 
 The user-permissions PocketBase plugin adds role-based access on top of the default `users` collection:
 
 - **`globalUserPermissions`** — global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`) per user
 - **`organisations`** — named groups for organisation-scoped access
 - **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin`, same status values; unique per user/org)
-
-On install, migrations create the three collections and their API rules. The first authenticated user receives an approved **superadmin** row in `globalUserPermissions`. Creating an organisation gives the creator an approved **admin** row in `organisationUserPermissions` for that org.
-
-## Permissions philosophy
-
-Global superadmins cannot update or delete their own `globalUserPermissions` row. Organisation admins cannot update or delete their own `organisationUserPermissions` row for that org. That reduces lock-out risk; the PocketBase superuser can still fix data in the admin UI if needed.
-
-## Permission matrices
-
-Per-collection **Create**, **View**, **List**, **Update**, and **Delete** rules by role are documented under [Collection permissions](./permissions):
-
-- [`users`](./permissions/users)
-- [`globalUserPermissions`](./permissions/global-user-permissions)
-- [`organisations`](./permissions/organisations)
-- [`organisationUserPermissions`](./permissions/organisation-user-permissions)
 
 ## Rule templates for other collections
 
@@ -45,3 +30,5 @@ Reference `globalUserPermissions` in API rules on your own collections:
 )
 && @collection.globalUserPermissions.status ?= "approved"
 ```
+
+Roles, status, philosophy, and links to every matrix: [How permissions work](./how-permissions-work).

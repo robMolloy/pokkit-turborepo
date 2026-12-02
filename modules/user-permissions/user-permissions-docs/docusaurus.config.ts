@@ -94,7 +94,9 @@ const config: Config = {
       links: [
         {
           title: "Plugin",
-          items: [{ label: "Plugin", to: "/docs/plugin" }],
+          items: [
+            { label: "Getting started", to: "/docs/plugin/getting-started" },
+          ],
         },
         {
           title: "TsHelpers",
