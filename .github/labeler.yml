@@ -9,7 +9,23 @@ user-permissions-docs:
       - any-glob-to-any-file:
           - "modules/user-permissions/user-permissions-docs/**"
 
+user-permissions-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-pb-app/**"
+
+user-permissions-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-pb-plugin/**"
+
+user-permissions-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-ts-helpers/**"
+
 user-permissions-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/user-permissions/user-permissions-ts-testing/**"
+          - ".github/workflows/user-permissions-ts-testing-test-on-pull-request.yml"
