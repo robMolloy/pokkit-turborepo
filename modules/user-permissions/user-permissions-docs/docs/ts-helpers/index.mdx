@@ -1,7 +1,20 @@
 ---
 sidebar_position: 1
+title: TS Helpers
 ---
 
 # TS Helpers
 
-Any helpful skills that make developing with the tools will be available here.
+The [`user-permissions-ts-helpers`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions/user-permissions-ts-helpers) package (`@repo/user-permissions-pb-ts-helpers`) holds small TypeScript utilities used by this module’s tests and apps.
+
+Today it exports:
+
+- Default superuser email/password constants for local and test setups
+- `authDefaultSuperuserWithEmailAndPassword` — authenticate against PocketBase `_superusers` with those defaults
+
+Import from the workspace package in monorepo apps, or mirror the same pattern in your own repo.
+
+## Related docs
+
+- [Module overview](/docs/) — how the plugin, helpers, and reference app fit together
+- [Getting started](../plugin/getting-started) — install the PocketBase plugin first

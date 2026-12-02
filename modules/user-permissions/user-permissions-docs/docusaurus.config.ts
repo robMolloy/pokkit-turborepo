@@ -6,7 +6,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
   title: "user-permissions",
-  tagline: "Pocketbase and a little bit more",
+  tagline: "Global and organisation permissions for PocketBase",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -72,6 +72,12 @@ const config: Config = {
       items: [
         {
           type: "docSidebar",
+          sidebarId: "overviewSidebar",
+          position: "left",
+          label: "Overview",
+        },
+        {
+          type: "docSidebar",
           sidebarId: "pluginSidebar",
           position: "left",
           label: "Plugin",
@@ -93,6 +99,10 @@ const config: Config = {
       style: "dark",
       links: [
         {
+          title: "Overview",
+          items: [{ label: "Overview", to: "/docs/" }],
+        },
+        {
           title: "Plugin",
           items: [
             { label: "Getting started", to: "/docs/plugin/getting-started" },
@@ -100,7 +110,7 @@ const config: Config = {
         },
         {
           title: "TsHelpers",
-          items: [{ label: "TsHelpers", to: "/docs/ts-helpers" }],
+          items: [{ label: "TS Helpers", to: "/docs/ts-helpers" }],
         },
       ],
       copyright: `Copyright © ${new Date().getFullYear()} Pokkit Starter, Inc. Built with Docusaurus.`,
