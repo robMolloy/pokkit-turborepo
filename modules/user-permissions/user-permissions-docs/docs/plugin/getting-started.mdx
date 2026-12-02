@@ -49,4 +49,4 @@ If your app already registers other migration packages, keep those imports and c
 
 ## After install
 
-The first authenticated user receives an approved **superadmin** row in `globalUserPermissions`. Creating an organisation gives the creator an approved **admin** row in `organisationUserPermissions` for that org.
+Migrations add the collections and API rules only. The plugin does **not** create `globalUserPermissions` or `organisationUserPermissions` rows for you—seed roles by creating those records yourself (for example with the PocketBase superuser in the admin UI, or application hooks you add on top of the plugin).

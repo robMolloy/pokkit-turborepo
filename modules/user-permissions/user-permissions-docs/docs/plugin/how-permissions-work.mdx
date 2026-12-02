@@ -6,7 +6,7 @@ sidebar_position: 3
 
 On install, migrations create the three collections and their API rules. See [Getting started](./getting-started) for wiring the plugin and running migrations.
 
-The first authenticated user receives an approved **superadmin** row in `globalUserPermissions`. Creating an organisation gives the creator an approved **admin** row in `organisationUserPermissions` for that org.
+The plugin does not auto-provision permission rows. You create `globalUserPermissions` and `organisationUserPermissions` records when you assign global or organisation roles.
 
 ## Roles and status
 
@@ -20,7 +20,7 @@ Global superadmins cannot update or delete their own `globalUserPermissions` row
 
 Per-collection **Create**, **View**, **List**, **Update**, and **Delete** rules by role live under [Collection permissions](./permissions):
 
-- [`users`](./permissions/users)
-- [`globalUserPermissions`](./permissions/global-user-permissions)
-- [`organisations`](./permissions/organisations)
-- [`organisationUserPermissions`](./permissions/organisation-user-permissions)
+- [`users` collection permissions](./permissions/users-collection-permissions)
+- [`globalUserPermissions` collection permissions](./permissions/global-user-permissions-collection-permissions)
+- [`organisations` collection permissions](./permissions/organisations-collection-permissions)
+- [`organisationUserPermissions` collection permissions](./permissions/organisation-user-permissions-collection-permissions)
