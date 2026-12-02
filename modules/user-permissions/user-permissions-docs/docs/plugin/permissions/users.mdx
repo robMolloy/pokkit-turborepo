@@ -1,0 +1,17 @@
+---
+sidebar_position: 1
+---
+
+# `users`
+
+The plugin keeps the stock PocketBase `users` collection. Planned global-role rules (not yet enforced on `users`):
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | ✅ | ⊝ | ⊝ | ✅ | ✅ |
+| Superadmin | Approved | ✅ | ⊝ | ⊝ | ✅ | ✅ |
+| Superadmin | Blocked | ✅ | ⊝ | ⊝ | ✅ | ✅ |
+| Admin | Any | ⊝ | ⊝ | ⊝ | ⊝ | ⊝ |
+| Standard | Any | ⊝ | ⊝ | ⊝ | ⊝ | ⊝ |
+
+Today, admin and standard rows follow PocketBase defaults for authenticated users (typically full access to their own user record via “own” rules).

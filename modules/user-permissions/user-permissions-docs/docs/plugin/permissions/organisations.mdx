@@ -1,0 +1,34 @@
+---
+sidebar_position: 3
+---
+
+# `organisations`
+
+Creating an organisation provisions the creator as an **approved organisation admin** in `organisationUserPermissions` for that org.
+
+## By global role
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## By organisation membership (that organisation's records)
+
+`Create` is N/A here: a user cannot create an organisation record as a member of an org that does not exist yet.
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Admin | Pending | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | — | ✅ | ✅ | ✅ | ✅ |
+| Admin | Blocked | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+
+**Isolation:** an approved organisation admin cannot create, update, or delete a different organisation.
