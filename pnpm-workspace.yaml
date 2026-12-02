@@ -13,4 +13,3 @@ allowBuilds:
   msw: true
   protobufjs: true
   re2: true
-  sharp: true
