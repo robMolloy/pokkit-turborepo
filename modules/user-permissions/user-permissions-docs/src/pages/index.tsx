@@ -18,11 +18,14 @@ function HomepageHeader() {
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>
+          <Link className="button button--secondary button--lg" to="/docs/">
+            Read the docs
+          </Link>
           <Link
-            className="button button--secondary button--lg"
+            className="button button--outline button--secondary button--lg"
             to="/docs/plugin/getting-started"
           >
-            Plugin
+            Get started with the plugin
           </Link>
         </div>
       </div>
@@ -34,8 +37,8 @@ export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />"
+      title={siteConfig.title}
+      description="Documentation for the user-permissions PocketBase module."
     >
       <HomepageHeader />
       <main>
