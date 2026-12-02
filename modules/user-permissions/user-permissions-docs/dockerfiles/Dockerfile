@@ -15,15 +15,6 @@ COPY modules/user-permissions/user-permissions-docs ./modules/user-permissions/u
 
 WORKDIR /app/modules/user-permissions/user-permissions-docs
 
-ARG VITE_BASE_PATH
-ENV VITE_BASE_PATH=${VITE_BASE_PATH}
-
-ARG VITE_DEPLOYMENT_BY
-ENV VITE_DEPLOYMENT_BY=${VITE_DEPLOYMENT_BY}
-
-RUN echo "VITE_BASE_PATH=[$VITE_BASE_PATH]"
-RUN echo "VITE_DEPLOYMENT_BY=[$VITE_DEPLOYMENT_BY]"
-
 RUN pnpm run build
 
 # ---- Serve stage ----

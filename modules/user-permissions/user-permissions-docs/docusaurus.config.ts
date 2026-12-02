@@ -18,11 +18,7 @@ const config: Config = {
   url: "https://localhost:3000",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  // Dokploy can override via VITE_BASE_PATH (same convention as other static apps).
-  baseUrl:
-    process.env.VITE_BASE_PATH && process.env.VITE_BASE_PATH.length > 0
-      ? process.env.VITE_BASE_PATH
-      : "/",
+  baseUrl: "/",
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
