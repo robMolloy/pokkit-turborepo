@@ -4,6 +4,11 @@ doctor-notify-db:
       - any-glob-to-any-file:
           - "modules/doctor-notify/doctor-notify-db/**"
 
+clean-example-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/_clean-example/clean-example-docs/**"
+
 user-permissions-docs:
   - changed-files:
       - any-glob-to-any-file:
