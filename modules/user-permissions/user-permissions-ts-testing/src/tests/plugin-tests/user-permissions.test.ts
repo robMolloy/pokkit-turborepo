@@ -67,7 +67,5 @@ describe("user-permissions", () => {
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
     expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
     expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
-
-    pb.authStore.clear();
   });
 });
