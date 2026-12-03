@@ -129,24 +129,37 @@ export const upsertPbAdminCredentialsFromCli = async (p: {
 export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number }) => {
   const upsertProcess = spawn(`${p.pbFilePath}`, ["migrate", "down", p.qty.toString()]);
 
-  return new Promise((resolve) => {
-    upsertProcess.stdout.on("data", (data) => {
-      const text = data.toString();
+  let revertCount = 0;
+  let settled = false;
 
-      if (text.toLowerCase().includes("reverted")) {
-        resolve(true);
+  return new Promise<boolean>((resolve) => {
+    const settle = (success: boolean) => {
+      if (settled) return;
+      settled = true;
+      resolve(success);
+    };
+
+    const countRevertsInText = (text: string) => {
+      const matches = text.toLowerCase().match(/reverted/g);
+      if (!matches) return;
+      revertCount += matches.length;
+      if (revertCount >= p.qty) {
+        settle(true);
       }
-    });
+    };
+
+    upsertProcess.stdout.on("data", (data) => countRevertsInText(data.toString()));
 
     upsertProcess.stderr.on("data", (data) => {
       const text = data.toString();
+      countRevertsInText(text);
       if (text.includes("(y/N)")) {
         upsertProcess.stdin.write("y\n");
       }
     });
 
     upsertProcess.on("close", () => {
-      resolve(false);
+      settle(revertCount >= p.qty);
     });
   });
 };
