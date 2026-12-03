@@ -4,24 +4,32 @@ Documentation for the clean-example PocketBase module, built with [Docusaurus](h
 
 ## Installation
 
-```bash
-npm install
-```
+From the repository root:
 
-**Note**: feel free to use the package manager of your choice.
+```bash
+pnpm install --filter clean-example-docs
+```
 
 ## Local Development
 
+From the repository root:
+
 ```bash
-npm run start
+pnpm --filter clean-example-docs run start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Or from this directory:
+
+```bash
+pnpm run start
+```
+
+This starts a local development server (without opening a browser). Most changes are reflected live without restarting the server.
 
 ## Build
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
