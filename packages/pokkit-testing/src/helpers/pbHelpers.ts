@@ -148,12 +148,6 @@ export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number })
       if (text.includes("(y/N)")) {
         upsertProcess.stdin.write("y\n");
       }
-      if (text.toLowerCase().includes("reverted")) {
-        revertCount += 1;
-        if (revertCount >= p.qty) {
-          resolve(true);
-        }
-      }
     });
 
     upsertProcess.on("close", () => {
