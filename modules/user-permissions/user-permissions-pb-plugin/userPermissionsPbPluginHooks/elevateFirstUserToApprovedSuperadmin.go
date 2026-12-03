@@ -5,13 +5,12 @@ import (
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 
+	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
 	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions/user-permissions-pb-plugin/userPermissionsPbPluginHelpers"
 )
 
-const usersCollectionName = "users"
-
 func elevateFirstUserToApprovedSuperadmin(app pbCore.App, record *pbCore.Record) error {
-	userRecordsCount, err := app.CountRecords(usersCollectionName)
+	userRecordsCount, err := app.CountRecords(pocketbaseGoHelpers.UsersCollectionName)
 	if err != nil {
 		return fmt.Errorf("error counting user records in elevateFirstUserToApprovedSuperadmin: %w", err)
 	}

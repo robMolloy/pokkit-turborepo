@@ -4,11 +4,11 @@ import {
   killPbInstance,
   migrateDownFromCli,
   servePb,
-  superusersCollectionName,
   truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
+import { superusersCollectionName } from "@repo/pocketbase-ts-helpers";
 import {
   globalUserPermissionsCollectionName,
   organisationUserPermissionsCollectionName,

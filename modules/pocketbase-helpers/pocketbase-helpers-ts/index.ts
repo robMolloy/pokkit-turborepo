@@ -1,7 +1,7 @@
 import z from "zod";
 
 export const usersCollectionName = "users";
-export const superusersCollectionName = "superusers";
+export const superusersCollectionName = "_superusers";
 
 export const userRecordSchema = z.object({
   id: z.string(),
