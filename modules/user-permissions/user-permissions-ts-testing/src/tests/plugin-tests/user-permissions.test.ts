@@ -2,9 +2,11 @@ import {
   getPbFilePath,
   getPbServeUrl,
   killPbInstance,
+  migrateDownFromCli,
   servePb,
   superusersCollectionName,
   truncatePbCollections,
+  upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import {
@@ -37,6 +39,7 @@ describe("user-permissions", () => {
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
+    await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
   });
 
   afterAll(async () => {
@@ -67,5 +70,17 @@ describe("user-permissions", () => {
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
     expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
     expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
+  });
+
+  it("does not expose globalUserPermissions, organisationUserPermissions, and organisations collections after migrate down", async () => {
+    await migrateDownFromCli({ pbFilePath, qty: 3 });
+
+    const pb = createPbConnection();
+    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+
+    const collections = await pb.collections.getFullList();
+    expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(false);
   });
 });
