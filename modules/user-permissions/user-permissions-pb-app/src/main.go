@@ -14,8 +14,9 @@ import (
 func main() {
 	app := pocketbase.New()
 
-	userPermissionsPbPlugin.BindMigrations()
+	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
 
+	// not required - added to enable migration rollback for testing
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
 	})
