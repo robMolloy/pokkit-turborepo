@@ -1,0 +1,23 @@
+{
+  "name": "@repo/pocketbase-ts-helpers",
+  "version": "0.0.0",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT",
+  "scripts": {
+    "tsc": "cd ../../.. && node_modules/.bin/tsc -p \"$OLDPWD\" --noEmit --watch"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@vitejs/plugin-react-swc": "^4.2.3",
+    "eslint": "^8.57.0",
+    "jsdom": "^28.1.0",
+    "typescript": "5.9.2",
+    "vite": "^5.1.4"
+  }
+}
