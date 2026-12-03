@@ -1,4 +1,5 @@
-// main.go
+// Reference PocketBase binary for the user-permissions module.
+// Registers user-permissions-pb-plugin migrations and add-default-superuser for monorepo dev and integration tests.
 package main
 
 import (
