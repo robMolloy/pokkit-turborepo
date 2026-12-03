@@ -8,7 +8,7 @@ The user-permissions PocketBase plugin registers migrations that create `globalU
 
 ## Add the plugin to your PocketBase app
 
-The Go package lives at `modules/user-permissions/user-permissions-pb-plugin`. Import it using the monorepo module path and call `BindMigrations()` **before** `migratecmd.MustRegister` and `app.Start()`.
+The Go package lives at `modules/user-permissions/user-permissions-pb-plugin`. Import it using the monorepo module path and call `RegisterCreateCollectionMigrations()` and `BindElevateUserToSuperAdminOnRecordCreateHook(app)` **before** `migratecmd.MustRegister` and `app.Start()`.
 
 ```go
 package main
@@ -26,7 +26,8 @@ import (
 func main() {
 	app := pocketbase.New()
 
-	userPermissionsPbPlugin.BindMigrations()
+	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsPbPlugin.BindElevateUserToSuperAdminOnRecordCreateHook(app)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
@@ -38,7 +39,7 @@ func main() {
 }
 ```
 
-If your app already registers other migration packages, keep those imports and call `BindMigrations()` in the same place as above, still before `migratecmd.MustRegister`.
+If your app already registers other migration packages, keep those imports and call the plugin registration functions in the same place as above, still before `migratecmd.MustRegister`.
 
 **Reference in this repo:** [`user-permissions-pb-app/src/main.go`](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/user-permissions/user-permissions-pb-app/src/main.go).
 
@@ -49,4 +50,4 @@ If your app already registers other migration packages, keep those imports and c
 
 ## After install
 
-Migrations add the collections and API rules only. The plugin does **not** create `globalUserPermissions` or `organisationUserPermissions` rows for you—seed roles by creating those records yourself (for example with the PocketBase superuser in the admin UI, or application hooks you add on top of the plugin).
+Migrations add the collections and API rules. `BindElevateUserToSuperAdminOnRecordCreateHook` provisions the **first** auth user as an approved global superadmin. For other users, create `globalUserPermissions` and `organisationUserPermissions` records yourself (for example with the PocketBase superuser in the admin UI).

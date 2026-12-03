@@ -1,7 +1,10 @@
 package userPermissionsPbPlugin
 
 import (
+	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+
 	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions/user-permissions-pb-plugin/userPermissionsPbPluginHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions/user-permissions-pb-plugin/userPermissionsPbPluginHooks"
 	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions/user-permissions-pb-plugin/userPermissionsPbPluginMigrations"
 )
 
@@ -9,6 +12,10 @@ func RegisterCreateCollectionMigrations() {
 	userPermissionsPbPluginMigrations.RegisterCreateGlobalUserPermissionsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationUserPermissionsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsCollectionMigration()
+}
+
+func BindElevateUserToSuperAdminOnRecordCreateHook(app pbCore.App) {
+	userPermissionsPbPluginHooks.BindElevateUserToSuperAdminOnRecordCreateHook(app)
 }
 
 var GlobalUserPermissionsCollectionName = userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName
