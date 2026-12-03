@@ -130,36 +130,34 @@ export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number })
   const upsertProcess = spawn(`${p.pbFilePath}`, ["migrate", "down", p.qty.toString()]);
 
   let revertCount = 0;
-  let settled = false;
 
   return new Promise<boolean>((resolve) => {
-    const settle = (success: boolean) => {
-      if (settled) return;
-      settled = true;
-      resolve(success);
-    };
+    upsertProcess.stdout.on("data", (data) => {
+      const text = data.toString();
 
-    const countRevertsInText = (text: string) => {
-      const matches = text.toLowerCase().match(/reverted/g);
-      if (!matches) return;
-      revertCount += matches.length;
-      if (revertCount >= p.qty) {
-        settle(true);
+      if (text.toLowerCase().includes("reverted")) {
+        revertCount += 1;
+        if (revertCount >= p.qty) {
+          resolve(true);
+        }
       }
-    };
-
-    upsertProcess.stdout.on("data", (data) => countRevertsInText(data.toString()));
+    });
 
     upsertProcess.stderr.on("data", (data) => {
       const text = data.toString();
-      countRevertsInText(text);
       if (text.includes("(y/N)")) {
         upsertProcess.stdin.write("y\n");
+      }
+      if (text.toLowerCase().includes("reverted")) {
+        revertCount += 1;
+        if (revertCount >= p.qty) {
+          resolve(true);
+        }
       }
     });
 
     upsertProcess.on("close", () => {
-      settle(revertCount >= p.qty);
+      resolve(revertCount >= p.qty);
     });
   });
 };
