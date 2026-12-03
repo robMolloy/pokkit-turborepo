@@ -1,6 +1,6 @@
 export const testsContext = {
-  addDefaultSuperuser: {
+  userPermissions: {
     portNumber: 9001,
-    name: "addDefaultSuperuser",
+    name: "userPermissions",
   },
 };

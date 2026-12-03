@@ -104,7 +104,7 @@ func init() {
 
 		return app.Save(collection)
 	}, func(app core.App) error {
-		collection, err := app.FindCollectionByNameOrId("pbc_889091827")
+		collection, err := app.FindCollectionByNameOrId("pbc_2680520508")
 		if err != nil {
 			return err
 		}
