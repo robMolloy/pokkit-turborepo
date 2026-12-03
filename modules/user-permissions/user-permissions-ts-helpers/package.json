@@ -9,7 +9,6 @@
     "tsc": "cd ../../.. && node_modules/.bin/tsc -p \"$OLDPWD\" --noEmit --watch"
   },
   "dependencies": {
-    "pocketbase": "^0.26.8",
     "zod": "^4.3.6"
   },
   "devDependencies": {

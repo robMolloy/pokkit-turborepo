@@ -129,12 +129,17 @@ export const upsertPbAdminCredentialsFromCli = async (p: {
 export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number }) => {
   const upsertProcess = spawn(`${p.pbFilePath}`, ["migrate", "down", p.qty.toString()]);
 
-  return new Promise((resolve) => {
+  let revertCount = 0;
+
+  return new Promise<boolean>((resolve) => {
     upsertProcess.stdout.on("data", (data) => {
       const text = data.toString();
 
       if (text.toLowerCase().includes("reverted")) {
-        resolve(true);
+        revertCount += 1;
+        if (revertCount >= p.qty) {
+          resolve(true);
+        }
       }
     });
 
@@ -146,7 +151,7 @@ export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number })
     });
 
     upsertProcess.on("close", () => {
-      resolve(false);
+      resolve(revertCount >= p.qty);
     });
   });
 };

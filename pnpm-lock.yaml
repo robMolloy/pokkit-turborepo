@@ -1104,9 +1104,6 @@ importers:
 
   modules/user-permissions/user-permissions-ts-helpers:
     dependencies:
-      pocketbase:
-        specifier: ^0.26.8
-        version: 0.26.8
       zod:
         specifier: ^4.3.6
         version: 4.3.6
@@ -1162,6 +1159,9 @@ importers:
 
   modules/user-permissions/user-permissions-ts-testing:
     dependencies:
+      '@repo/add-default-superuser-pb-ts-helpers':
+        specifier: workspace:^
+        version: link:../../add-default-superuser/add-default-superuser-pb-ts-helpers
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers

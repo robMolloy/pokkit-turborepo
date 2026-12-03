@@ -6,14 +6,19 @@ import {
   superusersCollectionName,
   truncatePbCollections,
 } from "@repo/pokkit-testing";
-import { superuserEmail, superuserPassword } from "../../../../user-permissions-ts-helpers";
+import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
+import {
+  globalUserPermissionsCollectionName,
+  organisationUserPermissionsCollectionName,
+  organisationsCollectionName,
+} from "@repo/user-permissions-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 
-const testContext = testsContext.addDefaultSuperuser;
+const testContext = testsContext.userPermissions;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;
@@ -52,5 +57,15 @@ describe("user-permissions", () => {
     const pb = createPbConnection();
     const isHealthy = await pb.health.check();
     expect(isHealthy.code).toBe(200);
+  });
+
+  it("exposes globalUserPermissions, organisationUserPermissions, and organisations collections after migrate up", async () => {
+    const pb = createPbConnection();
+    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+
+    const collections = await pb.collections.getFullList();
+    expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
+    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
   });
 });
