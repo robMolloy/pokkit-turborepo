@@ -6,12 +6,11 @@ import {
   superusersCollectionName,
   truncatePbCollections,
 } from "@repo/pokkit-testing";
+import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import {
   globalUserPermissionsCollectionName,
   organisationUserPermissionsCollectionName,
   organisationsCollectionName,
-  superuserEmail,
-  superuserPassword,
 } from "@repo/user-permissions-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
