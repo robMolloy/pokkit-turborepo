@@ -14,8 +14,8 @@ func RegisterCreateCollectionMigrations() {
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsCollectionMigration()
 }
 
-func BindElevateUserToSuperAdminOnRecordCreateHook(app pbCore.App) {
-	userPermissionsPbPluginHooks.BindElevateUserToSuperAdminOnRecordCreateHook(app)
+func BindElevateUserToSuperAdminOnCreateOrganisationRecord(app pbCore.App) {
+	userPermissionsPbPluginHooks.BindElevateUserToSuperAdminOnCreateOrganisationRecord(app)
 }
 
 var GlobalUserPermissionsCollectionName = userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName
