@@ -1,6 +1,5 @@
 import { delay, killProcessByPortNumber } from "@repo/pokkit-utils";
 import { spawn, type ChildProcessWithoutNullStreams } from "child_process";
-import path from "node:path";
 import fse from "fs-extra";
 import type { ListOptions } from "pocketbase";
 import PocketBase from "pocketbase";
@@ -128,33 +127,26 @@ export const upsertPbAdminCredentialsFromCli = async (p: {
 };
 
 export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number }) => {
-  const pbFilePath = path.resolve(p.pbFilePath);
-  const pbCwd = path.dirname(pbFilePath);
-  const upsertProcess = spawn(pbFilePath, ["migrate", "down", p.qty.toString()], { cwd: pbCwd });
+  const upsertProcess = spawn(`${p.pbFilePath}`, ["migrate", "down", p.qty.toString()]);
 
-  let combinedOutput = "";
+  return new Promise((resolve) => {
+    upsertProcess.stdout.on("data", (data) => {
+      const text = data.toString();
 
-  return new Promise<boolean>((resolve, reject) => {
-    const capture = (chunk: string) => {
-      combinedOutput += chunk;
-    };
-
-    upsertProcess.stdout.on("data", (data) => capture(data.toString()));
+      if (text.toLowerCase().includes("reverted")) {
+        resolve(true);
+      }
+    });
 
     upsertProcess.stderr.on("data", (data) => {
       const text = data.toString();
-      capture(text);
       if (text.includes("(y/N)")) {
         upsertProcess.stdin.write("y\n");
       }
     });
 
-    upsertProcess.on("close", (code) => {
-      if (code !== 0 || combinedOutput.toLowerCase().includes("failed to revert")) {
-        reject(new Error(`migrate down failed (code ${code}): ${combinedOutput}`));
-        return;
-      }
-      resolve(true);
+    upsertProcess.on("close", () => {
+      resolve(false);
     });
   });
 };

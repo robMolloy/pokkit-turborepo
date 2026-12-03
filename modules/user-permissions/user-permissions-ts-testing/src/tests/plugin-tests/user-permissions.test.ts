@@ -33,6 +33,9 @@ const createPbConnection = () => new PocketBase(pbServeUrl);
 
 const backupSuperuser = { email: "newsuperuser@aol.com", password: "password" };
 
+/** add-default-superuser main.go, then globalUserPermissions, organisationUserPermissions, organisations. */
+const permissionCollectionsMigrationRevertCount = 4;
+
 describe("user-permissions", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -86,8 +89,9 @@ describe("user-permissions", () => {
       passwordConfirm: backupSuperuser.password,
     });
 
-    // add-default-superuser main.go, then the three user-permissions-pb-plugin migrations (newest first).
-    await migrateDownFromCli({ pbFilePath, qty: 4 });
+    for (let i = 0; i < permissionCollectionsMigrationRevertCount; i++) {
+      await migrateDownFromCli({ pbFilePath, qty: 1 });
+    }
 
     const pb = createPbConnection();
     await pb
