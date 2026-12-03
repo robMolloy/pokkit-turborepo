@@ -31,9 +31,6 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-const backupSuperuserEmail = "newsuperuser@aol.com";
-const backupSuperuserPassword = "password";
-
 describe("user-permissions", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -42,6 +39,7 @@ describe("user-permissions", () => {
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
+    await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
   });
 
   afterAll(async () => {
@@ -75,21 +73,10 @@ describe("user-permissions", () => {
   });
 
   it("does not expose globalUserPermissions, organisationUserPermissions, and organisations collections after migrate down", async () => {
-    await upsertPbAdminCredentialsFromCli({
-      pbFilePath,
-      superuserEmail: backupSuperuserEmail,
-      superuserPassword: backupSuperuserPassword,
-    });
-
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 3 });
 
     const pb = createPbConnection();
-    await pb
-      .collection(superusersCollectionName)
-      .authWithPassword(backupSuperuserEmail, backupSuperuserPassword);
+    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
