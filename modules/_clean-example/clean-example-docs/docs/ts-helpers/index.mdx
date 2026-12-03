@@ -5,4 +5,11 @@ title: TS Helpers
 
 # TS Helpers
 
-Workspace helpers for tests and clients. (Placeholder — see `clean-example-ts-helpers`.)
+[`clean-example-ts-helpers`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-ts-helpers) exports shared constants and a login helper so TypeScript tests and clients stay aligned with the Go plugin defaults:
+
+- `superuserEmail`, `superuserPassword`, `superusersCollectionName`
+- `authDefaultSuperuserWithEmailAndPassword` (from `index.ts`)
+
+[`clean-example-ts-testing`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-ts-testing) runs Vitest against a PocketBase instance using those helpers.
+
+See each package README for import paths and test commands.

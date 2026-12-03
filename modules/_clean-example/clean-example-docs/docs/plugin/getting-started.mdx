@@ -4,4 +4,8 @@ sidebar_position: 1
 
 # Getting Started
 
-Import the plugin package, call `BindMigration()` before `migratecmd.MustRegister`, then start PocketBase. (Placeholder — see package READMEs in the repo.)
+The [`clean-example-pb-plugin`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-pb-plugin) package is a small Go library that exposes `BindMigration()`. Call it **before** `migratecmd.MustRegister` so PocketBase picks up a migration that seeds the default superuser (`admin@admin.com`) on up and removes that record on down.
+
+The reference app [`clean-example-pb-app`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-pb-app) shows the wiring in `src/main.go`: register migrate commands, bind the plugin migration, and start the server (with automigrate when using `go run`).
+
+For build and run instructions, see the plugin and app README files in the monorepo.

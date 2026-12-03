@@ -5,4 +5,15 @@ slug: /
 
 # Overview
 
-Minimal **clean-example** module: a PocketBase plugin stub, TS helpers, and a reference app in this monorepo.
+Minimal **clean-example** module in the Pokkit turborepo: a PocketBase plugin, TS helpers, a reference app, and this docs site.
+
+## Packages
+
+| Package | Role |
+| --- | --- |
+| [`clean-example-pb-plugin`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-pb-plugin) | Go library: `BindMigration()` seeds the default superuser on migrate up |
+| [`clean-example-pb-app`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-pb-app) | PocketBase binary that wires the plugin and runs automigrate |
+| [`clean-example-ts-helpers`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-ts-helpers) | TS constants and auth helper aligned with plugin defaults |
+| [`clean-example-ts-testing`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-ts-testing) | Vitest coverage for the helpers against a running app |
+
+Use the sidebar for plugin and TS helper details, or open each package README in the repo for commands and layout.

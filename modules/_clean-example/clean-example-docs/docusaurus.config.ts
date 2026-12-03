@@ -113,7 +113,7 @@ const config: Config = {
           items: [{ label: "TS Helpers", to: "/docs/ts-helpers" }],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Pokkit Starter, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Pokkit. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
