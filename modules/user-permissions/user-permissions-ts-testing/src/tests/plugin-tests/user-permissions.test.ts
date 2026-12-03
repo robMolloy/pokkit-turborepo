@@ -8,10 +8,11 @@ import {
   truncatePbCollections,
 } from "@repo/pokkit-testing";
 import {
+  globalUserPermissionsCollectionName,
+  organisationUserPermissionsCollectionName,
+  organisationsCollectionName,
   superuserEmail,
   superuserPassword,
-  userPermissionsCollectionNames,
-  userPermissionsCollectionsMigrateDownCount,
 } from "@repo/user-permissions-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -31,6 +32,15 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
 const backupSuperuser = { email: "newsuperuser@aol.com", password: "password" };
+
+const userPermissionsCollectionNames = [
+  globalUserPermissionsCollectionName,
+  organisationUserPermissionsCollectionName,
+  organisationsCollectionName,
+] as const;
+
+/** add-default-superuser `main.go`, then the three user-permissions-pb-plugin migrations (newest first). */
+const userPermissionsCollectionsMigrateDownCount = 4;
 
 const authAsDefaultSuperuser = async (pb: InstanceType<typeof PocketBase>) => {
   await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
