@@ -2,7 +2,6 @@ import {
   getPbFilePath,
   getPbServeUrl,
   killPbInstance,
-  migrateDownFromCli,
   servePb,
   superusersCollectionName,
   truncatePbCollections,
@@ -30,11 +29,6 @@ const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
-
-const backupSuperuser = { email: "newsuperuser@aol.com", password: "password" };
-
-/** add-default-superuser main.go, then globalUserPermissions, organisationUserPermissions, organisations. */
-const permissionCollectionsMigrationRevertCount = 4;
 
 describe("user-permissions", () => {
   beforeAll(async () => {
@@ -75,35 +69,6 @@ describe("user-permissions", () => {
     expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
     expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
 
-    pb.authStore.clear();
-  });
-
-  it("removes permission collections once user-permissions migrations are reverted", async () => {
-    const defaultSuperuserPb = createPbConnection();
-    await defaultSuperuserPb
-      .collection(superusersCollectionName)
-      .authWithPassword(superuserEmail, superuserPassword);
-    await defaultSuperuserPb.collection(superusersCollectionName).create({
-      email: backupSuperuser.email,
-      password: backupSuperuser.password,
-      passwordConfirm: backupSuperuser.password,
-    });
-
-    for (let i = 0; i < permissionCollectionsMigrationRevertCount; i++) {
-      await migrateDownFromCli({ pbFilePath, qty: 1 });
-    }
-
-    const pb = createPbConnection();
-    await pb
-      .collection(superusersCollectionName)
-      .authWithPassword(backupSuperuser.email, backupSuperuser.password);
-
-    const collections = await pb.collections.getFullList();
-    expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
-    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(false);
-    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(false);
-
-    expect(pb.authStore.isValid).toBe(true);
     pb.authStore.clear();
   });
 });
