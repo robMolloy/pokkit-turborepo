@@ -1235,6 +1235,9 @@ importers:
       '@repo/add-default-superuser-pb-ts-helpers':
         specifier: workspace:^
         version: link:../../add-default-superuser/add-default-superuser-pb-ts-helpers
+      '@repo/pocketbase-ts-helpers':
+        specifier: workspace:^
+        version: link:../../pocketbase-helpers/pocketbase-helpers-ts
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers

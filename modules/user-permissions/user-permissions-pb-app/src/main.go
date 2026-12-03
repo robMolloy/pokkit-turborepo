@@ -15,6 +15,7 @@ func main() {
 	app := pocketbase.New()
 
 	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsPbPlugin.BindElevateUserToSuperAdminOnCreateOrganisationRecord(app)
 
 	// not required - added to enable migration rollback for testing
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
