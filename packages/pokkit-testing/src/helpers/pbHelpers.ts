@@ -130,19 +130,17 @@ export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number })
   const upsertProcess = spawn(`${p.pbFilePath}`, ["migrate", "down", p.qty.toString()]);
 
   let revertCount = 0;
-  let settled = false;
 
   return new Promise<boolean>((resolve) => {
-    const finish = (success: boolean) => {
-      if (settled) return;
-      settled = true;
-      resolve(success);
-    };
-
     upsertProcess.stdout.on("data", (data) => {
       const text = data.toString();
-      const revertedMatches = text.toLowerCase().match(/reverted/g);
-      if (revertedMatches) revertCount += revertedMatches.length;
+
+      if (text.toLowerCase().includes("reverted")) {
+        revertCount += 1;
+        if (revertCount >= p.qty) {
+          resolve(true);
+        }
+      }
     });
 
     upsertProcess.stderr.on("data", (data) => {
@@ -153,7 +151,7 @@ export const migrateDownFromCli = async (p: { pbFilePath: string; qty: number })
     });
 
     upsertProcess.on("close", () => {
-      finish(revertCount >= p.qty);
+      resolve(revertCount >= p.qty);
     });
   });
 };

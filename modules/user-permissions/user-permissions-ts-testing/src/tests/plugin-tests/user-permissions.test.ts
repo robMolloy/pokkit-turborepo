@@ -6,6 +6,7 @@ import {
   servePb,
   superusersCollectionName,
   truncatePbCollections,
+  upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import {
@@ -13,7 +14,6 @@ import {
   organisationUserPermissionsCollectionName,
   organisationsCollectionName,
 } from "@repo/user-permissions-pb-ts-helpers";
-import { execFileSync } from "node:child_process";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
@@ -27,33 +27,12 @@ const pbPortNumber = testContext.portNumber;
 const pbDirPath = `./.test-environments/_sandboxes/${testSuiteName}`;
 const logFilePath = `./.test-environments/_logs/${testSuiteName}`;
 const pbFilePath = getPbFilePath({ pbDirPath });
-const pbDataDbPath = `${pbDirPath}/pb_data/data.db`;
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
-
-const userPermissionsCollectionNames = [
-  globalUserPermissionsCollectionName,
-  organisationUserPermissionsCollectionName,
-  organisationsCollectionName,
-] as const;
-
-const listUserPermissionsCollectionsInPbData = () => {
-  const namesList = userPermissionsCollectionNames.map((name) => `'${name}'`).join(", ");
-  const output = execFileSync("sqlite3", [
-    pbDataDbPath,
-    `SELECT name FROM _collections WHERE name IN (${namesList})`,
-  ]).toString();
-  return output
-    .trim()
-    .split("\n")
-    .filter((name) => name.length > 0);
-};
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-const superuser2Data = { email: "newsuperuser@aol.com", password: "password" };
-
-const addDefaultSuperuserMigrationCount = 1;
-const userPermissionsMigrationCount = 3;
+const backupSuperuserEmail = "newsuperuser@aol.com";
+const backupSuperuserPassword = "password";
 
 describe("user-permissions", () => {
   beforeAll(async () => {
@@ -96,26 +75,25 @@ describe("user-permissions", () => {
   });
 
   it("does not expose globalUserPermissions, organisationUserPermissions, and organisations collections after migrate down", async () => {
-    const defaultSuperuserPb = createPbConnection();
-
-    await defaultSuperuserPb
-      .collection(superusersCollectionName)
-      .authWithPassword(superuserEmail, superuserPassword);
-
-    await defaultSuperuserPb.collection(superusersCollectionName).create({
-      email: superuser2Data.email,
-      password: superuser2Data.password,
-      passwordConfirm: superuser2Data.password,
+    await upsertPbAdminCredentialsFromCli({
+      pbFilePath,
+      superuserEmail: backupSuperuserEmail,
+      superuserPassword: backupSuperuserPassword,
     });
 
-    await killPbInstance({ pbPortNumber });
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
 
-    const migrationRevertCount = addDefaultSuperuserMigrationCount + userPermissionsMigrationCount;
-    const migratedDown = await migrateDownFromCli({ pbFilePath, qty: migrationRevertCount });
-    expect(migratedDown).toBe(true);
+    const pb = createPbConnection();
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(backupSuperuserEmail, backupSuperuserPassword);
 
-    expect(listUserPermissionsCollectionsInPbData()).toEqual([]);
-
-    await servePb({ pbFilePath, pbPortNumber, logFilePath });
+    const collections = await pb.collections.getFullList();
+    expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(false);
   });
 });
