@@ -1,3 +1,6 @@
+// Docusaurus site for the user-permissions module.
+// Publishes overview, plugin setup, collection permission matrices, and TS helper docs for this monorepo.
+
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
