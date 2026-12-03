@@ -12,3 +12,19 @@ Collections introduced by the plugin:
 - **`globalUserPermissions`** — global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`) per user
 - **`organisations`** — named groups for organisation-scoped access
 - **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin`, same status values; unique per user/org)
+
+## Monorepo packages
+
+| Package | Role |
+| --- | --- |
+| `user-permissions-pb-plugin` | Go plugin: migrations, collections, API rules |
+| `user-permissions-pb-app` | Reference PocketBase binary that loads the plugin |
+| `user-permissions-ts-helpers` | TypeScript helpers for tests and apps (`@repo/user-permissions-pb-ts-helpers`) |
+| `user-permissions-ts-testing` | Vitest integration tests against the reference app |
+
+## Next steps
+
+- [Getting started](/docs/plugin/getting-started) — wire `BindMigrations()` into your PocketBase app and run migrations
+- [How permissions work](/docs/plugin/how-permissions-work) — roles, status, and self-lock-out rules
+- [Collection permissions](/docs/plugin/permissions) — per-collection API rule matrices
+- [TS helpers](/docs/ts-helpers) — default superuser auth helpers for local and test setups

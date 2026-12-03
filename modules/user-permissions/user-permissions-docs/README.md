@@ -4,16 +4,26 @@ Documentation for the user-permissions PocketBase plugin, built with [Docusaurus
 
 ## Installation
 
+From the monorepo root:
+
 ```bash
-npm install
+pnpm install
 ```
 
-**Note**: feel free to use the package manager of your choice.
+Dependencies for this site are installed with the workspace; you normally do not need a separate install in this folder.
 
 ## Local Development
 
+From the monorepo root (runs the docs site with the rest of the module):
+
 ```bash
-npm run start
+pnpm user-permissions-dev
+```
+
+Or only this package:
+
+```bash
+cd modules/user-permissions/user-permissions-docs && pnpm run start
 ```
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
