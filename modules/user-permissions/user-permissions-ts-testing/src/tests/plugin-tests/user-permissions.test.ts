@@ -33,35 +33,6 @@ const createPbConnection = () => new PocketBase(pbServeUrl);
 
 const backupSuperuser = { email: "newsuperuser@aol.com", password: "password" };
 
-const userPermissionsCollectionNames = [
-  globalUserPermissionsCollectionName,
-  organisationUserPermissionsCollectionName,
-  organisationsCollectionName,
-] as const;
-
-/** add-default-superuser `main.go`, then the three user-permissions-pb-plugin migrations (newest first). */
-const userPermissionsCollectionsMigrateDownCount = 4;
-
-const authAsDefaultSuperuser = async (pb: InstanceType<typeof PocketBase>) => {
-  await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
-};
-
-const permissionCollectionsArePresent = async (
-  pb: InstanceType<typeof PocketBase>,
-  present: boolean,
-  superuser: { email: string; password: string } = {
-    email: superuserEmail,
-    password: superuserPassword,
-  },
-) => {
-  await pb.collection(superusersCollectionName).authWithPassword(superuser.email, superuser.password);
-  const collections = await pb.collections.getFullList();
-  for (const collectionName of userPermissionsCollectionNames) {
-    expect(collections.some((c) => c.name === collectionName)).toBe(present);
-  }
-  pb.authStore.clear();
-};
-
 describe("user-permissions", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -94,29 +65,41 @@ describe("user-permissions", () => {
 
   it("exposes globalUserPermissions, organisationUserPermissions, and organisations collections after migrate up", async () => {
     const pb = createPbConnection();
-    await permissionCollectionsArePresent(pb, true);
+    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+
+    const collections = await pb.collections.getFullList();
+    expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
+    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
+
+    pb.authStore.clear();
   });
 
   it("removes permission collections once user-permissions migrations are reverted", async () => {
     const defaultSuperuserPb = createPbConnection();
-    await authAsDefaultSuperuser(defaultSuperuserPb);
+    await defaultSuperuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
     await defaultSuperuserPb.collection(superusersCollectionName).create({
       email: backupSuperuser.email,
       password: backupSuperuser.password,
       passwordConfirm: backupSuperuser.password,
     });
 
-    await migrateDownFromCli({
-      pbFilePath,
-      qty: userPermissionsCollectionsMigrateDownCount,
-    });
+    // add-default-superuser main.go, then the three user-permissions-pb-plugin migrations (newest first).
+    await migrateDownFromCli({ pbFilePath, qty: 4 });
 
     const pb = createPbConnection();
-    await permissionCollectionsArePresent(pb, false, backupSuperuser);
-
     await pb
       .collection(superusersCollectionName)
       .authWithPassword(backupSuperuser.email, backupSuperuser.password);
+
+    const collections = await pb.collections.getFullList();
+    expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(false);
+
     expect(pb.authStore.isValid).toBe(true);
+    pb.authStore.clear();
   });
 });
