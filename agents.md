@@ -16,3 +16,8 @@
 - Cursor does not need to take care of preview deployments;
   - Deployments are set up in dokploy - not in this repo
   - There are dockerfiles in this repo which are relevant to dokploy
+- Cursor does not need to take care of running the tests;
+  - If it is helpful to run a test suite, ask before doing so - it is helpful to make the changes quickly
+  - Tests are run in github actions when a PR is created
+    - Create the PR so that the tests run in a visible environment
+  - Specific changes may need to be tested so add new tests to an existing test suite in the same module
