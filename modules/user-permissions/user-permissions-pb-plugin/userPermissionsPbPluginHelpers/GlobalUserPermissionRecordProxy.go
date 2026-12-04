@@ -47,14 +47,14 @@ func (a *GlobalUserPermissionRecordProxy) SetApprovedSuperadminForUserId(userId 
 	a.SetStatus("approved")
 }
 
-func CreateGlobalUserPermissionRecordProxy() *GlobalUserPermissionRecordProxy {
+func CreateGlobalUserPermissionRecordProxyStub() *GlobalUserPermissionRecordProxy {
 	record := pbCore.NewRecord(GlobalUserPermissionsCollectionStub)
 	globalUserPermissionRecord := &GlobalUserPermissionRecordProxy{}
 	globalUserPermissionRecord.SetProxyRecord(record)
 	return globalUserPermissionRecord
 }
 
-func CreateGlobalUserPermissionRecordProxyForApp(app pbCore.App) (*GlobalUserPermissionRecordProxy, error) {
+func CreateGlobalUserPermissionRecordProxy(app pbCore.App) (*GlobalUserPermissionRecordProxy, error) {
 	globalUserPermissionsCollection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionName)
 	if err != nil {
 		return nil, fmt.Errorf("error finding globalUserPermissions collection: %w", err)
