@@ -7,6 +7,7 @@
 - Responses should be concise
 - Readability of code is always more important than performance
 - Always raise a PR!
+  - Create the PR before committing changes, so the branch exists and CI can run as soon as commits land
   - Even if changes are speculative, tentaive or suggestive do not wait to be told to raise a PR
 - Scope-creep is bad
   - Only create the changes that have been requested, don't add anything else
