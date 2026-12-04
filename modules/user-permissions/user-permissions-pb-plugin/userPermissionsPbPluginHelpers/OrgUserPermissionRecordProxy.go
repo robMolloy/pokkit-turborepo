@@ -1,12 +1,12 @@
 package userPermissionsPbPluginHelpers
 
 import (
+	"fmt"
+
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 const OrganisationUserPermissionsCollectionName = "organisationUserPermissions"
-
-var OrganisationUserPermissionsCollectionStub = pbCore.NewCollection("base", OrganisationUserPermissionsCollectionName)
 
 var _ pbCore.RecordProxy = (*OrgUserPermissionRecordProxy)(nil)
 
@@ -46,11 +46,15 @@ func (a *OrgUserPermissionRecordProxy) SetStatus(status string) {
 	a.Set("status", status)
 }
 
-func CreateOrgUserPermissionRecordProxy(app pbCore.App) *OrgUserPermissionRecordProxy {
-	record := pbCore.NewRecord(OrganisationUserPermissionsCollectionStub)
+func CreateOrgUserPermissionRecordProxy(app pbCore.App) (*OrgUserPermissionRecordProxy, error) {
+	collection, err := app.FindCollectionByNameOrId(OrganisationUserPermissionsCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", OrganisationUserPermissionsCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
 	orgUserPermissionRecord := &OrgUserPermissionRecordProxy{}
 	orgUserPermissionRecord.SetProxyRecord(record)
-	return orgUserPermissionRecord
+	return orgUserPermissionRecord, nil
 }
 
 func ConvertUnproxiedRecordToOrgUserPermissionRecordProxy(unproxiedRecord *pbCore.Record) OrgUserPermissionRecordProxy {

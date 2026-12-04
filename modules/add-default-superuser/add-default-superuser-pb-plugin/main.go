@@ -1,6 +1,8 @@
 package addDefaultSuperuserPbPlugin
 
 import (
+	"fmt"
+
 	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
@@ -12,7 +14,10 @@ var DefaultSuperuserPassword = DefaultSuperuserEmail
 
 func BindMigration() {
 	pbMigrations.Register(func(app pbCore.App) error {
-		recordProxy := pocketbaseGoHelpers.CreateSuperuserRecordProxy(app)
+		recordProxy, err := pocketbaseGoHelpers.CreateSuperuserRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("pocketbaseGoHelpers.CreateSuperuserRecordProxy: %w", err)
+		}
 
 		recordProxy.Set("email", DefaultSuperuserEmail)
 		recordProxy.Set("password", DefaultSuperuserPassword)
