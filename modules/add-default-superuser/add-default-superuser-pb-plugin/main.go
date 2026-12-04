@@ -7,24 +7,22 @@ import (
 	pbMigrations "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-var email = "admin@admin.com"
-var pass = email
+var DefaultSuperuserEmail = "admin@admin.com"
+var DefaultSuperuserPassword = DefaultSuperuserEmail
 
 func BindMigration() {
 	pbMigrations.Register(func(app pbCore.App) error {
-		recordProxy, err := pocketbaseGoHelpers.CreateSuperusersRecordProxy(app)
-		if err != nil {
-			return err
-		}
-		recordProxy.Set("email", email)
-		recordProxy.Set("password", pass)
+		recordProxy := pocketbaseGoHelpers.CreateSuperusersRecordProxy(app)
+
+		recordProxy.Set("email", DefaultSuperuserEmail)
+		recordProxy.Set("password", DefaultSuperuserPassword)
 		return app.Save(recordProxy)
 	}, func(app pbCore.App) error {
 		collection, err := app.FindCollectionByNameOrId(pocketbaseGoHelpers.SuperusersCollectionName)
 		if err != nil {
 			return err
 		}
-		record, err := app.FindFirstRecordByData(collection, "email", email)
+		record, err := app.FindFirstRecordByData(collection, "email", DefaultSuperuserEmail)
 		if err != nil {
 			return err
 		}

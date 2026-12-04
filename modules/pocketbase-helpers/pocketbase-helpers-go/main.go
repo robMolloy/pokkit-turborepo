@@ -1,14 +1,15 @@
 package pocketbaseGoHelpers
 
 import (
-	"fmt"
-
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 const UsersCollectionName = "users"
 const SuperusersCollectionName = "_superusers"
+
+var UsersCollectionStub = pbCore.NewCollection("auth", UsersCollectionName)
+var SuperusersCollectionStub = pbCore.NewCollection("auth", SuperusersCollectionName)
 
 var _ pbCore.RecordProxy = (*UserRecordProxy)(nil)
 
@@ -35,15 +36,12 @@ func (a *UserRecordProxy) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
-func CreateUsersRecordProxy(app pbCore.App) (*UserRecordProxy, error) {
-	collection, err := app.FindCollectionByNameOrId(UsersCollectionName)
-	if err != nil {
-		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", UsersCollectionName, err)
-	}
-	record := pbCore.NewRecord(collection)
-	userRecord := &UserRecordProxy{}
-	userRecord.SetProxyRecord(record)
-	return userRecord, nil
+func CreateUsersRecordProxy(app pbCore.App) *UserRecordProxy {
+	userRecord := pbCore.NewRecord(UsersCollectionStub)
+
+	userRecordProxy := &UserRecordProxy{}
+	userRecordProxy.SetProxyRecord(userRecord)
+	return userRecordProxy
 }
 
 var _ pbCore.RecordProxy = (*SuperuserRecordProxy)(nil)
@@ -65,13 +63,10 @@ func (a *SuperuserRecordProxy) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
-func CreateSuperusersRecordProxy(app pbCore.App) (*SuperuserRecordProxy, error) {
-	collection, err := app.FindCollectionByNameOrId(SuperusersCollectionName)
-	if err != nil {
-		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", SuperusersCollectionName, err)
-	}
-	record := pbCore.NewRecord(collection)
-	superuserRecord := &SuperuserRecordProxy{}
-	superuserRecord.SetProxyRecord(record)
-	return superuserRecord, nil
+func CreateSuperusersRecordProxy(app pbCore.App) *SuperuserRecordProxy {
+	superuserRecord := pbCore.NewRecord(SuperusersCollectionStub)
+
+	superuserRecordProxy := &SuperuserRecordProxy{}
+	superuserRecordProxy.SetProxyRecord(superuserRecord)
+	return superuserRecordProxy
 }
