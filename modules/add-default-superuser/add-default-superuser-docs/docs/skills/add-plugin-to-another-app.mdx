@@ -89,7 +89,7 @@ In a workspace package under `modules/*`, `apps/*`, or `packages/*`, add:
 "@repo/add-default-superuser-pb-ts-helpers": "workspace:^"
 ```
 
-Use these in Vitest integration tests the same way as [`add-default-superuser-pb-app-ts-testing`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/add-default-superuser/add-default-superuser-pb-app-ts-testing): build your PocketBase binary, serve it in `beforeAll`, then call `authDefaultSuperuserWithEmailAndPassword` or `authWithPassword` against `_superusers`.
+Use these in Vitest integration tests the same way as [`add-default-superuser-ts-testing`](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/add-default-superuser/add-default-superuser-ts-testing): build your PocketBase binary, serve it in `beforeAll`, then call `authDefaultSuperuserWithEmailAndPassword` or `authWithPassword` against `_superusers`.
 
 You do **not** need the TS package for the plugin to work at runtime; only Go `BindMigration()` is required.
 
@@ -108,7 +108,7 @@ You do **not** need the TS package for the plugin to work at runtime; only Go `B
 | `add-default-superuser-pb-plugin` | Go `BindMigration()` |
 | `add-default-superuser-pb-app` | Minimal example PocketBase binary |
 | `add-default-superuser-pb-ts-helpers` | Shared credentials and auth helper for TS |
-| `add-default-superuser-pb-app-ts-testing` | Example Vitest suite |
+| `add-default-superuser-ts-testing` | Example Vitest suite |
 
 From the monorepo root, run the module’s own tests with:
 
