@@ -1,6 +1,8 @@
 package addDefaultSuperuserPbPlugin
 
 import (
+	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
+
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbMigrations "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
@@ -10,16 +12,15 @@ var pass = email
 
 func BindMigration() {
 	pbMigrations.Register(func(app pbCore.App) error {
-		col, err := app.FindCollectionByNameOrId(pbCore.CollectionNameSuperusers)
+		superuserRecord, err := pocketbaseGoHelpers.CreateSuperusersRecordProxy(app)
 		if err != nil {
 			return err
 		}
-		rec := pbCore.NewRecord(col)
-		rec.Set("email", email)
-		rec.Set("password", pass)
-		return app.Save(rec)
+		superuserRecord.Set("email", email)
+		superuserRecord.Set("password", pass)
+		return app.Save(superuserRecord)
 	}, func(app pbCore.App) error {
-		collection, err := app.FindCollectionByNameOrId(pbCore.CollectionNameSuperusers)
+		collection, err := app.FindCollectionByNameOrId(pocketbaseGoHelpers.SuperusersCollectionName)
 		if err != nil {
 			return err
 		}
