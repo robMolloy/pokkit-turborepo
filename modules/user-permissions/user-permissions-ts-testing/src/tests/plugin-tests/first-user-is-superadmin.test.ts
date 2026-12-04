@@ -7,8 +7,10 @@ import {
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
-import { globalUserPermissionsCollectionName } from "@repo/user-permissions-pb-ts-helpers";
-import { userPayloadBuilder } from "@repo/pokkit-db-permissions-ts-helpers";
+import {
+  globalUserPermissionsCollectionName,
+  userPayloadBuilder,
+} from "@repo/user-permissions-pb-ts-helpers";
 import { superusersCollectionName, usersCollectionName } from "@repo/pocketbase-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";

@@ -32,7 +32,6 @@
     "@repo/pocketbase-ts-helpers": "workspace:^",
     "@repo/user-permissions-pb-ts-helpers": "workspace:^",
     "@repo/pokkit-testing": "workspace:^",
-    "@repo/pokkit-db-permissions-ts-helpers": "workspace:^",
     "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",
     "@repo/pokkit-db-blog-ts-helpers": "workspace:^",
     "@repo/pokkit-utils": "workspace:^",
