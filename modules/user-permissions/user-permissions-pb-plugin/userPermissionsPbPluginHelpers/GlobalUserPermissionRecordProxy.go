@@ -38,7 +38,7 @@ func (a *GlobalUserPermissionRecordProxy) SetStatus(status string) {
 	a.Set("status", status)
 }
 
-func CreateGlobalUserPermissionRecordProxy(app pbCore.App) *GlobalUserPermissionRecordProxy {
+func CreateGlobalUserPermissionRecordProxy() *GlobalUserPermissionRecordProxy {
 	record := pbCore.NewRecord(GlobalUserPermissionsCollectionStub)
 	globalUserPermissionRecord := &GlobalUserPermissionRecordProxy{}
 	globalUserPermissionRecord.SetProxyRecord(record)

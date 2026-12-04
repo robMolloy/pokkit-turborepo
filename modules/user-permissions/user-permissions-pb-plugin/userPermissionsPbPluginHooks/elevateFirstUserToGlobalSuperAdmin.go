@@ -9,28 +9,25 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions/user-permissions-pb-plugin/userPermissionsPbPluginHelpers"
 )
 
-func elevateFirstUserToGlobalSuperAdmin(app pbCore.App, record *pbCore.Record) error {
-	userRecordsCount, err := app.CountRecords(pocketbaseGoHelpers.UsersCollectionName)
+func getOldestUser(app pbCore.App) (*pocketbaseGoHelpers.UserRecordProxy, error) {
+	records := []*pocketbaseGoHelpers.UserRecordProxy{}
+	err := app.RecordQuery(pocketbaseGoHelpers.UsersCollectionName).OrderBy("created ASC").Limit(1).All(&records)
 	if err != nil {
-		return fmt.Errorf("error counting user records in elevateFirstUserToGlobalSuperAdmin: %w", err)
+		return nil, fmt.Errorf("error querying users collection in getOldestUser: %w", err)
 	}
 
-	if userRecordsCount != 1 {
-		return nil
-	}
+	return records[0], nil
+}
 
-	globalUserPermissionsCollection, err := app.FindCollectionByNameOrId(userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName)
-	if err != nil {
-		return fmt.Errorf("error finding globalUserPermissions collection in elevateFirstUserToGlobalSuperAdmin: %w", err)
-	}
+func elevateUserToGlobalSuperAdmin(app pbCore.App, record *pocketbaseGoHelpers.UserRecordProxy) error {
+	globalUserPermissionRecordProxy := userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy()
 
-	newRecord := pbCore.NewRecord(globalUserPermissionsCollection)
-	newRecord.Set("id", record.Id)
-	newRecord.Set("userId", record.Id)
-	newRecord.Set("role", "superadmin")
-	newRecord.Set("status", "approved")
+	globalUserPermissionRecordProxy.Set("id", record.Id)
+	globalUserPermissionRecordProxy.Set("userId", record.Id)
+	globalUserPermissionRecordProxy.Set("role", "superadmin")
+	globalUserPermissionRecordProxy.Set("status", "approved")
 
-	err = app.Save(newRecord)
+	err := app.Save(globalUserPermissionRecordProxy)
 	if err != nil {
 		return fmt.Errorf("error saving globalUserPermissions record in elevateFirstUserToGlobalSuperAdmin: %w", err)
 	}

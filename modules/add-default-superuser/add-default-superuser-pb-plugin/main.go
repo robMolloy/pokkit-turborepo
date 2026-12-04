@@ -12,7 +12,7 @@ var DefaultSuperuserPassword = DefaultSuperuserEmail
 
 func BindMigration() {
 	pbMigrations.Register(func(app pbCore.App) error {
-		recordProxy := pocketbaseGoHelpers.CreateSuperusersRecordProxy(app)
+		recordProxy := pocketbaseGoHelpers.CreateSuperuserRecordProxy(app)
 
 		recordProxy.Set("email", DefaultSuperuserEmail)
 		recordProxy.Set("password", DefaultSuperuserPassword)

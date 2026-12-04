@@ -8,11 +8,20 @@ import (
 	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
 )
 
-func BindElevateFirstUserToGlobalSuperAdmin(app pbCore.App) {
+func BindElevateFirstUserToGlobalSuperAdminOnCreateUserHook(app pbCore.App) {
 	app.OnRecordAfterCreateSuccess(pocketbaseGoHelpers.UsersCollectionName).BindFunc(func(e *pbCore.RecordEvent) error {
-		err := elevateFirstUserToGlobalSuperAdmin(e.App, e.Record)
+		userRecordProxy := pocketbaseGoHelpers.ConvertUnproxiedRecordToUserRecordProxy(e.Record)
+
+		oldestUser, err := getOldestUser(e.App)
 		if err != nil {
-			log.Fatalf("error elevating first user to global superadmin in BindElevateFirstUserToGlobalSuperAdmin: %v", err)
+			log.Fatalf("error getting oldest user in BindElevateFirstUserToGlobalSuperAdminOnCreateUserHook: %v", err)
+		}
+
+		if oldestUser.Id() == userRecordProxy.Id() {
+			err = elevateUserToGlobalSuperAdmin(e.App, userRecordProxy)
+			if err != nil {
+				log.Fatalf("error elevating user to global superadmin in BindElevateFirstUserToGlobalSuperAdminOnCreateUserHook: %v", err)
+			}
 		}
 
 		return e.Next()

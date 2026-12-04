@@ -36,12 +36,17 @@ func (a *UserRecordProxy) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
-func CreateUsersRecordProxy(app pbCore.App) *UserRecordProxy {
+func CreateUserRecordProxy(app pbCore.App) *UserRecordProxy {
 	userRecord := pbCore.NewRecord(UsersCollectionStub)
 
 	userRecordProxy := &UserRecordProxy{}
 	userRecordProxy.SetProxyRecord(userRecord)
 	return userRecordProxy
+}
+func ConvertUnproxiedRecordToUserRecordProxy(unproxiedRecord *pbCore.Record) *UserRecordProxy {
+	userRecordProxy := UserRecordProxy{}
+	userRecordProxy.SetProxyRecord(unproxiedRecord)
+	return &userRecordProxy
 }
 
 var _ pbCore.RecordProxy = (*SuperuserRecordProxy)(nil)
@@ -63,10 +68,16 @@ func (a *SuperuserRecordProxy) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
-func CreateSuperusersRecordProxy(app pbCore.App) *SuperuserRecordProxy {
+func CreateSuperuserRecordProxy(app pbCore.App) *SuperuserRecordProxy {
 	superuserRecord := pbCore.NewRecord(SuperusersCollectionStub)
 
 	superuserRecordProxy := &SuperuserRecordProxy{}
 	superuserRecordProxy.SetProxyRecord(superuserRecord)
+	return superuserRecordProxy
+}
+
+func ConvertUnproxiedRecordToSuperuserRecordProxy(unproxiedRecord *pbCore.Record) *SuperuserRecordProxy {
+	superuserRecordProxy := &SuperuserRecordProxy{}
+	superuserRecordProxy.SetProxyRecord(unproxiedRecord)
 	return superuserRecordProxy
 }
