@@ -1,6 +1,8 @@
 package userPermissionsPbPluginHelpers
 
 import (
+	"fmt"
+
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
@@ -42,6 +44,17 @@ func (a *GlobalUserPermissionRecord) Status() string {
 
 func (a *GlobalUserPermissionRecord) SetStatus(status string) {
 	a.Set("status", status)
+}
+
+func CreateGlobalUserPermissionRecordProxy(app pbCore.App) (*GlobalUserPermissionRecord, error) {
+	collection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", GlobalUserPermissionsCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
+	globalUserPermissionRecord := &GlobalUserPermissionRecord{}
+	globalUserPermissionRecord.SetProxyRecord(record)
+	return globalUserPermissionRecord, nil
 }
 
 func ConvertUnproxiedRecordToGlobalUserPermissionRecord(unproxiedRecord *pbCore.Record) GlobalUserPermissionRecord {

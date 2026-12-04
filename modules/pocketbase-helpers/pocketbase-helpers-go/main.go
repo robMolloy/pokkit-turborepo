@@ -1,6 +1,8 @@
 package pocketbaseGoHelpers
 
 import (
+	"fmt"
+
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
@@ -33,6 +35,19 @@ func (a *UserRecord) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
+func CreateUsersRecordProxy(app pbCore.App) (*UserRecord, error) {
+	collection, err := app.FindCollectionByNameOrId(UsersCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", UsersCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
+	userRecord := &UserRecord{}
+	userRecord.SetProxyRecord(record)
+	return userRecord, nil
+}
+
+var _ pbCore.RecordProxy = (*SuperuserRecord)(nil)
+
 type SuperuserRecord struct {
 	pbCore.BaseRecordProxy
 }
@@ -48,4 +63,15 @@ func (a *SuperuserRecord) Created() types.DateTime {
 }
 func (a *SuperuserRecord) Updated() types.DateTime {
 	return a.GetDateTime("updated")
+}
+
+func CreateSuperusersRecordProxy(app pbCore.App) (*SuperuserRecord, error) {
+	collection, err := app.FindCollectionByNameOrId(SuperusersCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", SuperusersCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
+	superuserRecord := &SuperuserRecord{}
+	superuserRecord.SetProxyRecord(record)
+	return superuserRecord, nil
 }

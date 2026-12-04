@@ -1,6 +1,8 @@
 package userPermissionsPbPluginHelpers
 
 import (
+	"fmt"
+
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
@@ -42,6 +44,17 @@ func (a *OrganisationRecord) Status() string {
 
 func (a *OrganisationRecord) SetStatus(status string) {
 	a.Set("status", status)
+}
+
+func CreateOrganisationRecordProxy(app pbCore.App) (*OrganisationRecord, error) {
+	collection, err := app.FindCollectionByNameOrId(OrganisationsCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", OrganisationsCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
+	organisationRecord := &OrganisationRecord{}
+	organisationRecord.SetProxyRecord(record)
+	return organisationRecord, nil
 }
 
 func ConvertUnproxiedRecordToOrganisationRecord(unproxiedRecord *pbCore.Record) OrganisationRecord {
