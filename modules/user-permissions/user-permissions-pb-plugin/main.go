@@ -19,6 +19,7 @@ func BindElevateUserToSuperAdminOnCreateOrganisationRecord(app pbCore.App) {
 }
 
 var GlobalUserPermissionsCollectionName = userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName
+var GlobalUserPermissionsCollectionStub = userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionStub
 
 type GlobalUserPermissionRecordProxy = userPermissionsPbPluginHelpers.GlobalUserPermissionRecordProxy
 

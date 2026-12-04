@@ -1,12 +1,12 @@
 package userPermissionsPbPluginHelpers
 
 import (
-	"fmt"
-
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 const OrganisationUserPermissionsCollectionName = "organisationUserPermissions"
+
+var OrganisationUserPermissionsCollectionStub = pbCore.NewCollection("base", OrganisationUserPermissionsCollectionName)
 
 var _ pbCore.RecordProxy = (*OrgUserPermissionRecordProxy)(nil)
 
@@ -22,12 +22,12 @@ func (a *OrgUserPermissionRecordProxy) SetUserId(userId string) {
 	a.Set("userId", userId)
 }
 
-func (a *OrgUserPermissionRecordProxy) OrganisationId() string {
-	return a.GetString("organisationId")
+func (a *OrgUserPermissionRecordProxy) OrgId() string {
+	return a.GetString("orgId")
 }
 
-func (a *OrgUserPermissionRecordProxy) SetOrganisationId(organisationId string) {
-	a.Set("organisationId", organisationId)
+func (a *OrgUserPermissionRecordProxy) SetOrgId(orgId string) {
+	a.Set("orgId", orgId)
 }
 
 func (a *OrgUserPermissionRecordProxy) Role() string {
@@ -46,15 +46,11 @@ func (a *OrgUserPermissionRecordProxy) SetStatus(status string) {
 	a.Set("status", status)
 }
 
-func CreateOrgUserPermissionRecordProxy(app pbCore.App) (*OrgUserPermissionRecordProxy, error) {
-	collection, err := app.FindCollectionByNameOrId(OrganisationUserPermissionsCollectionName)
-	if err != nil {
-		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", OrganisationUserPermissionsCollectionName, err)
-	}
-	record := pbCore.NewRecord(collection)
+func CreateOrgUserPermissionRecordProxy(app pbCore.App) *OrgUserPermissionRecordProxy {
+	record := pbCore.NewRecord(OrganisationUserPermissionsCollectionStub)
 	orgUserPermissionRecord := &OrgUserPermissionRecordProxy{}
 	orgUserPermissionRecord.SetProxyRecord(record)
-	return orgUserPermissionRecord, nil
+	return orgUserPermissionRecord
 }
 
 func ConvertUnproxiedRecordToOrgUserPermissionRecordProxy(unproxiedRecord *pbCore.Record) OrgUserPermissionRecordProxy {

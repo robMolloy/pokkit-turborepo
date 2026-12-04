@@ -1,12 +1,12 @@
 package userPermissionsPbPluginHelpers
 
 import (
-	"fmt"
-
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 const GlobalUserPermissionsCollectionName = "globalUserPermissions"
+
+var GlobalUserPermissionsCollectionStub = pbCore.NewCollection("base", GlobalUserPermissionsCollectionName)
 
 var _ pbCore.RecordProxy = (*GlobalUserPermissionRecordProxy)(nil)
 
@@ -20,14 +20,6 @@ func (a *GlobalUserPermissionRecordProxy) UserId() string {
 
 func (a *GlobalUserPermissionRecordProxy) SetUserId(userId string) {
 	a.Set("userId", userId)
-}
-
-func (a *GlobalUserPermissionRecordProxy) OrganisationId() string {
-	return a.GetString("organisationId")
-}
-
-func (a *GlobalUserPermissionRecordProxy) SetOrganisationId(organisationId string) {
-	a.Set("organisationId", organisationId)
 }
 
 func (a *GlobalUserPermissionRecordProxy) Role() string {
@@ -46,15 +38,11 @@ func (a *GlobalUserPermissionRecordProxy) SetStatus(status string) {
 	a.Set("status", status)
 }
 
-func CreateGlobalUserPermissionRecordProxy(app pbCore.App) (*GlobalUserPermissionRecordProxy, error) {
-	collection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionName)
-	if err != nil {
-		return nil, fmt.Errorf("FindCollectionByNameOrId(%q): %w", GlobalUserPermissionsCollectionName, err)
-	}
-	record := pbCore.NewRecord(collection)
+func CreateGlobalUserPermissionRecordProxy(app pbCore.App) *GlobalUserPermissionRecordProxy {
+	record := pbCore.NewRecord(GlobalUserPermissionsCollectionStub)
 	globalUserPermissionRecord := &GlobalUserPermissionRecordProxy{}
 	globalUserPermissionRecord.SetProxyRecord(record)
-	return globalUserPermissionRecord, nil
+	return globalUserPermissionRecord
 }
 
 func ConvertUnproxiedRecordToGlobalUserPermissionRecordProxy(unproxiedRecord *pbCore.Record) GlobalUserPermissionRecordProxy {
