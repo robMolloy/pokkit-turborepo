@@ -11,8 +11,6 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@repo/pocketbase-ts-helpers": "workspace:*",
-    "@repo/user-permissions-pb-ts-helpers": "workspace:*",
     "@repo/pokkit-auth": "workspace:*",
     "pocketbase": "^0.26.8",
     "react": "^18.2.0",

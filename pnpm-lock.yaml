@@ -1681,15 +1681,9 @@ importers:
 
   packages/pokkit-db-permissions-ts-helpers:
     dependencies:
-      '@repo/pocketbase-ts-helpers':
-        specifier: workspace:*
-        version: link:../../modules/pocketbase-helpers/pocketbase-helpers-ts
       '@repo/pokkit-auth':
         specifier: workspace:*
         version: link:../pokkit-auth
-      '@repo/user-permissions-pb-ts-helpers':
-        specifier: workspace:*
-        version: link:../../modules/user-permissions/user-permissions-ts-helpers
       pocketbase:
         specifier: ^0.26.8
         version: 0.26.8
