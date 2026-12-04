@@ -19,18 +19,17 @@ func elevateFirstUserToApprovedSuperadmin(app pbCore.App, record *pbCore.Record)
 		return nil
 	}
 
-	globalUserPermissionsCollection, err := app.FindCollectionByNameOrId(userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName)
+	permissionRecord, err := userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy(app)
 	if err != nil {
-		return fmt.Errorf("error finding globalUserPermissions collection in elevateFirstUserToApprovedSuperadmin: %w", err)
+		return fmt.Errorf("CreateGlobalUserPermissionRecordProxy in elevateFirstUserToApprovedSuperadmin: %w", err)
 	}
 
-	newRecord := pbCore.NewRecord(globalUserPermissionsCollection)
-	newRecord.Set("id", record.Id)
-	newRecord.Set("userId", record.Id)
-	newRecord.Set("role", "superadmin")
-	newRecord.Set("status", "approved")
+	permissionRecord.Set("id", record.Id)
+	permissionRecord.SetUserId(record.Id)
+	permissionRecord.SetRole("superadmin")
+	permissionRecord.SetStatus("approved")
 
-	err = app.Save(newRecord)
+	err = app.Save(permissionRecord)
 	if err != nil {
 		return fmt.Errorf("error saving globalUserPermissions record in elevateFirstUserToApprovedSuperadmin: %w", err)
 	}

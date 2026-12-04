@@ -22,14 +22,6 @@ func (a *GlobalUserPermissionRecordProxy) SetUserId(userId string) {
 	a.Set("userId", userId)
 }
 
-func (a *GlobalUserPermissionRecordProxy) OrganisationId() string {
-	return a.GetString("organisationId")
-}
-
-func (a *GlobalUserPermissionRecordProxy) SetOrganisationId(organisationId string) {
-	a.Set("organisationId", organisationId)
-}
-
 func (a *GlobalUserPermissionRecordProxy) Role() string {
 	return a.GetString("role")
 }

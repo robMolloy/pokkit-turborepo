@@ -22,12 +22,12 @@ func (a *OrgUserPermissionRecordProxy) SetUserId(userId string) {
 	a.Set("userId", userId)
 }
 
-func (a *OrgUserPermissionRecordProxy) OrganisationId() string {
-	return a.GetString("organisationId")
+func (a *OrgUserPermissionRecordProxy) OrgId() string {
+	return a.GetString("orgId")
 }
 
-func (a *OrgUserPermissionRecordProxy) SetOrganisationId(organisationId string) {
-	a.Set("organisationId", organisationId)
+func (a *OrgUserPermissionRecordProxy) SetOrgId(orgId string) {
+	a.Set("orgId", orgId)
 }
 
 func (a *OrgUserPermissionRecordProxy) Role() string {
