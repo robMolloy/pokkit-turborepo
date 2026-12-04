@@ -1,15 +1,14 @@
 package pocketbaseGoHelpers
 
 import (
+	"fmt"
+
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 const UsersCollectionName = "users"
 const SuperusersCollectionName = "_superusers"
-
-var UsersCollectionStub = pbCore.NewCollection("auth", UsersCollectionName)
-var SuperusersCollectionStub = pbCore.NewCollection("auth", SuperusersCollectionName)
 
 var _ pbCore.RecordProxy = (*UserRecordProxy)(nil)
 
@@ -36,12 +35,16 @@ func (a *UserRecordProxy) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
-func CreateUserRecordProxy(app pbCore.App) *UserRecordProxy {
-	userRecord := pbCore.NewRecord(UsersCollectionStub)
+func CreateUserRecordProxy(app pbCore.App) (*UserRecordProxy, error) {
+	collection, err := app.FindCollectionByNameOrId(UsersCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", UsersCollectionName, err)
+	}
+	userRecord := pbCore.NewRecord(collection)
 
 	userRecordProxy := &UserRecordProxy{}
 	userRecordProxy.SetProxyRecord(userRecord)
-	return userRecordProxy
+	return userRecordProxy, nil
 }
 func ConvertUnproxiedRecordToUserRecordProxy(unproxiedRecord *pbCore.Record) *UserRecordProxy {
 	userRecordProxy := UserRecordProxy{}
@@ -68,12 +71,16 @@ func (a *SuperuserRecordProxy) Updated() types.DateTime {
 	return a.GetDateTime("updated")
 }
 
-func CreateSuperuserRecordProxy(app pbCore.App) *SuperuserRecordProxy {
-	superuserRecord := pbCore.NewRecord(SuperusersCollectionStub)
+func CreateSuperuserRecordProxy(app pbCore.App) (*SuperuserRecordProxy, error) {
+	collection, err := app.FindCollectionByNameOrId(SuperusersCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", SuperusersCollectionName, err)
+	}
+	superuserRecord := pbCore.NewRecord(collection)
 
 	superuserRecordProxy := &SuperuserRecordProxy{}
 	superuserRecordProxy.SetProxyRecord(superuserRecord)
-	return superuserRecordProxy
+	return superuserRecordProxy, nil
 }
 
 func ConvertUnproxiedRecordToSuperuserRecordProxy(unproxiedRecord *pbCore.Record) *SuperuserRecordProxy {
