@@ -1177,6 +1177,12 @@ importers:
 
   modules/user-permissions/user-permissions-ts-helpers:
     dependencies:
+      '@repo/pocketbase-ts-helpers':
+        specifier: workspace:*
+        version: link:../../pocketbase-helpers/pocketbase-helpers-ts
+      pocketbase:
+        specifier: ^0.26.8
+        version: 0.26.8
       zod:
         specifier: ^4.3.6
         version: 4.3.6
@@ -1244,9 +1250,6 @@ importers:
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
