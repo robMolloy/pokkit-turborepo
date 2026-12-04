@@ -1,3 +1,4 @@
+/** UPP-GUP-CREATE-OWN-*: every global role must be rejected when creating a globalUserPermissions row for @request.auth.id. */
 import {
   getPbFilePath,
   getPbServeUrl,
