@@ -5,17 +5,17 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionListOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-GUP-LIST-OWN-01 — Superadmin | Any | List | isAllowed: true", async () => {});
+  it.skip("Allow list as any superadmin user", async () => {});
 
-  it.skip("UPP-GUP-LIST-OWN-02 — Admin | Pending | List | isAllowed: true", async () => {});
+  it.skip("Allow list as pending global admin user", async () => {});
 
-  it.skip("UPP-GUP-LIST-OWN-03 — Admin | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved global admin user", async () => {});
 
-  it.skip("UPP-GUP-LIST-OWN-04 — Admin | Blocked | List | isAllowed: true", async () => {});
+  it.skip("Allow list as blocked global admin user", async () => {});
 
-  it.skip("UPP-GUP-LIST-OWN-05 — Standard | Pending | List | isAllowed: true", async () => {});
+  it.skip("Allow list as pending global standard user", async () => {});
 
-  it.skip("UPP-GUP-LIST-OWN-06 — Standard | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved global standard user", async () => {});
 
-  it.skip("UPP-GUP-LIST-OWN-07 — Standard | Blocked | List | isAllowed: true", async () => {});
+  it.skip("Allow list as blocked global standard user", async () => {});
 });

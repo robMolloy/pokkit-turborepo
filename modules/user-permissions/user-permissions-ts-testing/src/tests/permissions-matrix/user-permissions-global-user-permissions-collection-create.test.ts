@@ -5,17 +5,17 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionCreate.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-GUP-CREATE-OTHER-01 — Superadmin | Any | Create | isAllowed: true", async () => {});
+  it.skip("Allow create as any superadmin user", async () => {});
 
-  it.skip("UPP-GUP-CREATE-OTHER-02 — Admin | Pending | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as pending global admin user", async () => {});
 
-  it.skip("UPP-GUP-CREATE-OTHER-03 — Admin | Approved | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as approved global admin user", async () => {});
 
-  it.skip("UPP-GUP-CREATE-OTHER-04 — Admin | Blocked | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as blocked global admin user", async () => {});
 
-  it.skip("UPP-GUP-CREATE-OTHER-05 — Standard | Pending | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as pending global standard user", async () => {});
 
-  it.skip("UPP-GUP-CREATE-OTHER-06 — Standard | Approved | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as approved global standard user", async () => {});
 
-  it.skip("UPP-GUP-CREATE-OTHER-07 — Standard | Blocked | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as blocked global standard user", async () => {});
 });

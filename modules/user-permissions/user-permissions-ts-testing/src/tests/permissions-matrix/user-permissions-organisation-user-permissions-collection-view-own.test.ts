@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionViewOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-OUP-VIEW-OWN-01 — Admin | Any | View | isAllowed: true", async () => {});
+  it.skip("Allow view as any organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-VIEW-OWN-02 — Standard | Any | View | isAllowed: true", async () => {});
+  it.skip("Allow view as any organisation standard user", async () => {});
 });

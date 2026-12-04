@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionCreateOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-OUP-CREATE-OWN-01 — Admin | Any | Create | isAllowed: n/a", async () => {});
+  it.skip("N/a create as any organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-CREATE-OWN-02 — Standard | Any | Create | isAllowed: n/a", async () => {});
+  it.skip("N/a create as any organisation standard user", async () => {});
 });

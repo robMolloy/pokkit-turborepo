@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionDeleteOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-OUP-DELETE-OWN-01 — Admin | Any | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as any organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-DELETE-OWN-02 — Standard | Any | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as any organisation standard user", async () => {});
 });

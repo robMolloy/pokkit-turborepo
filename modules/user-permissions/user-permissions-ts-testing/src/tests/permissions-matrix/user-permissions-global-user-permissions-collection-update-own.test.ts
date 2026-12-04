@@ -5,17 +5,17 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionUpdateOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-GUP-UPDATE-OWN-01 — Superadmin | Any | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as any superadmin user", async () => {});
 
-  it.skip("UPP-GUP-UPDATE-OWN-02 — Admin | Pending | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as pending global admin user", async () => {});
 
-  it.skip("UPP-GUP-UPDATE-OWN-03 — Admin | Approved | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as approved global admin user", async () => {});
 
-  it.skip("UPP-GUP-UPDATE-OWN-04 — Admin | Blocked | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as blocked global admin user", async () => {});
 
-  it.skip("UPP-GUP-UPDATE-OWN-05 — Standard | Pending | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as pending global standard user", async () => {});
 
-  it.skip("UPP-GUP-UPDATE-OWN-06 — Standard | Approved | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as approved global standard user", async () => {});
 
-  it.skip("UPP-GUP-UPDATE-OWN-07 — Standard | Blocked | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as blocked global standard user", async () => {});
 });

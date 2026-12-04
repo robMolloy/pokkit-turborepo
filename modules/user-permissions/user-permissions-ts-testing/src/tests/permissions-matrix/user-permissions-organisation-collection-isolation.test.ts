@@ -5,9 +5,9 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionIsolation.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-ORG-CREATE-ISOLATION-01 — Organisation Admin | Approved | Create | isAllowed: false", async () => {});
+  it.skip("Reject create as approved organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-UPDATE-ISOLATION-01 — Organisation Admin | Approved | Update | isAllowed: false", async () => {});
+  it.skip("Reject update as approved organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-ISOLATION-01 — Organisation Admin | Approved | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as approved organisation admin user", async () => {});
 });

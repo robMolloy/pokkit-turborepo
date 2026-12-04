@@ -5,35 +5,35 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionList.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-OUP-LIST-GLOBAL-01 — Superadmin | Pending | List | isAllowed: false", async () => {});
+  it.skip("Reject list as pending superadmin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-02 — Superadmin | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved superadmin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-03 — Superadmin | Blocked | List | isAllowed: false", async () => {});
+  it.skip("Reject list as blocked superadmin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-04 — Admin | Pending | List | isAllowed: false", async () => {});
+  it.skip("Reject list as pending global admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-05 — Admin | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved global admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-06 — Admin | Blocked | List | isAllowed: false", async () => {});
+  it.skip("Reject list as blocked global admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-07 — Standard | Pending | List | isAllowed: false", async () => {});
+  it.skip("Reject list as pending global standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-08 — Standard | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved global standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-09 — Standard | Blocked | List | isAllowed: false", async () => {});
+  it.skip("Reject list as blocked global standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-MEMBER-01 — Admin | Pending | List | isAllowed: false", async () => {});
+  it.skip("Reject list as pending organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-MEMBER-02 — Admin | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-MEMBER-03 — Admin | Blocked | List | isAllowed: false", async () => {});
+  it.skip("Reject list as blocked organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-MEMBER-04 — Standard | Pending | List | isAllowed: false", async () => {});
+  it.skip("Reject list as pending organisation standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-MEMBER-05 — Standard | Approved | List | isAllowed: true", async () => {});
+  it.skip("Allow list as approved organisation standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-MEMBER-06 — Standard | Blocked | List | isAllowed: false", async () => {});
+  it.skip("Reject list as blocked organisation standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-NON-MEMBER-01 — Any | Any | List | isAllowed: false", async () => {});
+  it.skip("Reject list as any any user", async () => {});
 });

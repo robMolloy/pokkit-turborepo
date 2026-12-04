@@ -5,17 +5,17 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionView.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-GUP-VIEW-OTHER-01 — Superadmin | Any | View | isAllowed: true", async () => {});
+  it.skip("Allow view as any superadmin user", async () => {});
 
-  it.skip("UPP-GUP-VIEW-OTHER-02 — Admin | Pending | View | isAllowed: false", async () => {});
+  it.skip("Reject view as pending global admin user", async () => {});
 
-  it.skip("UPP-GUP-VIEW-OTHER-03 — Admin | Approved | View | isAllowed: true", async () => {});
+  it.skip("Allow view as approved global admin user", async () => {});
 
-  it.skip("UPP-GUP-VIEW-OTHER-04 — Admin | Blocked | View | isAllowed: false", async () => {});
+  it.skip("Reject view as blocked global admin user", async () => {});
 
-  it.skip("UPP-GUP-VIEW-OTHER-05 — Standard | Pending | View | isAllowed: false", async () => {});
+  it.skip("Reject view as pending global standard user", async () => {});
 
-  it.skip("UPP-GUP-VIEW-OTHER-06 — Standard | Approved | View | isAllowed: true", async () => {});
+  it.skip("Allow view as approved global standard user", async () => {});
 
-  it.skip("UPP-GUP-VIEW-OTHER-07 — Standard | Blocked | View | isAllowed: false", async () => {});
+  it.skip("Reject view as blocked global standard user", async () => {});
 });

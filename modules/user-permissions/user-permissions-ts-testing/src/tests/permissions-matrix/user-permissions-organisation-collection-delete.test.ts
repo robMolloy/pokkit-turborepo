@@ -5,29 +5,29 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionDelete.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-ORG-DELETE-GLOBAL-01 — Superadmin | Any | Delete | isAllowed: true", async () => {});
+  it.skip("Allow delete as any superadmin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-GLOBAL-02 — Admin | Pending | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as pending global admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-GLOBAL-03 — Admin | Approved | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as approved global admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-GLOBAL-04 — Admin | Blocked | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as blocked global admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-GLOBAL-05 — Standard | Pending | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as pending global standard user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-GLOBAL-06 — Standard | Approved | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as approved global standard user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-GLOBAL-07 — Standard | Blocked | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as blocked global standard user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-01 — Admin | Pending | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as pending organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-02 — Admin | Approved | Delete | isAllowed: true", async () => {});
+  it.skip("Allow delete as approved organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-03 — Admin | Blocked | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as blocked organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-04 — Standard | Pending | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as pending organisation standard user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-05 — Standard | Approved | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as approved organisation standard user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-06 — Standard | Blocked | Delete | isAllowed: false", async () => {});
+  it.skip("Reject delete as blocked organisation standard user", async () => {});
 });

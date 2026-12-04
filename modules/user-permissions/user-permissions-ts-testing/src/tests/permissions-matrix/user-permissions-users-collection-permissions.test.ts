@@ -5,53 +5,53 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixUsersCollectionPermissions.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-USR-CREATE-PLANNED-01 — Superadmin | Pending | Create | isAllowed: true", async () => {});
+  it.skip("Allow create as pending superadmin user", async () => {});
 
-  it.skip("UPP-USR-VIEW-PLANNED-01 — Superadmin | Pending | View | isAllowed: default", async () => {});
+  it.skip("Default view as pending superadmin user", async () => {});
 
-  it.skip("UPP-USR-LIST-PLANNED-01 — Superadmin | Pending | List | isAllowed: default", async () => {});
+  it.skip("Default list as pending superadmin user", async () => {});
 
-  it.skip("UPP-USR-UPDATE-PLANNED-01 — Superadmin | Pending | Update | isAllowed: true", async () => {});
+  it.skip("Allow update as pending superadmin user", async () => {});
 
-  it.skip("UPP-USR-DELETE-PLANNED-01 — Superadmin | Pending | Delete | isAllowed: true", async () => {});
+  it.skip("Allow delete as pending superadmin user", async () => {});
 
-  it.skip("UPP-USR-CREATE-PLANNED-02 — Superadmin | Approved | Create | isAllowed: true", async () => {});
+  it.skip("Allow create as approved superadmin user", async () => {});
 
-  it.skip("UPP-USR-VIEW-PLANNED-02 — Superadmin | Approved | View | isAllowed: default", async () => {});
+  it.skip("Default view as approved superadmin user", async () => {});
 
-  it.skip("UPP-USR-LIST-PLANNED-02 — Superadmin | Approved | List | isAllowed: default", async () => {});
+  it.skip("Default list as approved superadmin user", async () => {});
 
-  it.skip("UPP-USR-UPDATE-PLANNED-02 — Superadmin | Approved | Update | isAllowed: true", async () => {});
+  it.skip("Allow update as approved superadmin user", async () => {});
 
-  it.skip("UPP-USR-DELETE-PLANNED-02 — Superadmin | Approved | Delete | isAllowed: true", async () => {});
+  it.skip("Allow delete as approved superadmin user", async () => {});
 
-  it.skip("UPP-USR-CREATE-PLANNED-03 — Superadmin | Blocked | Create | isAllowed: true", async () => {});
+  it.skip("Allow create as blocked superadmin user", async () => {});
 
-  it.skip("UPP-USR-VIEW-PLANNED-03 — Superadmin | Blocked | View | isAllowed: default", async () => {});
+  it.skip("Default view as blocked superadmin user", async () => {});
 
-  it.skip("UPP-USR-LIST-PLANNED-03 — Superadmin | Blocked | List | isAllowed: default", async () => {});
+  it.skip("Default list as blocked superadmin user", async () => {});
 
-  it.skip("UPP-USR-UPDATE-PLANNED-03 — Superadmin | Blocked | Update | isAllowed: true", async () => {});
+  it.skip("Allow update as blocked superadmin user", async () => {});
 
-  it.skip("UPP-USR-DELETE-PLANNED-03 — Superadmin | Blocked | Delete | isAllowed: true", async () => {});
+  it.skip("Allow delete as blocked superadmin user", async () => {});
 
-  it.skip("UPP-USR-CREATE-PLANNED-04 — Admin | Any | Create | isAllowed: default", async () => {});
+  it.skip("Default create as any global admin user", async () => {});
 
-  it.skip("UPP-USR-VIEW-PLANNED-04 — Admin | Any | View | isAllowed: default", async () => {});
+  it.skip("Default view as any global admin user", async () => {});
 
-  it.skip("UPP-USR-LIST-PLANNED-04 — Admin | Any | List | isAllowed: default", async () => {});
+  it.skip("Default list as any global admin user", async () => {});
 
-  it.skip("UPP-USR-UPDATE-PLANNED-04 — Admin | Any | Update | isAllowed: default", async () => {});
+  it.skip("Default update as any global admin user", async () => {});
 
-  it.skip("UPP-USR-DELETE-PLANNED-04 — Admin | Any | Delete | isAllowed: default", async () => {});
+  it.skip("Default delete as any global admin user", async () => {});
 
-  it.skip("UPP-USR-CREATE-PLANNED-05 — Standard | Any | Create | isAllowed: default", async () => {});
+  it.skip("Default create as any global standard user", async () => {});
 
-  it.skip("UPP-USR-VIEW-PLANNED-05 — Standard | Any | View | isAllowed: default", async () => {});
+  it.skip("Default view as any global standard user", async () => {});
 
-  it.skip("UPP-USR-LIST-PLANNED-05 — Standard | Any | List | isAllowed: default", async () => {});
+  it.skip("Default list as any global standard user", async () => {});
 
-  it.skip("UPP-USR-UPDATE-PLANNED-05 — Standard | Any | Update | isAllowed: default", async () => {});
+  it.skip("Default update as any global standard user", async () => {});
 
-  it.skip("UPP-USR-DELETE-PLANNED-05 — Standard | Any | Delete | isAllowed: default", async () => {});
+  it.skip("Default delete as any global standard user", async () => {});
 });
