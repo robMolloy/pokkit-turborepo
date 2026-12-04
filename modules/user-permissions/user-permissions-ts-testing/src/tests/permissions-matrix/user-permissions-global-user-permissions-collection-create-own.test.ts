@@ -22,9 +22,10 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 
 const testMetadata =
   userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionCreateOwn;
-const testSuiteName = testMetadata.name;
 
+const testSuiteName = testMetadata.name;
 const pbPortNumber = testMetadata.portNumber;
+
 const pbDirPath = `./.test-environments/_sandboxes/${testSuiteName}`;
 const logFilePath = `./.test-environments/_logs/${testSuiteName}`;
 const pbFilePath = getPbFilePath({ pbDirPath });
