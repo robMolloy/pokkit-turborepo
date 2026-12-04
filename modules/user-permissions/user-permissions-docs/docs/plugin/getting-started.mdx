@@ -8,7 +8,7 @@ The user-permissions PocketBase plugin registers migrations that create `globalU
 
 ## Add the plugin to your PocketBase app
 
-The Go package lives at `modules/user-permissions/user-permissions-pb-plugin`. Import it using the monorepo module path and call `RegisterCreateCollectionMigrations()` and `BindElevateUserToSuperAdminOnCreateOrganisationRecord(app)` **before** `migratecmd.MustRegister` and `app.Start()`.
+The Go package lives at `modules/user-permissions/user-permissions-pb-plugin`. Import it using the monorepo module path and call `RegisterCreateCollectionMigrations()` and `BindElevateFirstUserToGlobalSuperAdmin(app)` **before** `migratecmd.MustRegister` and `app.Start()`.
 
 ```go
 package main
@@ -27,7 +27,7 @@ func main() {
 	app := pocketbase.New()
 
 	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
-	userPermissionsPbPlugin.BindElevateUserToSuperAdminOnCreateOrganisationRecord(app)
+	userPermissionsPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
@@ -50,4 +50,4 @@ If your app already registers other migration packages, keep those imports and c
 
 ## After install
 
-Migrations add the collections and API rules. `BindElevateUserToSuperAdminOnCreateOrganisationRecord` provisions the **first** auth user as an approved global superadmin. For other users, create `globalUserPermissions` and `organisationUserPermissions` records yourself (for example with the PocketBase superuser in the admin UI).
+Migrations add the collections and API rules. `BindElevateFirstUserToGlobalSuperAdmin` provisions the **first** auth user as an approved global superadmin. For other users, create `globalUserPermissions` and `organisationUserPermissions` records yourself (for example with the PocketBase superuser in the admin UI).

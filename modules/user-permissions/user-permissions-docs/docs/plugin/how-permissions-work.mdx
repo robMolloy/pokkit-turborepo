@@ -6,7 +6,7 @@ sidebar_position: 3
 
 On install, migrations create the three collections and their API rules. See [Getting started](/docs/plugin/getting-started) for wiring the plugin and running migrations.
 
-The first auth user is auto-provisioned as an approved global superadmin when you call `BindElevateUserToSuperAdminOnCreateOrganisationRecord`. For other users, you create `globalUserPermissions` and `organisationUserPermissions` records when you assign global or organisation roles.
+The first auth user is auto-provisioned as an approved global superadmin when you call `BindElevateFirstUserToGlobalSuperAdmin`. For other users, you create `globalUserPermissions` and `organisationUserPermissions` records when you assign global or organisation roles.
 
 ## Roles and status
 
