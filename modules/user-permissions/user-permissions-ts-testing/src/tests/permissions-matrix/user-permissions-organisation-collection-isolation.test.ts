@@ -5,9 +5,9 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionIsolation.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("Reject create as approved organisation admin user", async () => {});
+  it.skip("UPP-ORG-CREATE-ISOLATION-01 — Reject create as approved organisation admin user", async () => {});
 
-  it.skip("Reject update as approved organisation admin user", async () => {});
+  it.skip("UPP-ORG-UPDATE-ISOLATION-01 — Reject update as approved organisation admin user", async () => {});
 
-  it.skip("Reject delete as approved organisation admin user", async () => {});
+  it.skip("UPP-ORG-DELETE-ISOLATION-01 — Reject delete as approved organisation admin user", async () => {});
 });

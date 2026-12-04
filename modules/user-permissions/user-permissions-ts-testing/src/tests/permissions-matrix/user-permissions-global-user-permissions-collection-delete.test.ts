@@ -5,17 +5,17 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionDelete.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("Allow delete as any superadmin user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-01 — Allow delete as any superadmin user", async () => {});
 
-  it.skip("Reject delete as pending global admin user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-02 — Reject delete as pending global admin user", async () => {});
 
-  it.skip("Reject delete as approved global admin user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-03 — Reject delete as approved global admin user", async () => {});
 
-  it.skip("Reject delete as blocked global admin user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-04 — Reject delete as blocked global admin user", async () => {});
 
-  it.skip("Reject delete as pending global standard user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-05 — Reject delete as pending global standard user", async () => {});
 
-  it.skip("Reject delete as approved global standard user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-06 — Reject delete as approved global standard user", async () => {});
 
-  it.skip("Reject delete as blocked global standard user", async () => {});
+  it.skip("UPP-GUP-DELETE-OTHER-07 — Reject delete as blocked global standard user", async () => {});
 });

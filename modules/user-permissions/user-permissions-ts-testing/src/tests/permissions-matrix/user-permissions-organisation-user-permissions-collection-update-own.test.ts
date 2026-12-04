@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionUpdateOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("Reject update as any organisation admin user", async () => {});
+  it.skip("UPP-OUP-UPDATE-OWN-01 — Reject update as any organisation admin user", async () => {});
 
-  it.skip("Reject update as any organisation standard user", async () => {});
+  it.skip("UPP-OUP-UPDATE-OWN-02 — Reject update as any organisation standard user", async () => {});
 });

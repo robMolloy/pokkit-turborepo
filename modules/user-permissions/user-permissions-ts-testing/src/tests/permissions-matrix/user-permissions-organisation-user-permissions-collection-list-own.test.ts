@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionListOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("Allow list as any organisation admin user", async () => {});
+  it.skip("UPP-OUP-LIST-OWN-01 — Allow list as any organisation admin user", async () => {});
 
-  it.skip("Allow list as any organisation standard user", async () => {});
+  it.skip("UPP-OUP-LIST-OWN-02 — Allow list as any organisation standard user", async () => {});
 });
