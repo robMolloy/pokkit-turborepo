@@ -2,11 +2,11 @@ package userPermissionsPbPluginHelpers
 
 import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+
+	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
 )
 
 const GlobalUserPermissionsCollectionName = "globalUserPermissions"
-
-var GlobalUserPermissionsCollectionStub = pbCore.NewCollection("base", GlobalUserPermissionsCollectionName)
 
 var _ pbCore.RecordProxy = (*GlobalUserPermissionRecordProxy)(nil)
 
@@ -38,11 +38,15 @@ func (a *GlobalUserPermissionRecordProxy) SetStatus(status string) {
 	a.Set("status", status)
 }
 
-func CreateGlobalUserPermissionRecordProxy() *GlobalUserPermissionRecordProxy {
-	record := pbCore.NewRecord(GlobalUserPermissionsCollectionStub)
+func CreateGlobalUserPermissionRecordProxy(app pbCore.App) (*GlobalUserPermissionRecordProxy, error) {
+	record, err := pocketbaseGoHelpers.NewCollectionRecord(app, GlobalUserPermissionsCollectionName)
+	if err != nil {
+		return nil, err
+	}
+
 	globalUserPermissionRecord := &GlobalUserPermissionRecordProxy{}
 	globalUserPermissionRecord.SetProxyRecord(record)
-	return globalUserPermissionRecord
+	return globalUserPermissionRecord, nil
 }
 
 func ConvertUnproxiedRecordToGlobalUserPermissionRecordProxy(unproxiedRecord *pbCore.Record) GlobalUserPermissionRecordProxy {

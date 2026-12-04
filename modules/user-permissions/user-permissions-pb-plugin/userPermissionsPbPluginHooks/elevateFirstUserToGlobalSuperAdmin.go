@@ -20,18 +20,15 @@ func getOldestUser(app pbCore.App) (*pocketbaseGoHelpers.UserRecordProxy, error)
 }
 
 func elevateUserToGlobalSuperAdmin(app pbCore.App, record *pocketbaseGoHelpers.UserRecordProxy) error {
-	collection, err := app.FindCollectionByNameOrId(
-		userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName,
-	)
+	globalUserPermissionRecord, err := userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy(app)
 	if err != nil {
-		return fmt.Errorf("error finding globalUserPermissions collection in elevateFirstUserToGlobalSuperAdmin: %w", err)
+		return fmt.Errorf("error creating globalUserPermissions record in elevateFirstUserToGlobalSuperAdmin: %w", err)
 	}
 
-	globalUserPermissionRecord := pbCore.NewRecord(collection)
 	globalUserPermissionRecord.Set("id", record.Id())
-	globalUserPermissionRecord.Set("userId", record.Id())
-	globalUserPermissionRecord.Set("role", "superadmin")
-	globalUserPermissionRecord.Set("status", "approved")
+	globalUserPermissionRecord.SetUserId(record.Id())
+	globalUserPermissionRecord.SetRole("superadmin")
+	globalUserPermissionRecord.SetStatus("approved")
 
 	err = app.Save(globalUserPermissionRecord)
 	if err != nil {
