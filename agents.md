@@ -1,26 +1,32 @@
 # Pokkit Turborepo
 
-## This is a turborepo monorepo that holds all "Pokkit" applications and packages
+Turborepo monorepo for Pokkit applications, shared packages, and PocketBase modules.
 
 ## Agent guidelines
 
-- Responses should be concise
-- Readability of code is always more important than performance
-- Always raise a PR!
-  - Create a PR immediately once you know enough about the upcoming changes to give a clear title, and before any changes have been made
-  - Create the PR before committing changes, so the branch exists and CI can run as soon as commits land
-  - Even if changes are speculative, tentaive or suggestive do not wait to be told to raise a PR
-- Scope-creep is bad
-  - Only create the changes that have been requested, don't add anything else
-  - Stay within the requested scope even if that causes tests to fail; do not broaden the change to fix failing tests unless the user asked for that
-  - For required changes outside of scope
-    - Suggest addditional changes are made (do not write the code)
-    - Use the todos.md file (do not write the code)
-- Cursor does not need to take care of preview deployments;
-  - Deployments are set up in dokploy - not in this repo
-  - There are dockerfiles in this repo which are relevant to dokploy
-- Cursor does not need to take care of running the tests;
-  - If it is helpful to run a test suite, ask before doing so - it is helpful to make the changes quickly
-  - Tests are run in github actions when a PR is created
-    - Create the PR so that the tests run in a visible environment
-  - Specific changes may need to be tested so add new tests to an existing test suite in the same module
+### Code and responses
+
+- Keep responses concise.
+- Prefer readable code over performance optimizations.
+
+### Pull requests
+
+- Always raise a PR; do not wait to be asked, including for speculative or tentative work.
+- As soon as you can write a clear PR title from the planned work, open the PR—before making or committing changes—so the branch exists and CI can run when commits land.
+
+### Scope
+
+- Make only the changes that were requested.
+- Stay within that scope even if tests fail; do not broaden the change to fix failing tests unless the user asked for that.
+- For work that is required but out of scope, suggest it or add an entry to the root `todos.md`; do not implement it in the same change.
+
+### Preview deployments
+
+- Do not set up or manage preview deployments from this repo.
+- Deployments run via Dokploy; Dockerfiles here are relevant to that setup.
+
+### Tests
+
+- Tests run in GitHub Actions on PRs; raising a PR is enough for CI in most cases.
+- Ask before running a full test suite locally unless the user wants that—it is often faster to rely on CI.
+- When the requested change needs coverage, add tests to an existing suite in the same module.
