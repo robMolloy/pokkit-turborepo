@@ -12,13 +12,13 @@ var pass = email
 
 func BindMigration() {
 	pbMigrations.Register(func(app pbCore.App) error {
-		superuserRecord, err := pocketbaseGoHelpers.CreateSuperusersRecordProxy(app)
+		recordProxy, err := pocketbaseGoHelpers.CreateSuperusersRecordProxy(app)
 		if err != nil {
 			return err
 		}
-		superuserRecord.Set("email", email)
-		superuserRecord.Set("password", pass)
-		return app.Save(superuserRecord)
+		recordProxy.Set("email", email)
+		recordProxy.Set("password", pass)
+		return app.Save(recordProxy)
 	}, func(app pbCore.App) error {
 		collection, err := app.FindCollectionByNameOrId(pocketbaseGoHelpers.SuperusersCollectionName)
 		if err != nil {
