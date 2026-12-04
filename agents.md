@@ -10,6 +10,7 @@
   - Even if changes are speculative, tentaive or suggestive do not wait to be told to raise a PR
 - Scope-creep is bad
   - Only create the changes that have been requested, don't add anything else
+  - Stay within the requested scope even if that causes tests to fail; do not broaden the change to fix failing tests unless the user asked for that
   - For required changes outside of scope
     - Suggest addditional changes are made (do not write the code)
     - Use the todos.md file (do not write the code)
