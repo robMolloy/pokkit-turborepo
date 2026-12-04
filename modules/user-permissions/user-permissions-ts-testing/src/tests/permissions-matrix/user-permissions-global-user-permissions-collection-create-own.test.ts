@@ -8,12 +8,15 @@ import {
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
-import { globalUserPermissionsCollectionName } from "@repo/user-permissions-pb-ts-helpers";
 import {
+  globalUserPermissionsCollectionName,
   globalUserPermissionsPayloadBuilder,
+} from "@repo/user-permissions-pb-ts-helpers";
+import {
+  superusersCollectionName,
   userPayloadBuilder,
-} from "@repo/pokkit-db-permissions-ts-helpers";
-import { superusersCollectionName, usersCollectionName } from "@repo/pocketbase-ts-helpers";
+  usersCollectionName,
+} from "@repo/pocketbase-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";

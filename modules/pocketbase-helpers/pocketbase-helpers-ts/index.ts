@@ -9,3 +9,11 @@ export const userRecordSchema = z.object({
 export const superuserRecordSchema = z.object({
   id: z.string(),
 });
+
+export {
+  userPayloadBuilder,
+  superuserPayloadBuilder,
+  type TAuthCollectionCreatePayload,
+  type TUserPayloadCreateData,
+  type TSuperuserPayloadCreateData,
+} from "./src/authCollectionPayloadBuilders";

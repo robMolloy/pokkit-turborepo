@@ -4,7 +4,7 @@ import {
   globalUserPermissionsCollectionName,
   type TGlobalUserPermission,
   type TGlobalUserPermissionsCreatePayload,
-} from "../..";
+} from "@repo/user-permissions-pb-ts-helpers";
 import { extractMessageFromPbError } from "@repo/pokkit-auth/lib";
 
 export const updateGlobalUserPermissionRecord = async (p: {
