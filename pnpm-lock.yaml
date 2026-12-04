@@ -1244,9 +1244,6 @@ importers:
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
