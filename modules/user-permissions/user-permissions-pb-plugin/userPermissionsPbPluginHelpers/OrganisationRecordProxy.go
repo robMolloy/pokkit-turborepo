@@ -2,11 +2,11 @@ package userPermissionsPbPluginHelpers
 
 import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+
+	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
 )
 
 const OrganisationsCollectionName = "organisations"
-
-var OrganisationsCollectionStub = pbCore.NewCollection("base", OrganisationsCollectionName)
 
 var _ pbCore.RecordProxy = (*OrganisationRecordProxy)(nil)
 
@@ -30,11 +30,15 @@ func (a *OrganisationRecordProxy) SetDescription(description string) {
 	a.Set("description", description)
 }
 
-func CreateOrganisationRecordProxy(app pbCore.App) *OrganisationRecordProxy {
-	record := pbCore.NewRecord(OrganisationsCollectionStub)
+func CreateOrganisationRecordProxy(app pbCore.App) (*OrganisationRecordProxy, error) {
+	record, err := pocketbaseGoHelpers.NewCollectionRecord(app, OrganisationsCollectionName)
+	if err != nil {
+		return nil, err
+	}
+
 	organisationRecord := &OrganisationRecordProxy{}
 	organisationRecord.SetProxyRecord(record)
-	return organisationRecord
+	return organisationRecord, nil
 }
 
 func ConvertUnproxiedRecordToOrganisationRecordProxy(unproxiedRecord *pbCore.Record) OrganisationRecordProxy {
