@@ -34,3 +34,29 @@ user-permissions-ts-testing:
       - any-glob-to-any-file:
           - "modules/user-permissions/user-permissions-ts-testing/**"
           - ".github/workflows/user-permissions-ts-testing-test-on-pull-request.yml"
+
+add-default-superuser-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/add-default-superuser/add-default-superuser-docs/**"
+
+add-default-superuser-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/add-default-superuser/add-default-superuser-pb-app/**"
+
+add-default-superuser-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/add-default-superuser/add-default-superuser-pb-plugin/**"
+
+add-default-superuser-pb-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/add-default-superuser/add-default-superuser-pb-ts-helpers/**"
+
+add-default-superuser-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/add-default-superuser/add-default-superuser-ts-testing/**"
+          - ".github/workflows/add-default-superuser-ts-testing-test-on-pull-request.yml"
