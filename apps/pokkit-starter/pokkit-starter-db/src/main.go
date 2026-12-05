@@ -8,7 +8,7 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbBlog"
 	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbConfigSync"
 	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbDeployer"
-	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbPermissions"
+	"github.com/robMolloy/pokkit-turborepo/deprecated/pokkitDbPermissions"
 )
 
 func main() {
