@@ -19,7 +19,8 @@
 ## Pull requests (required)
 
 1. **MUST** open a pull request for all work—including speculative or tentative changes. Do not wait for the user to ask.
-2. **MUST** open the PR as soon as you can write a clear title from the planned work—**before** making or committing changes—so the branch exists and CI can run when commits land.
+2. **MUST** create a branch with a clear name and **push it to `origin` immediately** as soon as that name reflects the planned work—even when the branch has **no commits yet** (same tip as the base branch). Do not wait for a first commit before pushing; the remote branch and PR must exist early so CI and reviewers can attach to them when commits land.
+3. **MUST** open the PR right after that push, using a clear title from the planned work—**before** making or committing changes when possible.
 
 ## Scope
 
