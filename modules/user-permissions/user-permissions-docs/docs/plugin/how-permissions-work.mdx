@@ -10,11 +10,11 @@ The first auth user is auto-provisioned as an approved global superadmin when yo
 
 ## Roles and status
 
-Access is determined by **global role** (`superadmin`, `admin`, `standard`) and **status** (`pending`, `approved`, `blocked`) on `globalUserPermissions`, and optionally by **organisation role** on `organisationUserPermissions` (same role and status values; unique per user and org).
+Access is determined by **global role** (`superadmin`, `admin`, `standard`) and **status** (`pending`, `approved`, `blocked`) on `globalUserPermissions`, and optionally by **organisation role** (`superadmin`, `admin`, `standard`) with the same status values on `organisationUserPermissions` (unique per user and org).
 
 ## Permissions philosophy
 
-Global superadmins cannot update or delete their own `globalUserPermissions` row. Organisation admins cannot update or delete their own `organisationUserPermissions` row for that org. That reduces lock-out risk; the PocketBase superuser can still fix data in the admin UI if needed.
+Global superadmins cannot update or delete their own `globalUserPermissions` row. Organisation superadmins and organisation admins cannot update or delete their own `organisationUserPermissions` row for that org. Only global superadmins and organisation superadmins may assign the organisation `superadmin` role; organisation admins may manage `standard` and `admin` members only. That reduces lock-out risk; the PocketBase superuser can still fix data in the admin UI if needed.
 
 ## Permission matrices
 
