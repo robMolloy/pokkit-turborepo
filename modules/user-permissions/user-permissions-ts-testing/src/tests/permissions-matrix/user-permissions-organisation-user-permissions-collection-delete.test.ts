@@ -72,14 +72,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-01 — Reject delete as pending superadmin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -92,7 +92,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: pendingSuperadminRecord.id,
         role: "superadmin",
@@ -106,7 +106,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -125,14 +125,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-02 — Allow delete as approved superadmin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -142,7 +142,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -153,21 +153,21 @@ describe(`${testSuiteName} tests`, () => {
         }),
       );
 
-    const deleted = await bootstrapSuperadminPb
+    const deleted = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .delete(targetOupRecord.id);
     expect(deleted).toBe(true);
   });
 
   it("UPP-OUP-DELETE-GLOBAL-03 — Reject delete as blocked superadmin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -180,7 +180,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: blockedSuperadminRecord.id,
         role: "superadmin",
@@ -194,7 +194,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -213,14 +213,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-04 — Reject delete as pending global admin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -231,7 +231,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -245,7 +245,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -262,14 +262,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-05 — Reject delete as approved global admin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -280,7 +280,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -294,7 +294,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -311,14 +311,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-06 — Reject delete as blocked global admin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -329,7 +329,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -343,7 +343,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -360,14 +360,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-07 — Reject delete as pending global standard user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -380,7 +380,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -394,7 +394,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -413,14 +413,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-08 — Reject delete as approved global standard user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -433,7 +433,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -447,7 +447,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -466,14 +466,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-GLOBAL-09 — Reject delete as blocked global standard user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -486,7 +486,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -500,7 +500,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -519,14 +519,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-MEMBER-01 — Reject delete as pending organisation admin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -537,7 +537,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(orgAdminPayload.email, orgAdminPayload.password);
 
-    await bootstrapSuperadminPb.collection(organisationUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({
         orgId: organisationRecord.id,
         userId: orgAdminRecord.id,
@@ -552,7 +552,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -569,14 +569,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-MEMBER-02 — Allow delete as approved organisation admin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -587,7 +587,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(orgAdminPayload.email, orgAdminPayload.password);
 
-    await bootstrapSuperadminPb.collection(organisationUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({
         orgId: organisationRecord.id,
         userId: orgAdminRecord.id,
@@ -602,7 +602,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -620,14 +620,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-MEMBER-03 — Reject delete as blocked organisation admin user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -638,7 +638,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(orgAdminPayload.email, orgAdminPayload.password);
 
-    await bootstrapSuperadminPb.collection(organisationUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({
         orgId: organisationRecord.id,
         userId: orgAdminRecord.id,
@@ -653,7 +653,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -670,14 +670,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-MEMBER-04 — Reject delete as pending organisation standard user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -690,7 +690,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(orgStandardPayload.email, orgStandardPayload.password);
 
-    await bootstrapSuperadminPb.collection(organisationUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({
         orgId: organisationRecord.id,
         userId: orgStandardRecord.id,
@@ -705,7 +705,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -724,14 +724,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-MEMBER-05 — Reject delete as approved organisation standard user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -744,7 +744,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(orgStandardPayload.email, orgStandardPayload.password);
 
-    await bootstrapSuperadminPb.collection(organisationUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({
         orgId: organisationRecord.id,
         userId: orgStandardRecord.id,
@@ -759,7 +759,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -778,14 +778,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-MEMBER-06 — Reject delete as blocked organisation standard user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -798,7 +798,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(orgStandardPayload.email, orgStandardPayload.password);
 
-    await bootstrapSuperadminPb.collection(organisationUserPermissionsCollectionName).create(
+    await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({
         orgId: organisationRecord.id,
         userId: orgStandardRecord.id,
@@ -813,7 +813,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
@@ -832,14 +832,14 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-OUP-DELETE-NON-MEMBER-01 — Reject delete as any any user", async () => {
-    const bootstrapSuperadminPb = createPbConnection();
-    const bootstrapSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapSuperadminPb.collection(usersCollectionName).create(bootstrapSuperadminPayload);
-    await bootstrapSuperadminPb
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapSuperadminPayload.email, bootstrapSuperadminPayload.password);
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const organisationRecord = await bootstrapSuperadminPb
+    const organisationRecord = await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationsPayloadBuilder.forCreateRandomData());
 
@@ -856,7 +856,7 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    const targetOupRecord = await bootstrapSuperadminPb
+    const targetOupRecord = await superadminUserPb
       .collection(organisationUserPermissionsCollectionName)
       .create(
         organisationUserPermissionsPayloadBuilder.forCreateData({
