@@ -78,7 +78,7 @@ export const organisationsPayloadBuilder = {
     });
   },
 };
-export type TOrganisationUserPermissionsRole = "admin" | "standard";
+export type TOrganisationUserPermissionsRole = "superadmin" | "admin" | "standard";
 export type TOrganisationUserPermissionsStatus = "approved" | "pending" | "blocked";
 export type TOrganisationUserPermissionsCreatePayload = {
   orgId: string;

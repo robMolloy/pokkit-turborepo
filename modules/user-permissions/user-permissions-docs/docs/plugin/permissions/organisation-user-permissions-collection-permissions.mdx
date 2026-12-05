@@ -21,14 +21,21 @@ title: organisationUserPermissions collection permissions
 
 ## By organisation role — same org, not own membership row
 
+Organisation admins may create, update, or delete only `standard` and `admin` members (not organisation superadmins). Organisation superadmins may manage any other member, including assigning organisation `superadmin`.
+
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Approved | ✅¹ | ✅ | ✅ | ✅¹ | ✅¹ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+¹ Not organisation `superadmin` rows or roles.
 
 ## By organisation role — not a member of that org
 
@@ -36,10 +43,11 @@ All roles and statuses: **Create**, **View**, **List**, **Update**, and **Delete
 
 ## Own membership row
 
-Organisation admins cannot update or delete their own membership (lock-out protection). Everyone can view and list their own row.
+Organisation superadmins and organisation admins cannot update or delete their own membership (lock-out protection). Everyone can view and list their own row.
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | — | ✅ | ✅ | ❌ | ❌ |
 | Admin | Any | — | ✅ | ✅ | ❌ | ❌ |
 | Standard | Any | — | ✅ | ✅ | ❌ | ❌ |
 
