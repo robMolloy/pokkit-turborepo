@@ -15,12 +15,12 @@ Per-user membership in an organisation.
 
 Only **approved global superadmins** may create, view, list, update, or delete rows in this collection. Organisation-scoped roles do not grant API access to manage membership records.
 
-## All records (any org, including own membership row)
+## By global role
 
 | Global role | Status | Create | View | List | Update | Delete |
 | ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -29,14 +29,50 @@ Only **approved global superadmins** may create, view, list, update, or delete r
 | Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-## Organisation role alone (no approved global superadmin)
+## By organisation role — same org, not own membership row
 
-If the caller is not an approved global superadmin, organisation role and status do not allow any action on this collection:
+The caller is not an approved global superadmin. Organisation role and status alone do not allow create, view, list, update, or delete.
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## By organisation role — not a member of that org
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## Own membership row
+
+The caller is not an approved global superadmin.
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | — | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
 
 **Identity lock (when update is allowed):** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). This applies when an approved global superadmin updates a row.

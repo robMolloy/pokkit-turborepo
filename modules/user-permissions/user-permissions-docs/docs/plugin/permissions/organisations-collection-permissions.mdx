@@ -15,12 +15,12 @@ Named organisation records. Membership and org roles live in `organisationUserPe
 
 Only **approved global superadmins** may create, view, list, update, or delete organisation records. Organisation membership or organisation roles do not grant access to this collection.
 
-## All records
+## By global role
 
 | Global role | Status | Create | View | List | Update | Delete |
 | ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -29,4 +29,20 @@ Only **approved global superadmins** may create, view, list, update, or delete o
 | Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-Any user acting only through an `organisationUserPermissions` row (for example organisation admin or organisation superadmin) has **Create**, **View**, **List**, **Update**, and **Delete** denied on `organisations`, regardless of org role or status.
+## By organisation membership (that organisation's records)
+
+The caller has no approved global superadmin row; access is evaluated only through `organisationUserPermissions` for that organisation. `Create` is not applicable when the organisation record does not exist yet (use —).
+
+| Org role | Status | Create | View | List | Update | Delete |
+| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | — | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+
+A user acting only through an `organisationUserPermissions` row has **Create**, **View**, **List**, **Update**, and **Delete** denied on `organisations` for every organisation role and status listed above.
