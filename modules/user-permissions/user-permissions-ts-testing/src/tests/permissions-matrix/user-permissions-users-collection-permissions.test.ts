@@ -307,6 +307,7 @@ describe(`${testSuiteName} tests`, () => {
     await actorUserPb
       .collection(usersCollectionName)
       .authWithPassword(actorUserPayload.email, actorUserPayload.password);
+    expect(actorUserRecord.id).toBeTruthy();
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -329,6 +330,7 @@ describe(`${testSuiteName} tests`, () => {
     await actorUserPb
       .collection(usersCollectionName)
       .authWithPassword(actorUserPayload.email, actorUserPayload.password);
+    expect(actorUserRecord.id).toBeTruthy();
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();

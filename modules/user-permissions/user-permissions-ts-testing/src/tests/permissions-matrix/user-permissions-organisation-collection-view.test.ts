@@ -215,7 +215,6 @@ describe(`${testSuiteName} tests`, () => {
     await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({ orgId: organisationRecord.id, userId: actorUserRecord.id, role: "admin", status: "pending" }),
     );
-    const organisationPayload = organisationsPayloadBuilder.forCreateData({ name: organisationRecord.name, description: organisationRecord.description });
     const viewed = await actorUserPb.collection(organisationsCollectionName).getOne(organisationRecord.id);
     expect(viewed.id).toBe(organisationRecord.id);
   });
@@ -237,7 +236,6 @@ describe(`${testSuiteName} tests`, () => {
     await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({ orgId: organisationRecord.id, userId: actorUserRecord.id, role: "admin", status: "approved" }),
     );
-    const organisationPayload = organisationsPayloadBuilder.forCreateData({ name: organisationRecord.name, description: organisationRecord.description });
     const viewed = await actorUserPb.collection(organisationsCollectionName).getOne(organisationRecord.id);
     expect(viewed.id).toBe(organisationRecord.id);
   });
@@ -259,7 +257,6 @@ describe(`${testSuiteName} tests`, () => {
     await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({ orgId: organisationRecord.id, userId: actorUserRecord.id, role: "admin", status: "blocked" }),
     );
-    const organisationPayload = organisationsPayloadBuilder.forCreateData({ name: organisationRecord.name, description: organisationRecord.description });
     const viewed = await actorUserPb.collection(organisationsCollectionName).getOne(organisationRecord.id);
     expect(viewed.id).toBe(organisationRecord.id);
   });
@@ -281,7 +278,6 @@ describe(`${testSuiteName} tests`, () => {
     await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({ orgId: organisationRecord.id, userId: actorUserRecord.id, role: "standard", status: "pending" }),
     );
-    const organisationPayload = organisationsPayloadBuilder.forCreateData({ name: organisationRecord.name, description: organisationRecord.description });
     await expect(actorUserPb.collection(organisationsCollectionName).getOne(organisationRecord.id)).rejects.toThrow();
   });
 
@@ -302,7 +298,6 @@ describe(`${testSuiteName} tests`, () => {
     await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({ orgId: organisationRecord.id, userId: actorUserRecord.id, role: "standard", status: "approved" }),
     );
-    const organisationPayload = organisationsPayloadBuilder.forCreateData({ name: organisationRecord.name, description: organisationRecord.description });
     const viewed = await actorUserPb.collection(organisationsCollectionName).getOne(organisationRecord.id);
     expect(viewed.id).toBe(organisationRecord.id);
   });
@@ -324,7 +319,6 @@ describe(`${testSuiteName} tests`, () => {
     await superadminUserPb.collection(organisationUserPermissionsCollectionName).create(
       organisationUserPermissionsPayloadBuilder.forCreateData({ orgId: organisationRecord.id, userId: actorUserRecord.id, role: "standard", status: "blocked" }),
     );
-    const organisationPayload = organisationsPayloadBuilder.forCreateData({ name: organisationRecord.name, description: organisationRecord.description });
     await expect(actorUserPb.collection(organisationsCollectionName).getOne(organisationRecord.id)).rejects.toThrow();
   });
 
