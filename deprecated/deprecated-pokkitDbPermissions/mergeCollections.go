@@ -1,4 +1,4 @@
-package pokkitDbPermissions
+package deprecatedPokkitDbPermissions
 
 import (
 	_ "embed"

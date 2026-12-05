@@ -15,7 +15,7 @@
     "@repo/pokkit-auth": "workspace:*",
     "@repo/pokkit-components": "workspace:^",
     "@repo/pokkit-shadcn": "workspace:^",
-    "@repo/pokkit-db-permissions-ts-helpers": "workspace:^",
+    "@repo/deprecated-pokkit-db-permissions-ts-helpers": "workspace:^",
     "@repo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.2.1",
     "class-variance-authority": "^0.7.1",

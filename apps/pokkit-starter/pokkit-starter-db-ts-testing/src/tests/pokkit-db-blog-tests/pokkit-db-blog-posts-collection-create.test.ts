@@ -17,7 +17,7 @@ import {
   globalUserPermissionsPayloadBuilder,
   userPayloadBuilder,
   usersCollectionName,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import { blogPostPayloadBuilder, blogPostsCollectionName } from "@repo/pokkit-db-blog-ts-helpers";
 
 const testMetadata = pokkitDbBlogTestsMetadata.pokkitDbBlogPostsCollectionCreate;

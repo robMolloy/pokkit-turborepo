@@ -12,7 +12,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath, superuserEmail, superuserPassword } from "../_constants";
 import { pokkitDbPermissionsTestsMetadata } from "./_pokkitDbConfigSyncTestsMetadata";
-import { userPayloadBuilder } from "@repo/pokkit-db-permissions-ts-helpers";
+import { userPayloadBuilder } from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import {
   usersCollectionName,
   organisationsCollectionName,
@@ -21,7 +21,7 @@ import {
   organisationUserPermissionsCollectionName,
   globalUserPermissionsPayloadBuilder,
   globalUserPermissionsCollectionName,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 
 const testMetadata =
   pokkitDbPermissionsTestsMetadata.pokkitDbPermissionsOrganisationUserPermissionsCollectionCreate;

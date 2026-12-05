@@ -8,14 +8,14 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbBlog"
 	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbConfigSync"
 	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbDeployer"
-	"github.com/robMolloy/pokkit-turborepo/packages/pokkitDbPermissions"
+	"github.com/robMolloy/pokkit-turborepo/deprecated/deprecated-pokkitDbPermissions"
 )
 
 func main() {
 	app := pocketbase.New()
 
 	pokkitDbConfigSync.BindFunctions(app)
-	pokkitDbPermissions.BindFunctions(app)
+	deprecatedPokkitDbPermissions.BindFunctions(app)
 	pokkitDbBlog.BindFunctions(app)
 	pokkitDbDeployer.BindFunctions(app)
 

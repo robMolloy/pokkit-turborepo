@@ -4,7 +4,7 @@ import { TGlobalUserPermission, TUser, useUserRecordsStore, useUserStore } from 
 import {
   createGlobalUserPermissionRecord,
   updateGlobalUserPermissionRecord,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import {
   Select,
   SelectContent,

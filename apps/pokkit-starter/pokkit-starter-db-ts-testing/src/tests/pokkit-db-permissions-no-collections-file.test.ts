@@ -17,7 +17,7 @@ import {
   globalUserPermissionsCollectionName,
   organisationsCollectionName,
   organisationUserPermissionsCollectionName,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 
 const testMetadata = testsMetadata.pokkitDbPermissionsNoCollectionsFile;
 const testSuiteName = testMetadata.name;

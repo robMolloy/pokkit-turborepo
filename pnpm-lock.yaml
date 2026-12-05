@@ -364,15 +364,15 @@ importers:
 
   apps/pokkit-starter/pokkit-starter-db-ts-testing:
     dependencies:
+      '@repo/deprecated-pokkit-db-permissions-ts-helpers':
+        specifier: workspace:^
+        version: link:../../../deprecated/deprecated-pokkit-db-permissions-ts-helpers
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
@@ -419,9 +419,6 @@ importers:
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
@@ -505,15 +502,15 @@ importers:
 
   apps/pokkit-starter/pokkit-starter-ui:
     dependencies:
+      '@repo/deprecated-pokkit-db-permissions-ts-helpers':
+        specifier: workspace:^
+        version: link:../../../deprecated/deprecated-pokkit-db-permissions-ts-helpers
       '@repo/pokkit-auth':
         specifier: workspace:*
         version: link:../../../packages/pokkit-auth
       '@repo/pokkit-components':
         specifier: workspace:^
         version: link:../../../packages/pokkit-components
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-shadcn':
         specifier: workspace:^
         version: link:../../../packages/pokkit-shadcn
@@ -690,6 +687,73 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
 
+  deprecated/deprecated-pokkit-db-permissions-ts-helpers:
+    dependencies:
+      '@repo/pokkit-auth':
+        specifier: workspace:*
+        version: link:../../packages/pokkit-auth
+      pocketbase:
+        specifier: ^0.26.8
+        version: 0.26.8
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
+      zod:
+        specifier: ^4.3.6
+        version: 4.3.6
+      zustand:
+        specifier: ^5.0.11
+        version: 5.0.12(@types/react@19.2.2)(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@testing-library/jest-dom':
+        specifier: ^6.9.1
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@testing-library/user-event':
+        specifier: ^14.6.1
+        version: 14.6.1(@testing-library/dom@10.4.1)
+      '@types/fs-extra':
+        specifier: ^11.0.4
+        version: 11.0.4
+      '@types/react':
+        specifier: ^19.0.1
+        version: 19.2.2
+      '@types/react-dom':
+        specifier: ^19.0.2
+        version: 19.2.2(@types/react@19.2.2)
+      '@vitejs/plugin-react-swc':
+        specifier: ^4.2.3
+        version: 4.3.0(vite@5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0))
+      eslint:
+        specifier: ^8.57.0
+        version: 8.57.1(supports-color@8.1.1)
+      fs-extra:
+        specifier: ^11.3.3
+        version: 11.3.4
+      jsdom:
+        specifier: ^28.1.0
+        version: 28.1.0(@noble/hashes@1.8.0)(supports-color@8.1.1)
+      typescript:
+        specifier: 5.9.2
+        version: 5.9.2
+      vite:
+        specifier: ^5.1.4
+        version: 5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0)
+      vitest:
+        specifier: ^4.0.18
+        version: 4.1.0(@opentelemetry/api@1.9.0)(@types/node@25.9.5)(jsdom@28.1.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(msw@2.12.13(@types/node@25.9.5)(typescript@5.9.2))(vite@5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0))
+
   modules/_clean-example/clean-example-docs:
     dependencies:
       '@docusaurus/core':
@@ -806,9 +870,6 @@ importers:
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
@@ -963,9 +1024,6 @@ importers:
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
@@ -1014,9 +1072,6 @@ importers:
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../packages/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
@@ -1620,73 +1675,6 @@ importers:
       '@repo/pokkit-utils':
         specifier: workspace:*
         version: link:../pokkit-utils
-      pocketbase:
-        specifier: ^0.26.8
-        version: 0.26.8
-      react:
-        specifier: ^18.2.0
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.2.0
-        version: 18.3.1(react@18.3.1)
-      zod:
-        specifier: ^4.3.6
-        version: 4.3.6
-      zustand:
-        specifier: ^5.0.11
-        version: 5.0.12(@types/react@19.2.2)(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))
-    devDependencies:
-      '@repo/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@repo/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
-      '@testing-library/jest-dom':
-        specifier: ^6.9.1
-        version: 6.9.1
-      '@testing-library/react':
-        specifier: ^16.3.2
-        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@testing-library/user-event':
-        specifier: ^14.6.1
-        version: 14.6.1(@testing-library/dom@10.4.1)
-      '@types/fs-extra':
-        specifier: ^11.0.4
-        version: 11.0.4
-      '@types/react':
-        specifier: ^19.0.1
-        version: 19.2.2
-      '@types/react-dom':
-        specifier: ^19.0.2
-        version: 19.2.2(@types/react@19.2.2)
-      '@vitejs/plugin-react-swc':
-        specifier: ^4.2.3
-        version: 4.3.0(vite@5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0))
-      eslint:
-        specifier: ^8.57.0
-        version: 8.57.1(supports-color@8.1.1)
-      fs-extra:
-        specifier: ^11.3.3
-        version: 11.3.4
-      jsdom:
-        specifier: ^28.1.0
-        version: 28.1.0(@noble/hashes@1.8.0)(supports-color@8.1.1)
-      typescript:
-        specifier: 5.9.2
-        version: 5.9.2
-      vite:
-        specifier: ^5.1.4
-        version: 5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0)
-      vitest:
-        specifier: ^4.0.18
-        version: 4.1.0(@opentelemetry/api@1.9.0)(@types/node@25.9.5)(jsdom@28.1.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(msw@2.12.13(@types/node@25.9.5)(typescript@5.9.2))(vite@5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0))
-
-  packages/pokkit-db-permissions-ts-helpers:
-    dependencies:
-      '@repo/pokkit-auth':
-        specifier: workspace:*
-        version: link:../pokkit-auth
       pocketbase:
         specifier: ^0.26.8
         version: 0.26.8

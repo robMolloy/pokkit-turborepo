@@ -16,7 +16,7 @@ import {
   createUserAndPermissions,
   userPayloadBuilder,
   usersCollectionName,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import {
   blogPostImagePayloadBuilder,
   blogPostImagesCollectionName,
