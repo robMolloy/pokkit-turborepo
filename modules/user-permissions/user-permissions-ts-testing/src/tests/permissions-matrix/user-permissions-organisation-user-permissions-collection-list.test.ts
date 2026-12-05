@@ -13,13 +13,13 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-OUP-LIST-GLOBAL-04 — Reject list as pending global admin user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-05 — Allow list as approved global admin user", async () => {});
+  it.skip("UPP-OUP-LIST-GLOBAL-05 — Reject list as approved global admin user outside org membership", async () => {});
 
   it.skip("UPP-OUP-LIST-GLOBAL-06 — Reject list as blocked global admin user", async () => {});
 
   it.skip("UPP-OUP-LIST-GLOBAL-07 — Reject list as pending global standard user", async () => {});
 
-  it.skip("UPP-OUP-LIST-GLOBAL-08 — Allow list as approved global standard user", async () => {});
+  it.skip("UPP-OUP-LIST-GLOBAL-08 — Reject list as approved global standard user outside org membership", async () => {});
 
   it.skip("UPP-OUP-LIST-GLOBAL-09 — Reject list as blocked global standard user", async () => {});
 

@@ -5,44 +5,48 @@ title: organisationUserPermissions collection permissions
 
 # `organisationUserPermissions` collection permissions
 
-## By global role (any org)
+View and list access is **scoped by organisation**: you see membership rows for orgs you belong to (when approved), or **any org** only as an approved global superadmin. Global admin and standard roles do not grant cross-org visibility by themselves.
 
-| Global role | Status | Create | View | List | Update | Delete |
-| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+## Mutations (any org)
 
-## By organisation role — same org, not own membership row
+Only an **approved global superadmin** may **Create**, **Update**, or **Delete** (see [How permissions work](/docs/plugin/how-permissions-work)).
 
-Only **Create**, **Update**, and **Delete** are superadmin-only globally (see table above). Organisation admins and standards may **View** and **List** other members in the same org when approved.
+## View and list — outside organisations you belong to
 
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+Cross-org access (membership rows for an org you are **not** a member of, including other users' rows in orgs you do not belong to):
 
-## By organisation role — not a member of that org
+| Global role | Status | View | List |
+| ------------- | -------- | :--: | :--: |
+| Superadmin | Pending | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ |
+| Admin | Any | ❌ | ❌ |
+| Standard | Any | ❌ | ❌ |
 
-All roles and statuses: **Create**, **View**, **List**, **Update**, and **Delete** are ❌.
+Approved **global admin** and **global standard** users without superadmin do not get platform-wide list/view. They still use the **within org** and **own row** sections below when they hold org membership.
+
+## View and list — within an organisation
+
+For membership rows whose `orgId` matches an org where you have an **approved** `organisationUserPermissions` row (not only your own row):
+
+| Org role | Status | View | List |
+| -------- | -------- | :--: | :--: |
+| Admin | Pending | ❌ | ❌ |
+| Admin | Approved | ✅ | ✅ |
+| Admin | Blocked | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ |
+| Standard | Approved | ✅ | ✅ |
+| Standard | Blocked | ❌ | ❌ |
+
+An approved global superadmin also satisfies the cross-org table above, so they can view and list all membership rows.
 
 ## Own membership row
 
-Everyone can view and list their own row (any status). Only an approved global superadmin can update or delete membership rows (including someone else's row).
+Everyone can **view** and **list** their own row (any status). **Update** and **delete** remain superadmin-only (see mutations).
 
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Any | — | ✅ | ✅ | ❌ | ❌ |
-| Standard | Any | — | ✅ | ✅ | ❌ | ❌ |
+| Org role | Status | View | List | Update | Delete |
+| -------- | -------- | :--: | :--: | :----: | :----: |
+| Admin | Any | ✅ | ✅ | ❌ | ❌ |
+| Standard | Any | ✅ | ✅ | ❌ | ❌ |
 
 **Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies when an update would otherwise be allowed.

@@ -7,31 +7,39 @@ title: organisations collection permissions
 
 Named organisation records. Membership and org roles live in `organisationUserPermissions`; creating an org does not add a row there automatically.
 
-## By global role
+View and list are **scoped by organisation**: you see org records you belong to (when approved), or **all organisations** only as an approved global superadmin.
 
-| Global role | Status | Create | View | List | Update | Delete |
-| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+## Mutations
 
-## By organisation membership (that organisation's records)
+Only an **approved global superadmin** may **Create**, **Update**, or **Delete**.
 
-`Create` is N/A here: a user cannot create an organisation record as a member of an org that does not exist yet. **Update** and **Delete** are limited to an approved global superadmin.
+## View and list — outside organisations you belong to
 
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Pending | — | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | — | ✅ | ✅ | ❌ | ❌ |
-| Admin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | — | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+Organisations you are **not** a member of:
 
-**Isolation:** organisation membership only grants view and list for that organisation's record. Mutations require an approved global superadmin.
+| Global role | Status | View | List |
+| ------------- | -------- | :--: | :--: |
+| Superadmin | Pending | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ |
+| Admin | Any | ❌ | ❌ |
+| Standard | Any | ❌ | ❌ |
+
+Approved **global admin** and **global standard** users do not get platform-wide org list/view without superadmin. Use **within org** below when you have membership.
+
+## View and list — within an organisation
+
+For the organisation record matching an org where you have **approved** `organisationUserPermissions`:
+
+| Org role | Status | View | List |
+| -------- | -------- | :--: | :--: |
+| Admin | Pending | ❌ | ❌ |
+| Admin | Approved | ✅ | ✅ |
+| Admin | Blocked | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ |
+| Standard | Approved | ✅ | ✅ |
+| Standard | Blocked | ❌ | ❌ |
+
+`Create` as a member is N/A: you cannot create an organisation record as a member of an org that does not exist yet.
+
+**Isolation:** organisation membership grants view and list only for **that** organisation. Mutations always require an approved global superadmin.

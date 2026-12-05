@@ -9,13 +9,13 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-ORG-VIEW-GLOBAL-02 — Reject view as pending global admin user", async () => {});
 
-  it.skip("UPP-ORG-VIEW-GLOBAL-03 — Allow view as approved global admin user", async () => {});
+  it.skip("UPP-ORG-VIEW-GLOBAL-03 — Reject view as approved global admin user outside org membership", async () => {});
 
   it.skip("UPP-ORG-VIEW-GLOBAL-04 — Reject view as blocked global admin user", async () => {});
 
   it.skip("UPP-ORG-VIEW-GLOBAL-05 — Reject view as pending global standard user", async () => {});
 
-  it.skip("UPP-ORG-VIEW-GLOBAL-06 — Allow view as approved global standard user", async () => {});
+  it.skip("UPP-ORG-VIEW-GLOBAL-06 — Reject view as approved global standard user outside org membership", async () => {});
 
   it.skip("UPP-ORG-VIEW-GLOBAL-07 — Reject view as blocked global standard user", async () => {});
 
