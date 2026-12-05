@@ -25,10 +25,11 @@ func elevateUserToGlobalSuperAdmin(app pbCore.App, record *pocketbaseGoHelpers.U
 		return fmt.Errorf("userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy: %w", err)
 	}
 
-	globalUserPermissionRecordProxy.Set("id", record.Id)
-	globalUserPermissionRecordProxy.Set("userId", record.Id)
-	globalUserPermissionRecordProxy.Set("role", "superadmin")
-	globalUserPermissionRecordProxy.Set("status", "approved")
+	userId := record.Id()
+	globalUserPermissionRecordProxy.Set("id", userId)
+	globalUserPermissionRecordProxy.SetUserId(userId)
+	globalUserPermissionRecordProxy.SetRole("superadmin")
+	globalUserPermissionRecordProxy.SetStatus("approved")
 
 	err = app.Save(globalUserPermissionRecordProxy)
 	if err != nil {
