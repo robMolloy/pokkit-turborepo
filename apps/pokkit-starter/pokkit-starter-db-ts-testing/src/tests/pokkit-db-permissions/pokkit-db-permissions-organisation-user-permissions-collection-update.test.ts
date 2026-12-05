@@ -447,7 +447,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(testFn({ pb: approvedStandardPb })).rejects.toThrow();
   });
 
-  it("PDBP-OUP-UPDATE-AS-MEMBER-01 — Organisation Admin (approved) can UPDATE AS MEMBER", async () => {
+  it("PDBP-OUP-UPDATE-AS-MEMBER-01 — Organisation Admin (approved) cannot UPDATE AS MEMBER", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb
@@ -1299,7 +1299,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(testFn({ pb: approvedSuperadminPb })).rejects.toThrow();
     await expect(testFn({ pb: superadminAndOrgAdminPb })).rejects.toThrow();
   });
-  it("PDBP-OUP-IDENTITY-LOCK-UPDATE-AS-MEMBER-01 — Organisation Admin (approved) cannot change userId on UPDATE AS MEMBER", async () => {
+  it("PDBP-OUP-IDENTITY-LOCK-UPDATE-AS-MEMBER-01 — Organisation Admin (approved) cannot UPDATE AS MEMBER (userId identity lock)", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb
@@ -1369,7 +1369,7 @@ describe(`${testSuiteName} tests`, () => {
         }),
     ).rejects.toThrow();
   });
-  it("PDBP-OUP-IDENTITY-LOCK-UPDATE-AS-MEMBER-02 — Organisation Admin (approved) cannot change orgId on UPDATE AS MEMBER", async () => {
+  it("PDBP-OUP-IDENTITY-LOCK-UPDATE-AS-MEMBER-02 — Organisation Admin (approved) cannot UPDATE AS MEMBER (orgId identity lock)", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb

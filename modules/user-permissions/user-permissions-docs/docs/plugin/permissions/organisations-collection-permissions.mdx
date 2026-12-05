@@ -7,11 +7,15 @@ title: organisations collection permissions
 
 Named organisation records. Membership and org roles live in `organisationUserPermissions`; creating an org does not add a row there automatically.
 
+Creating and updating organisations is limited to **approved global superadmins**. Viewing and listing requires an **approved** global or organisation membership, as in the tables below.
+
 ## By global role
 
 | Global role | Status | Create | View | List | Update | Delete |
 | ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -25,11 +29,11 @@ Named organisation records. Membership and org roles live in `organisationUserPe
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Pending | — | ✅ | ✅ | ❌ | ❌ |
-| Admin | Approved | — | ✅ | ✅ | ✅ | ✅ |
-| Admin | Blocked | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
 | Standard | Approved | — | ✅ | ✅ | ❌ | ❌ |
 | Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
 
-**Isolation:** an approved organisation admin cannot create, update, or delete a different organisation.
+**Isolation:** organisation members only see organisations they belong to when **approved**. No organisation member can create, update, or delete organisation records (including their own org).

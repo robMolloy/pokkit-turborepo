@@ -469,7 +469,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("PDBP-OUP-CREATE-AS-MEMBER-01 — Organisation Admin (approved) can CREATE AS MEMBER", async () => {
+  it("PDBP-OUP-CREATE-AS-MEMBER-01 — Organisation Admin (approved) cannot CREATE AS MEMBER", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb

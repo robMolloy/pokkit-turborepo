@@ -400,7 +400,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(testFn({ pb: superadminAndOrgAdminPb })).resolves.toBe(true);
   });
 
-  it("PDBP-OUP-DELETE-AS-MEMBER-01 — Organisation Admin (approved) can DELETE AS MEMBER", async () => {
+  it("PDBP-OUP-DELETE-AS-MEMBER-01 — Organisation Admin (approved) cannot DELETE AS MEMBER", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb

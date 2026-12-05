@@ -1041,7 +1041,7 @@ describe(`${testSuiteName} tests`, () => {
     );
   });
 
-  it("PDBP-OUP-VIEW-OWN-01 — Organisation Admin (approved, pending, or blocked) can VIEW OWN", async () => {
+  it("PDBP-OUP-VIEW-OWN-01 — Organisation Admin (approved) can VIEW OWN; pending or blocked cannot VIEW OWN", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb
@@ -1133,7 +1133,7 @@ describe(`${testSuiteName} tests`, () => {
         .getOne(blockedOrgAdminOrganisationUserPermissionRecord.id),
     ).resolves.toMatchObject(blockedOrgAdminOrganisationUserPermissionRecord);
   });
-  it("PDBP-OUP-VIEW-OWN-02 — Organisation Standard (approved, pending, or blocked) can VIEW OWN", async () => {
+  it("PDBP-OUP-VIEW-OWN-02 — Organisation Standard (approved) can VIEW OWN; pending or blocked cannot VIEW OWN", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb

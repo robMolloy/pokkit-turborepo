@@ -1,7 +1,7 @@
 import { describe, it } from "vitest";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
-/** Scaffold from all-permissions-converted-matrix.mdx (see user store: pokkit-turborepo/user-permissions/) */
+/** Scaffold from permission matrices in user-permissions-docs */
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionCreate.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
@@ -25,7 +25,7 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-OUP-CREATE-MEMBER-01 — Reject create as pending organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-CREATE-MEMBER-02 — Allow create as approved organisation admin user", async () => {});
+  it.skip("UPP-OUP-CREATE-MEMBER-02 — Reject create as approved organisation admin user", async () => {});
 
   it.skip("UPP-OUP-CREATE-MEMBER-03 — Reject create as blocked organisation admin user", async () => {});
 
