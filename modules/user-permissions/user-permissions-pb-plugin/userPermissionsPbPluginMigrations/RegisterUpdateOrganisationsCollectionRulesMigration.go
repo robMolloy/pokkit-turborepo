@@ -35,13 +35,15 @@ func RegisterUpdateOrganisationsCollectionRulesMigration() {
 && @collection.globalUserPermissions.role ?= "superadmin"
 	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
 && @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.status ?= "approved"`
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
 
 	deleteRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
 && @collection.globalUserPermissions.role ?= "superadmin"
 	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
 && @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.status ?= "approved"`
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
 
 	m.Register(func(app core.App) error {
 		collection, err := app.FindCollectionByNameOrId("organisations")

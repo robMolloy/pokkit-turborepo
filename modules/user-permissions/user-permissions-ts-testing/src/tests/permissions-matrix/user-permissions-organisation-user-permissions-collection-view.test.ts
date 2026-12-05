@@ -845,16 +845,10 @@ describe(`${testSuiteName} tests`, () => {
 
     const actorPb = createPbConnection();
     const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb.collection(usersCollectionName).authWithPassword(actorPayload.email, actorPayload.password);
-
-    await bootstrapSuperadminPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
-        role: "standard",
-        status: "approved",
-      }),
-    );
+    await actorPb.collection(usersCollectionName).create(actorPayload);
+    await actorPb
+      .collection(usersCollectionName)
+      .authWithPassword(actorPayload.email, actorPayload.password);
 
     await expect(
       actorPb.collection(organisationUserPermissionsCollectionName).getOne(targetOup.id),
