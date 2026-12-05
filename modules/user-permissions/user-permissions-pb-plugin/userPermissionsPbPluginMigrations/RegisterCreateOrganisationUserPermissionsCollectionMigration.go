@@ -72,7 +72,7 @@ func RegisterCreateOrganisationUserPermissionsCollectionMigration() {
         "required": true,
         "system": false,
         "type": "select",
-        "values": ["standard", "admin"]
+        "values": ["standard", "admin", "superadmin"]
       },
       {
         "help": "",
