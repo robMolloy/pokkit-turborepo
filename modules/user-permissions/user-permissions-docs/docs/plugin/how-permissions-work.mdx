@@ -14,7 +14,7 @@ Access is determined by **global role** (`superadmin`, `admin`, `standard`) and 
 
 ## Permissions philosophy
 
-Global superadmins cannot update or delete their own `globalUserPermissions` row. Organisation admins cannot update or delete their own `organisationUserPermissions` row for that org. That reduces lock-out risk; the PocketBase superuser can still fix data in the admin UI if needed.
+Global superadmins cannot update or delete their own `globalUserPermissions` row. Only an approved global superadmin can create, update, or delete `organisationUserPermissions` rows and create, update, or delete `organisations` records. The PocketBase superuser can still fix data in the admin UI if needed.
 
 ## Permission matrices
 

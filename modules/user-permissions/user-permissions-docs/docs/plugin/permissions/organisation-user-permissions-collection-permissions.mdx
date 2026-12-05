@@ -21,10 +21,12 @@ title: organisationUserPermissions collection permissions
 
 ## By organisation role — same org, not own membership row
 
+Only **Create**, **Update**, and **Delete** are superadmin-only globally (see table above). Organisation admins and standards may **View** and **List** other members in the same org when approved.
+
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
@@ -36,11 +38,11 @@ All roles and statuses: **Create**, **View**, **List**, **Update**, and **Delete
 
 ## Own membership row
 
-Organisation admins cannot update or delete their own membership (lock-out protection). Everyone can view and list their own row.
+Everyone can view and list their own row (any status). Only an approved global superadmin can update or delete membership rows (including someone else's row).
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
 | Admin | Any | — | ✅ | ✅ | ❌ | ❌ |
 | Standard | Any | — | ✅ | ✅ | ❌ | ❌ |
 
-**Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies to global superadmins and organisation admins when update would otherwise be allowed.
+**Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies when an update would otherwise be allowed.

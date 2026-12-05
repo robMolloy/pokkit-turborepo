@@ -11,7 +11,9 @@ Named organisation records. Membership and org roles live in `organisationUserPe
 
 | Global role | Status | Create | View | List | Update | Delete |
 | ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -21,15 +23,15 @@ Named organisation records. Membership and org roles live in `organisationUserPe
 
 ## By organisation membership (that organisation's records)
 
-`Create` is N/A here: a user cannot create an organisation record as a member of an org that does not exist yet.
+`Create` is N/A here: a user cannot create an organisation record as a member of an org that does not exist yet. **Update** and **Delete** are limited to an approved global superadmin.
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Pending | — | ✅ | ✅ | ❌ | ❌ |
-| Admin | Approved | — | ✅ | ✅ | ✅ | ✅ |
-| Admin | Blocked | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
 | Standard | Approved | — | ✅ | ✅ | ❌ | ❌ |
 | Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
 
-**Isolation:** an approved organisation admin cannot create, update, or delete a different organisation.
+**Isolation:** organisation membership only grants view and list for that organisation's record. Mutations require an approved global superadmin.

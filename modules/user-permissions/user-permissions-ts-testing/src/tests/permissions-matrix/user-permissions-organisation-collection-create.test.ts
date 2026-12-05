@@ -5,7 +5,9 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionCreate.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-ORG-CREATE-GLOBAL-01 — Allow create as any superadmin user", async () => {});
+  it.skip("UPP-ORG-CREATE-GLOBAL-01 — Reject create as pending superadmin user", async () => {});
+
+  it.skip("UPP-ORG-CREATE-GLOBAL-01b — Allow create as approved superadmin user", async () => {});
 
   it.skip("UPP-ORG-CREATE-GLOBAL-02 — Reject create as pending global admin user", async () => {});
 

@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionView.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-ORG-VIEW-GLOBAL-01 — Allow view as any superadmin user", async () => {});
+  it.skip("UPP-ORG-VIEW-GLOBAL-01 — Allow view as approved superadmin user", async () => {});
 
   it.skip("UPP-ORG-VIEW-GLOBAL-02 — Reject view as pending global admin user", async () => {});
 
@@ -19,11 +19,11 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-ORG-VIEW-GLOBAL-07 — Reject view as blocked global standard user", async () => {});
 
-  it.skip("UPP-ORG-VIEW-MEMBER-01 — Allow view as pending organisation admin user", async () => {});
+  it.skip("UPP-ORG-VIEW-MEMBER-01 — Reject view as pending organisation admin user", async () => {});
 
   it.skip("UPP-ORG-VIEW-MEMBER-02 — Allow view as approved organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-VIEW-MEMBER-03 — Allow view as blocked organisation admin user", async () => {});
+  it.skip("UPP-ORG-VIEW-MEMBER-03 — Reject view as blocked organisation admin user", async () => {});
 
   it.skip("UPP-ORG-VIEW-MEMBER-04 — Reject view as pending organisation standard user", async () => {});
 

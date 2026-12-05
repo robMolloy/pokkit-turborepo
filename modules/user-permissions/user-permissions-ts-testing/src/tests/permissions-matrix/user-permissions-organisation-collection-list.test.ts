@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionList.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-ORG-LIST-GLOBAL-01 — Allow list as any superadmin user", async () => {});
+  it.skip("UPP-ORG-LIST-GLOBAL-01 — Allow list as approved superadmin user", async () => {});
 
   it.skip("UPP-ORG-LIST-GLOBAL-02 — Reject list as pending global admin user", async () => {});
 
@@ -19,11 +19,11 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-ORG-LIST-GLOBAL-07 — Reject list as blocked global standard user", async () => {});
 
-  it.skip("UPP-ORG-LIST-MEMBER-01 — Allow list as pending organisation admin user", async () => {});
+  it.skip("UPP-ORG-LIST-MEMBER-01 — Reject list as pending organisation admin user", async () => {});
 
   it.skip("UPP-ORG-LIST-MEMBER-02 — Allow list as approved organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-LIST-MEMBER-03 — Allow list as blocked organisation admin user", async () => {});
+  it.skip("UPP-ORG-LIST-MEMBER-03 — Reject list as blocked organisation admin user", async () => {});
 
   it.skip("UPP-ORG-LIST-MEMBER-04 — Reject list as pending organisation standard user", async () => {});
 

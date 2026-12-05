@@ -25,7 +25,7 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-OUP-UPDATE-MEMBER-01 — Reject update as pending organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-UPDATE-MEMBER-02 — Allow update as approved organisation admin user", async () => {});
+  it.skip("UPP-OUP-UPDATE-MEMBER-02 — Reject update as approved organisation admin user", async () => {});
 
   it.skip("UPP-OUP-UPDATE-MEMBER-03 — Reject update as blocked organisation admin user", async () => {});
 

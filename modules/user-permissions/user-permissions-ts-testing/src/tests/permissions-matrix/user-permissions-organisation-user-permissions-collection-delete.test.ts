@@ -25,7 +25,7 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-OUP-DELETE-MEMBER-01 — Reject delete as pending organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-DELETE-MEMBER-02 — Allow delete as approved organisation admin user", async () => {});
+  it.skip("UPP-OUP-DELETE-MEMBER-02 — Reject delete as approved organisation admin user", async () => {});
 
   it.skip("UPP-OUP-DELETE-MEMBER-03 — Reject delete as blocked organisation admin user", async () => {});
 
