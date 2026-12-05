@@ -1,12 +1,12 @@
 {
-  "name": "@repo/pokkit-db-permissions-ts-helpers",
+  "name": "@repo/deprecated-pokkit-db-permissions-ts-helpers",
   "version": "0.0.0",
   "exports": {
     ".": "./index.ts"
   },
   "license": "MIT",
   "scripts": {
-    "tsc": "cd ../.. && deprecated/pokkit-db-permissions-ts-helpers/node_modules/.bin/tsc --project deprecated/pokkit-db-permissions-ts-helpers/tsconfig.json --noemit --watch",
+    "tsc": "cd ../.. && deprecated/deprecated-pokkit-db-permissions-ts-helpers/node_modules/.bin/tsc --project deprecated/deprecated-pokkit-db-permissions-ts-helpers/tsconfig.json --noemit --watch",
     "lint": "eslint \"**/*.ts\"",
     "test": "vitest"
   },

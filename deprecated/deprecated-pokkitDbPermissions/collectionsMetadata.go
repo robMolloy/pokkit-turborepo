@@ -1,4 +1,4 @@
-package pokkitDbPermissions
+package deprecatedPokkitDbPermissions
 
 const globalUserPermissionsCollectionName = "globalUserPermissions"
 const organisationUserPermissionsCollectionName = "organisationUserPermissions"

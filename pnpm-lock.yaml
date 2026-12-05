@@ -364,15 +364,15 @@ importers:
 
   apps/pokkit-starter/pokkit-starter-db-ts-testing:
     dependencies:
+      '@repo/deprecated-pokkit-db-permissions-ts-helpers':
+        specifier: workspace:^
+        version: link:../../../deprecated/deprecated-pokkit-db-permissions-ts-helpers
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers
       '@repo/pokkit-db-deployments-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-deployments-ts-helpers
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../deprecated/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-testing':
         specifier: workspace:^
         version: link:../../../packages/pokkit-testing
@@ -502,15 +502,15 @@ importers:
 
   apps/pokkit-starter/pokkit-starter-ui:
     dependencies:
+      '@repo/deprecated-pokkit-db-permissions-ts-helpers':
+        specifier: workspace:^
+        version: link:../../../deprecated/deprecated-pokkit-db-permissions-ts-helpers
       '@repo/pokkit-auth':
         specifier: workspace:*
         version: link:../../../packages/pokkit-auth
       '@repo/pokkit-components':
         specifier: workspace:^
         version: link:../../../packages/pokkit-components
-      '@repo/pokkit-db-permissions-ts-helpers':
-        specifier: workspace:^
-        version: link:../../../deprecated/pokkit-db-permissions-ts-helpers
       '@repo/pokkit-shadcn':
         specifier: workspace:^
         version: link:../../../packages/pokkit-shadcn
@@ -687,7 +687,7 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
 
-  deprecated/pokkit-db-permissions-ts-helpers:
+  deprecated/deprecated-pokkit-db-permissions-ts-helpers:
     dependencies:
       '@repo/pokkit-auth':
         specifier: workspace:*

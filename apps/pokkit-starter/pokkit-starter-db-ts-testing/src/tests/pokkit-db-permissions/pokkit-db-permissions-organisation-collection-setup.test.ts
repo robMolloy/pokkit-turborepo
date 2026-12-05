@@ -2,7 +2,7 @@ import {
   organisationsCollectionName,
   organisationsPayloadBuilder,
   organisationUserPermissionsCollectionName,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -15,7 +15,7 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
-import { usersCollectionName, userPayloadBuilder } from "@repo/pokkit-db-permissions-ts-helpers";
+import { usersCollectionName, userPayloadBuilder } from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import { sourceTestBuildDirPath, superuserEmail, superuserPassword } from "../_constants";
 import { pokkitDbPermissionsTestsMetadata } from "./_pokkitDbConfigSyncTestsMetadata";
 

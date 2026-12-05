@@ -1,4 +1,4 @@
-import { pokkitDbPermissionsCollectionNames } from "@repo/pokkit-db-permissions-ts-helpers";
+import { pokkitDbPermissionsCollectionNames } from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import {
   getPbFilePath,
   getPbServeUrl,

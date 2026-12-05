@@ -15,7 +15,7 @@ import { pokkitDbBlogTestsMetadata } from "./_pokkitDbBlogTestsMetadata";
 import {
   createUserAndPermissions,
   userPayloadBuilder,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import {
   blogPostImagePayloadBuilder,
   blogPostImagesCollectionName,

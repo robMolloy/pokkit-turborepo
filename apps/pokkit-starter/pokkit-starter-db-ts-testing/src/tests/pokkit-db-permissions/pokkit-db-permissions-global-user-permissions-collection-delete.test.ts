@@ -10,14 +10,14 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
-import { userPayloadBuilder } from "@repo/pokkit-db-permissions-ts-helpers";
+import { userPayloadBuilder } from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 import { sourceTestBuildDirPath, superuserEmail, superuserPassword } from "../_constants";
 import { pokkitDbPermissionsTestsMetadata } from "./_pokkitDbConfigSyncTestsMetadata";
 import {
   usersCollectionName,
   globalUserPermissionsCollectionName,
   globalUserPermissionsPayloadBuilder,
-} from "@repo/pokkit-db-permissions-ts-helpers";
+} from "@repo/deprecated-pokkit-db-permissions-ts-helpers";
 
 const testMetadata =
   pokkitDbPermissionsTestsMetadata.pokkitDbPermissionsGlobalUserPermissionsCollectionDelete;

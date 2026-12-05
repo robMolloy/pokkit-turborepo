@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@repo/pokkit-testing": "workspace:^",
-    "@repo/pokkit-db-permissions-ts-helpers": "workspace:^",
+    "@repo/deprecated-pokkit-db-permissions-ts-helpers": "workspace:^",
     "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",
     "@repo/pokkit-db-blog-ts-helpers": "workspace:^",
     "@repo/pokkit-utils": "workspace:^",
