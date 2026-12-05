@@ -25,7 +25,7 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-OUP-CREATE-MEMBER-01 — Reject create as pending organisation admin user", async () => {});
 
-  it.skip("UPP-OUP-CREATE-MEMBER-02 — Allow create as approved organisation admin user", async () => {});
+  it.skip("UPP-OUP-CREATE-MEMBER-02 — Reject create as approved organisation admin user", async () => {});
 
   it.skip("UPP-OUP-CREATE-MEMBER-03 — Reject create as blocked organisation admin user", async () => {});
 

@@ -5,7 +5,7 @@ import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTest
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionDelete.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-ORG-DELETE-GLOBAL-01 — Allow delete as any superadmin user", async () => {});
+  it.skip("UPP-ORG-DELETE-GLOBAL-01 — Allow delete as approved superadmin user", async () => {});
 
   it.skip("UPP-ORG-DELETE-GLOBAL-02 — Reject delete as pending global admin user", async () => {});
 
@@ -21,7 +21,7 @@ describe(`${testSuiteName} (matrix scaffold)`, () => {
 
   it.skip("UPP-ORG-DELETE-MEMBER-01 — Reject delete as pending organisation admin user", async () => {});
 
-  it.skip("UPP-ORG-DELETE-MEMBER-02 — Allow delete as approved organisation admin user", async () => {});
+  it.skip("UPP-ORG-DELETE-MEMBER-02 — Reject delete as approved organisation admin user", async () => {});
 
   it.skip("UPP-ORG-DELETE-MEMBER-03 — Reject delete as blocked organisation admin user", async () => {});
 
