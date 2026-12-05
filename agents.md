@@ -27,6 +27,21 @@
 - **MUST NOT** broaden scope to fix failing tests unless the user explicitly asked for test fixes or broader changes.
 - If something is important but **out of scope**: describe it to the user **or** add a bullet to root `todos.md`—**MUST NOT** implement it in the same change.
 
+## Quick feedback loops (required)
+
+- **MUST** optimize for short, tight validation loops—read the code, reason about behavior, and use **narrow** checks in the packages you touched (for example `turbo run tsc --filter=<package>`, lint, or a single focused command)—not repo-wide sweeps.
+- **MUST NOT** start or keep running long-lived processes unless the user explicitly asked for that workflow in chat.
+- If you want to run a long process, **MUST** ask the user before you do so.
+
+Avoid locally (CI and human-operated environments cover these when needed):
+
+| Kind | Examples in this repo |
+| --- | --- |
+| Preview / production deploy | Dokploy, Docker image builds for deploy |
+| Full or watch-mode tests | `pnpm test`, `turbo run test`, `test-once` across the repo, module `*-test` scripts, Vitest watch (`vitest`, `test-ui`), `test-companion` / nodemon test rebuild loops |
+| Dev servers and background stacks | `turbo run dev`, root and module `*-dev` scripts, PocketBase `serve-dev` / `serve-build`, Stripe `stripe listen`, long-running `pre-dev` hooks |
+| Heavy monorepo builds | `turbo run build` or large filtered builds (for example `build-whisper`, `build-pokkit-starter`) when typecheck or a single-package build is enough |
+
 ## Preview deployments
 
 - **MUST NOT** set up or manage preview deployments from this repo.
@@ -35,5 +50,5 @@
 ## Tests
 
 - Raising a PR is usually enough for CI; GitHub Actions runs tests on PRs.
-- **MUST** ask the user before running a full test suite locally unless they requested local runs (CI is often faster).
+- **MUST NOT** run full or long-running test workflows locally unless the user explicitly asked (see **Quick feedback loops**).
 - When the requested change needs coverage: add cases to an **existing** test suite in the **same** module as the change.
