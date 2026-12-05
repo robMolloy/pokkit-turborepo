@@ -5,7 +5,15 @@ title: organisationUserPermissions collection permissions
 
 # `organisationUserPermissions` collection permissions
 
-Per-user membership in an organisation. Only **approved global superadmins** may create, view, list, update, or delete rows in this collection. Organisation-scoped roles do not grant API access to manage membership records.
+Per-user membership in an organisation.
+
+:::tip Same rule as the other plugin collections
+
+**Only an approved global superadmin** may create, view, list, update, or delete membership rows. Organisation `admin` and `superadmin` roles do **not** grant create, update, or delete on this collection — assign and revoke membership only as an approved global superadmin (or via the PocketBase superuser). See [Superadmin-only plugin collections](/docs/plugin/permissions/#superadmin-only-plugin-collections).
+
+:::
+
+Only **approved global superadmins** may create, view, list, update, or delete rows in this collection. Organisation-scoped roles do not grant API access to manage membership records.
 
 ## All records (any org, including own membership row)
 

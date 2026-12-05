@@ -7,6 +7,12 @@ title: organisations collection permissions
 
 Named organisation records. Membership and org roles live in `organisationUserPermissions`; creating an org does not add a row there automatically.
 
+:::tip Same rule as the other plugin collections
+
+**Only an approved global superadmin** may create, view, list, update, or delete organisations. Being an organisation `admin` or `superadmin` does **not** let you create, rename, or delete the org record via this collection’s API rules. See [Superadmin-only plugin collections](/docs/plugin/permissions/#superadmin-only-plugin-collections).
+
+:::
+
 Only **approved global superadmins** may create, view, list, update, or delete organisation records. Organisation membership or organisation roles do not grant access to this collection.
 
 ## All records

@@ -8,13 +8,33 @@ Unless noted, tables describe PocketBase API rules on each collection. For roles
 
 ✅ = allowed · ❌ = denied · ⊝ = unchanged PocketBase default behaviour
 
-## User-permissions collections
+## Superadmin-only plugin collections
 
-`globalUserPermissions`, `organisations`, and `organisationUserPermissions` share one rule: **only an approved global superadmin** may create, view, list, update, or delete. All other callers—including unapproved global admins, approved global standard users, and organisation-scoped roles—are denied on every action. Details are in each collection page below.
+:::important
+
+These three collections are defined and ruled by the user-permissions plugin migrations:
+
+| Collection | Purpose |
+| ---------- | ------- |
+| `globalUserPermissions` | Global role and status per user |
+| `organisations` | Organisation records |
+| `organisationUserPermissions` | Org membership, org role, and status per user |
+
+**Only an approved global superadmin** may **create, view, list, update, or delete** on all three. That is intentional: every global role, org, and membership change goes through a single privileged global role.
+
+Callers that are **not** an approved global superadmin are denied on **every** action, including:
+
+- Unapproved global admins and approved global standard users
+- Pending or blocked global superadmins
+- Organisation `admin`, `superadmin`, and `standard` users acting only via `organisationUserPermissions`
+
+The matrices on each collection page repeat this rule for every role combination.
+
+:::
 
 ## Collections
 
 - [`users` collection permissions](/docs/plugin/permissions/users-collection-permissions) — stock PocketBase auth collection (planned global-role rules)
-- [`globalUserPermissions` collection permissions](/docs/plugin/permissions/global-user-permissions-collection-permissions) — global role and status per user
-- [`organisations` collection permissions](/docs/plugin/permissions/organisations-collection-permissions) — named groups for organisation-scoped access
-- [`organisationUserPermissions` collection permissions](/docs/plugin/permissions/organisation-user-permissions-collection-permissions) — per-user membership in an organisation
+- [`globalUserPermissions` collection permissions](/docs/plugin/permissions/global-user-permissions-collection-permissions) — global role and status per user (**superadmin-only**)
+- [`organisations` collection permissions](/docs/plugin/permissions/organisations-collection-permissions) — named groups for organisation-scoped access (**superadmin-only**)
+- [`organisationUserPermissions` collection permissions](/docs/plugin/permissions/organisation-user-permissions-collection-permissions) — per-user membership in an organisation (**superadmin-only**)
