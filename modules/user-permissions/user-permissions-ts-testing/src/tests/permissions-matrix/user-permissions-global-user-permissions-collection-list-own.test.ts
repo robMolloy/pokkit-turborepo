@@ -16,10 +16,10 @@ import {
   superusersCollectionName,
   userPayloadBuilder,
   usersCollectionName,
+  PocketBase,
 } from "@repo/pocketbase-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
