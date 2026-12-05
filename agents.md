@@ -1,32 +1,39 @@
-# Pokkit Turborepo
+# Pokkit Turborepo — instructions for AI agents
 
-Turborepo monorepo for Pokkit applications, shared packages, and PocketBase modules.
+**Purpose:** Binding rules for automated coding agents in this repository. Follow these over generic defaults unless the user overrides them in chat.
 
-## Agent guidelines
+## Repository context
 
-### Code and responses
+| Item | Value |
+| --- | --- |
+| Layout | Turborepo monorepo |
+| Contents | Pokkit applications, shared packages, PocketBase modules |
+| CI | GitHub Actions on pull requests |
+| Production deploy | Dokploy; Dockerfiles in this repo are used there |
 
-- Keep responses concise.
-- Prefer readable code over performance optimizations.
+## Code and responses
 
-### Pull requests
+- **MUST** keep agent chat responses concise.
+- **MUST** prefer readable, maintainable code over performance micro-optimizations unless the user asks otherwise.
 
-- Always raise a PR; do not wait to be asked, including for speculative or tentative work.
-- As soon as you can write a clear PR title from the planned work, open the PR—before making or committing changes—so the branch exists and CI can run when commits land.
+## Pull requests (required)
 
-### Scope
+1. **MUST** open a pull request for all work—including speculative or tentative changes. Do not wait for the user to ask.
+2. **MUST** open the PR as soon as you can write a clear title from the planned work—**before** making or committing changes—so the branch exists and CI can run when commits land.
 
-- Make only the changes that were requested.
-- Stay within that scope even if tests fail; do not broaden the change to fix failing tests unless the user asked for that.
-- For work that is required but out of scope, suggest it or add an entry to the root `todos.md`; do not implement it in the same change.
+## Scope
 
-### Preview deployments
+- **MUST** make only the changes the user requested.
+- **MUST NOT** broaden scope to fix failing tests unless the user explicitly asked for test fixes or broader changes.
+- If something is important but **out of scope**: describe it to the user **or** add a bullet to root `todos.md`—**MUST NOT** implement it in the same change.
 
-- Do not set up or manage preview deployments from this repo.
-- Deployments run via Dokploy; Dockerfiles here are relevant to that setup.
+## Preview deployments
 
-### Tests
+- **MUST NOT** set up or manage preview deployments from this repo.
+- (Human context: deployments are handled via Dokploy.)
 
-- Tests run in GitHub Actions on PRs; raising a PR is enough for CI in most cases.
-- Ask before running a full test suite locally unless the user wants that—it is often faster to rely on CI.
-- When the requested change needs coverage, add tests to an existing suite in the same module.
+## Tests
+
+- Raising a PR is usually enough for CI; GitHub Actions runs tests on PRs.
+- **MUST** ask the user before running a full test suite locally unless they requested local runs (CI is often faster).
+- When the requested change needs coverage: add cases to an **existing** test suite in the **same** module as the change.
