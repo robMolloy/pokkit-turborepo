@@ -6,19 +6,19 @@ sidebar_position: 3
 
 On install, migrations create the three collections and their API rules. See [Getting started](/docs/plugin/getting-started) for wiring the plugin and running migrations.
 
-:::important The three plugin collections are superadmin-managed
+:::important Who can create, update, or delete plugin collection records?
 
-`globalUserPermissions`, `organisations`, and `organisationUserPermissions` are the **only** places the plugin stores global roles, organisations, and org membership. PocketBase API rules on these collections are written so that **only an approved global superadmin** (global role `superadmin`, status `approved` in `globalUserPermissions`) may **create, view, list, update, or delete** records.
+The plugin stores global roles, organisations, and org membership only in **`globalUserPermissions`**, **`organisations`**, and **`organisationUserPermissions`**. **Create**, **update**, and **delete** differ by collection and by whether the caller is a global superadmin, holds an organisation role, or both. Full **view** / **list** matrices are on each [collection permissions](/docs/plugin/permissions/) page.
 
-| Caller | Can change the three collections? |
-| ------ | --------------------------------- |
-| Approved global superadmin | Yes — full create / view / list / update / delete (with lock-out rules on own `globalUserPermissions` row) |
-| Pending or blocked global superadmin | No |
-| Global `admin` or `standard` (any status) | No |
-| Organisation `admin` or `superadmin` (any status) | **No** — org roles affect other collections you add in your app, not these three |
-| PocketBase superuser (admin UI) | Bypasses API rules |
+| Collection | Create | Update / delete | Scope and notes |
+| ---------- | :-----: | :-------------: | ----------------- |
+| **`globalUserPermissions`** | Approved **global** superadmin only | Approved **global** superadmin | May change **other users’** rows. Must not update or delete **their own** row (lock-out protection). Approved global `admin` / `standard` users may **delete their own** global row only (not create or update it). |
+| **`organisations`** | Approved **global** superadmin only | Approved **global** superadmin **or** approved organisation **admin** / **superadmin** | Global superadmin: **all** organisation records. Organisation admin or superadmin: **only** the `organisations` row whose `id` matches their `organisationUserPermissions.orgId` — **not** other organisations. Cannot create new organisations without global superadmin. |
+| **`organisationUserPermissions`** | Approved **global** superadmin **or** approved organisation **admin** | Same as create | Global superadmin: **all** membership rows (with identity lock on update). Organisation **admin**: rows in **their** org only (`orgId` must match), **not** their own membership row; on update, `userId` and `orgId` cannot change. Organisation **superadmin** does **not** get create / update / delete on this collection via current rules — use global superadmin or org **admin**. |
 
-If you are building an app flow to “invite a user to an org” or “promote someone to global admin”, that flow must run **as** an approved global superadmin (or via the PocketBase superuser), not as an organisation admin acting alone.
+Pending or blocked roles (global or organisation) cannot create, update, or delete on these collections. The PocketBase **superuser** in the admin UI bypasses API rules.
+
+When you add app-specific collections, organisation roles usually gate access there; the table above is only for the three plugin collections.
 
 :::
 
@@ -28,7 +28,7 @@ The first auth user is auto-provisioned as an approved global superadmin when yo
 
 Each user may have a **global** row in `globalUserPermissions` with role (`superadmin`, `admin`, `standard`) and status (`pending`, `approved`, `blocked`). Organisation membership lives in `organisationUserPermissions` (roles include `standard`, `admin`, and `superadmin`; same status values; unique per user and org).
 
-Organisation roles describe what a member may do **in your application** and in collections **you** define with org-scoped rules. They do **not** let someone edit the plugin’s three collections unless that person is also an approved global superadmin.
+Organisation roles describe what a member may do **in your application** and in collections **you** define with org-scoped rules. On the plugin collections themselves, organisation **admin** (and, for `organisations` update/delete, organisation **superadmin**) may only change records tied to **their** org, as in the table above; broader changes require an approved **global** superadmin.
 
 ## Lock-out protection
 
