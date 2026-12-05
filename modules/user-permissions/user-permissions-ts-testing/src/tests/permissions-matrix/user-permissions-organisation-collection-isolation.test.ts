@@ -1,7 +1,7 @@
 import { describe, it } from "vitest";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
-/** Scaffold from all-permissions-converted-matrix.mdx (see user store: pokkit-turborepo/user-permissions/) */
+/** Scaffold from permission matrices in user-permissions-docs */
 const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionIsolation.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {

@@ -65,7 +65,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-ORG-DELETE-01 — Global Superadmin can DELETE", async () => {
+  it("PDBP-ORG-DELETE-01 — Global Superadmin (approved) can DELETE", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -165,7 +165,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(deleteTestFn({ pb: superadminPb })).resolves.toBe(true);
   });
 
-  it("PDBP-ORG-DELETE-04 — Organisation Admin (approved) can DELETE", async () => {
+  it("PDBP-ORG-DELETE-04 — Organisation Admin (approved) cannot DELETE", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);

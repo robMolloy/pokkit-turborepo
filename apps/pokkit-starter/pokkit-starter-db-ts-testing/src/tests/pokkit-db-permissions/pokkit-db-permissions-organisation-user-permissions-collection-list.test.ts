@@ -988,7 +988,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(testFn({ pb: approvedOrg2StandardPb })).resolves.toHaveLength(2);
   });
 
-  it("PDBP-OUP-LIST-OWN-01 — Organisation Admin (approved, pending, or blocked) can LIST OWN", async () => {
+  it("PDBP-OUP-LIST-OWN-01 — Organisation Admin (approved) can LIST OWN; pending or blocked cannot LIST OWN", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb
@@ -1095,7 +1095,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(testFn({ pb: blockedOrg1AdminPb })).resolves.toHaveLength(1);
     await expect(testFn({ pb: approvedOrg2AdminPb })).resolves.toHaveLength(2);
   });
-  it("PDBP-OUP-LIST-OWN-02 — Organisation Standard (approved, pending, or blocked) can LIST OWN", async () => {
+  it("PDBP-OUP-LIST-OWN-02 — Organisation Standard (approved) can LIST OWN; pending or blocked cannot LIST OWN", async () => {
     const superadminAndOrgAdminPb = createPbConnection();
     const superadminAndOrgAdminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminAndOrgAdminPb

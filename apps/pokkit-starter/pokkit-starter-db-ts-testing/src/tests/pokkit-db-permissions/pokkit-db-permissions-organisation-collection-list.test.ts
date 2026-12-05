@@ -64,7 +64,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-ORG-LIST-01 — Global Superadmin can LIST", async () => {
+  it("PDBP-ORG-LIST-01 — Global Superadmin (approved) can LIST", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -334,7 +334,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(approvedOrgAdminOrganisations[0]?.id).toBe(organisationRecord.id);
   });
 
-  it("PDBP-ORG-LIST-07 — Organisation Admin (pending or blocked) can LIST", async () => {
+  it("PDBP-ORG-LIST-07 — Organisation Admin (pending or blocked) cannot LIST", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);

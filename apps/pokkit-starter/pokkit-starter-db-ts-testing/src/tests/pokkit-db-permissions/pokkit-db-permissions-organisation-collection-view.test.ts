@@ -65,7 +65,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-ORG-VIEW-01 — Global Superadmin can VIEW", async () => {
+  it("PDBP-ORG-VIEW-01 — Global Superadmin (approved) can VIEW", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -258,7 +258,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(viewOrganisationTestFn({ pb: blockedStandardPb })).rejects.toThrow();
   });
 
-  it("PDBP-ORG-VIEW-06 — Organisation Admin can VIEW", async () => {
+  it("PDBP-ORG-VIEW-06 — Organisation Admin (approved) can VIEW; pending or blocked cannot VIEW", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);

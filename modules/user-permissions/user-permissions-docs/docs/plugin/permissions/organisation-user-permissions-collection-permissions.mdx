@@ -5,6 +5,8 @@ title: organisationUserPermissions collection permissions
 
 # `organisationUserPermissions` collection permissions
 
+Creating and updating membership rows is limited to **approved global superadmins**. Viewing and listing (including your own membership row) requires an **approved** global or organisation role, as in the tables below.
+
 ## By global role (any org)
 
 | Global role | Status | Create | View | List | Update | Delete |
@@ -21,10 +23,12 @@ title: organisationUserPermissions collection permissions
 
 ## By organisation role — same org, not own membership row
 
+Organisation **admin** and **standard** members cannot create, update, or delete rows (including other members’ rows). Approved members may view and list membership for their organisation.
+
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
@@ -36,11 +40,13 @@ All roles and statuses: **Create**, **View**, **List**, **Update**, and **Delete
 
 ## Own membership row
 
-Organisation admins cannot update or delete their own membership (lock-out protection). Everyone can view and list their own row.
-
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Any | — | ✅ | ✅ | ❌ | ❌ |
-| Standard | Any | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | — | ✅ | ✅ | ❌ | ❌ |
+| Admin | Blocked | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | — | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | — | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | — | ❌ | ❌ | ❌ | ❌ |
 
-**Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies to global superadmins and organisation admins when update would otherwise be allowed.
+**Identity lock:** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies when a global superadmin updates a row.

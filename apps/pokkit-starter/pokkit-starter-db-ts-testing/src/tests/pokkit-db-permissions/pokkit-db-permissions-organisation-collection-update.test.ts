@@ -65,7 +65,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-ORG-UPDATE-01 — Global Superadmin can UPDATE", async () => {
+  it("PDBP-ORG-UPDATE-01 — Global Superadmin (approved) can UPDATE", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -164,7 +164,7 @@ describe(`${testSuiteName} tests`, () => {
     await expect(testFn({ pb: standardPb })).rejects.toThrow();
     await expect(testFn({ pb: superadminPb })).resolves.toMatchObject(updatedOrganisationPayload);
   });
-  it("PDBP-ORG-UPDATE-04 — Organisation Admin (approved) can UPDATE", async () => {
+  it("PDBP-ORG-UPDATE-04 — Organisation Admin (approved) cannot UPDATE", async () => {
     const superadminPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminPb.collection(usersCollectionName).create(superadminUserPayload);
