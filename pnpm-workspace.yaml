@@ -5,6 +5,8 @@ packages:
   - "packages/*/*"
   - "modules/*"
   - "modules/*/*"
+  - "deprecated/*"
+  - "deprecated/*/*"
 allowBuilds:
   "@parcel/watcher": true
   "@swc/core": true
