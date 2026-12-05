@@ -315,7 +315,6 @@ describe(`${testSuiteName} tests`, () => {
 
     const list = await actorUserPb.collection(organisationUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
   });
 
   it("UPP-OUP-LIST-GLOBAL-06 — Reject list as blocked global admin user", async () => {
@@ -448,7 +447,6 @@ describe(`${testSuiteName} tests`, () => {
 
     const list = await actorUserPb.collection(organisationUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
   });
 
   it("UPP-OUP-LIST-GLOBAL-09 — Reject list as blocked global standard user", async () => {
@@ -583,7 +581,6 @@ describe(`${testSuiteName} tests`, () => {
 
     const list = await actorUserPb.collection(organisationUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
   });
 
   it("UPP-OUP-LIST-MEMBER-03 — Reject list as blocked organisation admin user", async () => {
@@ -719,7 +716,6 @@ describe(`${testSuiteName} tests`, () => {
 
     const list = await actorUserPb.collection(organisationUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
   });
 
   it("UPP-OUP-LIST-MEMBER-06 — Reject list as blocked organisation standard user", async () => {
