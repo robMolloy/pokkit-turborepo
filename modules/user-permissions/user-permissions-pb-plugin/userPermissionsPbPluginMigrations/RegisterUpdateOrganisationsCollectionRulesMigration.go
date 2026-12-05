@@ -22,7 +22,8 @@ const organisationsCollectionFullMemberWriteRule = `@collection.globalUserPermis
 && @collection.globalUserPermissions.role ?= "superadmin"
 	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
 && @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.status ?= "approved"`
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
 
 const organisationsCollectionBootstrapRules = `@collection.globalUserPermissions.userId ?= @request.auth.id 
 && @collection.globalUserPermissions.role ?= "superadmin"
