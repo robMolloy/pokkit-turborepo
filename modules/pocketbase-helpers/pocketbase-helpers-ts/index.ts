@@ -1,4 +1,8 @@
+import PocketBase from "pocketbase";
 import z from "zod";
+
+export type { RecordModel, RecordSubscription } from "pocketbase";
+export { PocketBase };
 
 export const usersCollectionName = "users";
 export const superusersCollectionName = "_superusers";
