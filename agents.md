@@ -31,6 +31,7 @@
 
 - **MUST** optimize for short, tight validation loops—read the code, reason about behavior, and use **narrow** checks in the packages you touched (for example `turbo run tsc --filter=<package>`, lint, or a single focused command)—not repo-wide sweeps.
 - **MUST NOT** start or keep running long-lived processes unless the user explicitly asked for that workflow in chat.
+- If you want to run a long process, **MUST** ask the user before you do so.
 
 Avoid locally (CI and human-operated environments cover these when needed):
 
