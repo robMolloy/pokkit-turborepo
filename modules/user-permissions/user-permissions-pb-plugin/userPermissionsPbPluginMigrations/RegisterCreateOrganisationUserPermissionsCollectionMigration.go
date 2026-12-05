@@ -50,7 +50,7 @@ func RegisterCreateOrganisationUserPermissionsCollectionMigration() {
       },
       {
         "cascadeDelete": true,
-        "collectionId": "pbc_2680520508",
+        "collectionId": "pbc_1053844701",
         "help": "",
         "hidden": false,
         "id": "relation982184766",
