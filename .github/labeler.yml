@@ -1,40 +1,4 @@
 # Preview deployment labels (Dokploy). Add more entries here as needed.
-doctor-notify-db:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/doctor-notify/doctor-notify-db/**"
-
-clean-example-docs:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/_clean-example/clean-example-docs/**"
-
-user-permissions-docs:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/user-permissions/user-permissions-docs/**"
-
-user-permissions-pb-app:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/user-permissions/user-permissions-pb-app/**"
-
-user-permissions-pb-plugin:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/user-permissions/user-permissions-pb-plugin/**"
-
-user-permissions-ts-helpers:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/user-permissions/user-permissions-ts-helpers/**"
-
-user-permissions-ts-testing:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "modules/user-permissions/user-permissions-ts-testing/**"
-          - ".github/workflows/user-permissions-ts-testing-test-on-pull-request.yml"
-
 add-default-superuser-docs:
   - changed-files:
       - any-glob-to-any-file:
@@ -60,3 +24,89 @@ add-default-superuser-ts-testing:
       - any-glob-to-any-file:
           - "modules/add-default-superuser/add-default-superuser-ts-testing/**"
           - ".github/workflows/add-default-superuser-ts-testing-test-on-pull-request.yml"
+
+clean-example-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/_clean-example/clean-example-docs/**"
+
+doctor-notify-db:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/doctor-notify/doctor-notify-db/**"
+
+user-permissions-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-docs/**"
+
+user-permissions-global-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-global/user-permissions-global-docs/**"
+
+user-permissions-global-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-global/user-permissions-global-pb-app/**"
+
+user-permissions-global-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-global/user-permissions-global-pb-plugin/**"
+
+user-permissions-global-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-global/user-permissions-global-ts-helpers/**"
+
+user-permissions-global-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-global/user-permissions-global-ts-testing/**"
+
+user-permissions-organisation-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-organisation/user-permissions-organisation-docs/**"
+
+user-permissions-organisation-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-organisation/user-permissions-organisation-pb-app/**"
+
+user-permissions-organisation-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-organisation/user-permissions-organisation-pb-plugin/**"
+
+user-permissions-organisation-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-organisation/user-permissions-organisation-ts-helpers/**"
+
+user-permissions-organisation-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions-organisation/user-permissions-organisation-ts-testing/**"
+
+user-permissions-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-pb-app/**"
+
+user-permissions-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-pb-plugin/**"
+
+user-permissions-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-ts-helpers/**"
+
+user-permissions-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/user-permissions/user-permissions-ts-testing/**"
+          - ".github/workflows/user-permissions-ts-testing-test-on-pull-request.yml"

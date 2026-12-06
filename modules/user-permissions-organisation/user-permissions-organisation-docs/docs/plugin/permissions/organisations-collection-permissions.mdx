@@ -1,0 +1,26 @@
+---
+sidebar_position: 3
+title: organisations collection permissions
+---
+
+# `organisations` collection permissions
+
+Named organisation records. Membership and org roles live in `organisationUserPermissions`; creating an org does not add a row there automatically.
+
+Only **approved global superadmins** may create, view, list, update, or delete organisation records. Organisation membership or organisation roles do not grant access to this collection.
+
+## All records
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+Any user acting only through an `organisationUserPermissions` row (for example organisation admin or organisation superadmin) has **Create**, **View**, **List**, **Update**, and **Delete** denied on `organisations`, regardless of org role or status.

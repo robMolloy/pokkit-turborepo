@@ -1,0 +1,26 @@
+---
+sidebar_position: 2
+title: globalUserPermissions collection permissions
+---
+
+# `globalUserPermissions` collection permissions
+
+One row per user for global role and status. Rows are created explicitly (the plugin migrations do not insert them).
+
+Management of this collection is restricted to **approved global superadmins**. No other global role or status may create, view, list, update, or delete **any** row (including their own).
+
+## All records (including own row)
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+Approved global superadmins should not update or delete **their own** row (lock-out protection). See [How permissions work](/docs/plugin/how-permissions-work).
