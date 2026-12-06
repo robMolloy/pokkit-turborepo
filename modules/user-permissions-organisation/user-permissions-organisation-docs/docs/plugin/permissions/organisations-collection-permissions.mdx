@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 title: organisations collection permissions
 ---
 
@@ -7,31 +7,39 @@ title: organisations collection permissions
 
 Named organisation records. Membership and org roles live in `organisationUserPermissions`; creating an org does not add a membership row automatically.
 
-**Create** is reserved for global **superadmin**. **View** and **list** may also be allowed for approved global users and for users with approved membership (or org **admin** role) in that organisation. **Update** and **delete** may be performed by global superadmin or by an approved **organisation admin** for that org. Tables below summarise outcomes by global role; org-only callers are noted where relevant.
+Tables match the PocketBase API rules registered by **user-permissions-organisation-pb-plugin**. ✅ = allowed · ❌ = denied · ⊝ = not applicable in this context.
 
-## All records
+## By global role
+
+Caller acts through their **`globalUserPermissions`** row (any org). Applies to any organisation record.
 
 | Global role | Status | Create | View | List | Update | Delete |
 | ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-## Organisation role (caller has no global superadmin row)
+**Create** requires global **superadmin**. Approved global users may **view** and **list** all organisations. **Update** and **delete** require global superadmin when acting only through a global row.
 
-When the caller is identified only by `organisationUserPermissions` (no global superadmin privileges):
+## By organisation membership (that organisation's records)
+
+Caller has **no** global superadmin privileges. Rows apply only to the organisation where the caller has an `organisationUserPermissions` row for that org's `id`.
+
+**Create** is ⊝: a user cannot create an organisation record as a member of an org that does not exist yet (use a global superadmin to create the org first).
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Approved | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Admin | Pending / blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Pending / blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Pending | ⊝ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | ⊝ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Blocked | ⊝ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending | ⊝ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ⊝ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Blocked | ⊝ | ❌ | ❌ | ❌ | ❌ |
 
-View and list apply only to organisations where the user has a matching approved membership (or admin) row.
+**Isolation:** an approved organisation admin can **update** and **delete** only organisations where they are an approved **admin**; they cannot mutate a different organisation.
+
+Rules also allow **view** and **list** for organisation **admin** rows even when membership status is pending or blocked (admin role branch). **Update** and **delete** through org admin require **approved** status.

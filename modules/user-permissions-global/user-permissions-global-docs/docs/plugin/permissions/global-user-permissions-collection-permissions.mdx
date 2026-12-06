@@ -7,20 +7,36 @@ title: globalUserPermissions collection permissions
 
 One row per user for global role and status. Rows are created explicitly (the plugin migrations do not insert them, except the first-user hook).
 
-**Create**, **update**, and **delete** for other users’ rows require global **superadmin**. **View** and **list** follow the installed API rules (including reading your own row). The table below summarises effective access by global role and status.
+Tables match the PocketBase API rules registered by **user-permissions-global-pb-plugin**. ✅ = allowed · ❌ = denied.
 
-## All records (including own row)
+## Other users' records
+
+Actions on a row whose `userId` is **not** the caller's auth id.
 
 | Global role | Status | Create | View | List | Update | Delete |
 | ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-Approved global superadmins should not update or delete **their own** row (lock-out protection). See [How permissions work](/docs/plugin/how-permissions-work).
+**Create** and mutating actions require the caller to be global **superadmin** (status is not checked on create). **View** and **list** for other users' rows require **approved** global role (any role) or superadmin.
+
+## Own record
+
+Actions on the row where `userId` equals the caller's auth id. Global superadmins cannot update or delete their own row (lock-out protection). Approved **admin** and **standard** users may delete their own row.
+
+| Global role | Status | Create | View | List | Update | Delete |
+| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Superadmin | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Admin | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Standard | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
+
+See [How permissions work](/docs/plugin/how-permissions-work) for how global roles are assigned.
