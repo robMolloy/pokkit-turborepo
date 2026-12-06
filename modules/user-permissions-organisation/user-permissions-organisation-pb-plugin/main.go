@@ -9,7 +9,6 @@ import (
 )
 
 func RegisterCreateCollectionMigrations() {
-	userPermissionsPbPluginMigrations.RegisterCreateGlobalUserPermissionsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationUserPermissionsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsCollectionMigration()
 }
