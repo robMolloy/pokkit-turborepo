@@ -17,8 +17,8 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        How the module fits together: plugin, TS helpers, reference app, and
-        the collections it creates.
+        Organisation plugin, TS helpers, reference app, and org
+        collections (with user-permissions-global as a dependency).
       </>
     ),
     to: "/docs/",
@@ -40,7 +40,7 @@ const FeatureList: FeatureItem[] = [
     description: (
       <>
         TypeScript utilities for tests and clients that talk to a PocketBase
-        instance using user-permissions.
+        instance with organisations and organisationUserPermissions.
       </>
     ),
     to: "/docs/ts-helpers",

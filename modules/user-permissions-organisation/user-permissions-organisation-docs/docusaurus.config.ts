@@ -5,8 +5,8 @@ import type * as Preset from "@docusaurus/preset-classic";
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: "user-permissions",
-  tagline: "Global and organisation permissions for PocketBase",
+  title: "user-permissions-organisation",
+  tagline: "Organisations and org membership for PocketBase",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -23,7 +23,7 @@ const config: Config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: "pokkit", // Usually your GitHub org/user name.
-  projectName: "user-permissions", // Usually your repo name.
+  projectName: "user-permissions-organisation", // Usually your repo name.
 
   onBrokenLinks: "throw",
 

@@ -1,6 +1,6 @@
 # User Permissions Docs
 
-Documentation for the user-permissions PocketBase plugin, built with [Docusaurus](https://docusaurus.io/).
+Documentation for the user-permissions-organisation PocketBase plugin, built with [Docusaurus](https://docusaurus.io/).
 
 ## Installation
 

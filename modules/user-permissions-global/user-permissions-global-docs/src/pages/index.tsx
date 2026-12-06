@@ -38,7 +38,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for the user-permissions PocketBase module."
+      description="Documentation for the user-permissions-global PocketBase plugin and globalUserPermissions."
     >
       <HomepageHeader />
       <main>

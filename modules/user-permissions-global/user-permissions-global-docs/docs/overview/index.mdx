@@ -5,12 +5,16 @@ slug: /
 
 # Overview
 
-The **user-permissions** module adds global and organisation-scoped roles on top of PocketBase’s built-in `users` collection. It is made of a Go PocketBase plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
+The **user-permissions-global** module adds a PocketBase collection for **application-wide** roles and approval status on top of the built-in `users` auth collection. It ships a Go plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
 
-Collections introduced by the plugin:
+## What this plugin creates
 
-- **`globalUserPermissions`** — global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`) per user
-- **`organisations`** — named groups for organisation-scoped access
-- **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin` \| `superadmin`, same status values; unique per user/org)
+- **`globalUserPermissions`** — one row per user with global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`)
 
-Only an **approved global superadmin** may create, view, list, update, or delete records in those three collections via the PocketBase API. Other global roles and statuses (including an unapproved admin or an approved standard user) cannot access them. See [How permissions work](/docs/plugin/how-permissions-work).
+Global superadmins assign and change those rows. API rules also let users read their own row and let approved global users list or view rows according to the [permission matrix](/docs/plugin/permissions/global-user-permissions-collection-permissions).
+
+## Related packages
+
+Organisation records and per-org membership live in **user-permissions-organisation** (`organisations`, `organisationUserPermissions`). Install both plugins when you need org-scoped access; this site documents only the global collection and its plugin.
+
+See [How permissions work](/docs/plugin/how-permissions-work) and [Getting started](/docs/plugin/getting-started).
