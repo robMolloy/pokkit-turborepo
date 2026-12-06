@@ -10,8 +10,9 @@ import (
 
 func RegisterCreateCollectionMigrations() {
 	userPermissionsPbPluginMigrations.RegisterCreateGlobalUserPermissionsCollectionMigration()
-	userPermissionsPbPluginMigrations.RegisterCreateOrganisationUserPermissionsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsCollectionMigration()
+	userPermissionsPbPluginMigrations.RegisterCreateOrganisationUserPermissionsCollectionMigration()
+	userPermissionsPbPluginMigrations.RegisterUpdateOrganisationsCollectionRulesMigration()
 }
 
 func BindElevateFirstUserToGlobalSuperAdmin(app pbCore.App) {
