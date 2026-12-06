@@ -1,4 +1,4 @@
-/** UPP-GUP-UPDATE-OTHER-*: only superadmin may update another user's globalUserPermissions row. */
+/** UPP-GUP-UPDATE-OTHER-*: approved superadmin may update another user's globalUserPermissions row. */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -67,7 +67,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("UPP-GUP-UPDATE-OTHER-01 — Allow update as any superadmin user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-01 — Allow update as approved global superadmin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -103,7 +103,115 @@ describe(`${testSuiteName} tests`, () => {
     expect(updated).toMatchObject(updatePayload);
   });
 
-  it("UPP-GUP-UPDATE-OTHER-02 — Reject update as pending global admin user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-02 — Reject update as pending global superadmin user", async () => {
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
+
+    const pendingSuperadminUserPb = createPbConnection();
+    const pendingSuperadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminUserRecord = await pendingSuperadminUserPb
+      .collection(usersCollectionName)
+      .create(pendingSuperadminUserPayload);
+    await pendingSuperadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(
+        pendingSuperadminUserPayload.email,
+        pendingSuperadminUserPayload.password,
+      );
+
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: pendingSuperadminUserRecord.id,
+        role: "superadmin",
+        status: "pending",
+      }),
+    );
+
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb
+      .collection(usersCollectionName)
+      .create(targetUserPayload);
+
+    const targetGup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: targetUserRecord.id,
+        role: "standard",
+        status: "approved",
+      }),
+    );
+
+    await expect(
+      pendingSuperadminUserPb.collection(globalUserPermissionsCollectionName).update(
+        targetGup.id,
+        globalUserPermissionsPayloadBuilder.forCreateData({
+          userId: targetUserRecord.id,
+          role: "standard",
+          status: "blocked",
+        }),
+      ),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-UPDATE-OTHER-03 — Reject update as blocked global superadmin user", async () => {
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
+
+    const blockedSuperadminUserPb = createPbConnection();
+    const blockedSuperadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminUserRecord = await blockedSuperadminUserPb
+      .collection(usersCollectionName)
+      .create(blockedSuperadminUserPayload);
+    await blockedSuperadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(
+        blockedSuperadminUserPayload.email,
+        blockedSuperadminUserPayload.password,
+      );
+
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: blockedSuperadminUserRecord.id,
+        role: "superadmin",
+        status: "blocked",
+      }),
+    );
+
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb
+      .collection(usersCollectionName)
+      .create(targetUserPayload);
+
+    const targetGup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: targetUserRecord.id,
+        role: "standard",
+        status: "approved",
+      }),
+    );
+
+    await expect(
+      blockedSuperadminUserPb.collection(globalUserPermissionsCollectionName).update(
+        targetGup.id,
+        globalUserPermissionsPayloadBuilder.forCreateData({
+          userId: targetUserRecord.id,
+          role: "standard",
+          status: "blocked",
+        }),
+      ),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-UPDATE-OTHER-04 — Reject update as pending global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -157,7 +265,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-UPDATE-OTHER-03 — Reject update as approved global admin user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-05 — Reject update as approved global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -211,7 +319,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-UPDATE-OTHER-04 — Reject update as blocked global admin user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-06 — Reject update as blocked global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -265,7 +373,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-UPDATE-OTHER-05 — Reject update as pending global standard user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-07 — Reject update as pending global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -319,7 +427,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-UPDATE-OTHER-06 — Reject update as approved global standard user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-08 — Reject update as approved global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -373,7 +481,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-UPDATE-OTHER-07 — Reject update as blocked global standard user", async () => {
+  it("UPP-GUP-UPDATE-OTHER-09 — Reject update as blocked global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
