@@ -7,10 +7,26 @@ slug: /
 
 The **user-permissions** module adds global and organisation-scoped roles on top of PocketBase’s built-in `users` collection. It is made of a Go PocketBase plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
 
+:::important Approved global superadmin only
+
+The plugin introduces **three collections** that hold all role and membership data. **Only a user with global role `superadmin` and status `approved` in `globalUserPermissions`** may **create, update, or delete** records in those collections via the PocketBase API.
+
+- **`globalUserPermissions`** — who has which **global** role and status
+- **`organisations`** — organisation records
+- **`organisationUserPermissions`** — who belongs to which org and with which **organisation** role
+
+**No other caller can change these collections** — not global `admin` or `standard` (in any status), not pending or blocked global superadmins, and **not** organisation `admin` or `superadmin` (membership in an org does not grant write access). Assign roles and org membership by authenticating as an approved global superadmin (or use the PocketBase superuser in the admin UI when you must bypass API rules).
+
+See [How permissions work](/docs/plugin/how-permissions-work) and [Collection permissions](/docs/plugin/permissions/).
+
+:::
+
+## Collections
+
 Collections introduced by the plugin:
 
 - **`globalUserPermissions`** — global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`) per user
 - **`organisations`** — named groups for organisation-scoped access
 - **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin` \| `superadmin`, same status values; unique per user/org)
 
-Only an **approved global superadmin** may create, view, list, update, or delete records in those three collections via the PocketBase API. Other global roles and statuses (including an unapproved admin or an approved standard user) cannot access them. See [How permissions work](/docs/plugin/how-permissions-work).
+Per-collection **view**, **list**, **create**, **update**, and **delete** rules are documented under [Collection permissions](/docs/plugin/permissions/). For the three collections above, **only an approved global superadmin** is allowed on every action via the API.

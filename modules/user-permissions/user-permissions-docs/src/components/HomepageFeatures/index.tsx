@@ -17,8 +17,9 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        How the module fits together: plugin, TS helpers, reference app, and
-        the collections it creates.
+        How the module fits together: plugin, TS helpers, reference app, and the
+        three superadmin-managed collections that store global roles and org
+        membership.
       </>
     ),
     to: "/docs/",
