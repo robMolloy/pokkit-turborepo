@@ -52,4 +52,6 @@ If your app already registers other migration packages, keep those imports and c
 
 ## After install
 
-Migrations add the collections and API rules. `BindElevateFirstUserToGlobalSuperAdmin` provisions the **first** auth user as an approved global superadmin. That user (or another approved global superadmin) must create `globalUserPermissions` and `organisationUserPermissions` records for everyone else; unapproved admins and approved standard users cannot manage those collections via the API. The PocketBase superuser in the admin UI can still edit data when needed.
+Migrations add `organisations` and `organisationUserPermissions` and their API rules. With `BindElevateFirstUserToGlobalSuperAdmin`, the **first** auth user becomes an approved global superadmin (via **user-permissions-global**).
+
+That superadmin typically creates organisation records and `organisationUserPermissions` rows for other users. Approved **organisation admins** can manage membership within their org according to the [permission matrices](/docs/plugin/permissions/). The PocketBase superuser in the admin UI can still edit data when needed.

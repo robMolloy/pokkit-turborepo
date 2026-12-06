@@ -5,7 +5,9 @@ title: organisationUserPermissions collection permissions
 
 # `organisationUserPermissions` collection permissions
 
-Per-user membership in an organisation. Only **approved global superadmins** may create, view, list, update, or delete rows in this collection. Organisation-scoped roles do not grant API access to manage membership records.
+Per-user membership in an organisation (`orgId`, `userId`, `role`, `status`).
+
+Users may **view** and **list** their own row. Approved global **superadmins** and approved organisation **admins** (for the same `orgId`, not acting on their own membership row) may create, update, and delete other users’ rows. **Update** must not change `userId` or `orgId` (only `role` and `status`).
 
 ## All records (any org, including own membership row)
 
@@ -27,8 +29,9 @@ If the caller is not an approved global superadmin, organisation role and status
 
 | Org role | Status | Create | View | List | Update | Delete |
 | -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Admin | Pending / blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Pending / blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 **Identity lock (when update is allowed):** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). This applies when an approved global superadmin updates a row.

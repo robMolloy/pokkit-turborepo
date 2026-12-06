@@ -5,12 +5,17 @@ slug: /
 
 # Overview
 
-The **user-permissions** module adds global and organisation-scoped roles on top of PocketBase’s built-in `users` collection. It is made of a Go PocketBase plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
+The **user-permissions-organisation** module adds PocketBase collections for **named organisations** and **per-user membership** (org role and status). It ships a Go plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
 
-Collections introduced by the plugin:
+## What this plugin creates
 
-- **`globalUserPermissions`** — global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`) per user
-- **`organisations`** — named groups for organisation-scoped access
-- **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin` \| `superadmin`, same status values; unique per user/org)
+- **`organisations`** — named groups (for example teams or tenants)
+- **`organisationUserPermissions`** — membership per user and org (`admin` \| `standard`, plus `pending` \| `approved` \| `blocked`; unique per user/org pair)
 
-Only an **approved global superadmin** may create, view, list, update, or delete records in those three collections via the PocketBase API. Other global roles and statuses (including an unapproved admin or an approved standard user) cannot access them. See [How permissions work](/docs/plugin/how-permissions-work).
+Creating an organisation does not create membership rows automatically. Global superadmins create organisations; global superadmins and approved organisation admins manage membership in line with the [collection permission](/docs/plugin/permissions/) pages.
+
+## Dependency on user-permissions-global
+
+API rules on these collections reference **`globalUserPermissions`**. Register migrations from **user-permissions-global-pb-plugin** before or alongside this plugin so that collection exists. Global role and status are documented in **user-permissions-global** docs.
+
+See [How permissions work](/docs/plugin/how-permissions-work) and [Getting started](/docs/plugin/getting-started).

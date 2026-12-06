@@ -4,17 +4,13 @@ sidebar_position: 1
 
 # Collection permissions
 
-Unless noted, tables describe PocketBase API rules on each collection. For roles, status, and design choices, see [How permissions work](/docs/plugin/how-permissions-work).
+Tables describe PocketBase API rules on **`organisations`** and **`organisationUserPermissions`**. For how these rules use global roles and org membership, see [How permissions work](/docs/plugin/how-permissions-work).
 
 ✅ = allowed · ❌ = denied · ⊝ = unchanged PocketBase default behaviour
-
-## Organisation collections
-
-This plugin owns API rules for **`organisations`** and **`organisationUserPermissions`**. See each collection page below for **Create**, **View**, **List**, **Update**, and **Delete** behaviour by role.
-
-For `globalUserPermissions`, see **user-permissions-global** docs.
 
 ## Collections
 
 - [`organisations` collection permissions](/docs/plugin/permissions/organisations-collection-permissions) — named groups for organisation-scoped access
 - [`organisationUserPermissions` collection permissions](/docs/plugin/permissions/organisation-user-permissions-collection-permissions) — per-user membership in an organisation
+
+The **`globalUserPermissions`** matrix lives in **user-permissions-global** docs.

@@ -4,35 +4,35 @@ sidebar_position: 3
 
 # How permissions work
 
-On install, migrations create the three collections and their API rules. See [Getting started](/docs/plugin/getting-started) for wiring the plugin and running migrations.
+On install, the plugin migrations create **`organisations`** and **`organisationUserPermissions`** with PocketBase API rules. See [Getting started](/docs/plugin/getting-started) for wiring this plugin together with **user-permissions-global** (required so `globalUserPermissions` exists for rule checks).
 
-The first auth user is auto-provisioned as an approved global superadmin when you call `BindElevateFirstUserToGlobalSuperAdmin`. For other users, superadmins create `globalUserPermissions` and `organisationUserPermissions` records when assigning global or organisation roles.
+`BindElevateFirstUserToGlobalSuperAdmin` (from either plugin) provisions the first auth user as an approved global superadmin. That user typically creates organisations and assigns organisation membership; approved **organisation admins** can manage membership inside their org without being global superadmins.
 
-## Roles and status
+## Organisation role and status
 
-Each user may have a **global** row in `globalUserPermissions` with role (`superadmin`, `admin`, `standard`) and status (`pending`, `approved`, `blocked`). Organisation membership lives in `organisationUserPermissions` (roles include `standard`, `admin`, and `superadmin`; same status values; unique per user and org).
+Each `organisationUserPermissions` row ties one user to one organisation:
 
-## User-permissions collections (plugin-managed)
+- **Role:** `admin` or `standard`
+- **Status:** `pending`, `approved`, or `blocked`
 
-These three collections are owned by the plugin’s permission model. **Only an approved global superadmin** may **create, view, list, update, or delete** records in:
+Roles and status are scoped to a single org. The same user may have different rows in different organisations.
 
-- `globalUserPermissions`
-- `organisations`
-- `organisationUserPermissions`
+## How rules use `globalUserPermissions`
 
-Everyone else is denied on all five actions against those collections, including on their own rows. For example, an **unapproved** global admin and an **approved** global standard user cannot view, list, create, update, or delete any record in any of the three collections. Pending or blocked global superadmins are denied as well until they are approved.
+List, view, create, update, and delete rules compare the caller to rows in **`globalUserPermissions`** (for example global superadmin) and to the caller’s own **`organisationUserPermissions`** rows (for example approved org admin for a given `orgId`). Global roles and the global collection itself are documented under **user-permissions-global**.
 
-Organisation roles (for example organisation admin or organisation superadmin) do **not** grant access to manage these collections; use a global superadmin (or the PocketBase superuser in the admin UI) instead.
+## Managing organisation collections
 
-## Permissions philosophy
+Behaviour differs by collection:
 
-Global superadmins should not update or delete their own `globalUserPermissions` row via the API (lock-out protection). The PocketBase superuser can still fix data in the admin UI if needed.
+- **`organisations`** — creation is limited to global superadmin; read access can include approved global users and members or admins of that org; update and delete can be allowed for global superadmin or an approved org admin for that organisation.
+- **`organisationUserPermissions`** — users can read their own membership row; approved global superadmins and approved org admins (within their org, not on their own row) can manage other users’ membership; `userId` and `orgId` are fixed on update (only `role` and `status` change).
+
+Exact outcomes by role are in the matrices below.
 
 ## Permission matrices
-
-Per-collection **Create**, **View**, **List**, **Update**, and **Delete** rules for `organisations` and `organisationUserPermissions` live under [Collection permissions](/docs/plugin/permissions/):
 
 - [`organisations` collection permissions](/docs/plugin/permissions/organisations-collection-permissions)
 - [`organisationUserPermissions` collection permissions](/docs/plugin/permissions/organisation-user-permissions-collection-permissions)
 
-For `globalUserPermissions` matrices, see **user-permissions-global** docs.
+For **`globalUserPermissions`**, see **user-permissions-global** docs.
