@@ -4,11 +4,11 @@ sidebar_position: 1
 
 # Getting Started
 
-The user-permissions PocketBase plugin registers migrations that create `globalUserPermissions`, `organisations`, and `organisationUserPermissions`, along with API rules for role-based access. Only **approved global superadmins** may create, view, list, update, or delete records in those three collections; see [How permissions work](/docs/plugin/how-permissions-work).
+The user-permissions-organisation PocketBase plugin registers migrations that create `organisations` and `organisationUserPermissions`, along with API rules for role-based access. Those rules reference `globalUserPermissions`, so you must also register migrations from **user-permissions-global-pb-plugin**. See [How permissions work](/docs/plugin/how-permissions-work).
 
 ## Add the plugin to your PocketBase app
 
-The Go package lives at `modules/user-permissions-organisation/user-permissions-organisation-pb-plugin`. Import it using the monorepo module path and call `RegisterCreateCollectionMigrations()` and `BindElevateFirstUserToGlobalSuperAdmin(app)` **before** `migratecmd.MustRegister` and `app.Start()`.
+Import both plugins using the monorepo module paths. Call each `RegisterCreateCollectionMigrations()` and `BindElevateFirstUserToGlobalSuperAdmin(app)` (from either plugin; same hook) **before** `migratecmd.MustRegister` and `app.Start()`.
 
 ```go
 package main
@@ -20,14 +20,16 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 
-	userPermissionsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin"
+	userPermissionsGlobalPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
+	userPermissionsOrganisationPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin"
 )
 
 func main() {
 	app := pocketbase.New()
 
-	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
-	userPermissionsPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
+	userPermissionsGlobalPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsOrganisationPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsOrganisationPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
