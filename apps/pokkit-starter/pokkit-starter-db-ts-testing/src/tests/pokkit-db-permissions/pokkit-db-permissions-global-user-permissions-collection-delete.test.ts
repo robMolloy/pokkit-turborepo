@@ -61,7 +61,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-GUP-DELETE-01 — Global Superadmin can DELETE", async () => {
+  it("PDBP-GUP-DELETE-01 — Global Superadmin (approved) can DELETE", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);

@@ -61,7 +61,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-GUP-CREATE-01 — Global Superadmin can CREATE", async () => {
+  it("PDBP-GUP-CREATE-01 — Global Superadmin (approved) can CREATE", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);

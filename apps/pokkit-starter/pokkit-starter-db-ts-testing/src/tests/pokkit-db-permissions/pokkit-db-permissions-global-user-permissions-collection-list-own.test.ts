@@ -117,7 +117,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(adminUserGlobalUserPermissionsList.length).toBe(1);
   });
 
-  it("PDBP-GUP-LIST-OWN-03 — Global Admin (pending or blocked) can LIST only OWN", async () => {
+  it("PDBP-GUP-LIST-OWN-03 — Global Admin (pending or blocked) can LIST OWN", async () => {
     const superuserPb = createPbConnection();
     await superuserPb
       .collection(superusersCollectionName)

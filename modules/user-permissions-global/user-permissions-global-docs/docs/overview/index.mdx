@@ -3,6 +3,8 @@ sidebar_position: 1
 slug: /
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # Overview
 
 The **user-permissions-global** module adds a PocketBase collection for **application-wide** roles and approval status on top of the built-in `users` auth collection. It ships a Go plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
@@ -11,7 +13,9 @@ The **user-permissions-global** module adds a PocketBase collection for **applic
 
 - **`globalUserPermissions`** — one row per user with global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`)
 
-Global superadmins assign and change those rows. API rules also let users read their own row and let approved global users list or view rows according to the [permission matrix](/docs/plugin/permissions/global-user-permissions-collection-permissions).
+<GlobalUserPermissionsAccessSummary />
+
+Role matrices are in [collection permissions](/docs/plugin/permissions/global-user-permissions-collection-permissions).
 
 ## Related packages
 

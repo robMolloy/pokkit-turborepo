@@ -1,0 +1,90 @@
+---
+sidebar_position: 5
+title: All permissions (normalized matrix)
+---
+
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
+# All permissions (normalized matrix)
+
+Normalized PocketBase API permission rules for the user-permissions plugin: every matrix as **Role**, **Status**, **Action**, **isAllowed** (`true`, `false`).
+
+## `globalUserPermissions` collection permissions
+
+One row per user for global role and status.
+
+<GlobalUserPermissionsAccessSummary />
+
+### Other users' records
+
+| Role | Status | Action | isAllowed |
+| ---- | ------ | ------ | --------- |
+| Superadmin | Approved | Create | true |
+| Superadmin | Approved | View | true |
+| Superadmin | Approved | List | true |
+| Superadmin | Approved | Update | true |
+| Superadmin | Approved | Delete | true |
+| Superadmin | Pending | Create | false |
+| Superadmin | Pending | View | false |
+| Superadmin | Pending | List | false |
+| Superadmin | Pending | Update | false |
+| Superadmin | Pending | Delete | false |
+| Superadmin | Blocked | Create | false |
+| Superadmin | Blocked | View | false |
+| Superadmin | Blocked | List | false |
+| Superadmin | Blocked | Update | false |
+| Superadmin | Blocked | Delete | false |
+| Admin | Pending | Create | false |
+| Admin | Pending | View | false |
+| Admin | Pending | List | false |
+| Admin | Pending | Update | false |
+| Admin | Pending | Delete | false |
+| Admin | Approved | Create | false |
+| Admin | Approved | View | true |
+| Admin | Approved | List | true |
+| Admin | Approved | Update | false |
+| Admin | Approved | Delete | false |
+| Admin | Blocked | Create | false |
+| Admin | Blocked | View | false |
+| Admin | Blocked | List | false |
+| Admin | Blocked | Update | false |
+| Admin | Blocked | Delete | false |
+| Standard | Pending | Create | false |
+| Standard | Pending | View | false |
+| Standard | Pending | List | false |
+| Standard | Pending | Update | false |
+| Standard | Pending | Delete | false |
+| Standard | Approved | Create | false |
+| Standard | Approved | View | true |
+| Standard | Approved | List | true |
+| Standard | Approved | Update | false |
+| Standard | Approved | Delete | false |
+| Standard | Blocked | Create | false |
+| Standard | Blocked | View | false |
+| Standard | Blocked | List | false |
+| Standard | Blocked | Update | false |
+| Standard | Blocked | Delete | false |
+
+### Own record
+
+Superadmins cannot update or delete their own row (lock-out protection). No role may create their own row via the API.
+
+| Role | Status | Action | isAllowed |
+| ---- | ------ | ------ | --------- |
+| Superadmin | Any | Create | false |
+| Superadmin | Any | View | true |
+| Superadmin | Any | List | true |
+| Superadmin | Any | Update | false |
+| Superadmin | Any | Delete | false |
+| Admin | Any | Create | false |
+| Admin | Any | View | true |
+| Admin | Any | List | true |
+| Admin | Any | Update | false |
+| Admin | Any | Delete | false |
+| Standard | Any | Create | false |
+| Standard | Any | View | true |
+| Standard | Any | List | true |
+| Standard | Any | Update | false |
+| Standard | Any | Delete | false |
+
+For other collections (`users`, `organisations`, `organisationUserPermissions`), see the dedicated collection permission pages.

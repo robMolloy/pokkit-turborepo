@@ -2,6 +2,8 @@
 sidebar_position: 1
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # Collection permissions
 
 Unless noted, tables describe PocketBase API rules on each collection. For roles, status, and design choices, see [How permissions work](/docs/plugin/how-permissions-work).
@@ -10,7 +12,13 @@ Unless noted, tables describe PocketBase API rules on each collection. For roles
 
 ## User-permissions collections
 
-`globalUserPermissions`, `organisations`, and `organisationUserPermissions` share one rule: **only an approved global superadmin** may create, view, list, update, or delete. All other callers—including unapproved global admins, approved global standard users, and organisation-scoped roles—are denied on every action. Details are in each collection page below.
+### `globalUserPermissions`
+
+<GlobalUserPermissionsAccessSummary />
+
+### `organisations` and `organisationUserPermissions`
+
+Only an **approved global superadmin** may create, view, list, update, or delete. Organisation-scoped roles do not grant access to those collections. Details are in each collection page below.
 
 ## Collections
 
@@ -18,3 +26,4 @@ Unless noted, tables describe PocketBase API rules on each collection. For roles
 - [`globalUserPermissions` collection permissions](/docs/plugin/permissions/global-user-permissions-collection-permissions) — global role and status per user
 - [`organisations` collection permissions](/docs/plugin/permissions/organisations-collection-permissions) — named groups for organisation-scoped access
 - [`organisationUserPermissions` collection permissions](/docs/plugin/permissions/organisation-user-permissions-collection-permissions) — per-user membership in an organisation
+- [All permissions (normalized matrix)](/docs/plugin/permissions/all-permissions-converted-matrix) — machine-readable `globalUserPermissions` rows (other collections on dedicated pages)

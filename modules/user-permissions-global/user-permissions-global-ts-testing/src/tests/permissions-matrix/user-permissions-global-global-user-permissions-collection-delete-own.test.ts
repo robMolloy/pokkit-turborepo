@@ -1,4 +1,4 @@
-/** UPP-GUP-DELETE-OWN-*: superadmin cannot delete own row; approved admin/standard may delete own. */
+/** UPP-GUP-DELETE-OWN-*: no role may delete their own globalUserPermissions row via the API. */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -116,7 +116,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OWN-03 — Allow delete as approved global admin user", async () => {
+  it("UPP-GUP-DELETE-OWN-03 — Reject delete as approved global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -141,8 +141,9 @@ describe(`${testSuiteName} tests`, () => {
       }),
     );
 
-    const deleted = await adminUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id);
-    expect(deleted).toBe(true);
+    await expect(
+      adminUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
+    ).rejects.toThrow();
   });
 
   it("UPP-GUP-DELETE-OWN-04 — Reject delete as blocked global admin user", async () => {
@@ -205,7 +206,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OWN-06 — Allow delete as approved global standard user", async () => {
+  it("UPP-GUP-DELETE-OWN-06 — Reject delete as approved global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -230,10 +231,9 @@ describe(`${testSuiteName} tests`, () => {
       }),
     );
 
-    const deleted = await standardUserPb
-      .collection(globalUserPermissionsCollectionName)
-      .delete(gup.id);
-    expect(deleted).toBe(true);
+    await expect(
+      standardUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
+    ).rejects.toThrow();
   });
 
   it("UPP-GUP-DELETE-OWN-07 — Reject delete as blocked global standard user", async () => {
