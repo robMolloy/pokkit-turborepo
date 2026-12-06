@@ -67,7 +67,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("UPP-GUP-VIEW-OTHER-01 — Allow view as any superadmin user", async () => {
+  it("UPP-GUP-VIEW-OTHER-01 — Allow view as approved global superadmin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     const superadminUserRecord = await superadminUserPb
@@ -388,6 +388,92 @@ describe(`${testSuiteName} tests`, () => {
 
     await expect(
       standardUserPb.collection(globalUserPermissionsCollectionName).getOne(targetGup.id),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-VIEW-OTHER-08 — Reject view as pending global superadmin user", async () => {
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
+      .collection(usersCollectionName)
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
+
+    const pendingSuperadminPb = createPbConnection();
+    const pendingSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminRecord = await pendingSuperadminPb
+      .collection(usersCollectionName)
+      .create(pendingSuperadminPayload);
+    await pendingSuperadminPb
+      .collection(usersCollectionName)
+      .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
+
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: pendingSuperadminRecord.id,
+        role: "superadmin",
+        status: "pending",
+      }),
+    );
+
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb
+      .collection(usersCollectionName)
+      .create(targetUserPayload);
+    const targetGup = await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: targetUserRecord.id,
+        role: "standard",
+        status: "approved",
+      }),
+    );
+
+    await expect(
+      pendingSuperadminPb.collection(globalUserPermissionsCollectionName).getOne(targetGup.id),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-VIEW-OTHER-09 — Reject view as blocked global superadmin user", async () => {
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
+      .collection(usersCollectionName)
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
+
+    const blockedSuperadminPb = createPbConnection();
+    const blockedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminRecord = await blockedSuperadminPb
+      .collection(usersCollectionName)
+      .create(blockedSuperadminPayload);
+    await blockedSuperadminPb
+      .collection(usersCollectionName)
+      .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
+
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: blockedSuperadminRecord.id,
+        role: "superadmin",
+        status: "blocked",
+      }),
+    );
+
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb
+      .collection(usersCollectionName)
+      .create(targetUserPayload);
+    const targetGup = await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: targetUserRecord.id,
+        role: "standard",
+        status: "approved",
+      }),
+    );
+
+    await expect(
+      blockedSuperadminPb.collection(globalUserPermissionsCollectionName).getOne(targetGup.id),
     ).rejects.toThrow();
   });
 });

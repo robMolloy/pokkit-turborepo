@@ -151,7 +151,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(adminGlobalUserPermissionsRecordTest).toMatchObject(adminGlobalUserPermissionsPayload);
   });
 
-  it("PDBP-GUP-VIEW-OWN-03 — Global Admin (pending or blocked) can VIEW only OWN", async () => {
+  it("PDBP-GUP-VIEW-OWN-03 — Global Admin (pending or blocked) can VIEW OWN", async () => {
     const superuserPb = createPbConnection();
     await superuserPb
       .collection(superusersCollectionName)

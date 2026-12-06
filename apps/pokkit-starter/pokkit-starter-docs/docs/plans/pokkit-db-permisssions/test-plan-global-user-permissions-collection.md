@@ -20,9 +20,9 @@ Checks that the first user created is a global superadmin.
 
 ## User permissions tests
 
-### PDBP-GUP-CREATE-01 — Global Superadmin can CREATE
+### PDBP-GUP-CREATE-01 — Global Superadmin (approved) can CREATE
 
-Checks that a user with global user permissions role `superadmin` can CREATE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` and status `approved` can CREATE a record in the `globalUserPermissions` collection for another user.
 
 ### PDBP-GUP-CREATE-02 — Global Admin cannot CREATE
 
@@ -34,147 +34,147 @@ Checks that a user with global user permissions role `standard` cannot CREATE a 
 
 ### PDBP-GUP-CREATE-OWN-01 — Global Superadmin cannot CREATE OWN
 
-Checks that a user with global user permissions role `superadmin` cannot CREATE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` cannot CREATE their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-CREATE-OWN-02 — Global Admin cannot CREATE OWN
 
-Checks that a user with global user permissions role `admin` cannot CREATE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `admin` cannot CREATE their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-CREATE-OWN-03 — Global Standard cannot CREATE OWN
 
-Checks that a user with global user permissions role `standard` cannot CREATE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `standard` cannot CREATE their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-VIEW-01 — Global Superadmin can VIEW
+### PDBP-GUP-VIEW-01 — Global Superadmin (approved) can VIEW
 
-Checks that a user with global user permissions role `superadmin` can VIEW a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` and status `approved` can VIEW another user's record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-VIEW-02 — Global Admin (approved) can VIEW
 
 Checks that a user with global user permissions role `admin` and status `approved` can VIEW a record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-VIEW-03 — Global Admin (pending or blocked) cannot VIEW
+### PDBP-GUP-VIEW-03 — Global Admin (pending or blocked) cannot VIEW others
 
-Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot VIEW a record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot VIEW another user's record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-VIEW-04 — Global Standard (approved) can VIEW
 
 Checks that a user with global user permissions role `standard` and status `approved` can VIEW a record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-VIEW-05 — Global Standard (pending or blocked) cannot VIEW
+### PDBP-GUP-VIEW-05 — Global Standard (pending or blocked) cannot VIEW others
 
-Checks that a user with global user permissions role `standard` and status `pending` or `blocked` cannot VIEW a record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `standard` and status `pending` or `blocked` cannot VIEW another user's record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-VIEW-OWN-01 — Global Superadmin can VIEW OWN
 
-Checks that a user with global user permissions role `superadmin` can VIEW their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` can VIEW their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-VIEW-OWN-02 — Global Admin (approved) can VIEW OWN
 
 Checks that a user with global user permissions role `admin` and status `approved` can VIEW their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-VIEW-OWN-03 — Global Admin (pending or blocked) cannot VIEW OWN
+### PDBP-GUP-VIEW-OWN-03 — Global Admin (pending or blocked) can VIEW OWN
 
-Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot VIEW their own record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `admin` and status `pending` or `blocked` can VIEW their own record but not other users' records.
 
 ### PDBP-GUP-VIEW-OWN-04 — Global Standard (approved) can VIEW OWN
 
 Checks that a user with global user permissions role `standard` and status `approved` can VIEW their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-VIEW-OWN-05 — Global Standard (pending or blocked) cannot VIEW OWN
+### PDBP-GUP-VIEW-OWN-05 — Global Standard (pending or blocked) can VIEW OWN
 
-Checks that a user with global user permissions role `standard` and status `pending` or `blocked` cannot VIEW their own record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `standard` and status `pending` or `blocked` can VIEW their own record but not other users' records.
 
-### PDBP-GUP-LIST-01 — Global Superadmin can LIST
+### PDBP-GUP-LIST-01 — Global Superadmin (approved) can LIST
 
-Checks that a user with global user permissions role `superadmin` can LIST records in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` and status `approved` can LIST records in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-LIST-02 — Global Admin (approved) can LIST
 
 Checks that a user with global user permissions role `admin` and status `approved` can LIST records in the `globalUserPermissions` collection.
 
-### PDBP-GUP-LIST-03 — Global Admin (pending or blocked) cannot LIST
+### PDBP-GUP-LIST-03 — Global Admin (pending or blocked) cannot LIST others
 
-Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot LIST records in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot LIST records for other users in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-LIST-04 — Global Standard (approved) can LIST
 
 Checks that a user with global user permissions role `standard` and status `approved` can LIST records in the `globalUserPermissions` collection.
 
-### PDBP-GUP-LIST-05 — Global Standard (pending or blocked) cannot LIST
+### PDBP-GUP-LIST-05 — Global Standard (pending or blocked) cannot LIST others
 
-Checks that a user with global user permissions role `standard` and status `pending` or `blocked` cannot LIST records in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `standard` and status `pending` or `blocked` cannot LIST records for other users in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-LIST-OWN-01 — Global Superadmin can LIST OWN
 
-Checks that a user with global user permissions role `superadmin` can LIST their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` can LIST their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-LIST-OWN-02 — Global Admin (approved) can LIST OWN
 
 Checks that a user with global user permissions role `admin` and status `approved` can LIST their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-LIST-OWN-03 — Global Admin (pending or blocked) cannot LIST OWN
+### PDBP-GUP-LIST-OWN-03 — Global Admin (pending or blocked) can LIST OWN
 
-Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot LIST their own record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `admin` and status `pending` or `blocked` can LIST only their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-LIST-OWN-04 — Global Standard (approved) can LIST OWN
 
 Checks that a user with global user permissions role `standard` and status `approved` can LIST their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-LIST-OWN-05 — Global Standard (pending or blocked) cannot LIST OWN
+### PDBP-GUP-LIST-OWN-05 — Global Standard (pending or blocked) can LIST OWN
 
-Checks that a user with global user permissions role `standard` and status `pending` or `blocked` cannot LIST their own record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `standard` and status `pending` or `blocked` can LIST only their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-UPDATE-01 — Global Superadmin can UPDATE
+### PDBP-GUP-UPDATE-01 — Global Superadmin (approved) can UPDATE
 
-Checks that a user with global user permissions role `superadmin` can UPDATE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` and status `approved` can UPDATE another user's record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-UPDATE-02 — Global Admin cannot UPDATE
 
-Checks that a user with global user permissions role `admin` cannot UPDATE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `admin` cannot UPDATE a record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-UPDATE-03 — Global Standard cannot UPDATE
 
-Checks that a user with global user permissions role `standard` cannot UPDATE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `standard` cannot UPDATE a record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-UPDATE-OWN-01 — Global Superadmin cannot UPDATE OWN
 
-Checks that a user with global user permissions role `superadmin` cannot UPDATE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` cannot UPDATE their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-UPDATE-OWN-02 — Global Admin cannot UPDATE OWN
 
-Checks that a user with global user permissions role `admin` cannot UPDATE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `admin` cannot UPDATE their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-UPDATE-OWN-03 — Global Standard cannot UPDATE OWN
 
-Checks that a user with global user permissions role `standard` cannot UPDATE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `standard` cannot UPDATE their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-DELETE-01 — Global Superadmin can DELETE
+### PDBP-GUP-DELETE-01 — Global Superadmin (approved) can DELETE
 
-Checks that a user with global user permissions role `superadmin` can DELETE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` and status `approved` can DELETE another user's record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-DELETE-02 — Global Admin cannot DELETE
 
-Checks that a user with global user permissions role `admin` cannot DELETE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `admin` cannot DELETE a record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-DELETE-03 — Global Standard cannot DELETE
 
-Checks that a user with global user permissions role `standard` cannot DELETE a record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `standard` cannot DELETE a record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-DELETE-OWN-01 — Global Superadmin cannot DELETE OWN
 
-Checks that a user with global user permissions role `superadmin` cannot DELETE their own record in the `globalUserPermissions` collection - it is not relevant whether the user is `pending`, `approved`, or `blocked`.
+Checks that a user with global user permissions role `superadmin` cannot DELETE their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-DELETE-OWN-02 — Global Admin (approved) can DELETE OWN
+### PDBP-GUP-DELETE-OWN-02 — Global Admin cannot DELETE OWN
 
-Checks that a user with global user permissions role `admin` and status `approved` can DELETE their own record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `admin` cannot DELETE their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-DELETE-OWN-03 — Global Admin (pending or blocked) cannot DELETE OWN
 
 Checks that a user with global user permissions role `admin` and status `pending` or `blocked` cannot DELETE their own record in the `globalUserPermissions` collection.
 
-### PDBP-GUP-DELETE-OWN-04 — Global Standard (approved) can DELETE OWN
+### PDBP-GUP-DELETE-OWN-04 — Global Standard cannot DELETE OWN
 
-Checks that a user with global user permissions role `standard` and status `approved` can DELETE their own record in the `globalUserPermissions` collection.
+Checks that a user with global user permissions role `standard` and status `approved` cannot DELETE their own record in the `globalUserPermissions` collection.
 
 ### PDBP-GUP-DELETE-OWN-05 — Global Standard (pending or blocked) cannot DELETE OWN
 

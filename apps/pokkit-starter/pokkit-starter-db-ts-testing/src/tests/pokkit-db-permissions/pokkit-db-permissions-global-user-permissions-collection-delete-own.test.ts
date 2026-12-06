@@ -78,7 +78,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("PDBP-GUP-DELETE-OWN-02 — Global Admin (approved) can DELETE OWN", async () => {
+  it("PDBP-GUP-DELETE-OWN-02 — Global Admin cannot DELETE OWN", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -104,10 +104,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(globalUserPermissionsCollectionName)
       .create(adminGlobalUserPermissionsPayload);
 
-    const deleteResp = await adminUserPb
-      .collection(globalUserPermissionsCollectionName)
-      .delete(adminGlobalUserPermissionsRecord.id);
-    expect(deleteResp).toBe(true);
+    await expect(
+      adminUserPb
+        .collection(globalUserPermissionsCollectionName)
+        .delete(adminGlobalUserPermissionsRecord.id),
+    ).rejects.toThrow();
   });
 
   it("PDBP-GUP-DELETE-OWN-03 — Global Admin (pending or blocked) cannot DELETE OWN", async () => {
@@ -169,7 +170,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("PDBP-GUP-DELETE-OWN-04 — Global Standard (approved) can DELETE OWN", async () => {
+  it("PDBP-GUP-DELETE-OWN-04 — Global Standard cannot DELETE OWN", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -195,11 +196,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(globalUserPermissionsCollectionName)
       .create(standardGlobalUserPermissionsPayload);
 
-    const deleteResp = await standardUserPb
-      .collection(globalUserPermissionsCollectionName)
-      .delete(standardGlobalUserPermissionsRecord.id);
-
-    expect(deleteResp).toBe(true);
+    await expect(
+      standardUserPb
+        .collection(globalUserPermissionsCollectionName)
+        .delete(standardGlobalUserPermissionsRecord.id),
+    ).rejects.toThrow();
   });
 
   it("PDBP-GUP-DELETE-OWN-05 — Global Standard (pending or blocked) cannot DELETE OWN", async () => {

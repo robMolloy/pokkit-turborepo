@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Getting Started
 
-The user-permissions PocketBase plugin registers migrations that create `globalUserPermissions`, `organisations`, and `organisationUserPermissions`, along with API rules for role-based access. Only **approved global superadmins** may create, view, list, update, or delete records in those three collections; see [How permissions work](/docs/plugin/how-permissions-work).
+The user-permissions PocketBase plugin registers migrations that create `globalUserPermissions`, `organisations`, and `organisationUserPermissions`, along with API rules for role-based access. On **`globalUserPermissions`**, any **approved** global user may view and list any record; only **approved global superadmins** may create, update, or delete. The other two collections are restricted to approved global superadmins. See [How permissions work](/docs/plugin/how-permissions-work).
 
 ## Add the plugin to your PocketBase app
 
@@ -50,4 +50,4 @@ If your app already registers other migration packages, keep those imports and c
 
 ## After install
 
-Migrations add the collections and API rules. `BindElevateFirstUserToGlobalSuperAdmin` provisions the **first** auth user as an approved global superadmin. That user (or another approved global superadmin) must create `globalUserPermissions` and `organisationUserPermissions` records for everyone else; unapproved admins and approved standard users cannot manage those collections via the API. The PocketBase superuser in the admin UI can still edit data when needed.
+Migrations add the collections and API rules. `BindElevateFirstUserToGlobalSuperAdmin` provisions the **first** auth user as an approved global superadmin. That user (or another approved global superadmin) must create `globalUserPermissions` and `organisationUserPermissions` records when assigning roles. Approved global users can read any `globalUserPermissions` row; only approved superadmins may mutate it. The PocketBase superuser in the admin UI can still edit data when needed.

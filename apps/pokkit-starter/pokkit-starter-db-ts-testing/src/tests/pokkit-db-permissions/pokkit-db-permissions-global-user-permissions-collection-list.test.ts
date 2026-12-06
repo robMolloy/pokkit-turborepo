@@ -61,7 +61,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("PDBP-GUP-LIST-01 — Global Superadmin can LIST", async () => {
+  it("PDBP-GUP-LIST-01 — Global Superadmin (approved) can LIST", async () => {
     const superuserPb = createPbConnection();
     await superuserPb
       .collection(superusersCollectionName)
