@@ -1,30 +1,15 @@
 package userPermissionsPbPlugin
 
 import (
-	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
-
 	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin/userPermissionsPbPluginHelpers"
-	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin/userPermissionsPbPluginHooks"
 	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin/userPermissionsPbPluginMigrations"
 )
 
 func RegisterCreateCollectionMigrations() {
-	userPermissionsPbPluginMigrations.RegisterCreateOrganisationUserPermissionsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsCollectionMigration()
+	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsUserPermissionsCollectionMigration()
+	userPermissionsPbPluginMigrations.RegisterUpdateOrganisationsCollectionMemberRulesMigration()
 }
-
-func BindElevateFirstUserToGlobalSuperAdmin(app pbCore.App) {
-	userPermissionsPbPluginHooks.BindElevateFirstUserToGlobalSuperAdminOnCreateUserHook(app)
-}
-
-var GlobalUserPermissionsCollectionName = userPermissionsPbPluginHelpers.GlobalUserPermissionsCollectionName
-
-type GlobalUserPermissionRecordProxy = userPermissionsPbPluginHelpers.GlobalUserPermissionRecordProxy
-
-var CreateGlobalUserPermissionRecordProxy = userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy
-
-var ConvertUnproxiedRecordToGlobalUserPermissionRecordProxy = userPermissionsPbPluginHelpers.ConvertUnproxiedRecordToGlobalUserPermissionRecordProxy
-var ConvertUnproxiedRecordsToGlobalUserPermissionRecordProxies = userPermissionsPbPluginHelpers.ConvertUnproxiedRecordsToGlobalUserPermissionRecordProxies
 
 var OrganisationUserPermissionsCollectionName = userPermissionsPbPluginHelpers.OrganisationUserPermissionsCollectionName
 

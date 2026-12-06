@@ -17,7 +17,7 @@ func main() {
 
 	userPermissionsGlobalPbPlugin.RegisterCreateCollectionMigrations()
 	userPermissionsOrganisationPbPlugin.RegisterCreateCollectionMigrations()
-	userPermissionsOrganisationPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
+	userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	// not required - added to enable migration rollback for testing
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{

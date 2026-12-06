@@ -11,9 +11,9 @@ Use it for:
 
 - `organisationsCollectionName`, `organisationUserPermissionsCollectionName`, `organisationsPayloadBuilder`, and `organisationUserPermissionsPayloadBuilder`
 - Types for organisation and membership payloads (org roles, status, create/update shapes)
-- `createUserAndPermissions` when you need a user plus optional global and/or **organisation** permission rows
+- `createUserAndPermissions` when you need a user plus optional **organisation** permission rows
 
-The package also exports global permission helpers because organisation API rules depend on `globalUserPermissions`. For documentation of global roles and payloads, see **user-permissions-global** docs.
+Organisation API rules reference `globalUserPermissions`; import `globalUserPermissionsCollectionName` and global payload builders from `@repo/user-permissions-global-pb-ts-helpers` in tests or clients that need them.
 
 For `users` and `_superusers` auth payload builders, use `@repo/pocketbase-ts-helpers` (`userPayloadBuilder`, `superuserPayloadBuilder`).
 

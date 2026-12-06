@@ -8,7 +8,7 @@ The user-permissions-organisation PocketBase plugin registers migrations that cr
 
 ## Add the plugin to your PocketBase app
 
-Import both plugins using the monorepo module paths. Call each `RegisterCreateCollectionMigrations()` and `BindElevateFirstUserToGlobalSuperAdmin(app)` (from either plugin; same hook) **before** `migratecmd.MustRegister` and `app.Start()`.
+Import both plugins using the monorepo module paths. Call each `RegisterCreateCollectionMigrations()` and `userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)` **before** `migratecmd.MustRegister` and `app.Start()`.
 
 ```go
 package main
@@ -29,7 +29,7 @@ func main() {
 
 	userPermissionsGlobalPbPlugin.RegisterCreateCollectionMigrations()
 	userPermissionsOrganisationPbPlugin.RegisterCreateCollectionMigrations()
-	userPermissionsOrganisationPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
+	userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),

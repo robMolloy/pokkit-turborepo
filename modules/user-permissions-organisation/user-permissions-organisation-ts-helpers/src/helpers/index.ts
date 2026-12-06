@@ -1,33 +1,10 @@
 import PocketBase from "pocketbase";
-import z from "zod";
 import { usersCollectionName } from "@repo/pocketbase-ts-helpers";
 import type { TUserPayloadCreateData } from "@repo/pocketbase-ts-helpers";
 import {
-  globalUserPermissionsCollectionName,
   organisationUserPermissionsCollectionName,
   organisationsCollectionName,
 } from "../collectionNames";
-
-export type TGlobalUserPermissionsRole = "superadmin" | "admin" | "standard";
-export type TGlobalUserPermissionsStatus = "approved" | "pending" | "blocked";
-
-export const globalUserPermissionSchema = z.object({
-  id: z.string(),
-  userId: z.string(),
-  role: z.enum(["superadmin", "admin", "standard"]),
-  status: z.enum(["approved", "pending", "blocked"]),
-});
-export type TGlobalUserPermission = z.infer<typeof globalUserPermissionSchema>;
-export type TGlobalUserPermissionsCreatePayload = {
-  userId: string;
-  role: TGlobalUserPermissionsRole;
-  status: TGlobalUserPermissionsStatus;
-};
-
-export const globalUserPermissionsPayloadBuilder = {
-  forCreateData: <T extends TGlobalUserPermissionsCreatePayload>(p: T) =>
-    ({ userId: p.userId, role: p.role, status: p.status }) as T,
-};
 
 export type TOrganisationsCreatePayload = {
   name: string;
@@ -79,7 +56,6 @@ export const organisationUserPermissionsPayloadBuilder = {
 };
 
 export const userPermissionsCollectionNames = [
-  globalUserPermissionsCollectionName,
   organisationUserPermissionsCollectionName,
   organisationsCollectionName,
 ];
@@ -89,10 +65,6 @@ export const createUserAndPermissions = async (p: {
     toBeActionedByPb: PocketBase;
     payload: TUserPayloadCreateData;
     shouldAuthenticate?: boolean;
-  };
-  globalUserPermissions?: {
-    toBeActionedByPb: PocketBase;
-    payload: Omit<TGlobalUserPermissionsCreatePayload, "userId">;
   };
   organisationUserPermissions?: {
     toBeActionedByPb: PocketBase;
@@ -110,18 +82,6 @@ export const createUserAndPermissions = async (p: {
       .authWithPassword(p.user.payload.email, p.user.payload.password);
   }
 
-  const globalUserPermissionsRecord = await (() => {
-    if (!p.globalUserPermissions) return undefined;
-    return p.globalUserPermissions.toBeActionedByPb
-      .collection(globalUserPermissionsCollectionName)
-      .create(
-        globalUserPermissionsPayloadBuilder.forCreateData({
-          ...p.globalUserPermissions.payload,
-          userId: userRecord.id,
-        }),
-      );
-  })();
-
   const organisationUserPermissionsRecordsPrmosises = (() => {
     if (!p.organisationUserPermissions) return [];
     return p.organisationUserPermissions.map((x) => {
@@ -136,5 +96,5 @@ export const createUserAndPermissions = async (p: {
     organisationUserPermissionsRecordsPrmosises,
   );
 
-  return { userRecord, globalUserPermissionsRecord, organisationUserPermissionsRecords };
+  return { userRecord, organisationUserPermissionsRecords };
 };

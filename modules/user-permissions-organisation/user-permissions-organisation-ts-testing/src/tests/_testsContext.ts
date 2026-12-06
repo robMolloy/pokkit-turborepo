@@ -3,8 +3,4 @@ export const testsContext = {
     portNumber: 9001,
     name: "userPermissions",
   },
-  userPermissionsFirstUserIsSuperadmin: {
-    portNumber: 9002,
-    name: "userPermissionsFirstUserIsSuperadmin",
-  },
 };

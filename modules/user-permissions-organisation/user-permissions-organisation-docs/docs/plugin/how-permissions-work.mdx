@@ -6,7 +6,7 @@ sidebar_position: 3
 
 On install, the plugin migrations create **`organisations`** and **`organisationUserPermissions`** with PocketBase API rules. See [Getting started](/docs/plugin/getting-started) for wiring this plugin together with **user-permissions-global** (required so `globalUserPermissions` exists for rule checks).
 
-`BindElevateFirstUserToGlobalSuperAdmin` (from either plugin) provisions the first auth user as an approved global superadmin. That user typically creates organisations and assigns organisation membership; approved **organisation admins** can manage membership inside their org without being global superadmins.
+`BindElevateFirstUserToGlobalSuperAdmin` from **user-permissions-global-pb-plugin** provisions the first auth user as an approved global superadmin. That user typically creates organisations and assigns organisation membership; approved **organisation admins** can manage membership inside their org without being global superadmins.
 
 ## Organisation role and status
 
