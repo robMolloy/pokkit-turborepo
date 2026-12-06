@@ -64,7 +64,6 @@ user-permissions-global-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/user-permissions-global/user-permissions-global-ts-testing/**"
-          - ".github/workflows/user-permissions-global-ts-testing-test-on-pull-request.yml"
 
 user-permissions-organisation-docs:
   - changed-files:
@@ -90,7 +89,6 @@ user-permissions-organisation-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/user-permissions-organisation/user-permissions-organisation-ts-testing/**"
-          - ".github/workflows/user-permissions-organisation-ts-testing-test-on-pull-request.yml"
 
 user-permissions-pb-app:
   - changed-files:
