@@ -2,6 +2,8 @@
 sidebar_position: 3
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # How permissions work
 
 On install, migrations create the three collections and their API rules. See [Getting started](/docs/plugin/getting-started) for wiring the plugin and running migrations.
@@ -16,8 +18,13 @@ Each user may have a **global** row in `globalUserPermissions` with role (`super
 
 These three collections are owned by the plugin’s permission model.
 
-- **`globalUserPermissions`** — Any **approved** global user may **view** and **list** any record. **Create**, **update**, and **delete** require an **approved global superadmin** (who cannot update or delete their own row via the API). Pending or blocked users may **view** and **list** only their own row.
-- **`organisations`** and **`organisationUserPermissions`** — Only an **approved global superadmin** may **create, view, list, update, or delete** records.
+### `globalUserPermissions`
+
+<GlobalUserPermissionsAccessSummary />
+
+### `organisations` and `organisationUserPermissions`
+
+Only an **approved global superadmin** may **create, view, list, update, or delete** records in these collections.
 
 Organisation roles (for example organisation admin) do **not** grant access to manage `organisations` or `organisationUserPermissions`; use a global superadmin (or the PocketBase superuser in the admin UI) instead.
 

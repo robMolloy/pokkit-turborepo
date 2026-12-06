@@ -3,6 +3,8 @@ sidebar_position: 1
 slug: /
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # Overview
 
 The **user-permissions** module adds global and organisation-scoped roles on top of PocketBase’s built-in `users` collection. It is made of a Go PocketBase plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
@@ -13,4 +15,6 @@ Collections introduced by the plugin:
 - **`organisations`** — named groups for organisation-scoped access
 - **`organisationUserPermissions`** — per-user membership in an organisation (`standard` \| `admin` \| `superadmin`, same status values; unique per user/org)
 
-Only an **approved global superadmin** may create, view, list, update, or delete records in those three collections via the PocketBase API. Other global roles and statuses (including an unapproved admin or an approved standard user) cannot access them. See [How permissions work](/docs/plugin/how-permissions-work).
+<GlobalUserPermissionsAccessSummary />
+
+Only an **approved global superadmin** may manage `organisations` and `organisationUserPermissions` via the PocketBase API. See [How permissions work](/docs/plugin/how-permissions-work).

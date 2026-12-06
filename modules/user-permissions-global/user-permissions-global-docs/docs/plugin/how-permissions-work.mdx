@@ -2,11 +2,13 @@
 sidebar_position: 3
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # How permissions work
 
 On install, the plugin migration creates **`globalUserPermissions`** and its PocketBase API rules. See [Getting started](/docs/plugin/getting-started) for wiring the plugin and running migrations.
 
-The first auth user can be auto-provisioned as an approved global superadmin when you call `BindElevateFirstUserToGlobalSuperAdmin`. After that, global superadmins create and update `globalUserPermissions` rows when assigning global roles to other users.
+The first auth user can be auto-provisioned as an approved global superadmin when you call `BindElevateFirstUserToGlobalSuperAdmin`. After that, approved global superadmins create and update `globalUserPermissions` rows when assigning global roles to other users.
 
 ## Global role and status
 
@@ -19,11 +21,9 @@ These values are what other plugins (including **user-permissions-organisation**
 
 ## Managing `globalUserPermissions`
 
-- **Create, update, and delete** (for other users’ rows): global **superadmin** only.
-- **View and list:** callers may read their own row; approved global users and superadmins have broader read access per the installed rules.
-- **Lock-out protection:** global superadmins must not update or delete **their own** row via the API. The PocketBase superuser can still fix data in the admin UI.
+<GlobalUserPermissionsAccessSummary />
 
-Unapproved or blocked global roles cannot act as superadmin in these rules. Organisation membership does not grant access to manage `globalUserPermissions`.
+Organisation membership does not grant access to manage `globalUserPermissions`. The PocketBase superuser can still fix data in the admin UI when lock-out protection blocks API changes.
 
 ## Organisation-scoped access
 

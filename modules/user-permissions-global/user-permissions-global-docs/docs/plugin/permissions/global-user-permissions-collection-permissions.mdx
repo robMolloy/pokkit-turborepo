@@ -3,15 +3,17 @@ sidebar_position: 2
 title: globalUserPermissions collection permissions
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # `globalUserPermissions` collection permissions
 
 One row per user for global role and status. Rows are created explicitly (the plugin migrations do not insert them, except the first-user hook).
 
 Tables match the PocketBase API rules registered by **user-permissions-global-pb-plugin**. ✅ = allowed · ❌ = denied.
 
-**View** and **list** of any record require the caller to be **approved** (any global role). Callers who are pending or blocked may still **view** and **list** only their own row.
+<GlobalUserPermissionsAccessSummary />
 
-**Create**, **update**, and **delete** require an **approved global superadmin**. Approved superadmins cannot update or delete **their own** row (lock-out protection).
+See [How permissions work](/docs/plugin/how-permissions-work) for how global roles are assigned.
 
 ## Other users' records
 
@@ -38,5 +40,3 @@ Actions on the row where `userId` equals the caller's auth id.
 | Superadmin | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Admin | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
 | Standard | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
-
-See [How permissions work](/docs/plugin/how-permissions-work) for how global roles are assigned.

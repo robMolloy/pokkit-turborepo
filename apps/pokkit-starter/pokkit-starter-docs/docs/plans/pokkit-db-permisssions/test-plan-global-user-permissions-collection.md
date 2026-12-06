@@ -6,6 +6,12 @@ This plan covers required tests for the Pokkit Db Permissions plugin:
 
 Each test is given a tag in the following format. PDBP-{COLLECTION}-{ACTION}-{NN} In order to track the tests more easily.
 
+**`globalUserPermissions` API access (PocketBase rules)**
+
+- **Mutations** (create, update, delete): only **approved global superadmins**. An approved superadmin cannot update or delete their own row (lock-out protection).
+- **View and list any record**: any globally **approved** user, regardless of role.
+- **View and list own record**: any user who has a row, including **pending** or **blocked** users who are not approved.
+
 ---
 
 ## Global User Permissions collection setup tests

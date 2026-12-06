@@ -2,6 +2,8 @@
 sidebar_position: 1
 ---
 
+import GlobalUserPermissionsAccessSummary from "@site/src/components/GlobalUserPermissionsAccessSummary";
+
 # Collection permissions
 
 Unless noted, tables describe PocketBase API rules on each collection. For roles, status, and design choices, see [How permissions work](/docs/plugin/how-permissions-work).
@@ -10,9 +12,13 @@ Unless noted, tables describe PocketBase API rules on each collection. For roles
 
 ## User-permissions collections
 
-For **`globalUserPermissions`**, any **approved** global user may **view** and **list** any record (pending or blocked users may view and list only their own row). Only an **approved global superadmin** may **create**, **update**, or **delete** records (with lock-out protection on their own row).
+### `globalUserPermissions`
 
-For **`organisations`** and **`organisationUserPermissions`**, only an **approved global superadmin** may create, view, list, update, or delete. Organisation-scoped roles do not grant access to those collections. Details are in each collection page below.
+<GlobalUserPermissionsAccessSummary />
+
+### `organisations` and `organisationUserPermissions`
+
+Only an **approved global superadmin** may create, view, list, update, or delete. Organisation-scoped roles do not grant access to those collections. Details are in each collection page below.
 
 ## Collections
 
