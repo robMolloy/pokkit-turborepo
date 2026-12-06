@@ -9,8 +9,8 @@ import {
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import { superusersCollectionName, PocketBase } from "@repo/pocketbase-ts-helpers";
+import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
 import {
-  globalUserPermissionsCollectionName,
   organisationUserPermissionsCollectionName,
   organisationsCollectionName,
 } from "@repo/user-permissions-organisation-pb-ts-helpers";
@@ -30,7 +30,7 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-describe("user-permissions", () => {
+describe("user-permissions-organisation", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
 
@@ -71,8 +71,8 @@ describe("user-permissions", () => {
     expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
   });
 
-  it("does not expose globalUserPermissions, organisationUserPermissions, and organisations collections after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 3 });
+  it("does not expose permission collections after migrate down", async () => {
+    await migrateDownFromCli({ pbFilePath, qty: 4 });
 
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);

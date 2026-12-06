@@ -30,6 +30,7 @@
   "dependencies": {
     "@repo/add-default-superuser-pb-ts-helpers": "workspace:^",
     "@repo/pocketbase-ts-helpers": "workspace:^",
+    "@repo/user-permissions-global-pb-ts-helpers": "workspace:^",
     "@repo/user-permissions-organisation-pb-ts-helpers": "workspace:^",
     "@repo/pokkit-testing": "workspace:^",
     "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",

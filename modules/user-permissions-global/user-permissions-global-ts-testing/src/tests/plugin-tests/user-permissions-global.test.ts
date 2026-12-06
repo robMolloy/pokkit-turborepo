@@ -9,11 +9,7 @@ import {
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import { superusersCollectionName, PocketBase } from "@repo/pocketbase-ts-helpers";
-import {
-  globalUserPermissionsCollectionName,
-  organisationUserPermissionsCollectionName,
-  organisationsCollectionName,
-} from "@repo/user-permissions-global-pb-ts-helpers";
+import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
@@ -30,7 +26,7 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-describe("user-permissions", () => {
+describe("user-permissions-global", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
 
@@ -61,25 +57,21 @@ describe("user-permissions", () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("exposes globalUserPermissions, organisationUserPermissions, and organisations collections after migrate up", async () => {
+  it("exposes globalUserPermissions collection after migrate up", async () => {
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
-    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
-    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
   });
 
-  it("does not expose globalUserPermissions, organisationUserPermissions, and organisations collections after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 3 });
+  it("does not expose globalUserPermissions collection after migrate down", async () => {
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
 
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
-    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(false);
-    expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(false);
   });
 });

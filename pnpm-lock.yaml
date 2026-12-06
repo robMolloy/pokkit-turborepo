@@ -1477,6 +1477,9 @@ importers:
       '@repo/pokkit-utils':
         specifier: workspace:^
         version: link:../../../packages/pokkit-utils
+      '@repo/user-permissions-global-pb-ts-helpers':
+        specifier: workspace:^
+        version: link:../../user-permissions-global/user-permissions-global-ts-helpers
       '@repo/user-permissions-organisation-pb-ts-helpers':
         specifier: workspace:^
         version: link:../user-permissions-organisation-ts-helpers
