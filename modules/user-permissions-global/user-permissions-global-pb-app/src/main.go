@@ -15,6 +15,7 @@ import (
 func main() {
 	app := pocketbase.New()
 
+	// don't include in docs
 	addDefaultSuperuserPbPlugin.BindMigration()
 	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
 	userPermissionsPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
