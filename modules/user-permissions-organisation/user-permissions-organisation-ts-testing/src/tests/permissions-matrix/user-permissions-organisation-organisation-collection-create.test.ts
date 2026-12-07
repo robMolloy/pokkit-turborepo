@@ -97,7 +97,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -140,7 +140,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -183,7 +183,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -223,7 +223,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -261,7 +261,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -301,7 +301,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -341,7 +341,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
@@ -381,7 +381,7 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
     const organisationPayload = organisationsPayloadBuilder.forCreateRandomData();
-    const organisationRecord = await superadminUserPb
+    await superadminUserPb
       .collection(organisationsCollectionName)
       .create(organisationPayload);
 
