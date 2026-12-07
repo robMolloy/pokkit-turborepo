@@ -14,5 +14,8 @@
     "serve-build": "./build/app-db serve --http=\"0.0.0.0:8100\"",
     "serve-dev": "cd ./src && go run . serve --http=\"0.0.0.0:8101\"",
     "dev": "pnpm run serve-dev"
+  },
+  "dependencies": {
+    "add-default-superuser-pb-plugin": "workspace:^"
   }
 }

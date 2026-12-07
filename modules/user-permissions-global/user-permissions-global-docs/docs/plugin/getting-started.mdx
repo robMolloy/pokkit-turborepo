@@ -6,9 +6,11 @@ sidebar_position: 1
 
 The user-permissions-global PocketBase plugin registers migrations that create `globalUserPermissions`, along with API rules for role-based access. On **other users’** rows, only **approved** global users may use the API; **create**, **update**, and **delete** require approved **superadmin**. See [How permissions work](/docs/plugin/how-permissions-work). For `organisations` and `organisationUserPermissions`, use the `user-permissions-organisation-pb-plugin` package.
 
+The reference app and integration tests also depend on **add-default-superuser** so local and CI databases get a known PocketBase superuser (`admin@admin.com`). See the [add-default-superuser docs](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/add-default-superuser/add-default-superuser-docs) for credentials and wiring details.
+
 ## Add the plugin to your PocketBase app
 
-The Go package lives at `modules/user-permissions-global/user-permissions-global-pb-plugin`. Import it using the monorepo module path and call `RegisterCreateCollectionMigrations()` and `BindElevateFirstUserToGlobalSuperAdmin(app)` in `main` after `pocketbase.New()`.
+The Go package lives at `modules/user-permissions-global/user-permissions-global-pb-plugin`. Import it using the monorepo module path. After `pocketbase.New()`, call `addDefaultSuperuserPbPlugin.BindMigration()` (from **add-default-superuser-pb-plugin**), then `RegisterCreateCollectionMigrations()` and optionally `BindElevateFirstUserToGlobalSuperAdmin(app)`.
 
 ```go
 package main
@@ -18,12 +20,14 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
 
+	addDefaultSuperuserPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/add-default-superuser/add-default-superuser-pb-plugin"
 	userPermissionsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
 )
 
 func main() {
 	app := pocketbase.New()
 
+	addDefaultSuperuserPbPlugin.BindMigration()
 	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
 	userPermissionsPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 

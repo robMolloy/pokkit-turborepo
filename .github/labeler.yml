@@ -69,6 +69,9 @@ user-permissions-global-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/user-permissions-global/user-permissions-global-ts-testing/**"
+          - "modules/add-default-superuser/add-default-superuser-pb-plugin/**"
+          - "modules/add-default-superuser/add-default-superuser-pb-ts-helpers/**"
+          - ".github/workflows/user-permissions-global-ts-testing-test-on-pull-request.yml"
 
 user-permissions-organisation-docs:
   - changed-files:

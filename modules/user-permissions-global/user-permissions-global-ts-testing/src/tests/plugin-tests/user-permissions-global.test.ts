@@ -5,7 +5,6 @@ import {
   migrateDownFromCli,
   servePb,
   truncatePbCollections,
-  upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import { superusersCollectionName, PocketBase } from "@repo/pocketbase-ts-helpers";
@@ -26,6 +25,9 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
+const spareSuperuserEmail = "migrate-down-spare@example.com";
+const spareSuperuserPassword = spareSuperuserEmail;
+
 describe("user-permissions-global", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -34,7 +36,6 @@ describe("user-permissions-global", () => {
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
-    await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
   });
 
   afterAll(async () => {
@@ -66,10 +67,23 @@ describe("user-permissions-global", () => {
   });
 
   it("does not expose globalUserPermissions collection after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    const pbBeforeDown = createPbConnection();
+    await pbBeforeDown
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    // PocketBase cannot delete the only superuser when reverting add-default-superuser.
+    await pbBeforeDown.collection(superusersCollectionName).create({
+      email: spareSuperuserEmail,
+      password: spareSuperuserPassword,
+      passwordConfirm: spareSuperuserPassword,
+    });
+
+    await migrateDownFromCli({ pbFilePath, qty: 2 });
 
     const pb = createPbConnection();
-    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(spareSuperuserEmail, spareSuperuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);

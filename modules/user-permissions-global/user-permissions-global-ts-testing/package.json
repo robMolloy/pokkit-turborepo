@@ -9,7 +9,7 @@
     "copy-staging-to-source": "cd ./.test-environments && rm -rf ./source-test-build && cp -r ./staging-test-build ./source-test-build",
     "remove-staging": "rm -rf ./.test-environments/staging-test-build",
     "build-source": "pnpm run build-source-in-staging && pnpm run copy-staging-to-source && pnpm run remove-staging",
-    "build-source:on-change-to-dev": "node ../../../node_modules/nodemon/bin/nodemon.js --watch ../user-permissions-global-pb-app/src --on-change-only --exec \"pnpm run build-source\" --ext \"go,json\"",
+    "build-source:on-change-to-dev": "node ../../../node_modules/nodemon/bin/nodemon.js --watch ../user-permissions-global-pb-app/src --watch ../../add-default-superuser/add-default-superuser-pb-plugin --on-change-only --exec \"pnpm run build-source\" --ext \"go,json\"",
     "pre-test": "pnpm run build-source",
     "test-companion": "pnpm run build-source:on-change-to-dev",
     "test": "vitest",
@@ -28,6 +28,7 @@
     "vitest": "^4.0.18"
   },
   "dependencies": {
+    "add-default-superuser-pb-plugin": "workspace:^",
     "@repo/add-default-superuser-pb-ts-helpers": "workspace:^",
     "@repo/pocketbase-ts-helpers": "workspace:^",
     "@repo/user-permissions-global-pb-ts-helpers": "workspace:^",

@@ -17,6 +17,8 @@ jobs:
       || contains(github.event.pull_request.labels.*.name, 'user-permissions-global-pb-app')
       || contains(github.event.pull_request.labels.*.name, 'user-permissions-global-pb-plugin')
       || contains(github.event.pull_request.labels.*.name, 'user-permissions-global-ts-helpers')
+      || contains(github.event.pull_request.labels.*.name, 'add-default-superuser-pb-plugin')
+      || contains(github.event.pull_request.labels.*.name, 'add-default-superuser-pb-ts-helpers')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

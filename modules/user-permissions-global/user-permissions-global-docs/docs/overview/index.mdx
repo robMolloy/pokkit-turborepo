@@ -15,6 +15,7 @@ Users without a row may create their own initial **`standard` / `pending`** reco
 
 ## Related packages
 
-Organisation records and per-org membership live in **user-permissions-organisation** (`organisations`, `organisationUserPermissions`). Install both plugins when you need org-scoped access; this site documents only the global collection and its plugin.
+- **add-default-superuser** — optional but used by this module’s reference app and tests to seed a PocketBase superuser for local dev and Vitest (`add-default-superuser-pb-plugin` / `@repo/add-default-superuser-pb-ts-helpers`).
+- **user-permissions-organisation** — organisation records and per-org membership (`organisations`, `organisationUserPermissions`). Install both permission plugins when you need org-scoped access; this site documents only the global collection and its plugin.
 
 See [How permissions work](/docs/plugin/how-permissions-work) and [Getting started](/docs/plugin/getting-started).

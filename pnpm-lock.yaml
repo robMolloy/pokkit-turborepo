@@ -1229,7 +1229,11 @@ importers:
         specifier: ~6.0.2
         version: 6.0.3
 
-  modules/user-permissions-global/user-permissions-global-pb-app: {}
+  modules/user-permissions-global/user-permissions-global-pb-app:
+    dependencies:
+      add-default-superuser-pb-plugin:
+        specifier: workspace:^
+        version: link:../../add-default-superuser/add-default-superuser-pb-plugin
 
   modules/user-permissions-global/user-permissions-global-pb-plugin: {}
 
@@ -1317,6 +1321,9 @@ importers:
       '@repo/user-permissions-global-pb-ts-helpers':
         specifier: workspace:^
         version: link:../user-permissions-global-ts-helpers
+      add-default-superuser-pb-plugin:
+        specifier: workspace:^
+        version: link:../../add-default-superuser/add-default-superuser-pb-plugin
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
