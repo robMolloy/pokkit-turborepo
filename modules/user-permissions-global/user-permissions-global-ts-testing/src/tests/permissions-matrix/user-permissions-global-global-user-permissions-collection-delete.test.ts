@@ -1,4 +1,4 @@
-/** UPP-GUP-DELETE-OTHER-*: only superadmin may delete another user's globalUserPermissions row. */
+/** UPP-GUP-DELETE-OTHER-*: approved superadmin may delete another user's globalUserPermissions row. */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -67,7 +67,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("UPP-GUP-DELETE-OTHER-01 — Allow delete as any superadmin user", async () => {
+  it("UPP-GUP-DELETE-OTHER-01 — Allow delete as approved global superadmin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -98,7 +98,105 @@ describe(`${testSuiteName} tests`, () => {
     expect(deleted).toBe(true);
   });
 
-  it("UPP-GUP-DELETE-OTHER-02 — Reject delete as pending global admin user", async () => {
+  it("UPP-GUP-DELETE-OTHER-02 — Reject delete as pending global superadmin user", async () => {
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
+
+    const pendingSuperadminUserPb = createPbConnection();
+    const pendingSuperadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminUserRecord = await pendingSuperadminUserPb
+      .collection(usersCollectionName)
+      .create(pendingSuperadminUserPayload);
+    await pendingSuperadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(
+        pendingSuperadminUserPayload.email,
+        pendingSuperadminUserPayload.password,
+      );
+
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: pendingSuperadminUserRecord.id,
+        role: "superadmin",
+        status: "pending",
+      }),
+    );
+
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb
+      .collection(usersCollectionName)
+      .create(targetUserPayload);
+
+    const targetGup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: targetUserRecord.id,
+        role: "standard",
+        status: "approved",
+      }),
+    );
+
+    await expect(
+      pendingSuperadminUserPb
+        .collection(globalUserPermissionsCollectionName)
+        .delete(targetGup.id),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-DELETE-OTHER-03 — Reject delete as blocked global superadmin user", async () => {
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
+
+    const blockedSuperadminUserPb = createPbConnection();
+    const blockedSuperadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminUserRecord = await blockedSuperadminUserPb
+      .collection(usersCollectionName)
+      .create(blockedSuperadminUserPayload);
+    await blockedSuperadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(
+        blockedSuperadminUserPayload.email,
+        blockedSuperadminUserPayload.password,
+      );
+
+    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: blockedSuperadminUserRecord.id,
+        role: "superadmin",
+        status: "blocked",
+      }),
+    );
+
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb
+      .collection(usersCollectionName)
+      .create(targetUserPayload);
+
+    const targetGup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: targetUserRecord.id,
+        role: "standard",
+        status: "approved",
+      }),
+    );
+
+    await expect(
+      blockedSuperadminUserPb
+        .collection(globalUserPermissionsCollectionName)
+        .delete(targetGup.id),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-DELETE-OTHER-04 — Reject delete as pending global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -145,7 +243,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OTHER-03 — Reject delete as approved global admin user", async () => {
+  it("UPP-GUP-DELETE-OTHER-05 — Reject delete as approved global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -192,7 +290,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OTHER-04 — Reject delete as blocked global admin user", async () => {
+  it("UPP-GUP-DELETE-OTHER-06 — Reject delete as blocked global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -239,7 +337,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OTHER-05 — Reject delete as pending global standard user", async () => {
+  it("UPP-GUP-DELETE-OTHER-07 — Reject delete as pending global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -286,7 +384,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OTHER-06 — Reject delete as approved global standard user", async () => {
+  it("UPP-GUP-DELETE-OTHER-08 — Reject delete as approved global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -333,7 +431,7 @@ describe(`${testSuiteName} tests`, () => {
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OTHER-07 — Reject delete as blocked global standard user", async () => {
+  it("UPP-GUP-DELETE-OTHER-09 — Reject delete as blocked global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);

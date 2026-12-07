@@ -19,8 +19,8 @@ These values are what other plugins (including **user-permissions-organisation**
 
 ## Managing `globalUserPermissions`
 
-- **Create, update, and delete** (for other users’ rows): global **superadmin** only.
-- **View and list:** callers may read their own row; approved global users and superadmins have broader read access per the installed rules.
+- **Other users’ rows:** callers must be globally **approved**. **Create**, **update**, and **delete** also require global **superadmin**; **view** and **list** are available to any approved global role.
+- **Own row:** callers may read their own row even when pending or blocked; see the matrix for update and delete.
 - **Lock-out protection:** global superadmins must not update or delete **their own** row via the API. The PocketBase superuser can still fix data in the admin UI.
 
 Unapproved or blocked global roles cannot act as superadmin in these rules. Organisation membership does not grant access to manage `globalUserPermissions`.

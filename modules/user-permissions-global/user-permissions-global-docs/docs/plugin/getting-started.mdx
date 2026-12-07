@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Getting Started
 
-The user-permissions-global PocketBase plugin registers migrations that create `globalUserPermissions`, along with API rules for role-based access. Only **approved global superadmins** may create, view, list, update, or delete records in that collection; see [How permissions work](/docs/plugin/how-permissions-work). For `organisations` and `organisationUserPermissions`, use the `user-permissions-organisation-pb-plugin` package.
+The user-permissions-global PocketBase plugin registers migrations that create `globalUserPermissions`, along with API rules for role-based access. On **other users’** rows, only **approved** global users may use the API; **create**, **update**, and **delete** require approved **superadmin**. See [How permissions work](/docs/plugin/how-permissions-work). For `organisations` and `organisationUserPermissions`, use the `user-permissions-organisation-pb-plugin` package.
 
 ## Add the plugin to your PocketBase app
 
