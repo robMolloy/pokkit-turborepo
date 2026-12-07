@@ -1,5 +1,17 @@
 # user-permissions-organisation-pb-plugin
 
-Go library (`package userPermissionsOrganisationPbPlugin`) in the `pokkit-turborepo` user-permissions-organisation module. Subpackages: `userPermissionsOrganisationPbPluginHelpers`, `userPermissionsOrganisationPbPluginMigrations`.
+PocketBase plugin (`userPermissionsOrganisationPbPlugin`) that adds **`organisations`** and **`organisationUserPermissions`** (per-user, per-organisation role and status). API rules reference `globalUserPermissions`, so register **user-permissions-global-pb-plugin** migrations first. Permission matrices, getting started, and terminology: **user-permissions-organisation-docs** (`docs/plugin/`).
 
-- `RegisterCreateCollectionMigrations()` — creates `organisations` and `organisationUserPermissions` collections with null API rules, then applies API rules for each collection in separate migrations (register `user-permissions-global-pb-plugin` migrations separately for `globalUserPermissions` and first-user superadmin elevation)
+## API
+
+- `RegisterCreateCollectionMigrations()` — creates both collections (schema migrations, then separate rule migrations for `organisations` and `organisationUserPermissions`).
+
+Also exports `OrganisationRecordProxy`, `OrganisationUserPermissionRecordProxy`, and collection name constants (`userPermissionsOrganisationPbPluginHelpers`, `userPermissionsOrganisationPbPluginMigrations`).
+
+## Rules (summary)
+
+- **Global** approved **superadmin** (from the global plugin) can create organisations; that does **not** grant org-level admin elsewhere.
+- **Organisation** approved **superadmin** administers only that organisation and **other users'** `organisationUserPermissions` rows there. Roles and statuses do not carry across organisations (`userId` + `organisationId` is unique).
+- Any **approved** global user may self-request membership via **create** as `standard` / `pending`. No user may **update** or **delete** their **own** membership row via the API.
+
+Register global migrations and `BindElevateFirstUserToGlobalSuperAdmin` alongside this plugin. Wire-up reference: [`user-permissions-organisation-pb-app/src/main.go`](../user-permissions-organisation-pb-app/src/main.go).

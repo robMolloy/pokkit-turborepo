@@ -1,8 +1,18 @@
 # user-permissions-global-pb-plugin
 
-Go library in the `pokkit-turborepo` user-permissions module.
+PocketBase plugin (`userPermissionsPbPlugin`) that adds **`globalUserPermissions`** — one row per user with global role (`standard` | `admin` | `superadmin`) and status (`pending` | `approved` | `blocked`). Permission matrices and setup: **user-permissions-global-docs** ([getting started](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/getting-started.mdx), [how permissions work](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/how-permissions-work.mdx)).
 
-- `RegisterCreateCollectionMigrations()` — creates the `globalUserPermissions` collection and API rules (self-create as `standard`/`pending`, approved-superadmin create/update/delete for other users' rows, no self update/delete).
-- `BindElevateFirstUserToGlobalSuperAdmin(app)` — after a user is created, provisions the **first** auth user as an approved global superadmin (server-side; bypasses API rules).
+## API
 
-See **user-permissions-global-docs** for the permission matrices and onboarding flow.
+- `RegisterCreateCollectionMigrations()` — creates `globalUserPermissions` and its PocketBase API rules.
+- `BindElevateFirstUserToGlobalSuperAdmin(app)` — optional hook: the **first** auth user becomes an approved global superadmin (server-side; bypasses API rules).
+
+Also exports collection name constants and `GlobalUserPermissionRecordProxy` helpers.
+
+## Rules (summary)
+
+- Self-service: users may **create** their own row once as `standard` / `pending` (cannot choose elevated roles or statuses). They always **view** their own row; use fetch-by-id rather than list for self.
+- **Other users' rows:** only **approved** global users get API access; **create**, **update**, and **delete** require approved **superadmin**. Approved superadmins cannot **update** or **delete** their **own** row via the API (use the PocketBase superuser in the admin UI).
+- Does not create `organisations` or `organisationUserPermissions` — pair with **user-permissions-organisation-pb-plugin** when you need org-scoped access.
+
+Wire-up reference: [`user-permissions-global-pb-app/src/main.go`](../user-permissions-global-pb-app/src/main.go).
