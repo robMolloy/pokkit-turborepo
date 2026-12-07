@@ -66,12 +66,23 @@ describe("user-permissions-global", () => {
   });
 
   it("does not expose globalUserPermissions collection after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
-
+    const backupSuperuser = { email: "backup-superuser@test.com", password: "password123" };
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+    await pb.collection(superusersCollectionName).create({
+      email: backupSuperuser.email,
+      password: backupSuperuser.password,
+      passwordConfirm: backupSuperuser.password,
+    });
 
-    const collections = await pb.collections.getFullList();
+    await migrateDownFromCli({ pbFilePath, qty: 2 });
+
+    const pbAfterMigrateDown = createPbConnection();
+    await pbAfterMigrateDown
+      .collection(superusersCollectionName)
+      .authWithPassword(backupSuperuser.email, backupSuperuser.password);
+
+    const collections = await pbAfterMigrateDown.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
   });
 });
