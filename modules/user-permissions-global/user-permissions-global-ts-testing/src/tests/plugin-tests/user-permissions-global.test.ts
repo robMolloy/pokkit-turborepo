@@ -66,7 +66,7 @@ describe("user-permissions-global", () => {
   });
 
   it("does not expose globalUserPermissions collection after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 2 });
 
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
