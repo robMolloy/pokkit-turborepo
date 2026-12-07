@@ -1,6 +1,6 @@
 # Test plan: `globalUserPermissions` collection
 
-Aligned with **user-permissions-global** docs: users self-create once as `standard`/`pending`; only **approved superadmins** list, view, update, or delete **other** users' rows; nobody updates/deletes their own row via the API.
+Aligned with **user-permissions-global** docs: users self-create once as `standard`/`pending`; only **approved superadmins** list, view, create, update, or delete **other** users' rows; nobody updates/deletes their own row via the API.
 
 See the canonical matrices in **user-permissions-global-docs** (`global-user-permissions-collection-permissions.mdx`).
 

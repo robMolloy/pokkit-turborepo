@@ -1,4 +1,4 @@
-/** UPP-GUP-CREATE-OTHER-*: no caller may create globalUserPermissions for another user (users self-create only). */
+/** UPP-GUP-CREATE-OTHER-*: approved superadmin may create globalUserPermissions for another user; others cannot. */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -67,7 +67,7 @@ describe(`${testSuiteName} tests`, () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("UPP-GUP-CREATE-OTHER-01 — Reject create as approved global superadmin user", async () => {
+  it("UPP-GUP-CREATE-OTHER-01 — Allow create as approved global superadmin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -81,15 +81,15 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    await expect(
-      superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-        globalUserPermissionsPayloadBuilder.forCreateData({
-          userId: targetUserRecord.id,
-          role: "standard",
-          status: "approved",
-        }),
-      ),
-    ).rejects.toThrow();
+    const createPayload = globalUserPermissionsPayloadBuilder.forCreateData({
+      userId: targetUserRecord.id,
+      role: "standard",
+      status: "approved",
+    });
+    const created = await superadminUserPb
+      .collection(globalUserPermissionsCollectionName)
+      .create(createPayload);
+    expect(created).toMatchObject(createPayload);
   });
 
   it("UPP-GUP-CREATE-OTHER-02 — Reject create as pending global superadmin user", async () => {

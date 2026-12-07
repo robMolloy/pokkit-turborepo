@@ -19,7 +19,7 @@ Other plugins (including **user-permissions-organisation**) reference these valu
 
 1. **First auth user (optional):** call `BindElevateFirstUserToGlobalSuperAdmin` so the first signup becomes an approved global superadmin via a server hook (bypasses API rules).
 2. **Everyone else:** after signing up, create their own initial row through the API as `standard` with `pending` status. They cannot choose elevated roles or statuses.
-3. **Approved superadmins** list, view, update, and delete **other users'** rows to approve accounts, block users, or change roles. They cannot create rows for other users through the API—users must self-provision first.
+3. **Approved superadmins** list, view, create, update, and delete **other users'** rows (for example to provision a row before first login, approve accounts, block users, or change roles).
 4. **Self-lockout protection:** even approved superadmins cannot update or delete **their own** row via the API. Use the PocketBase superuser in the admin UI if you need to repair that data.
 
 Users always **view** their own row (any status). They cannot **list** their own row; fetch it by id instead.
