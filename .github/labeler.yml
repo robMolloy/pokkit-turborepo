@@ -30,6 +30,11 @@ clean-example-docs:
       - any-glob-to-any-file:
           - "modules/_clean-example/clean-example-docs/**"
 
+clean-example-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/_clean-example/clean-example-pb-app/**"
+
 doctor-notify-db:
   - changed-files:
       - any-glob-to-any-file:
