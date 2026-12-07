@@ -63,8 +63,4 @@ export const userPermissionsMatrixTestsMetadata = {
     portNumber: 9125,
     name: "userPermissionsMatrixOrganisationUserPermissionsCollectionViewOwn",
   },
-  userPermissionsMatrixUsersCollectionPermissions: {
-    portNumber: 9126,
-    name: "userPermissionsMatrixUsersCollectionPermissions",
-  },
 } as const satisfies { [k: string]: { portNumber: number; name: string } };
