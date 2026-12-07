@@ -96,7 +96,11 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await pendingSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    const emailVerifySuperuserPb = createPbConnection();
+    await emailVerifySuperuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const createdRecord = await emailVerifySuperuserPb.collection(usersCollectionName).getOne(created.id);
     expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
@@ -255,11 +259,11 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await approvedSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    const superuserPb = createPbConnection();
-    await superuserPb
+    const emailVerifySuperuserPb = createPbConnection();
+    await emailVerifySuperuserPb
       .collection(superusersCollectionName)
       .authWithPassword(superuserEmail, superuserPassword);
-    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    const createdRecord = await emailVerifySuperuserPb.collection(usersCollectionName).getOne(created.id);
     expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
@@ -367,7 +371,11 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await blockedSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    const emailVerifySuperuserPb = createPbConnection();
+    await emailVerifySuperuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const createdRecord = await emailVerifySuperuserPb.collection(usersCollectionName).getOne(created.id);
     expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
@@ -545,7 +553,11 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await approvedAdminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    const emailVerifySuperuserPb = createPbConnection();
+    await emailVerifySuperuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const createdRecord = await emailVerifySuperuserPb.collection(usersCollectionName).getOne(created.id);
     expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
@@ -723,7 +735,11 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await approvedStandardPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    const emailVerifySuperuserPb = createPbConnection();
+    await emailVerifySuperuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const createdRecord = await emailVerifySuperuserPb.collection(usersCollectionName).getOne(created.id);
     expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
