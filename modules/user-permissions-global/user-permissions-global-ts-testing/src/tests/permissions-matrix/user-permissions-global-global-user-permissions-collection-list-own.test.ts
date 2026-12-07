@@ -10,6 +10,7 @@ import {
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import {
   globalUserPermissionsCollectionName,
+  globalUserPermissionsPayloadBuilder,
 } from "@repo/user-permissions-global-pb-ts-helpers";
 import {
   superusersCollectionName,
@@ -20,7 +21,6 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
-import { seedGlobalUserPermissionViaSuperuser } from "./_globalUserPermissionsTestHelpers";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
 const testMetadata =
@@ -98,11 +98,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
         status: "pending",
-      });
+      }),
+    );
 
     const list = await adminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(false);
@@ -125,11 +131,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
         status: "approved",
-      });
+      }),
+    );
 
     const list = await adminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(false);
@@ -152,11 +164,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
         status: "blocked",
-      });
+      }),
+    );
 
     const list = await adminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(false);
@@ -179,11 +197,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
         status: "pending",
-      });
+      }),
+    );
 
     const list = await standardUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(false);
@@ -206,11 +230,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
         status: "approved",
-      });
+      }),
+    );
 
     const list = await standardUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(false);
@@ -233,11 +263,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
         status: "blocked",
-      });
+      }),
+    );
 
     const list = await standardUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(false);

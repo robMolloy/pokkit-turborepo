@@ -9,4 +9,4 @@ See the canonical matrices in **user-permissions-global-docs** (`global-user-per
 - **UPP-GUP-*** — `modules/user-permissions-global/user-permissions-global-ts-testing` (permissions matrix)
 - **PDBP-GUP-*** — `apps/pokkit-starter/pokkit-starter-db-ts-testing` (starter DB sync; update when starter tests are refreshed from UPP matrix)
 
-Fixture rows that bypass API rules use the PocketBase **superuser** (see `_globalUserPermissionsTestHelpers.ts` in the global module).
+Fixture rows that bypass API rules authenticate as the PocketBase **superuser** inline in each matrix test.
