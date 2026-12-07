@@ -10,6 +10,7 @@ import (
 )
 
 func RegisterCreateCollectionMigrations() {
+	// don't include in docs
 	addDefaultSuperuserPbPlugin.BindMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateGlobalUserPermissionsCollectionMigration()
 }
