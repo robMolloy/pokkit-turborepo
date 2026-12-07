@@ -1,5 +1,6 @@
 {
   "name": "pokkit-turborepo",
+  "version": "0.0.0",
   "private": true,
   "scripts": {
     "go:init": "go mod init github.com/robMolloy/pokkit-turborepo && go mod tidy",
