@@ -1,11 +1,36 @@
 import { describe, it } from "vitest";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
-/** Scaffold from all-permissions-converted-matrix.mdx (see user store: pokkit-turborepo/user-permissions/) */
-const testSuiteName = userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionCreateOwn.name;
+/** Scaffold from organisation-user-permissions-collection-permissions.mdx (creating own initial record) */
+const testSuiteName =
+  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionCreateOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
-  it.skip("UPP-OUP-CREATE-OWN-01 — N/a create as any organisation admin user", async () => {});
+  it.skip("UPP-OUP-CREATE-OWN-01 — Allow create as approved global superadmin user", async () => {});
 
-  it.skip("UPP-OUP-CREATE-OWN-02 — N/a create as any organisation standard user", async () => {});
+  it.skip("UPP-OUP-CREATE-OWN-02 — Allow create as approved global admin user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-03 — Allow create as approved global standard user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-04 — Reject create as pending global superadmin user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-05 — Reject create as blocked global superadmin user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-06 — Reject create as pending global admin user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-07 — Reject create as blocked global admin user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-08 — Reject create as pending global standard user", async () => {});
+
+  it.skip("UPP-OUP-CREATE-OWN-09 — Reject create as blocked global standard user", async () => {});
+
+  it.skip(
+    "UPP-OUP-CREATE-OWN-10 — Reject create for another user as approved global superadmin user",
+    async () => {},
+  );
+
+  it.skip(
+    "UPP-OUP-CREATE-OWN-11 — Reject create with non-standard role or non-pending status as approved global user",
+    async () => {},
+  );
 });
