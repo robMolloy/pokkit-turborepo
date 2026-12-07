@@ -1,4 +1,4 @@
-/** UPP-GUP-LIST-OTHER-*: listing globalUserPermissions must include other users when allowed. */
+/** UPP-GUP-LIST-OTHER-*: only approved global superadmin may list globalUserPermissions (not own-only). */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -10,7 +10,6 @@ import {
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import {
   globalUserPermissionsCollectionName,
-  globalUserPermissionsPayloadBuilder,
 } from "@repo/user-permissions-global-pb-ts-helpers";
 import {
   superusersCollectionName,
@@ -21,6 +20,7 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
+import { seedGlobalUserPermissionViaSuperuser } from "./_globalUserPermissionsTestHelpers";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
 const testMetadata =
@@ -70,7 +70,9 @@ describe(`${testSuiteName} tests`, () => {
   it("UPP-GUP-LIST-OTHER-01 — Allow list as approved global superadmin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
-    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    const superadminUserRecord = await superadminUserPb
+      .collection(usersCollectionName)
+      .create(superadminUserPayload);
     await superadminUserPb
       .collection(usersCollectionName)
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
@@ -84,17 +86,16 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await superadminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
+    expect(list.some((row) => row.userId === superadminUserRecord.id)).toBe(false);
+    expect(list.length).toBeGreaterThanOrEqual(1);
   });
 
   it("UPP-GUP-LIST-OTHER-02 — Reject list as pending global superadmin user", async () => {
@@ -117,13 +118,11 @@ describe(`${testSuiteName} tests`, () => {
         pendingSuperadminUserPayload.password,
       );
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: pendingSuperadminUserRecord.id,
         role: "superadmin",
         status: "pending",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -131,19 +130,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await pendingSuperadminUserPb
       .collection(globalUserPermissionsCollectionName)
       .getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
-    expect(list.some((row) => row.userId === pendingSuperadminUserRecord.id)).toBe(true);
+    expect(list.some((row) => row.userId === pendingSuperadminUserRecord.id)).toBe(false);
   });
 
   it("UPP-GUP-LIST-OTHER-03 — Reject list as blocked global superadmin user", async () => {
@@ -166,13 +163,11 @@ describe(`${testSuiteName} tests`, () => {
         blockedSuperadminUserPayload.password,
       );
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: blockedSuperadminUserRecord.id,
         role: "superadmin",
         status: "blocked",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -180,19 +175,17 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .create(targetUserPayload);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await blockedSuperadminUserPb
       .collection(globalUserPermissionsCollectionName)
       .getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
-    expect(list.some((row) => row.userId === blockedSuperadminUserRecord.id)).toBe(true);
+    expect(list.some((row) => row.userId === blockedSuperadminUserRecord.id)).toBe(false);
   });
 
   it("UPP-GUP-LIST-OTHER-04 — Reject list as pending global admin user", async () => {
@@ -212,13 +205,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: adminUserRecord.id,
         role: "admin",
         status: "pending",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -229,20 +220,18 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await adminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
-    expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(true);
+    expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(false);
   });
 
-  it("UPP-GUP-LIST-OTHER-05 — Allow list as approved global admin user", async () => {
+  it("UPP-GUP-LIST-OTHER-05 — Reject list as approved global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -259,13 +248,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: adminUserRecord.id,
         role: "admin",
         status: "approved",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -276,17 +263,15 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await adminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
-    expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
+    expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
+    expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(false);
   });
 
   it("UPP-GUP-LIST-OTHER-06 — Reject list as blocked global admin user", async () => {
@@ -306,13 +291,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: adminUserRecord.id,
         role: "admin",
         status: "blocked",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -323,17 +306,15 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await adminUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
-    expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(true);
+    expect(list.some((row) => row.userId === adminUserRecord.id)).toBe(false);
   });
 
   it("UPP-GUP-LIST-OTHER-07 — Reject list as pending global standard user", async () => {
@@ -353,13 +334,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: standardUserRecord.id,
         role: "standard",
         status: "pending",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -370,20 +349,18 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await standardUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
-    expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(true);
+    expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(false);
   });
 
-  it("UPP-GUP-LIST-OTHER-08 — Allow list as approved global standard user", async () => {
+  it("UPP-GUP-LIST-OTHER-08 — Reject list as approved global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -400,13 +377,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: standardUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -417,17 +392,15 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await standardUserPb.collection(globalUserPermissionsCollectionName).getFullList();
-    expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(true);
-    expect(list.length).toBeGreaterThanOrEqual(2);
+    expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
+    expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(false);
   });
 
   it("UPP-GUP-LIST-OTHER-09 — Reject list as blocked global standard user", async () => {
@@ -447,13 +420,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: standardUserRecord.id,
         role: "standard",
         status: "blocked",
-      }),
-    );
+      });
 
     const targetUserPb = createPbConnection();
     const targetUserPayload = userPayloadBuilder.forCreateRandomData();
@@ -464,16 +435,14 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(targetUserPayload.email, targetUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: targetUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
     const list = await standardUserPb.collection(globalUserPermissionsCollectionName).getFullList();
     expect(list.some((row) => row.userId === targetUserRecord.id)).toBe(false);
-    expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(true);
+    expect(list.some((row) => row.userId === standardUserRecord.id)).toBe(false);
   });
 });

@@ -821,11 +821,11 @@
   },
   {
     "id": "pbc_2680520508",
-    "listRule": "@request.auth.id = userId\n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\" \n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"",
-    "viewRule": "@request.auth.id = userId\n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\" \n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"",
-    "createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \u0026\u0026 \n@collection.globalUserPermissions.role ?= \"superadmin\"",
-    "updateRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"\n\u0026\u0026 userId ?!= @request.auth.id \n",
-    "deleteRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"\n\t\u0026\u0026 userId ?!= @request.auth.id \n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?!= \"superadmin\"\n\t\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\"\n\t\u0026\u0026 userId ?= @request.auth.id \t\n",
+    "listRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"\n\t\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\"\n\t\u0026\u0026 userId ?!= @request.auth.id",
+    "viewRule": "@request.auth.id = userId\n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"\n\t\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\"",
+    "createRule": "@request.auth.id != \"\" \n\u0026\u0026 userId = @request.auth.id \n\u0026\u0026 role = \"standard\" \n\u0026\u0026 status = \"pending\" \n\u0026\u0026 (\n\t@collection.globalUserPermissions.userId ?!= @request.auth.id \n\t|| @collection.globalUserPermissions.id ?= id\n)",
+    "updateRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"\n\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\"\n\u0026\u0026 userId ?!= @request.auth.id \n",
+    "deleteRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\t\u0026\u0026 @collection.globalUserPermissions.role ?= \"superadmin\"\n\t\u0026\u0026 @collection.globalUserPermissions.status ?= \"approved\"\n\t\u0026\u0026 userId ?!= @request.auth.id \n",
     "name": "globalUserPermissions",
     "type": "base",
     "fields": [

@@ -6,8 +6,6 @@ sidebar_position: 3
 
 On install, the plugin migration creates **`globalUserPermissions`** and its PocketBase API rules. See [Getting started](/docs/plugin/getting-started) for wiring the plugin and running migrations.
 
-The first auth user can be auto-provisioned as an approved global superadmin when you call `BindElevateFirstUserToGlobalSuperAdmin`. After that, global superadmins create and update `globalUserPermissions` rows when assigning global roles to other users.
-
 ## Global role and status
 
 Each user may have at most one row in `globalUserPermissions`:
@@ -15,15 +13,18 @@ Each user may have at most one row in `globalUserPermissions`:
 - **Role:** `superadmin`, `admin`, or `standard`
 - **Status:** `pending`, `approved`, or `blocked`
 
-These values are what other plugins (including **user-permissions-organisation**) reference in `@collection.globalUserPermissions` rule expressions.
+Other plugins (including **user-permissions-organisation**) reference these values in `@collection.globalUserPermissions` rule expressions.
 
-## Managing `globalUserPermissions`
+## Onboarding and administration
 
-- **Other users’ rows:** callers must be globally **approved**. **Create**, **update**, and **delete** also require global **superadmin**; **view** and **list** are available to any approved global role.
-- **Own row:** callers may read their own row even when pending or blocked; see the matrix for update and delete.
-- **Lock-out protection:** global superadmins must not update or delete **their own** row via the API. The PocketBase superuser can still fix data in the admin UI.
+1. **First auth user (optional):** call `BindElevateFirstUserToGlobalSuperAdmin` so the first signup becomes an approved global superadmin via a server hook (bypasses API rules).
+2. **Everyone else:** after signing up, create their own initial row through the API as `standard` with `pending` status. They cannot choose elevated roles or statuses.
+3. **Approved superadmins** list, view, update, and delete **other users'** rows to approve accounts, block users, or change roles. They cannot create rows for other users through the API—users must self-provision first.
+4. **Self-lockout protection:** even approved superadmins cannot update or delete **their own** row via the API. Use the PocketBase superuser in the admin UI if you need to repair that data.
 
-Unapproved or blocked global roles cannot act as superadmin in these rules. Organisation membership does not grant access to manage `globalUserPermissions`.
+Users always **view** their own row (any status). They cannot **list** their own row; fetch it by id instead.
+
+Unapproved or blocked global roles never act as superadmin in these rules. Organisation membership does not grant access to manage `globalUserPermissions`.
 
 ## Organisation-scoped access
 
@@ -31,6 +32,6 @@ This plugin does **not** create `organisations` or `organisationUserPermissions`
 
 ## Permission matrix
 
-**Create**, **View**, **List**, **Update**, and **Delete** by global role and status:
+**View**, **List**, **Create**, **Update**, and **Delete** by global role and status:
 
 - [`globalUserPermissions` collection permissions](/docs/plugin/permissions/global-user-permissions-collection-permissions)

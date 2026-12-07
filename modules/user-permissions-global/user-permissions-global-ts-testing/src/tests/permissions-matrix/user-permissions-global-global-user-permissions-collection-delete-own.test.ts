@@ -1,4 +1,4 @@
-/** UPP-GUP-DELETE-OWN-*: superadmin cannot delete own row; approved admin/standard may delete own. */
+/** UPP-GUP-DELETE-OWN-*: no role may delete their own globalUserPermissions row. */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -10,7 +10,6 @@ import {
 import { superuserEmail, superuserPassword } from "@repo/add-default-superuser-pb-ts-helpers";
 import {
   globalUserPermissionsCollectionName,
-  globalUserPermissionsPayloadBuilder,
 } from "@repo/user-permissions-global-pb-ts-helpers";
 import {
   superusersCollectionName,
@@ -21,6 +20,7 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
+import { getGlobalUserPermissionRecordIdViaSuperuser, seedGlobalUserPermissionViaSuperuser } from "./_globalUserPermissionsTestHelpers";
 import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
 
 const testMetadata =
@@ -77,12 +77,13 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
 
-    const ownGup = await superadminUserPb
-      .collection(globalUserPermissionsCollectionName)
-      .getFirstListItem(`userId = "${superadminUserRecord.id}"`);
+    const ownGupId = await getGlobalUserPermissionRecordIdViaSuperuser(
+      pbServeUrl,
+      superadminUserRecord.id,
+    );
 
     await expect(
-      superadminUserPb.collection(globalUserPermissionsCollectionName).delete(ownGup.id),
+      superadminUserPb.collection(globalUserPermissionsCollectionName).delete(ownGupId),
     ).rejects.toThrow();
   });
 
@@ -103,20 +104,18 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    const gup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    const gup = await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: adminUserRecord.id,
         role: "admin",
         status: "pending",
-      }),
-    );
+      });
 
     await expect(
       adminUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OWN-03 — Allow delete as approved global admin user", async () => {
+  it("UPP-GUP-DELETE-OWN-03 — Reject delete as approved global admin user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -133,16 +132,15 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    const gup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    const gup = await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: adminUserRecord.id,
         role: "admin",
         status: "approved",
-      }),
-    );
+      });
 
-    const deleted = await adminUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id);
-    expect(deleted).toBe(true);
+    await expect(
+      adminUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
+    ).rejects.toThrow();
   });
 
   it("UPP-GUP-DELETE-OWN-04 — Reject delete as blocked global admin user", async () => {
@@ -162,13 +160,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    const gup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    const gup = await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: adminUserRecord.id,
         role: "admin",
         status: "blocked",
-      }),
-    );
+      });
 
     await expect(
       adminUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
@@ -192,20 +188,18 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    const gup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    const gup = await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: standardUserRecord.id,
         role: "standard",
         status: "pending",
-      }),
-    );
+      });
 
     await expect(
       standardUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
     ).rejects.toThrow();
   });
 
-  it("UPP-GUP-DELETE-OWN-06 — Allow delete as approved global standard user", async () => {
+  it("UPP-GUP-DELETE-OWN-06 — Reject delete as approved global standard user", async () => {
     const superadminUserPb = createPbConnection();
     const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
     await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
@@ -222,18 +216,15 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    const gup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    const gup = await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: standardUserRecord.id,
         role: "standard",
         status: "approved",
-      }),
-    );
+      });
 
-    const deleted = await standardUserPb
-      .collection(globalUserPermissionsCollectionName)
-      .delete(gup.id);
-    expect(deleted).toBe(true);
+    await expect(
+      standardUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),
+    ).rejects.toThrow();
   });
 
   it("UPP-GUP-DELETE-OWN-07 — Reject delete as blocked global standard user", async () => {
@@ -253,13 +244,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    const gup = await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
+    const gup = await seedGlobalUserPermissionViaSuperuser(pbServeUrl, {
         userId: standardUserRecord.id,
         role: "standard",
         status: "blocked",
-      }),
-    );
+      });
 
     await expect(
       standardUserPb.collection(globalUserPermissionsCollectionName).delete(gup.id),

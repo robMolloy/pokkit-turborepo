@@ -1,7 +1,9 @@
 # user-permissions-global-pb-app-ts-testing
 
-Vitest integration tests for the default-superuser PocketBase plugin against a built `user-permissions-global-pb-app` instance on port **9001** (`src/tests/_testsContext.ts`). From the monorepo root, run `pnpm user-permissions-test`.
+Vitest integration tests for the default-superuser PocketBase plugin against a built `user-permissions-global-pb-app` instance on port **9001** (`src/tests/_testsContext.ts`). From the monorepo root, run `pnpm user-permissions-global-test`.
 
-## Permissions matrix scaffolds
+## Permissions matrix
 
-`src/tests/permissions-matrix/` contains skipped Vitest cases generated from **all-permissions-converted-matrix.mdx** (250 table rows plus organisation isolation and organisation-user-permissions identity-lock notes). Each `it.skip` title is **`UPP-… — {Allow|Reject|Default|N/a} {action} as {status} {role} user`** (for example, `UPP-USR-CREATE-PLANNED-01 — Allow create as approved superadmin user`). Suite names and future PocketBase ports (9100+) live in `_userPermissionsMatrixTestsMetadata.ts`. Implementations can mirror the setup used in `apps/pokkit-starter/.../pokkit-db-permissions/`.
+`src/tests/permissions-matrix/` exercises **`globalUserPermissions`** API rules from **user-permissions-global-docs** (approved superadmin administers other users' rows; users self-create once as `standard`/`pending`; list is superadmin-only; view own is always allowed).
+
+Suite names and PocketBase ports (9100+) live in `_userPermissionsMatrixTestsMetadata.ts`. Test IDs use the `UPP-GUP-*` prefix. Fixtures that need rows bypassing API rules use `seedGlobalUserPermissionViaSuperuser` in `_globalUserPermissionsTestHelpers.ts`.

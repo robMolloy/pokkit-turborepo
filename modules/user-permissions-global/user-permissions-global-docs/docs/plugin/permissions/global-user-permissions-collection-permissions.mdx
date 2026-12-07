@@ -5,40 +5,82 @@ title: globalUserPermissions collection permissions
 
 # `globalUserPermissions` collection permissions
 
-One row per user for global role and status. Rows are created explicitly (the plugin migrations do not insert them, except the first-user hook).
+The **global user permissions** collection manages each user's global role and approval status. Each record contains:
 
-Tables match the PocketBase API rules registered by **user-permissions-global-pb-plugin**. ✅ = allowed · ❌ = denied.
+- **Role:** `superadmin`, `admin`, or `standard`
+- **Status:** `approved`, `pending`, or `blocked`
+- **User ID:** links the row to a `users` auth record (at most one row per user)
+
+Tables match the PocketBase API rules registered by **user-permissions-global-pb-plugin**. ✅ = allowed · ❌ = denied · ⊝ = not applicable (caller already has a row).
+
+## General rules
+
+The collection is managed by **approved global superadmins**, with a few exceptions:
+
+- Only approved super admins can **update** or **delete** global permission records (never their own).
+- No user can update or delete their own permission record, including super admins (self-lockout protection).
+- Any user **without** a row yet may create their own initial record with the `standard` role and `pending` status only.
+- A unique index on `userId` is the final guard against duplicate rows.
+- Only approved super admins can **view** or **list** other users' global permission records.
+- Any user can **view** their own global permission record (including when pending or blocked).
+- **List** never includes the caller's own row (approved superadmins list only **other** users' rows). Use **view** with the record id to read your own row.
+
+The optional **first-user hook** (`BindElevateFirstUserToGlobalSuperAdmin`) provisions the first auth user as an approved superadmin outside these API rules.
+
+## Permission roles
+
+| Role | Purpose |
+| --- | --- |
+| `superadmin` | Manages global user permissions (approve, block, change roles). |
+| `admin` | Elevated permissions inside applications that reference global roles—not plugin administration. |
+| `standard` | Default application-level permissions. |
+
+The distinction between `admin` and `superadmin` is intentional: `admin` lets apps grant elevation without handing control of this collection.
 
 ## Other users' records
 
 Actions on a row whose `userId` is **not** the caller's auth id.
 
-| Global role | Status | Create | View | List | Update | Delete |
-| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
+| Global role | Status | View | List | Create | Update | Delete |
+| ------------- | -------- | :----: | :--: | :----: | :----: | :----: |
 | Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Superadmin | Approved | ✅ | ✅ | ❌ | ✅ | ✅ |
 | Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
+| Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-**Other users' records:** every action requires the caller to be a globally **approved** user. **Create**, **update**, and **delete** additionally require global **superadmin**. Pending or blocked users (including superadmin) cannot act on others' rows.
+Pending or blocked callers—including superadmin—have no administrative access to other users' rows. Approved superadmins **approve and assign roles** by **updating** rows users created themselves; they cannot **create** rows for other users via the API.
 
 ## Own record
 
-Actions on the row where `userId` equals the caller's auth id. Global superadmins cannot update or delete their own row (lock-out protection). Approved **admin** and **standard** users may delete their own row.
+| Global role | Status | View | List | Create | Update | Delete |
+| ------------- | -------- | :----: | :--: | :----: | :----: | :----: |
+| Superadmin | Approved | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Superadmin | Pending | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Superadmin | Blocked | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Admin | Approved | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Admin | Pending | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Admin | Blocked | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Standard | Approved | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Standard | Pending | ✅ | ❌ | ⊝ | ❌ | ❌ |
+| Standard | Blocked | ✅ | ❌ | ⊝ | ❌ | ❌ |
 
-| Global role | Status | Create | View | List | Update | Delete |
-| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Any | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
-| Admin | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Pending | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ✅ |
-| Standard | Blocked | ❌ | ✅ | ✅ | ❌ | ❌ |
+**Create (own):** allowed only when the caller has **no** row yet, and only with `role = standard` and `status = pending`. Otherwise ⊝.
 
-See [How permissions work](/docs/plugin/how-permissions-work) for how global roles are assigned.
+## Summary
+
+| Action | Own record | Other users' records |
+| --- | --- | --- |
+| View | All users | Approved superadmins only |
+| List | ❌ | Approved superadmins only |
+| Create | Initial `standard` / `pending` only | ❌ |
+| Update | ❌ | Approved superadmins only |
+| Delete | ❌ | Approved superadmins only |
+
+**Core principle:** Only approved super admins administer global user permissions. Everyone else may view their own row and, once, create an initial pending standard row. The PocketBase superuser can still repair data in the admin UI.
+
+See [How permissions work](/docs/plugin/how-permissions-work) for wiring and onboarding.
