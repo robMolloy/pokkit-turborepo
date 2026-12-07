@@ -12,22 +12,8 @@ func RegisterUpdateOrganisationsCollectionMemberRulesMigration() {
 			return err
 		}
 
-		listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-	|| @collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.status ?= "approved"
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.status ?= "approved"
-&& @collection.organisationUserPermissions.orgId ?= id
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.orgId ?= id`
-
-		memberMutateRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.status ?= "approved"`
+		listViewRule := organisationsCollectionListViewRule
+		memberMutateRule := organisationsCollectionUpdateDeleteRule
 
 		collection.ListRule = &listViewRule
 		collection.ViewRule = &listViewRule
@@ -42,17 +28,12 @@ func RegisterUpdateOrganisationsCollectionMemberRulesMigration() {
 		}
 
 		listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-	|| @collection.globalUserPermissions.userId ?= @request.auth.id 
 && @collection.globalUserPermissions.status ?= "approved"`
-
-		superadminOnly := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"`
 
 		collection.ListRule = &listViewRule
 		collection.ViewRule = &listViewRule
-		collection.UpdateRule = &superadminOnly
-		collection.DeleteRule = &superadminOnly
+		collection.UpdateRule = nil
+		collection.DeleteRule = nil
 
 		return app.Save(collection)
 	})
