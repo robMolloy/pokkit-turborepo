@@ -122,9 +122,53 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
 			return err
 		}
 
-		return applyOrganisationsMemberApiRules(app)
+		organisations, err := app.FindCollectionByNameOrId("organisations")
+		if err != nil {
+			return err
+		}
+
+		orgListViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.status ?= "approved"
+	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
+
+		orgCreateRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.role ?= "superadmin"
+&& @collection.globalUserPermissions.status ?= "approved"`
+
+		orgMemberMutateRule := `@collection.organisationUserPermissions.userId ?= @request.auth.id 
+&& @collection.organisationUserPermissions.role ?= "superadmin"
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
+
+		organisations.ListRule = &orgListViewRule
+		organisations.ViewRule = &orgListViewRule
+		organisations.CreateRule = &orgCreateRule
+		organisations.UpdateRule = &orgMemberMutateRule
+		organisations.DeleteRule = &orgMemberMutateRule
+
+		return app.Save(organisations)
 	}, func(app core.App) error {
-		if err := revertOrganisationsPreMemberApiRules(app); err != nil {
+		organisations, err := app.FindCollectionByNameOrId("organisations")
+		if err != nil {
+			return err
+		}
+
+		orgListViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.status ?= "approved"`
+
+		orgCreateRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.role ?= "superadmin"
+&& @collection.globalUserPermissions.status ?= "approved"`
+
+		organisations.ListRule = &orgListViewRule
+		organisations.ViewRule = &orgListViewRule
+		organisations.CreateRule = &orgCreateRule
+		organisations.UpdateRule = nil
+		organisations.DeleteRule = nil
+
+		if err := app.Save(organisations); err != nil {
 			return err
 		}
 
@@ -135,56 +179,4 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
 
 		return app.Delete(collection)
 	})
-}
-
-func applyOrganisationsMemberApiRules(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId("organisations")
-	if err != nil {
-		return err
-	}
-
-	listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.status ?= "approved"
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.status ?= "approved"
-&& @collection.organisationUserPermissions.orgId ?= id`
-
-	createRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-&& @collection.globalUserPermissions.status ?= "approved"`
-
-	memberMutateRule := `@collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.role ?= "superadmin"
-&& @collection.organisationUserPermissions.status ?= "approved"
-&& @collection.organisationUserPermissions.orgId ?= id`
-
-	collection.ListRule = &listViewRule
-	collection.ViewRule = &listViewRule
-	collection.CreateRule = &createRule
-	collection.UpdateRule = &memberMutateRule
-	collection.DeleteRule = &memberMutateRule
-
-	return app.Save(collection)
-}
-
-func revertOrganisationsPreMemberApiRules(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId("organisations")
-	if err != nil {
-		return err
-	}
-
-	listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.status ?= "approved"`
-
-	createRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-&& @collection.globalUserPermissions.status ?= "approved"`
-
-	collection.ListRule = &listViewRule
-	collection.ViewRule = &listViewRule
-	collection.CreateRule = &createRule
-	collection.UpdateRule = nil
-	collection.DeleteRule = nil
-
-	return app.Save(collection)
 }
