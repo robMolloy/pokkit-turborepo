@@ -4,14 +4,17 @@ import { usersCollectionName } from "@repo/pocketbase-ts-helpers";
 import type { TUserPayloadCreateData } from "@repo/pocketbase-ts-helpers";
 import { globalUserPermissionsCollectionName } from "../collectionNames";
 
-export type TGlobalUserPermissionsRole = "superadmin" | "admin" | "standard";
-export type TGlobalUserPermissionsStatus = "approved" | "pending" | "blocked";
+export const globalUserPermissionsRole = z.enum(["superadmin", "admin", "standard"]);
+export const globalUserPermissionsStatus = z.enum(["approved", "pending", "blocked"]);
+
+export type TGlobalUserPermissionsRole = z.infer<typeof globalUserPermissionsRole>;
+export type TGlobalUserPermissionsStatus = z.infer<typeof globalUserPermissionsStatus>;
 
 export const globalUserPermissionSchema = z.object({
   id: z.string(),
   userId: z.string(),
-  role: z.enum(["superadmin", "admin", "standard"]),
-  status: z.enum(["approved", "pending", "blocked"]),
+  role: globalUserPermissionsRole,
+  status: globalUserPermissionsStatus,
 });
 export type TGlobalUserPermission = z.infer<typeof globalUserPermissionSchema>;
 export type TGlobalUserPermissionsCreatePayload = {
