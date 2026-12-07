@@ -4,6 +4,10 @@ sidebar_position: 1
 
 # Getting Started
 
+:::tip Register migrations before `migratecmd`
+Call `RegisterCreateCollectionMigrations()` and `BindElevateFirstUserToGlobalSuperAdmin(app)` **before** `migratecmd.MustRegister` so the collection and hooks exist when migrations run.
+:::
+
 The user-permissions-global PocketBase plugin registers migrations that create `globalUserPermissions`, along with API rules for role-based access. On **other users’** rows, only **approved** global users may use the API; **create**, **update**, and **delete** require approved **superadmin**. See [How permissions work](/docs/plugin/how-permissions-work). For `organisations` and `organisationUserPermissions`, use the `user-permissions-organisation-pb-plugin` package.
 
 ## Add the plugin to your PocketBase app
@@ -49,5 +53,9 @@ If your app already registers other migration packages, keep those imports and c
 - **Built binary:** Run your app’s migrate command (for example `./your-app migrate up`) against the data directory you serve, then `serve`.
 
 ## After install
+
+:::caution Production bootstrap
+The first-user elevation hook only helps the **first** auth signup. In production you still need an approved global superadmin (or PocketBase superuser) to provision rows for other accounts.
+:::
 
 Migrations add the collection and API rules. `BindElevateFirstUserToGlobalSuperAdmin` provisions the **first** auth user as an approved global superadmin. That user (or another approved global superadmin) must create `globalUserPermissions` records for everyone else; unapproved admins and approved standard users cannot manage that collection via the API. The PocketBase superuser in the admin UI can still edit data when needed.
