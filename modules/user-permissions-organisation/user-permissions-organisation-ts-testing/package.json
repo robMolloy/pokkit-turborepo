@@ -1,7 +1,7 @@
 {
   "name": "user-permissions-organisation-ts-testing",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "build-source-in-staging:any-changed-deps": "cd ../user-permissions-organisation-pb-app && go build -o \"$OLDPWD/.test-environments/staging-test-build/app-db\" ./src",
