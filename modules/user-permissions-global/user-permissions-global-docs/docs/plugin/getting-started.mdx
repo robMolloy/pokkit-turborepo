@@ -18,14 +18,14 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
 
-	userPermissionsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
+	userPermissionsGlobalPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
 )
 
 func main() {
 	app := pocketbase.New()
 
-	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
-	userPermissionsPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
+	userPermissionsGlobalPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	if err := app.Start(); err != nil {
 		log.Fatal(err)

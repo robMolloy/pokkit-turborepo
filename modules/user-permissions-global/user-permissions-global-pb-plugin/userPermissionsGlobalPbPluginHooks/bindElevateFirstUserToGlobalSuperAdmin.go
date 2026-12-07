@@ -1,4 +1,4 @@
-package userPermissionsPbPluginHooks
+package userPermissionsGlobalPbPluginHooks
 
 import (
 	"log"

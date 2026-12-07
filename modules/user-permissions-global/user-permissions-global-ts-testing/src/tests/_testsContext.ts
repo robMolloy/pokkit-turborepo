@@ -1,10 +1,10 @@
-export const testsContext = {
-  userPermissions: {
+export const userPermissionsGlobalTestsContext = {
+  userPermissionsGlobal: {
     portNumber: 9001,
-    name: "userPermissions",
+    name: "userPermissionsGlobal",
   },
-  userPermissionsFirstUserIsSuperadmin: {
+  userPermissionsGlobalFirstUserIsSuperadmin: {
     portNumber: 9002,
-    name: "userPermissionsFirstUserIsSuperadmin",
+    name: "userPermissionsGlobalFirstUserIsSuperadmin",
   },
 };

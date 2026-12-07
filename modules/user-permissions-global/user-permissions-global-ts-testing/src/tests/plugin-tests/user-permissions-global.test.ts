@@ -13,9 +13,9 @@ import { globalUserPermissionsCollectionName } from "@repo/user-permissions-glob
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
-import { testsContext } from "../_testsContext";
+import { userPermissionsGlobalTestsContext } from "../_testsContext";
 
-const testContext = testsContext.userPermissions;
+const testContext = userPermissionsGlobalTestsContext.userPermissionsGlobal;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;

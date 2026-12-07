@@ -8,14 +8,14 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 
-	userPermissionsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
+	userPermissionsGlobalPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
 )
 
 func main() {
 	app := pocketbase.New()
 
-	userPermissionsPbPlugin.RegisterCreateCollectionMigrations()
-	userPermissionsPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
+	userPermissionsGlobalPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	// don't include in docs — not required; added to enable migration rollback for testing
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{

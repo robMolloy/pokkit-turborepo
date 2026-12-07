@@ -28,7 +28,7 @@ export const globalUserPermissionsPayloadBuilder = {
     ({ userId: p.userId, role: p.role, status: p.status }) as T,
 };
 
-export const userPermissionsCollectionNames = [globalUserPermissionsCollectionName];
+export const userPermissionsGlobalCollectionNames = [globalUserPermissionsCollectionName];
 
 export const createUserAndPermissions = async (p: {
   user: {

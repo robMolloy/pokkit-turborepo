@@ -1,13 +1,13 @@
 # user-permissions-global-pb-plugin
 
-PocketBase plugin (`userPermissionsPbPlugin`) that adds **`globalUserPermissions`** — one row per user with global role (`standard` | `admin` | `superadmin`) and status (`pending` | `approved` | `blocked`). Permission matrices and setup: **user-permissions-global-docs** ([getting started](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/getting-started.mdx), [how permissions work](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/how-permissions-work.mdx)).
+PocketBase plugin (`userPermissionsGlobalPbPlugin`) that adds **`globalUserPermissions`** — one row per user with global role (`standard` | `admin` | `superadmin`) and status (`pending` | `approved` | `blocked`). Permission matrices and setup: **user-permissions-global-docs** ([getting started](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/getting-started.mdx), [how permissions work](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/how-permissions-work.mdx)).
 
 ## API
 
 - `RegisterCreateCollectionMigrations()` — creates `globalUserPermissions` and its PocketBase API rules.
 - `BindElevateFirstUserToGlobalSuperAdmin(app)` — optional hook: the **first** auth user becomes an approved global superadmin (server-side; bypasses API rules).
 
-Also exports collection name constants and `GlobalUserPermissionRecordProxy` helpers.
+Also exports collection name constants and `GlobalUserPermissionRecordProxy` helpers (`userPermissionsGlobalPbPluginHelpers`, `userPermissionsGlobalPbPluginHooks`, `userPermissionsGlobalPbPluginMigrations`).
 
 ## Rules (summary)
 

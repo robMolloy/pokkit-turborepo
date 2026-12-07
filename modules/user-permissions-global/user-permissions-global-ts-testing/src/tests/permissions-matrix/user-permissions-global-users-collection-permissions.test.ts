@@ -21,9 +21,9 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsGlobalMatrixTestsMetadata } from "./_userPermissionsGlobalMatrixTestsMetadata";
 
-const testMetadata = userPermissionsMatrixTestsMetadata.userPermissionsMatrixUsersCollectionPermissions;
+const testMetadata = userPermissionsGlobalMatrixTestsMetadata.userPermissionsGlobalMatrixUsersCollectionPermissions;
 
 const testSuiteName = testMetadata.name;
 const pbPortNumber = testMetadata.portNumber;
