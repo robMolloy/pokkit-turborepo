@@ -35,21 +35,6 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-const expectUsersCollectionRecordEmail = async ({
-  recordId,
-  expectedEmail,
-}: {
-  recordId: string;
-  expectedEmail: string;
-}) => {
-  const superuserPb = createPbConnection();
-  await superuserPb
-    .collection(superusersCollectionName)
-    .authWithPassword(superuserEmail, superuserPassword);
-  const record = await superuserPb.collection(usersCollectionName).getOne(recordId);
-  expect(record.email).toBe(expectedEmail);
-};
-
 describe(`${testSuiteName} tests`, () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -111,7 +96,8 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await pendingSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    await expectUsersCollectionRecordEmail({ recordId: created.id, expectedEmail: newUserPayload.email });
+    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-01 — Default view as pending superadmin user", async () => {
@@ -269,7 +255,12 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await approvedSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    await expectUsersCollectionRecordEmail({ recordId: created.id, expectedEmail: newUserPayload.email });
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-02 — Default view as approved superadmin user", async () => {
@@ -376,7 +367,8 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await blockedSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    await expectUsersCollectionRecordEmail({ recordId: created.id, expectedEmail: newUserPayload.email });
+    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-03 — Default view as blocked superadmin user", async () => {
@@ -553,7 +545,8 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await approvedAdminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    await expectUsersCollectionRecordEmail({ recordId: created.id, expectedEmail: newUserPayload.email });
+    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-04 — Default view as any global admin user", async () => {
@@ -730,7 +723,8 @@ describe(`${testSuiteName} tests`, () => {
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
     const created = await approvedStandardPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.id).toBeTruthy();
-    await expectUsersCollectionRecordEmail({ recordId: created.id, expectedEmail: newUserPayload.email });
+    const createdRecord = await superuserPb.collection(usersCollectionName).getOne(created.id);
+    expect(createdRecord.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-05 — Default view as any global standard user", async () => {
