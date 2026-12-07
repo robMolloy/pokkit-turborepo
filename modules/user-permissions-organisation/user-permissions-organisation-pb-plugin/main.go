@@ -8,7 +8,6 @@ import (
 func RegisterCreateCollectionMigrations() {
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsCollectionMigration()
 	userPermissionsPbPluginMigrations.RegisterCreateOrganisationsUserPermissionsCollectionMigration()
-	userPermissionsPbPluginMigrations.RegisterUpdateOrganisationsCollectionMemberRulesMigration()
 }
 
 var OrganisationUserPermissionsCollectionName = userPermissionsPbPluginHelpers.OrganisationUserPermissionsCollectionName

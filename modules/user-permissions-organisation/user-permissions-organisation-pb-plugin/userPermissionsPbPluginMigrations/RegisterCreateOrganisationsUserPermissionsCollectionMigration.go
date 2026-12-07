@@ -118,8 +118,16 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
 			return err
 		}
 
-		return app.Save(collection)
+		if err := app.Save(collection); err != nil {
+			return err
+		}
+
+		return applyOrganisationsMemberApiRules(app)
 	}, func(app core.App) error {
+		if err := revertOrganisationsPreMemberApiRules(app); err != nil {
+			return err
+		}
+
 		collection, err := app.FindCollectionByNameOrId("pbc_230240349")
 		if err != nil {
 			return err
@@ -127,4 +135,56 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
 
 		return app.Delete(collection)
 	})
+}
+
+func applyOrganisationsMemberApiRules(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("organisations")
+	if err != nil {
+		return err
+	}
+
+	listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.status ?= "approved"
+	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
+
+	createRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.role ?= "superadmin"
+&& @collection.globalUserPermissions.status ?= "approved"`
+
+	memberMutateRule := `@collection.organisationUserPermissions.userId ?= @request.auth.id 
+&& @collection.organisationUserPermissions.role ?= "superadmin"
+&& @collection.organisationUserPermissions.status ?= "approved"
+&& @collection.organisationUserPermissions.orgId ?= id`
+
+	collection.ListRule = &listViewRule
+	collection.ViewRule = &listViewRule
+	collection.CreateRule = &createRule
+	collection.UpdateRule = &memberMutateRule
+	collection.DeleteRule = &memberMutateRule
+
+	return app.Save(collection)
+}
+
+func revertOrganisationsPreMemberApiRules(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("organisations")
+	if err != nil {
+		return err
+	}
+
+	listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.status ?= "approved"`
+
+	createRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.role ?= "superadmin"
+&& @collection.globalUserPermissions.status ?= "approved"`
+
+	collection.ListRule = &listViewRule
+	collection.ViewRule = &listViewRule
+	collection.CreateRule = &createRule
+	collection.UpdateRule = nil
+	collection.DeleteRule = nil
+
+	return app.Save(collection)
 }
