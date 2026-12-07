@@ -37,6 +37,10 @@ const config: Config = {
 
   markdown: {
     format: "detect",
+    // `future.v4` disables MDX1 compat by default; re-enable so `:::note Title` admonitions parse.
+    mdx1Compat: {
+      admonitions: true,
+    },
   },
 
   presets: [
