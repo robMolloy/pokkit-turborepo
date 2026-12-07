@@ -33,3 +33,9 @@ yarn-error.log*
 .DS_Store
 *.pem
 .test-environments
+.docusaurus
+source-test-build
+pb_data
+_deployments
+_sandboxes
+_logs
