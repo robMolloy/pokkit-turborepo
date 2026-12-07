@@ -67,782 +67,713 @@ describe(`${testSuiteName} tests`, () => {
   });
 
   it("UPP-USR-CREATE-PLANNED-01 — Allow create as pending superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const pendingSuperadminPb = createPbConnection();
+    const pendingSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminRecord = await pendingSuperadminPb.collection(usersCollectionName).create(pendingSuperadminPayload);
+    await pendingSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: pendingSuperadminRecord.id,
         role: "superadmin",
         status: "pending",
       }),
     );
 
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
-    const created = await actorPb.collection(usersCollectionName).create(newUserPayload);
+    const created = await pendingSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-01 — Default view as pending superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const pendingSuperadminPb = createPbConnection();
+    const pendingSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminRecord = await pendingSuperadminPb.collection(usersCollectionName).create(pendingSuperadminPayload);
+    await pendingSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: pendingSuperadminRecord.id,
         role: "superadmin",
         status: "pending",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const own = await actorPb.collection(usersCollectionName).getOne(actorRecord.id);
-    expect(own.id).toBe(actorRecord.id);
+    const own = await pendingSuperadminPb.collection(usersCollectionName).getOne(pendingSuperadminRecord.id);
+    expect(own.id).toBe(pendingSuperadminRecord.id);
 
-    await expect(actorPb.collection(usersCollectionName).getOne(targetRecord.id)).rejects.toThrow();
+    await expect(pendingSuperadminPb.collection(usersCollectionName).getOne(targetUserRecord.id)).rejects.toThrow();
   });
 
   it("UPP-USR-LIST-PLANNED-01 — Default list as pending superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const pendingSuperadminPb = createPbConnection();
+    const pendingSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminRecord = await pendingSuperadminPb.collection(usersCollectionName).create(pendingSuperadminPayload);
+    await pendingSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: pendingSuperadminRecord.id,
         role: "superadmin",
         status: "pending",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const listed = await actorPb.collection(usersCollectionName).getFullList();
-    expect(listed.map((r) => r.id)).toEqual([actorRecord.id]);
+    const listed = await pendingSuperadminPb.collection(usersCollectionName).getFullList();
+    expect(listed.map((r) => r.id)).toEqual([pendingSuperadminRecord.id]);
   });
 
   it("UPP-USR-UPDATE-PLANNED-01 — Allow update as pending superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const pendingSuperadminPb = createPbConnection();
+    const pendingSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminRecord = await pendingSuperadminPb.collection(usersCollectionName).create(pendingSuperadminPayload);
+    await pendingSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: pendingSuperadminRecord.id,
         role: "superadmin",
         status: "pending",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const updated = await actorPb
+    const updated = await pendingSuperadminPb
       .collection(usersCollectionName)
-      .update(targetRecord.id, { name: "updated-by-pending-superadmin" });
+      .update(targetUserRecord.id, { name: "updated-by-pending-superadmin" });
     expect(updated.name).toBe("updated-by-pending-superadmin");
   });
 
   it("UPP-USR-DELETE-PLANNED-01 — Allow delete as pending superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const pendingSuperadminPb = createPbConnection();
+    const pendingSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const pendingSuperadminRecord = await pendingSuperadminPb.collection(usersCollectionName).create(pendingSuperadminPayload);
+    await pendingSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(pendingSuperadminPayload.email, pendingSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: pendingSuperadminRecord.id,
         role: "superadmin",
         status: "pending",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const deleted = await actorPb.collection(usersCollectionName).delete(targetRecord.id);
+    const deleted = await pendingSuperadminPb.collection(usersCollectionName).delete(targetUserRecord.id);
     expect(deleted).toBe(true);
   });
 
   it("UPP-USR-CREATE-PLANNED-02 — Allow create as approved superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
-
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
-      .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
-
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
-        role: "superadmin",
-        status: "approved",
-      }),
-    );
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
-    const created = await actorPb.collection(usersCollectionName).create(newUserPayload);
+    const created = await approvedSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-02 — Default view as approved superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedSuperadminRecord = await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
-
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+      .create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
-        role: "superadmin",
-        status: "approved",
-      }),
-    );
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const own = await approvedSuperadminPb.collection(usersCollectionName).getOne(approvedSuperadminRecord.id);
+    expect(own.id).toBe(approvedSuperadminRecord.id);
 
-    const own = await actorPb.collection(usersCollectionName).getOne(actorRecord.id);
-    expect(own.id).toBe(actorRecord.id);
-
-    await expect(actorPb.collection(usersCollectionName).getOne(targetRecord.id)).rejects.toThrow();
+    await expect(
+      approvedSuperadminPb.collection(usersCollectionName).getOne(targetUserRecord.id),
+    ).rejects.toThrow();
   });
 
   it("UPP-USR-LIST-PLANNED-02 — Default list as approved superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedSuperadminRecord = await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
-
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+      .create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
-        role: "superadmin",
-        status: "approved",
-      }),
-    );
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    await targetPb.collection(usersCollectionName).create(targetPayload);
-
-    const listed = await actorPb.collection(usersCollectionName).getFullList();
-    expect(listed.map((r) => r.id)).toEqual([actorRecord.id]);
+    const listed = await approvedSuperadminPb.collection(usersCollectionName).getFullList();
+    expect(listed.map((r) => r.id)).toEqual([approvedSuperadminRecord.id]);
   });
 
   it("UPP-USR-UPDATE-PLANNED-02 — Allow update as approved superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
+
+    const updated = await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
-
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
-        role: "superadmin",
-        status: "approved",
-      }),
-    );
-
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
-
-    const updated = await actorPb
-      .collection(usersCollectionName)
-      .update(targetRecord.id, { name: "updated-by-approved-superadmin" });
+      .update(targetUserRecord.id, { name: "updated-by-approved-superadmin" });
     expect(updated.name).toBe("updated-by-approved-superadmin");
   });
 
   it("UPP-USR-DELETE-PLANNED-02 — Allow delete as approved superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
-      .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
-      globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
-        role: "superadmin",
-        status: "approved",
-      }),
-    );
-
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
-
-    const deleted = await actorPb.collection(usersCollectionName).delete(targetRecord.id);
+    const deleted = await approvedSuperadminPb.collection(usersCollectionName).delete(targetUserRecord.id);
     expect(deleted).toBe(true);
   });
 
   it("UPP-USR-CREATE-PLANNED-03 — Allow create as blocked superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const blockedSuperadminPb = createPbConnection();
+    const blockedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminRecord = await blockedSuperadminPb.collection(usersCollectionName).create(blockedSuperadminPayload);
+    await blockedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: blockedSuperadminRecord.id,
         role: "superadmin",
         status: "blocked",
       }),
     );
 
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
-    const created = await actorPb.collection(usersCollectionName).create(newUserPayload);
+    const created = await blockedSuperadminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-03 — Default view as blocked superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const blockedSuperadminPb = createPbConnection();
+    const blockedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminRecord = await blockedSuperadminPb.collection(usersCollectionName).create(blockedSuperadminPayload);
+    await blockedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: blockedSuperadminRecord.id,
         role: "superadmin",
         status: "blocked",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const own = await actorPb.collection(usersCollectionName).getOne(actorRecord.id);
-    expect(own.id).toBe(actorRecord.id);
+    const own = await blockedSuperadminPb.collection(usersCollectionName).getOne(blockedSuperadminRecord.id);
+    expect(own.id).toBe(blockedSuperadminRecord.id);
 
-    await expect(actorPb.collection(usersCollectionName).getOne(targetRecord.id)).rejects.toThrow();
+    await expect(blockedSuperadminPb.collection(usersCollectionName).getOne(targetUserRecord.id)).rejects.toThrow();
   });
 
   it("UPP-USR-LIST-PLANNED-03 — Default list as blocked superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const blockedSuperadminPb = createPbConnection();
+    const blockedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminRecord = await blockedSuperadminPb.collection(usersCollectionName).create(blockedSuperadminPayload);
+    await blockedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: blockedSuperadminRecord.id,
         role: "superadmin",
         status: "blocked",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const listed = await actorPb.collection(usersCollectionName).getFullList();
-    expect(listed.map((r) => r.id)).toEqual([actorRecord.id]);
+    const listed = await blockedSuperadminPb.collection(usersCollectionName).getFullList();
+    expect(listed.map((r) => r.id)).toEqual([blockedSuperadminRecord.id]);
   });
 
   it("UPP-USR-UPDATE-PLANNED-03 — Allow update as blocked superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const blockedSuperadminPb = createPbConnection();
+    const blockedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminRecord = await blockedSuperadminPb.collection(usersCollectionName).create(blockedSuperadminPayload);
+    await blockedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: blockedSuperadminRecord.id,
         role: "superadmin",
         status: "blocked",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const updated = await actorPb
+    const updated = await blockedSuperadminPb
       .collection(usersCollectionName)
-      .update(targetRecord.id, { name: "updated-by-blocked-superadmin" });
+      .update(targetUserRecord.id, { name: "updated-by-blocked-superadmin" });
     expect(updated.name).toBe("updated-by-blocked-superadmin");
   });
 
   it("UPP-USR-DELETE-PLANNED-03 — Allow delete as blocked superadmin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const blockedSuperadminPb = createPbConnection();
+    const blockedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    const blockedSuperadminRecord = await blockedSuperadminPb.collection(usersCollectionName).create(blockedSuperadminPayload);
+    await blockedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(blockedSuperadminPayload.email, blockedSuperadminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: blockedSuperadminRecord.id,
         role: "superadmin",
         status: "blocked",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const deleted = await actorPb.collection(usersCollectionName).delete(targetRecord.id);
+    const deleted = await blockedSuperadminPb.collection(usersCollectionName).delete(targetUserRecord.id);
     expect(deleted).toBe(true);
   });
 
   it("UPP-USR-CREATE-PLANNED-04 — Default create as any global admin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedAdminPb = createPbConnection();
+    const approvedAdminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedAdminRecord = await approvedAdminPb.collection(usersCollectionName).create(approvedAdminPayload);
+    await approvedAdminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedAdminPayload.email, approvedAdminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedAdminRecord.id,
         role: "admin",
         status: "approved",
       }),
     );
 
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
-    const created = await actorPb.collection(usersCollectionName).create(newUserPayload);
+    const created = await approvedAdminPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-04 — Default view as any global admin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedAdminPb = createPbConnection();
+    const approvedAdminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedAdminRecord = await approvedAdminPb.collection(usersCollectionName).create(approvedAdminPayload);
+    await approvedAdminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedAdminPayload.email, approvedAdminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedAdminRecord.id,
         role: "admin",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const own = await actorPb.collection(usersCollectionName).getOne(actorRecord.id);
-    expect(own.id).toBe(actorRecord.id);
+    const own = await approvedAdminPb.collection(usersCollectionName).getOne(approvedAdminRecord.id);
+    expect(own.id).toBe(approvedAdminRecord.id);
 
-    await expect(actorPb.collection(usersCollectionName).getOne(targetRecord.id)).rejects.toThrow();
+    await expect(approvedAdminPb.collection(usersCollectionName).getOne(targetUserRecord.id)).rejects.toThrow();
   });
 
   it("UPP-USR-LIST-PLANNED-04 — Default list as any global admin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedAdminPb = createPbConnection();
+    const approvedAdminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedAdminRecord = await approvedAdminPb.collection(usersCollectionName).create(approvedAdminPayload);
+    await approvedAdminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedAdminPayload.email, approvedAdminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedAdminRecord.id,
         role: "admin",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const listed = await actorPb.collection(usersCollectionName).getFullList();
-    expect(listed.map((r) => r.id)).toEqual([actorRecord.id]);
+    const listed = await approvedAdminPb.collection(usersCollectionName).getFullList();
+    expect(listed.map((r) => r.id)).toEqual([approvedAdminRecord.id]);
   });
 
   it("UPP-USR-UPDATE-PLANNED-04 — Default update as any global admin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedAdminPb = createPbConnection();
+    const approvedAdminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedAdminRecord = await approvedAdminPb.collection(usersCollectionName).create(approvedAdminPayload);
+    await approvedAdminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedAdminPayload.email, approvedAdminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedAdminRecord.id,
         role: "admin",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
     await expect(
-      actorPb
+      approvedAdminPb
         .collection(usersCollectionName)
-        .update(targetRecord.id, { name: "updated-by-admin" }),
+        .update(targetUserRecord.id, { name: "updated-by-admin" }),
     ).rejects.toThrow();
   });
 
   it("UPP-USR-DELETE-PLANNED-04 — Default delete as any global admin user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedAdminPb = createPbConnection();
+    const approvedAdminPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedAdminRecord = await approvedAdminPb.collection(usersCollectionName).create(approvedAdminPayload);
+    await approvedAdminPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedAdminPayload.email, approvedAdminPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedAdminRecord.id,
         role: "admin",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    await expect(actorPb.collection(usersCollectionName).delete(targetRecord.id)).rejects.toThrow();
+    await expect(approvedAdminPb.collection(usersCollectionName).delete(targetUserRecord.id)).rejects.toThrow();
   });
 
   it("UPP-USR-CREATE-PLANNED-05 — Default create as any global standard user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedStandardPb = createPbConnection();
+    const approvedStandardPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedStandardRecord = await approvedStandardPb.collection(usersCollectionName).create(approvedStandardPayload);
+    await approvedStandardPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedStandardPayload.email, approvedStandardPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedStandardRecord.id,
         role: "standard",
         status: "approved",
       }),
     );
 
     const newUserPayload = userPayloadBuilder.forCreateRandomData();
-    const created = await actorPb.collection(usersCollectionName).create(newUserPayload);
+    const created = await approvedStandardPb.collection(usersCollectionName).create(newUserPayload);
     expect(created.email).toBe(newUserPayload.email);
   });
 
   it("UPP-USR-VIEW-PLANNED-05 — Default view as any global standard user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedStandardPb = createPbConnection();
+    const approvedStandardPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedStandardRecord = await approvedStandardPb.collection(usersCollectionName).create(approvedStandardPayload);
+    await approvedStandardPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedStandardPayload.email, approvedStandardPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedStandardRecord.id,
         role: "standard",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const own = await actorPb.collection(usersCollectionName).getOne(actorRecord.id);
-    expect(own.id).toBe(actorRecord.id);
+    const own = await approvedStandardPb.collection(usersCollectionName).getOne(approvedStandardRecord.id);
+    expect(own.id).toBe(approvedStandardRecord.id);
 
-    await expect(actorPb.collection(usersCollectionName).getOne(targetRecord.id)).rejects.toThrow();
+    await expect(approvedStandardPb.collection(usersCollectionName).getOne(targetUserRecord.id)).rejects.toThrow();
   });
 
   it("UPP-USR-LIST-PLANNED-05 — Default list as any global standard user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedStandardPb = createPbConnection();
+    const approvedStandardPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedStandardRecord = await approvedStandardPb.collection(usersCollectionName).create(approvedStandardPayload);
+    await approvedStandardPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedStandardPayload.email, approvedStandardPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedStandardRecord.id,
         role: "standard",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    const listed = await actorPb.collection(usersCollectionName).getFullList();
-    expect(listed.map((r) => r.id)).toEqual([actorRecord.id]);
+    const listed = await approvedStandardPb.collection(usersCollectionName).getFullList();
+    expect(listed.map((r) => r.id)).toEqual([approvedStandardRecord.id]);
   });
 
   it("UPP-USR-UPDATE-PLANNED-05 — Default update as any global standard user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedStandardPb = createPbConnection();
+    const approvedStandardPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedStandardRecord = await approvedStandardPb.collection(usersCollectionName).create(approvedStandardPayload);
+    await approvedStandardPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedStandardPayload.email, approvedStandardPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedStandardRecord.id,
         role: "standard",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
     await expect(
-      actorPb
+      approvedStandardPb
         .collection(usersCollectionName)
-        .update(targetRecord.id, { name: "updated-by-standard" }),
+        .update(targetUserRecord.id, { name: "updated-by-standard" }),
     ).rejects.toThrow();
   });
 
   it("UPP-USR-DELETE-PLANNED-05 — Default delete as any global standard user", async () => {
-    const bootstrapPb = createPbConnection();
-    const bootstrapPayload = userPayloadBuilder.forCreateRandomData();
-    await bootstrapPb.collection(usersCollectionName).create(bootstrapPayload);
-    await bootstrapPb
+    const approvedSuperadminPb = createPbConnection();
+    const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+    await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+    await approvedSuperadminPb
       .collection(usersCollectionName)
-      .authWithPassword(bootstrapPayload.email, bootstrapPayload.password);
+      .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
 
-    const actorPb = createPbConnection();
-    const actorPayload = userPayloadBuilder.forCreateRandomData();
-    const actorRecord = await actorPb.collection(usersCollectionName).create(actorPayload);
-    await actorPb
+    const approvedStandardPb = createPbConnection();
+    const approvedStandardPayload = userPayloadBuilder.forCreateRandomData();
+    const approvedStandardRecord = await approvedStandardPb.collection(usersCollectionName).create(approvedStandardPayload);
+    await approvedStandardPb
       .collection(usersCollectionName)
-      .authWithPassword(actorPayload.email, actorPayload.password);
+      .authWithPassword(approvedStandardPayload.email, approvedStandardPayload.password);
 
-    await bootstrapPb.collection(globalUserPermissionsCollectionName).create(
+    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
-        userId: actorRecord.id,
+        userId: approvedStandardRecord.id,
         role: "standard",
         status: "approved",
       }),
     );
 
-    const targetPb = createPbConnection();
-    const targetPayload = userPayloadBuilder.forCreateRandomData();
-    const targetRecord = await targetPb.collection(usersCollectionName).create(targetPayload);
+    const targetUserPb = createPbConnection();
+    const targetUserPayload = userPayloadBuilder.forCreateRandomData();
+    const targetUserRecord = await targetUserPb.collection(usersCollectionName).create(targetUserPayload);
 
-    await expect(actorPb.collection(usersCollectionName).delete(targetRecord.id)).rejects.toThrow();
+    await expect(approvedStandardPb.collection(usersCollectionName).delete(targetUserRecord.id)).rejects.toThrow();
   });
 });
