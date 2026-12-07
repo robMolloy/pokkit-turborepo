@@ -8,7 +8,7 @@ The user-permissions-organisation PocketBase plugin registers migrations that cr
 
 ## Add the plugin to your PocketBase app
 
-Import both plugins using the monorepo module paths. Call each `RegisterCreateCollectionMigrations()` and `userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)` **before** `migratecmd.MustRegister` and `app.Start()`.
+Import both plugins using the monorepo module paths. Call each `RegisterCreateCollectionMigrations()` and `userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)` in `main` after `pocketbase.New()`.
 
 ```go
 package main
@@ -17,8 +17,6 @@ import (
 	"log"
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
-	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 
 	userPermissionsGlobalPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
 	userPermissionsOrganisationPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin"
@@ -31,17 +29,11 @@ func main() {
 	userPermissionsOrganisationPbPlugin.RegisterCreateCollectionMigrations()
 	userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
-	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
-		Automigrate: osutils.IsProbablyGoRun(),
-	})
-
 	if err := app.Start(); err != nil {
 		log.Fatal(err)
 	}
 }
 ```
-
-If your app already registers other migration packages, keep those imports and call the plugin registration functions in the same place as above, still before `migratecmd.MustRegister`.
 
 **Reference in this repo:** [`user-permissions-organisation-pb-app/src/main.go`](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/user-permissions-organisation/user-permissions-organisation-pb-app/src/main.go).
 
