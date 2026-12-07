@@ -17,7 +17,7 @@ Tables match the PocketBase API rules registered by **user-permissions-global-pb
 
 The collection is managed by **approved global superadmins**, with a few exceptions:
 
-- Only approved super admins can **update** or **delete** global permission records (never their own).
+- Only approved super admins can **create**, **update**, or **delete** global permission records for **other** users (never their own row for update/delete).
 - No user can update or delete their own permission record, including super admins (self-lockout protection).
 - Any user **without** a row yet may create their own initial record with the `standard` role and `pending` status only.
 - A unique index on `userId` is the final guard against duplicate rows.
@@ -44,7 +44,7 @@ Actions on a row whose `userId` is **not** the caller's auth id.
 | Global role | Status | View | List | Create | Update | Delete |
 | ------------- | -------- | :----: | :--: | :----: | :----: | :----: |
 | Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Approved | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Admin | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -53,7 +53,7 @@ Actions on a row whose `userId` is **not** the caller's auth id.
 | Standard | Approved | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-Pending or blocked callers—including superadmin—have no administrative access to other users' rows. Approved superadmins **approve and assign roles** by **updating** rows users created themselves; they cannot **create** rows for other users via the API.
+Pending or blocked callers—including superadmin—have no administrative access to other users' rows. Approved superadmins may **create** rows for users who have not self-provisioned yet, or **update** existing rows to approve accounts, block users, or change roles.
 
 ## Own record
 
@@ -77,7 +77,7 @@ Pending or blocked callers—including superadmin—have no administrative acces
 | --- | --- | --- |
 | View | All users | Approved superadmins only |
 | List | ❌ | Approved superadmins only |
-| Create | Initial `standard` / `pending` only | ❌ |
+| Create | Initial `standard` / `pending` only | Approved superadmins only |
 | Update | ❌ | Approved superadmins only |
 | Delete | ❌ | Approved superadmins only |
 
