@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisations-collection-permissions.mdx */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionUpdate.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationsCollectionUpdate.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-ORG-UPDATE-GLOBAL-01 — Reject update as approved global superadmin user", async () => {});

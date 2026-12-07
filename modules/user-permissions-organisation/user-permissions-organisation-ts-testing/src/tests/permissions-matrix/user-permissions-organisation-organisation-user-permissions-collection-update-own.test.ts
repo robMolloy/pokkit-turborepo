@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisation-user-permissions-collection-permissions.mdx (own record; self-protection) */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionUpdateOwn.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionUpdateOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-OUP-UPDATE-OWN-01 — Reject update as any organisation superadmin user", async () => {});

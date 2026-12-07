@@ -1,6 +1,6 @@
-export const testsContext = {
-  userPermissions: {
+export const userPermissionsOrganisationTestsContext = {
+  userPermissionsOrganisation: {
     portNumber: 9001,
-    name: "userPermissions",
+    name: "userPermissionsOrganisation",
   },
 };

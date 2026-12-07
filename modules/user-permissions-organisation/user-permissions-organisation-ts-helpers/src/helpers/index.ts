@@ -21,7 +21,7 @@ export const organisationsPayloadBuilder = {
   forCreateRandomData: () => {
     const randomNumber = Math.floor(Math.random() * 1000000000000000000);
     return organisationsPayloadBuilderInit.forCreateData({
-      name: `Org ${randomNumber}`,
+      name: `Organisation ${randomNumber}`,
       description: `Desc ${randomNumber}`,
     });
   },
@@ -55,12 +55,12 @@ export const organisationUserPermissionsPayloadBuilder = {
     }) as T,
 };
 
-export const userPermissionsCollectionNames = [
+export const userPermissionsOrganisationCollectionNames = [
   organisationUserPermissionsCollectionName,
   organisationsCollectionName,
 ];
 
-export const createUserAndPermissions = async (p: {
+export const createUserAndOrganisationPermissions = async (p: {
   user: {
     toBeActionedByPb: PocketBase;
     payload: TUserPayloadCreateData;

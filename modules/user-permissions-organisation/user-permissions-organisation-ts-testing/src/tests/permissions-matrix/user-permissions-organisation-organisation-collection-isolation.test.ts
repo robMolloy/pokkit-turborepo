@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisations-collection-permissions.mdx and how-permissions-work.mdx */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionIsolation.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationsCollectionIsolation.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip(

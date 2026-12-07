@@ -17,9 +17,9 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
-import { testsContext } from "../_testsContext";
+import { userPermissionsOrganisationTestsContext } from "../_testsContext";
 
-const testContext = testsContext.userPermissions;
+const testContext = userPermissionsOrganisationTestsContext.userPermissionsOrganisation;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;

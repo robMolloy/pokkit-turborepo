@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisations-collection-permissions.mdx */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionView.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationsCollectionView.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-ORG-VIEW-GLOBAL-01 — Allow view as approved global superadmin user", async () => {});

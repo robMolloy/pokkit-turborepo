@@ -1,4 +1,4 @@
-package userPermissionsPbPluginHelpers
+package userPermissionsOrganisationPbPluginHelpers
 
 import (
 	"fmt"

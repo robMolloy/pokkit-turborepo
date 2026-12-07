@@ -9,9 +9,9 @@ The [`user-permissions-organisation-ts-helpers`](https://github.com/robMolloy/po
 
 Use it for:
 
-- `organisationsCollectionName`, `organisationUserPermissionsCollectionName`, `organisationsPayloadBuilder`, and `organisationUserPermissionsPayloadBuilder`
+- `organisationsCollectionName`, `organisationUserPermissionsCollectionName`, `userPermissionsOrganisationCollectionNames`, `organisationsPayloadBuilder`, and `organisationUserPermissionsPayloadBuilder`
 - Types for organisation and membership payloads (organisation roles `superadmin`, `admin`, or `standard`; status; create/update shapes)
-- `createUserAndPermissions` when you need a user plus optional **organisation** permission rows
+- `createUserAndOrganisationPermissions` when you need a user plus optional **organisation** permission rows
 
 Organisation API rules reference `globalUserPermissions`; import `globalUserPermissionsCollectionName` and global payload builders from `@repo/user-permissions-global-pb-ts-helpers` in tests or clients that need them.
 

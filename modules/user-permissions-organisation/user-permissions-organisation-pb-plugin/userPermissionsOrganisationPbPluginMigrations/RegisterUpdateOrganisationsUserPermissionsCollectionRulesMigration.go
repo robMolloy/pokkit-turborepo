@@ -1,4 +1,4 @@
-package userPermissionsPbPluginMigrations
+package userPermissionsOrganisationPbPluginMigrations
 
 import (
 	"encoding/json/v2"

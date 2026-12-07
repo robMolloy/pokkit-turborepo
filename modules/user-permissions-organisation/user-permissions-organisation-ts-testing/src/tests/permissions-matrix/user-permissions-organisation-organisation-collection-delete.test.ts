@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisations-collection-permissions.mdx */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationCollectionDelete.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationsCollectionDelete.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-ORG-DELETE-GLOBAL-01 — Reject delete as approved global superadmin user", async () => {});
