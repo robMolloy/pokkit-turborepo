@@ -5,7 +5,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-func RegisterUpdateOrganisationsCollectionMemberRulesMigration() {
+func RegisterUpdateOrganisationsCollectionRulesMigration() {
 	m.Register(func(app core.App) error {
 		collection, err := app.FindCollectionByNameOrId("organisations")
 		if err != nil {
@@ -23,6 +23,9 @@ func RegisterUpdateOrganisationsCollectionMemberRulesMigration() {
 && @collection.organisationUserPermissions.role ?= "admin"
 && @collection.organisationUserPermissions.orgId ?= id`
 
+		createRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
+&& @collection.globalUserPermissions.role ?= "superadmin"`
+
 		memberMutateRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
 && @collection.globalUserPermissions.role ?= "superadmin"
 	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
@@ -31,6 +34,7 @@ func RegisterUpdateOrganisationsCollectionMemberRulesMigration() {
 
 		collection.ListRule = &listViewRule
 		collection.ViewRule = &listViewRule
+		collection.CreateRule = &createRule
 		collection.UpdateRule = &memberMutateRule
 		collection.DeleteRule = &memberMutateRule
 
@@ -41,18 +45,11 @@ func RegisterUpdateOrganisationsCollectionMemberRulesMigration() {
 			return err
 		}
 
-		listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-	|| @collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.status ?= "approved"`
-
-		superadminOnly := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"`
-
-		collection.ListRule = &listViewRule
-		collection.ViewRule = &listViewRule
-		collection.UpdateRule = &superadminOnly
-		collection.DeleteRule = &superadminOnly
+		collection.ListRule = nil
+		collection.ViewRule = nil
+		collection.CreateRule = nil
+		collection.UpdateRule = nil
+		collection.DeleteRule = nil
 
 		return app.Save(collection)
 	})
