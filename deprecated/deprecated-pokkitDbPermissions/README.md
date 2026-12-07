@@ -4,4 +4,4 @@
 
 Do not use this package for new work. Use the [`user-permissions`](../../modules/user-permissions/user-permissions-pb-plugin) module instead (`user-permissions-pb-plugin` / `user-permissions-pb-app`).
 
-`pokkit-starter-db` still binds `deprecatedPokkitDbPermissions.BindFunctions` for backward compatibility with existing starter tests and deployments.
+`deprecated-pokkit-starter-db` still binds `deprecatedPokkitDbPermissions.BindFunctions` for backward compatibility with existing starter tests and deployments.

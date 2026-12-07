@@ -27,11 +27,11 @@ jobs:
       - run: pnpm i
 
       - name: Build app-db for linux/amd64
-        working-directory: apps/pokkit-starter/pokkit-starter-db
+        working-directory: deprecated/deprecated-pokkit-starter-db
         run: GOOS=linux GOARCH=amd64 go build -o build/app-db ./src/...
 
       - name: add pb_config
-        working-directory: apps/pokkit-starter/pokkit-starter-db
+        working-directory: deprecated/deprecated-pokkit-starter-db
         run: pnpm run copy-pbconfig-to-build
 
       - name: Deploy db build

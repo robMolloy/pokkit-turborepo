@@ -1,5 +1,5 @@
 {
-  "name": "pokkit-starter-db",
+  "name": "deprecated-pokkit-starter-db",
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
@@ -9,7 +9,7 @@
   "scripts": {
     "serve-dev": "cd ./src && go run . serve --http=\"0.0.0.0:8091\"",
     "copy-pbconfig-to-build": "rm -rf ./build/pb_config && cp -r ./src/pb_config ./build/pb_config",
-    "copy-pbconfig-to-test-build": "rm -rf ../pokkit-starter-db-ts-testing/source-test-build/pb_config && cp -r ./src/pb_config ../pokkit-starter-db-ts-testing/source-test-build/pb_config",
+    "copy-pbconfig-to-test-build": "rm -rf ../../apps/pokkit-starter/pokkit-starter-db-ts-testing/source-test-build/pb_config && cp -r ./src/pb_config ../../apps/pokkit-starter/pokkit-starter-db-ts-testing/source-test-build/pb_config",
     "build:no-cache": "go build -a -o build/app-db ./src",
     "build:any-changed-deps": "go build -o build/app-db ./src/...",
     "build": "pnpm run build:any-changed-deps && pnpm run copy-pbconfig-to-build",
