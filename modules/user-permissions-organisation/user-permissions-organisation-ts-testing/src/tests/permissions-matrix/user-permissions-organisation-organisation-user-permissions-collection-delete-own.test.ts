@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisation-user-permissions-collection-permissions.mdx (own record; self-protection) */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionDeleteOwn.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionDeleteOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-OUP-DELETE-OWN-01 — Reject delete as any organisation superadmin user", async () => {});

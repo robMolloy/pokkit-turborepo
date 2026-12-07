@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisation-user-permissions-collection-permissions.mdx (other user's record) */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionView.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionView.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-OUP-VIEW-OTHER-01 — Reject view as pending organisation superadmin user", async () => {});

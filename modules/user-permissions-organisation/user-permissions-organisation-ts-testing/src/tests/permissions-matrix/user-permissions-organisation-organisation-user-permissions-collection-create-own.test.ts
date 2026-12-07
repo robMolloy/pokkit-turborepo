@@ -1,9 +1,9 @@
 import { describe, it } from "vitest";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { userPermissionsOrganisationMatrixTestsMetadata } from "./_userPermissionsOrganisationMatrixTestsMetadata";
 
 /** Scaffold from organisation-user-permissions-collection-permissions.mdx (creating own initial record) */
 const testSuiteName =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionCreateOwn.name;
+  userPermissionsOrganisationMatrixTestsMetadata.userPermissionsMatrixOrganisationUserPermissionsCollectionCreateOwn.name;
 
 describe(`${testSuiteName} (matrix scaffold)`, () => {
   it.skip("UPP-OUP-CREATE-OWN-01 — Allow create as approved global superadmin user", async () => {});

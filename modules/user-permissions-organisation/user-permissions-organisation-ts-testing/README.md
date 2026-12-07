@@ -1,6 +1,6 @@
-# user-permissions-organisation-pb-app-ts-testing
+# user-permissions-organisation-ts-testing
 
-Vitest integration tests for the default-superuser PocketBase plugin against a built `user-permissions-organisation-pb-app` instance on port **9001** (`src/tests/_testsContext.ts`). From the monorepo root, run `pnpm user-permissions-test`.
+Vitest integration tests for the `user-permissions-organisation-pb-app` PocketBase app on port **9001** (`src/tests/_testsContext.ts`). From the monorepo root, run `pnpm user-permissions-organisation-test`.
 
 ## Permissions matrix scaffolds
 
@@ -9,4 +9,4 @@ Vitest integration tests for the default-superuser PocketBase plugin against a b
 - [`organisations-collection-permissions.mdx`](../user-permissions-organisation-docs/docs/plugin/permissions/organisations-collection-permissions.mdx)
 - [`organisation-user-permissions-collection-permissions.mdx`](../user-permissions-organisation-docs/docs/plugin/permissions/organisation-user-permissions-collection-permissions.mdx)
 
-Each `it.skip` title is **`UPP-… — {Allow|Reject|N/a} {action} as {status} {role} user`** (for example, `UPP-ORG-CREATE-GLOBAL-01 — Allow create as approved global superadmin user`). Suite names and PocketBase ports (9110+) live in `_userPermissionsMatrixTestsMetadata.ts`. Implementations can mirror the setup used in `deprecated/deprecated-pokkit-starter-db-ts-testing/.../pokkit-db-permissions/`.
+Each `it.skip` title is **`UPP-… — {Allow|Reject|N/a} {action} as {status} {role} user`**. Suite names and PocketBase ports (9110+) live in `_userPermissionsOrganisationMatrixTestsMetadata.ts`. Implementations can mirror the setup used in `deprecated/deprecated-pokkit-starter-db-ts-testing/.../pokkit-db-permissions/`.

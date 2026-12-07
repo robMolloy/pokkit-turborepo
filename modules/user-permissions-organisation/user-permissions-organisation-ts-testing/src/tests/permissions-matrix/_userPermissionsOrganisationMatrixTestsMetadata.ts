@@ -1,27 +1,27 @@
-export const userPermissionsMatrixTestsMetadata = {
-  userPermissionsMatrixOrganisationCollectionCreate: {
+export const userPermissionsOrganisationMatrixTestsMetadata = {
+  userPermissionsMatrixOrganisationsCollectionCreate: {
     portNumber: 9110,
-    name: "userPermissionsMatrixOrganisationCollectionCreate",
+    name: "userPermissionsMatrixOrganisationsCollectionCreate",
   },
-  userPermissionsMatrixOrganisationCollectionDelete: {
+  userPermissionsMatrixOrganisationsCollectionDelete: {
     portNumber: 9111,
-    name: "userPermissionsMatrixOrganisationCollectionDelete",
+    name: "userPermissionsMatrixOrganisationsCollectionDelete",
   },
-  userPermissionsMatrixOrganisationCollectionIsolation: {
+  userPermissionsMatrixOrganisationsCollectionIsolation: {
     portNumber: 9112,
-    name: "userPermissionsMatrixOrganisationCollectionIsolation",
+    name: "userPermissionsMatrixOrganisationsCollectionIsolation",
   },
-  userPermissionsMatrixOrganisationCollectionList: {
+  userPermissionsMatrixOrganisationsCollectionList: {
     portNumber: 9113,
-    name: "userPermissionsMatrixOrganisationCollectionList",
+    name: "userPermissionsMatrixOrganisationsCollectionList",
   },
-  userPermissionsMatrixOrganisationCollectionUpdate: {
+  userPermissionsMatrixOrganisationsCollectionUpdate: {
     portNumber: 9114,
-    name: "userPermissionsMatrixOrganisationCollectionUpdate",
+    name: "userPermissionsMatrixOrganisationsCollectionUpdate",
   },
-  userPermissionsMatrixOrganisationCollectionView: {
+  userPermissionsMatrixOrganisationsCollectionView: {
     portNumber: 9115,
-    name: "userPermissionsMatrixOrganisationCollectionView",
+    name: "userPermissionsMatrixOrganisationsCollectionView",
   },
   userPermissionsMatrixOrganisationUserPermissionsCollectionCreate: {
     portNumber: 9116,
