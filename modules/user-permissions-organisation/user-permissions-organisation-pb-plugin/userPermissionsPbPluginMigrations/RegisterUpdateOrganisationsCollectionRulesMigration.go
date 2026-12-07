@@ -1,55 +1,45 @@
 package userPermissionsPbPluginMigrations
 
 import (
+	"encoding/json/v2"
+
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
 func RegisterUpdateOrganisationsCollectionRulesMigration() {
 	m.Register(func(app core.App) error {
-		collection, err := app.FindCollectionByNameOrId("organisations")
+		collection, err := app.FindCollectionByNameOrId("pbc_1053844701")
 		if err != nil {
 			return err
 		}
 
-		listViewRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-	|| @collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.status ?= "approved"
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.status ?= "approved"
-&& @collection.organisationUserPermissions.orgId ?= id
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.orgId ?= id`
-
-		createRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"`
-
-		memberMutateRule := `@collection.globalUserPermissions.userId ?= @request.auth.id 
-&& @collection.globalUserPermissions.role ?= "superadmin"
-	|| @collection.organisationUserPermissions.userId ?= @request.auth.id 
-&& @collection.organisationUserPermissions.role ?= "admin"
-&& @collection.organisationUserPermissions.status ?= "approved"`
-
-		collection.ListRule = &listViewRule
-		collection.ViewRule = &listViewRule
-		collection.CreateRule = &createRule
-		collection.UpdateRule = &memberMutateRule
-		collection.DeleteRule = &memberMutateRule
+		if err := json.Unmarshal([]byte(`{
+"listRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t|| @collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.status ?= \"approved\"\n\t|| @collection.organisationUserPermissions.userId ?= @request.auth.id \n&& @collection.organisationUserPermissions.status ?= \"approved\"\n&& @collection.organisationUserPermissions.orgId ?= id\n\t|| @collection.organisationUserPermissions.userId ?= @request.auth.id \n&& @collection.organisationUserPermissions.role ?= \"admin\"\n&& @collection.organisationUserPermissions.orgId ?= id",
+"viewRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t|| @collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.status ?= \"approved\"\n\t|| @collection.organisationUserPermissions.userId ?= @request.auth.id \n&& @collection.organisationUserPermissions.status ?= \"approved\"\n&& @collection.organisationUserPermissions.orgId ?= id\n\t|| @collection.organisationUserPermissions.userId ?= @request.auth.id \n&& @collection.organisationUserPermissions.role ?= \"admin\"\n&& @collection.organisationUserPermissions.orgId ?= id",
+"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"",
+"updateRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t|| @collection.organisationUserPermissions.userId ?= @request.auth.id \n&& @collection.organisationUserPermissions.role ?= \"admin\"\n&& @collection.organisationUserPermissions.status ?= \"approved\"",
+"deleteRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t|| @collection.organisationUserPermissions.userId ?= @request.auth.id \n&& @collection.organisationUserPermissions.role ?= \"admin\"\n&& @collection.organisationUserPermissions.status ?= \"approved\""
+}`), &collection); err != nil {
+			return err
+		}
 
 		return app.Save(collection)
 	}, func(app core.App) error {
-		collection, err := app.FindCollectionByNameOrId("organisations")
+		collection, err := app.FindCollectionByNameOrId("pbc_1053844701")
 		if err != nil {
 			return err
 		}
 
-		collection.ListRule = nil
-		collection.ViewRule = nil
-		collection.CreateRule = nil
-		collection.UpdateRule = nil
-		collection.DeleteRule = nil
+		if err := json.Unmarshal([]byte(`{
+"createRule": null,
+"deleteRule": null,
+"listRule": null,
+"updateRule": null,
+"viewRule": null
+}`), &collection); err != nil {
+			return err
+		}
 
 		return app.Save(collection)
 	})
