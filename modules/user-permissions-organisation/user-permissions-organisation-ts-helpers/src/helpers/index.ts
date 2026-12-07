@@ -30,7 +30,7 @@ export const organisationsPayloadBuilder = {
 export type TOrganisationUserPermissionsRole = "admin" | "standard";
 export type TOrganisationUserPermissionsStatus = "approved" | "pending" | "blocked";
 export type TOrganisationUserPermissionsCreatePayload = {
-  orgId: string;
+  organisationId: string;
   userId: string;
   role: TOrganisationUserPermissionsRole;
   status: TOrganisationUserPermissionsStatus;
@@ -43,7 +43,7 @@ export type TOrganisationUserPermissionsUpdatePayload = {
 export const organisationUserPermissionsPayloadBuilder = {
   forCreateData: <T extends TOrganisationUserPermissionsCreatePayload>(p: T) =>
     ({
-      orgId: p.orgId,
+      organisationId: p.organisationId,
       userId: p.userId,
       role: p.role,
       status: p.status,

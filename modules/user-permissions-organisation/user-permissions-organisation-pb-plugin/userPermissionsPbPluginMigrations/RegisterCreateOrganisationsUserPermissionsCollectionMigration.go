@@ -56,7 +56,7 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
         "id": "relation982184766",
         "maxSelect": 1,
         "minSelect": 0,
-        "name": "orgId",
+        "name": "organisationId",
         "presentable": false,
         "required": true,
         "system": false,
@@ -108,7 +108,7 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
       }
     ],
     "indexes": [
-      "CREATE UNIQUE INDEX ` + "`" + `idx_2ag063yzee` + "`" + ` ON ` + "`" + `organisationUserPermissions` + "`" + ` (\n  ` + "`" + `orgId` + "`" + `,\n  ` + "`" + `userId` + "`" + `\n)"
+      "CREATE UNIQUE INDEX ` + "`" + `idx_2ag063yzee` + "`" + ` ON ` + "`" + `organisationUserPermissions` + "`" + ` (\n  ` + "`" + `organisationId` + "`" + `,\n  ` + "`" + `userId` + "`" + `\n)"
     ],
     "system": false
   }`
