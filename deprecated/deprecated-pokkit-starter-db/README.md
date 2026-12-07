@@ -4,4 +4,4 @@
 
 Do not use this package for new work.
 
-`pokkit-starter-db-ts-testing` and `pokkit-starter-deploy` still build and consume this app for backward compatibility until they are migrated.
+`deprecated-pokkit-starter-db-ts-testing` and `deprecated-pokkit-starter-deploy` still build and consume this app for backward compatibility until they are migrated.

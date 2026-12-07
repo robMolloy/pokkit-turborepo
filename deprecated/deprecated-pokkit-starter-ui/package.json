@@ -1,15 +1,15 @@
 {
-  "name": "pokkit-starter-ui",
+  "name": "deprecated-pokkit-starter-ui",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "compress-build": "../../../node_modules/.bin/zip-a-folder dist dist.zip",
+    "compress-build": "../../node_modules/.bin/zip-a-folder dist dist.zip",
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.ts\"",
-    "tsc": "cd ../../.. && apps/pokkit-starter/pokkit-starter-ui/node_modules/.bin/tsc --project apps/pokkit-starter/pokkit-starter-ui/tsconfig.json --noemit --watch"
+    "tsc": "cd ../.. && deprecated/deprecated-pokkit-starter-ui/node_modules/.bin/tsc --project deprecated/deprecated-pokkit-starter-ui/tsconfig.json --noemit --watch"
   },
   "dependencies": {
     "@repo/pokkit-auth": "workspace:*",

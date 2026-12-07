@@ -41,7 +41,7 @@ Avoid locally (CI and human-operated environments cover these when needed):
 | Preview / production deploy | Dokploy, Docker image builds for deploy |
 | Full or watch-mode tests | `pnpm test`, `turbo run test`, `test-once` across the repo, module `*-test` scripts, Vitest watch (`vitest`, `test-ui`), `test-companion` / nodemon test rebuild loops |
 | Dev servers and background stacks | `turbo run dev`, root and module `*-dev` scripts, PocketBase `serve-dev` / `serve-build`, Stripe `stripe listen`, long-running `pre-dev` hooks |
-| Heavy monorepo builds | `turbo run build` or large filtered builds (for example `build-whisper`, `build-pokkit-starter`) when typecheck or a single-package build is enough |
+| Heavy monorepo builds | `turbo run build` or large filtered builds (for example `build-whisper`, `build-deprecated-pokkit-starter`) when typecheck or a single-package build is enough |
 
 ## Preview deployments
 

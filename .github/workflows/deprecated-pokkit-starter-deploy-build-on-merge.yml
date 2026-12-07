@@ -1,4 +1,4 @@
-name: pokkit-starter-deploy-build-on-merge
+name: deprecated-pokkit-starter-deploy-build-on-merge
 on:
   push:
     branches:
@@ -36,7 +36,7 @@ jobs:
 
       - name: Deploy db build
         id: deploy
-        working-directory: apps/pokkit-starter/pokkit-starter-deploy
+        working-directory: deprecated/deprecated-pokkit-starter-deploy
         run: pnpm run deploy-db-build
 
       - name: Echo port number
