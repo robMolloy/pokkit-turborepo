@@ -4,35 +4,70 @@ sidebar_position: 3
 
 # How permissions work
 
-On install, the plugin migrations create **`organisations`** and **`organisationUserPermissions`** with PocketBase API rules. See [Getting started](/docs/plugin/getting-started) for wiring this plugin together with **user-permissions-global** (required so `globalUserPermissions` exists for rule checks).
+On install, the plugin migrations create **`organisations`** and **`organisationUserPermissions`** with PocketBase API rules. Register migrations from **user-permissions-global-pb-plugin** first so `globalUserPermissions` exists for rule checks.
 
-`BindElevateFirstUserToGlobalSuperAdmin` from **user-permissions-global-pb-plugin** provisions the first auth user as an approved global superadmin. That user typically creates organisations and assigns organisation membership; approved **organisation admins** can manage membership inside their org without being global superadmins.
+`BindElevateFirstUserToGlobalSuperAdmin` from **user-permissions-global-pb-plugin** provisions the first auth user as an approved global superadmin. That user can create organisation records. Administrative control within each organisation belongs to approved **organisation superadmins** for that organisation.
 
-## Organisation role and status
+## 1. Permission roles and terminology
 
-Each `organisationUserPermissions` row ties one user to one organisation:
+It is important to distinguish between global superadmins and organisation superadmins.
 
-- **Role:** `admin` or `standard`
-- **Status:** `pending`, `approved`, or `blocked`
+### Global superadmin
 
-Roles and status are scoped to a single org. The same user may have different rows in different organisations.
+A global superadmin is a user with a global user permission record containing:
 
-## How rules use `globalUserPermissions`
+- `role`: `superadmin`
+- `status`: `approved`
 
-List, view, create, update, and delete rules compare the caller to rows in **`globalUserPermissions`** (for example global superadmin) and to the caller’s own **`organisationUserPermissions`** rows (for example approved org admin for a given `orgId`). Global roles and the global collection itself are documented under **user-permissions-global**.
+Global superadmins have administrative authority over the global permissions system and can create organisation records.
 
-## Managing organisation collections
+However, global superadmin privileges do not automatically grant administrative permissions within individual organisations.
 
-Behaviour differs by collection:
+### Organisation superadmin
 
-- **`organisations`** — creation is limited to global superadmin; read access can include approved global users and members or admins of that org; update and delete can be allowed for global superadmin or an approved org admin for that organisation.
-- **`organisationUserPermissions`** — users can read their own membership row; approved global superadmins and approved org admins (within their org, not on their own row) can manage other users’ membership; `userId` and `orgId` are fixed on update (only `role` and `status` change).
+An organisation superadmin is a user with an organisation user permission record containing:
 
-Exact outcomes by role are in the matrices below.
+- `role`: `superadmin`
+- `status`: `approved`
+
+Organisation superadmins have administrative authority within their assigned organisation only.
+
+For example, a user who is an approved superadmin of Organisation 1 does not automatically have any administrative permissions within Organisation 2.
+
+**Organisation permissions are always scoped to the individual organisation.**
+
+Each `organisationUserPermissions` row ties one user to one organisation. Organisation **role** is `superadmin`, `admin`, or `standard`. Organisation **status** is `pending`, `approved`, or `blocked`. The same user may have different roles and statuses across different organisations.
+
+## Organisation-level permission isolation
+
+Organisation-level permissions must always be evaluated against the specific organisation associated with the record being accessed.
+
+For example:
+
+- A user is an approved superadmin of Organisation 1.
+- The same user is a standard user of Organisation 2.
+- The user can administer organisation user permissions and the organisation record belonging to Organisation 1.
+- The user cannot administer organisation user permissions or the organisation record belonging to Organisation 2.
+
+Having an elevated role in one organisation must never grant permissions in another organisation.
+
+## Important implementation considerations
+
+- **Global and organisation permissions are separate:** Global superadmins and organisation superadmins have different responsibilities and must not be treated as interchangeable.
+- **Organisation isolation:** All organisation-level administrative operations must verify the user's permissions against the specific organisation being accessed.
+- **Approved status is required:** Administrative permissions require both the appropriate role and an approved status.
+- **Initial membership requests:** Any approved global user can request membership by creating their own pending standard organisation permission record.
+- **Restricted membership creation:** Users requesting membership cannot create records for other users or assign themselves elevated roles or statuses.
+- **Self-protection:** No user can update or delete their own organisation user permission record, regardless of role or status.
+- **Unique membership:** The unique index on `userId` and `organisationId` ensures that a user cannot have multiple permission records for the same organisation.
+- **No cross-organisation administration:** An organisation superadmin cannot manage another organisation unless they independently hold the required permissions within it.
+- **Global superadmin limitations:** Global superadmins can create organisations but cannot automatically administer existing organisations or their memberships.
+
+**Core principle:** Global superadmins manage the creation of organisations, while approved organisation superadmins manage their respective organisations and their memberships. All approved global users can access the organisations collection, while organisation-level administrative permissions are restricted to the specific organisation in which they were granted.
 
 ## Permission matrices
 
 - [`organisations` collection permissions](/docs/plugin/permissions/organisations-collection-permissions)
 - [`organisationUserPermissions` collection permissions](/docs/plugin/permissions/organisation-user-permissions-collection-permissions)
 
-For **`globalUserPermissions`**, see **user-permissions-global** docs.
+For **`globalUserPermissions`**, see **user-permissions-global** documentation.

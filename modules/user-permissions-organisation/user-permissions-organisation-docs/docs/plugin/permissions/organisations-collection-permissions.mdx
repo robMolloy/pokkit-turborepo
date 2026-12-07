@@ -5,41 +5,39 @@ title: organisations collection permissions
 
 # `organisations` collection permissions
 
-Named organisation records. Membership and org roles live in `organisationUserPermissions`; creating an org does not add a membership row automatically.
+The organisations collection stores the organisations managed by the system.
 
-Tables match the PocketBase API rules registered by **user-permissions-organisation-pb-plugin**. ✅ = allowed · ❌ = denied · ⊝ = not applicable in this context.
+## General rules
 
-## By global role
+- Only approved global superadmins can create organisation records.
+- All approved global users can view and list organisation records, regardless of their global role.
+- Only approved organisation superadmins can update or delete organisation records.
+- An organisation superadmin can only update or delete the organisation for which they hold an approved superadmin permission record.
+- Global superadmin privileges do not grant permission to update or delete organisation records.
+- Being an organisation superadmin does not grant permission to create other organisations.
 
-Caller acts through their **`globalUserPermissions`** row (any org). Applies to any organisation record.
+## Permission matrix
 
-| Global role | Status | Create | View | List | Update | Delete |
-| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Any | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+The following matrix describes permissions when acting on organisation records.
 
-**Create** requires global **superadmin**. Approved global users may **view** and **list** all organisations. **Update** and **delete** require global superadmin when acting only through a global row.
+| Role | Status | View | List | Create | Update | Delete |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| Global superadmin | Approved | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Global superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Global superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Organisation superadmin | Approved | ✅ | ✅ | — | ✅ | ✅ |
+| Organisation superadmin | Pending | ❌ | ❌ | — | ❌ | ❌ |
+| Organisation superadmin | Blocked | ❌ | ❌ | — | ❌ | ❌ |
+| Organisation admin | Approved | ✅ | ✅ | — | ❌ | ❌ |
+| Organisation admin | Pending | ❌ | ❌ | — | ❌ | ❌ |
+| Organisation admin | Blocked | ❌ | ❌ | — | ❌ | ❌ |
+| Organisation standard | Approved | ✅ | ✅ | — | ❌ | ❌ |
+| Organisation standard | Pending | ❌ | ❌ | — | ❌ | ❌ |
+| Organisation standard | Blocked | ❌ | ❌ | — | ❌ | ❌ |
 
-## By organisation membership (that organisation's records)
+### Matrix notes
 
-Caller has **no** global superadmin privileges. Rows apply only to the organisation where the caller has an `organisationUserPermissions` row for that org's `id`.
-
-**Create** is ⊝: a user cannot create an organisation record as a member of an org that does not exist yet (use a global superadmin to create the org first).
-
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Pending | ⊝ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Approved | ⊝ | ✅ | ✅ | ✅ | ✅ |
-| Admin | Blocked | ⊝ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Pending | ⊝ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ⊝ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ⊝ | ❌ | ❌ | ❌ | ❌ |
-
-**Isolation:** an approved organisation admin can **update** and **delete** only organisations where they are an approved **admin**; they cannot mutate a different organisation.
-
-Rules also allow **view** and **list** for organisation **admin** rows even when membership status is pending or blocked (admin role branch). **Update** and **delete** through org admin require **approved** status.
+- **View and List:** Available to all approved global users, regardless of their global or organisation-level role.
+- **Create:** Only approved global superadmins can create organisations. The dash for organisation-level roles indicates that this operation is not applicable to organisation-level permissions.
+- **Update and Delete:** Only approved superadmins of the specific organisation can perform these operations.
+- A global superadmin cannot update or delete an organisation solely because they have global superadmin privileges.

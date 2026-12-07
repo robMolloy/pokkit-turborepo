@@ -5,58 +5,69 @@ title: organisationUserPermissions collection permissions
 
 # `organisationUserPermissions` collection permissions
 
-Per-user membership in an organisation (`orgId`, `userId`, `role`, `status`).
+The organisation user permissions collection stores the roles and approval statuses assigned to users within individual organisations.
 
-Tables match the PocketBase API rules registered by **user-permissions-organisation-pb-plugin**. ✅ = allowed · ❌ = denied · ⊝ = not applicable in this context.
+A user can have different roles and statuses across different organisations.
 
-## By global role (any org)
+## General rules
 
-Caller acts through their **`globalUserPermissions`** row. Rows apply to membership records in any organisation.
+- An approved organisation superadmin can create an organisation user permission record for any other user within their organisation.
+- Any user with an approved global user permission record, regardless of their global role (`superadmin`, `admin` or `standard`), can create their own initial organisation user permission record.
+- The record created through this exception must have the `standard` role and `pending` status.
+- Users cannot use this exception to create records for other users or assign themselves a different role or status.
+- All approved organisation users can view and list organisation user permission records within their organisation, regardless of their organisation-level role.
+- Only approved organisation superadmins can update or delete other users' organisation permission records within their organisation.
+- No user, including an approved organisation superadmin, can update or delete their own organisation user permission record. This prevents accidental or malicious self-lockout.
+- An organisation superadmin cannot manage user permission records belonging to another organisation unless they also hold an approved superadmin permission record for that organisation.
+- A unique index ensures that only one organisation user permission record can exist for a particular user within a particular organisation.
 
-| Global role | Status | Create | View | List | Update | Delete |
-| ------------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+## Permission matrix
 
-Mutating actions as global **superadmin** require **approved** status. Approved global **admin** and **standard** users may **view** and **list** rows across orgs; they cannot create, update, or delete via global role alone.
+The following matrix describes permissions when acting on **another user's** organisation permission record.
 
-## By organisation role — same org, not own membership row
+| Role | Status | View | List | Create | Update | Delete |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| Organisation superadmin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Organisation superadmin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Organisation superadmin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Organisation admin | Approved | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Organisation admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Organisation admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Organisation standard | Approved | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Organisation standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Organisation standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-Caller has **no** approved global superadmin row. Target row is in an organisation where the caller has an `organisationUserPermissions` row for the same `orgId`, and the target row's `userId` is **not** the caller.
+### Matrix notes
 
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Admin | Approved | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Admin | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Pending | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Standard | Approved | ❌ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Blocked | ❌ | ❌ | ❌ | ❌ | ❌ |
+- **View and List:** All approved organisation users can view and list permission records within their organisation, regardless of role.
+- **Create:** Only approved organisation superadmins can create records for other users.
+- **Update and Delete:** Only approved organisation superadmins can update or delete other users' records.
+- **Self-protection:** No user can update or delete their own record, including approved organisation superadmins.
+- **Pending and Blocked:** Organisation users with either status cannot view, list, create, update or delete organisation user permission records.
 
-Approved organisation **admins** may manage other users' membership in their org. Approved **standard** members may **view** and **list** other membership rows in the same org only.
+## Creating own organisation permission records
 
-## By organisation role — not a member of that org
+Any approved global user can create their own initial organisation user permission record.
 
-Caller has no applicable `organisationUserPermissions` row for the target row's `orgId` (and is not an approved global superadmin).
+This applies regardless of their global role (`superadmin`, `admin` or `standard`).
 
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Any | Any | ❌ | ❌ | ❌ | ❌ | ❌ |
+The record must have:
 
-## Own membership row
+- `role`: `standard`
+- `status`: `pending`
+- `userId`: The authenticated user's ID.
+- `organisationId`: The organisation they are requesting access to.
 
-Target row's `userId` equals the caller. Organisation admins cannot update or delete their own membership row (lock-out protection).
+This allows users to request access to organisations without requiring an organisation superadmin to create their initial record.
 
-| Org role | Status | Create | View | List | Update | Delete |
-| -------- | -------- | :----: | :--: | :--: | :----: | :----: |
-| Admin | Any | ⊝ | ✅ | ✅ | ❌ | ❌ |
-| Standard | Any | ⊝ | ✅ | ✅ | ❌ | ❌ |
+Users cannot use this exception to create records for other users or assign themselves elevated roles or statuses.
 
-**Identity lock (when update is allowed):** on update, `userId` and `orgId` cannot change (only `role` and `status` may change). Applies to approved global superadmins and approved organisation admins when update would otherwise be allowed.
+A unique index on the combination of `userId` and `organisationId` prevents duplicate membership records.
+
+## Viewing and managing own organisation permission records
+
+Users can view their own organisation user permission record, regardless of their organisation role or status.
+
+However, no user can update or delete their own organisation permission record.
+
+This restriction applies to all roles and statuses, including approved organisation superadmins, to prevent accidental or malicious self-lockout.
