@@ -5,17 +5,19 @@ slug: /
 
 # Overview
 
-The **user-permissions-organisation** module adds PocketBase collections for **named organisations** and **per-user membership** (org role and status). It ships a Go plugin (schema and API rules), TypeScript helpers for tests and apps, and a reference PocketBase app in this monorepo.
+The organisation user permissions plugin extends the global user permissions plugin by introducing organisation-level permissions and organisation management.
 
-## What this plugin creates
+It allows users to have different roles and permissions within individual organisations without granting them administrative access to the global permissions system.
 
-- **`organisations`** — named groups (for example teams or tenants)
-- **`organisationUserPermissions`** — membership per user and org (`admin` \| `standard`, plus `pending` \| `approved` \| `blocked`; unique per user/org pair)
+The plugin maintains two collections:
 
-Creating an organisation does not create membership rows automatically. Global superadmins create organisations; global superadmins and approved organisation admins manage membership in line with the [collection permission](/docs/plugin/permissions/) pages.
+- **`organisations`** — Stores the organisations managed by the system.
+- **`organisationUserPermissions`** — Stores the roles and approval statuses assigned to users within individual organisations.
 
-## Dependency on user-permissions-global
+The plugin depends on the global user permissions plugin, which provides the `globalUserPermissions` collection.
 
-API rules on these collections reference **`globalUserPermissions`**. Register migrations from **user-permissions-global-pb-plugin** before or alongside this plugin so that collection exists. Global role and status are documented in **user-permissions-global** docs.
+## In this documentation
 
-See [How permissions work](/docs/plugin/how-permissions-work) and [Getting started](/docs/plugin/getting-started).
+- [How permissions work](/docs/plugin/how-permissions-work) — Roles, terminology, isolation, and implementation principles
+- [Getting started](/docs/plugin/getting-started) — Install the PocketBase plugin alongside **user-permissions-global**
+- [Collection permissions](/docs/plugin/permissions/) — Permission matrices for `organisations` and `organisationUserPermissions`
