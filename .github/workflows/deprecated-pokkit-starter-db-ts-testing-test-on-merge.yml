@@ -1,4 +1,4 @@
-name: Pokkit Starter DB TS Testing on Merge
+name: deprecated-pokkit-starter-db-ts-testing-test-on-merge
 on:
   push:
     branches:
@@ -20,10 +20,10 @@ jobs:
           node-version: 22
           cache: "pnpm"
 
-      # Needed by pre-test (go build of pokkit-starter-db)
+      # Needed by pre-test (go build of deprecated-pokkit-starter-db)
       - uses: actions/setup-go@v5
         with:
           go-version: "1.25.0"
 
       - run: pnpm i
-      - run: pnpm run test-once --filter=pokkit-starter-db-ts-testing
+      - run: pnpm run test-once --filter=deprecated-pokkit-starter-db-ts-testing

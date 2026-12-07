@@ -7,13 +7,13 @@ await (async () => {
 
   await pb.collection("_superusers").authWithPassword("admin@admin.com", "admin@admin.com");
 
-  const buildBuffer = fs.readFileSync("../pokkit-starter-db/build/app-db");
+  const buildBuffer = fs.readFileSync("../deprecated-pokkit-starter-db/build/app-db");
   const buildFile = new File([buildBuffer], "app-db");
   const collectionsBuffer = fs.readFileSync(
-    "../pokkit-starter-db/build/pb_config/collections.json",
+    "../deprecated-pokkit-starter-db/build/pb_config/collections.json",
   );
-  const secretsBuffer = fs.readFileSync("../pokkit-starter-db/build/pb_config/secrets.json");
-  const settingsBuffer = fs.readFileSync("../pokkit-starter-db/build/pb_config/settings.json");
+  const secretsBuffer = fs.readFileSync("../deprecated-pokkit-starter-db/build/pb_config/secrets.json");
+  const settingsBuffer = fs.readFileSync("../deprecated-pokkit-starter-db/build/pb_config/settings.json");
   const collectionsFile = collectionsBuffer
     ? new File([collectionsBuffer], "collections.json")
     : undefined;

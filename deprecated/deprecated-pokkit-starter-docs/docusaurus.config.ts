@@ -5,8 +5,8 @@ import type * as Preset from "@docusaurus/preset-classic";
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: "Pokkit Starter",
-  tagline: "Pocketbase and a little bit more",
+  title: "Deprecated Pokkit Starter",
+  tagline: "Legacy Pocketbase starter (deprecated)",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -23,7 +23,7 @@ const config: Config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: "pokkit", // Usually your GitHub org/user name.
-  projectName: "pokkit-starter", // Usually your repo name.
+  projectName: "deprecated-pokkit-starter-docs", // Usually your repo name.
 
   onBrokenLinks: "throw",
 
@@ -48,7 +48,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            "https://github.com/robMolloy/pokkit-turborepo/tree/main/apps/pokkit-starter/pokkit-starter-docs",
+            "https://github.com/robMolloy/pokkit-turborepo/tree/main/deprecated/deprecated-pokkit-starter-docs",
         },
         theme: {
           customCss: "./src/css/custom.css",
@@ -64,9 +64,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: "Pokkit Starter",
+      title: "Deprecated Pokkit Starter",
       logo: {
-        alt: "Pokkit Starter Logo",
+        alt: "Deprecated Pokkit Starter Logo",
         src: "img/logo.svg",
       },
       items: [
@@ -111,7 +111,7 @@ const config: Config = {
           items: [{ label: "Plans", to: "/docs/plans" }],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Pokkit Starter, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Deprecated Pokkit Starter. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,

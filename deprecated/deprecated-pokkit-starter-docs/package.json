@@ -1,5 +1,5 @@
 {
-  "name": "pokkit-starter-docs",
+  "name": "deprecated-pokkit-starter-docs",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -14,7 +14,7 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
     "dev": "pnpm run start",
-    "tsc": "cd ../../.. && apps/pokkit-starter/pokkit-starter-docs/node_modules/.bin/tsc --project apps/pokkit-starter/pokkit-starter-docs/tsconfig.json --noemit --watch"
+    "tsc": "cd ../.. && deprecated/deprecated-pokkit-starter-docs/node_modules/.bin/tsc --project deprecated/deprecated-pokkit-starter-docs/tsconfig.json --noemit --watch"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
