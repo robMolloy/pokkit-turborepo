@@ -11,7 +11,7 @@ The **user-permissions-global** module adds a PocketBase collection for **applic
 
 - **`globalUserPermissions`** — one row per user with global role (`standard` \| `admin` \| `superadmin`) and status (`pending` \| `approved` \| `blocked`)
 
-Global superadmins assign and change those rows. API rules also let users read their own row and let approved global users list or view rows according to the [permission matrix](/docs/plugin/permissions/global-user-permissions-collection-permissions).
+Users without a row create their own initial **`standard` / `pending`** record. Approved global superadmins manage everyone else's rows through update and delete (not create). Optional hooks can elevate the first auth user to superadmin. See the [permission matrix](/docs/plugin/permissions/global-user-permissions-collection-permissions).
 
 ## Related packages
 

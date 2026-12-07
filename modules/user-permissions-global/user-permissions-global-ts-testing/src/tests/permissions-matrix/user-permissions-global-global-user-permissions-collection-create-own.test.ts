@@ -1,4 +1,4 @@
-/** UPP-GUP-CREATE-OWN-*: every global role must be rejected when creating a globalUserPermissions row for @request.auth.id. */
+/** UPP-GUP-CREATE-OWN-*: users without a row may create standard/pending for themselves only; all other self-creates rejected. */
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -129,7 +129,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -165,7 +169,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -201,7 +209,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -237,7 +249,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -273,7 +289,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -309,7 +329,11 @@ describe(`${testSuiteName} tests`, () => {
       .collection(usersCollectionName)
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
-    await superadminUserPb.collection(globalUserPermissionsCollectionName).create(
+    const superuserPb = createPbConnection();
+        await superuserPb
+          .collection(superusersCollectionName)
+          .authWithPassword(superuserEmail, superuserPassword);
+        await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -323,6 +347,62 @@ describe(`${testSuiteName} tests`, () => {
           userId: standardUserRecord.id,
           role: "standard",
           status: "blocked",
+        }),
+      ),
+    ).rejects.toThrow();
+  });
+
+  it("UPP-GUP-CREATE-OWN-08 — Allow initial create as standard pending user with no existing row", async () => {
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
+
+    const newUserPb = createPbConnection();
+    const newUserPayload = userPayloadBuilder.forCreateRandomData();
+    const newUserRecord = await newUserPb.collection(usersCollectionName).create(newUserPayload);
+    await newUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(newUserPayload.email, newUserPayload.password);
+
+    const created = await newUserPb.collection(globalUserPermissionsCollectionName).create(
+      globalUserPermissionsPayloadBuilder.forCreateData({
+        userId: newUserRecord.id,
+        role: "standard",
+        status: "pending",
+      }),
+    );
+
+    expect(created).toMatchObject({
+      userId: newUserRecord.id,
+      role: "standard",
+      status: "pending",
+    });
+  });
+
+  it("UPP-GUP-CREATE-OWN-09 — Reject initial create with elevated role or status", async () => {
+    const superadminUserPb = createPbConnection();
+    const superadminUserPayload = userPayloadBuilder.forCreateRandomData();
+    await superadminUserPb.collection(usersCollectionName).create(superadminUserPayload);
+    await superadminUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(superadminUserPayload.email, superadminUserPayload.password);
+
+    const newUserPb = createPbConnection();
+    const newUserPayload = userPayloadBuilder.forCreateRandomData();
+    const newUserRecord = await newUserPb.collection(usersCollectionName).create(newUserPayload);
+    await newUserPb
+      .collection(usersCollectionName)
+      .authWithPassword(newUserPayload.email, newUserPayload.password);
+
+    await expect(
+      newUserPb.collection(globalUserPermissionsCollectionName).create(
+        globalUserPermissionsPayloadBuilder.forCreateData({
+          userId: newUserRecord.id,
+          role: "admin",
+          status: "pending",
         }),
       ),
     ).rejects.toThrow();
