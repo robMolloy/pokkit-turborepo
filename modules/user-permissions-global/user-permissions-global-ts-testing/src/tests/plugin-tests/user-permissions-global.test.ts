@@ -26,6 +26,11 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
+const migrateDownHelperSuperuser = {
+  email: "migrate-down-helper@example.com",
+  password: "migrate-down-helper@example.com",
+};
+
 describe("user-permissions-global", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -66,21 +71,21 @@ describe("user-permissions-global", () => {
   });
 
   it("does not expose globalUserPermissions collection after migrate down", async () => {
-    const backupSuperuser = { email: "backup-superuser@test.com", password: "password123" };
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
     await pb.collection(superusersCollectionName).create({
-      email: backupSuperuser.email,
-      password: backupSuperuser.password,
-      passwordConfirm: backupSuperuser.password,
+      email: migrateDownHelperSuperuser.email,
+      password: migrateDownHelperSuperuser.password,
+      passwordConfirm: migrateDownHelperSuperuser.password,
     });
 
     await migrateDownFromCli({ pbFilePath, qty: 2 });
 
     const pbAfterMigrateDown = createPbConnection();
-    await pbAfterMigrateDown
-      .collection(superusersCollectionName)
-      .authWithPassword(backupSuperuser.email, backupSuperuser.password);
+    await pbAfterMigrateDown.collection(superusersCollectionName).authWithPassword(
+      migrateDownHelperSuperuser.email,
+      migrateDownHelperSuperuser.password,
+    );
 
     const collections = await pbAfterMigrateDown.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
