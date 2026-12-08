@@ -79,7 +79,7 @@ describe("user-permissions-global", () => {
       passwordConfirm: migrateDownHelperSuperuser.password,
     });
 
-    await migrateDownFromCli({ pbFilePath, qty: 2 });
+    await migrateDownFromCli({ pbFilePath, qty: 3 });
 
     const pbAfterMigrateDown = createPbConnection();
     await pbAfterMigrateDown.collection(superusersCollectionName).authWithPassword(
