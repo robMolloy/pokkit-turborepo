@@ -1,0 +1,8 @@
+{
+  "label": "Collection permissions",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "plugin/permissions/index"
+  }
+}

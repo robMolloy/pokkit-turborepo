@@ -70,6 +70,31 @@ user-permissions-global-ts-testing:
       - any-glob-to-any-file:
           - "modules/user-permissions-global/user-permissions-global-ts-testing/**"
 
+runtime-secrets-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-docs/**"
+
+runtime-secrets-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-pb-app/**"
+
+runtime-secrets-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-pb-plugin/**"
+
+runtime-secrets-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-ts-helpers/**"
+
+runtime-secrets-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-ts-testing/**"
+
 user-permissions-organisation-docs:
   - changed-files:
       - any-glob-to-any-file:
