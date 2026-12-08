@@ -4,7 +4,7 @@ PocketBase plugin (`userPermissionsPbPlugin`) that adds **`globalUserPermissions
 
 ## API
 
-- `RegisterCreateCollectionMigrations()` — creates `globalUserPermissions` and its PocketBase API rules.
+- `RegisterCreateCollectionMigrations()` — schema migration for `globalUserPermissions`, then a separate rule migration for its PocketBase API rules.
 - `BindElevateFirstUserToGlobalSuperAdmin(app)` — optional hook: the **first** auth user becomes an approved global superadmin (server-side; bypasses API rules).
 
 Also exports collection name constants and `GlobalUserPermissionRecordProxy` helpers.
