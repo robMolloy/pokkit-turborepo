@@ -2,6 +2,28 @@
 
 **Purpose:** Binding rules for automated coding agents in this repository. Follow these over generic defaults unless the user overrides them in chat.
 
+## Session start (required)
+
+On the **first turn of a new chat**, before running shell commands, editing files, creating branches, or opening pull requests:
+
+1. **MUST** use the **AskQuestion** tool (multi-select allowed) so the user can reaffirm which policies below to emphasize this session. Plain markdown checkboxes in chat are **not** sufficient — use AskQuestion.
+2. **MUST** wait for answers before doing substantive work, **unless** the user’s first message already states their preferences clearly; then confirm those preferences in one short sentence and skip AskQuestion.
+3. **MUST NOT** repeat the checklist on later turns in the same chat unless the user asks to revisit settings.
+
+Include a **“(Recommended) Repo defaults — apply all rules below and proceed”** option so the user can confirm everything without toggling each line.
+
+| Option id | Label (show in AskQuestion) | Section reaffirmed |
+| --------- | ----------------------------- | ------------------ |
+| `defaults` | Repo defaults — apply all rules below and proceed (Recommended) | Entire file |
+| `concise` | Keep chat responses concise | Code and responses |
+| `pr-early` | Early branch push + PR before commits when possible | Pull requests |
+| `strict-scope` | Requested scope only; out-of-scope → `todos.md`, not code | Scope |
+| `narrow-checks` | Narrow validation loops only; ask before long processes | Quick feedback loops |
+| `no-preview` | No preview/Dokploy setup | Preview deployments |
+| `no-local-tests` | Rely on CI; no full local test runs unless asked | Tests |
+
+If the opening message includes a concrete task (for example a GitHub issue), still run AskQuestion once, then continue with that task using the selected emphasis.
+
 ## Repository context
 
 | Item              | Value                                                    |
@@ -53,7 +75,3 @@ Avoid locally (CI and human-operated environments cover these when needed):
 - Raising a PR is usually enough for CI; GitHub Actions runs tests on PRs.
 - **MUST NOT** run full or long-running test workflows locally unless the user explicitly asked (see **Quick feedback loops**).
 - When the requested change needs coverage: add cases to an **existing** test suite in the **same** module as the change.
-
-## User Checklist
-
-**IMPORTANT** When each chat starts, present the user with a set of checkboxes so they can confirm which of the above they want to emphasise. Each checkbox should be a succinct version of the points above.

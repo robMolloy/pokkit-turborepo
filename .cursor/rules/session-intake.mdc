@@ -1,0 +1,14 @@
+---
+description: On new chats, reaffirm AGENTS.md policies via AskQuestion before substantive work
+alwaysApply: true
+---
+
+# Session intake
+
+Follow **Session start** in root `AGENTS.md`:
+
+- First turn of a new chat → **AskQuestion** (multi-select) with the option table in `AGENTS.md`; do not rely on markdown checkboxes alone.
+- Do not run commands, edit files, push branches, or open PRs until the user answers, unless they already stated preferences in message one (then confirm briefly and proceed).
+- Include **Repo defaults — apply all rules below and proceed (Recommended)**.
+
+If this rule and `AGENTS.md` disagree, `AGENTS.md` wins.
