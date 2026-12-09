@@ -24,6 +24,17 @@ Include a **“(Recommended) Repo defaults — apply all rules below and proceed
 
 If the opening message includes a concrete task (for example a GitHub issue), still run AskQuestion once, then continue with that task using the selected emphasis.
 
+### Hook gating (`beforeSubmitPrompt`)
+
+This repo ships `.cursor/hooks.json`. After the **first** prompt in a chat, further prompts are **blocked** until intake is complete.
+
+1. **MUST** run AskQuestion on the first agent turn (after the user's first message is allowed through).
+2. **MUST** run `.cursor/hooks/mark-intake-complete.sh` immediately after the user answers AskQuestion (uses `.cursor/intake-state/active-conversation-id` from their first submit).
+3. If the user already stated preferences in message one, confirm briefly, run `mark-intake-complete.sh`, then proceed — still use AskQuestion when practical unless they clearly declined.
+4. **User bypass** (no agent required): the user may send `intake: repo defaults` or a line starting with `repo defaults` to unblock the next prompt.
+
+`sessionStart` hook context is IDE-only; Cloud Agents still run `beforeSubmitPrompt` from the committed project hooks.
+
 ## Repository context
 
 | Item              | Value                                                    |

@@ -29,6 +29,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Cursor session intake hook state (local per conversation)
+.cursor/intake-state/
+
 # Misc
 .DS_Store
 *.pem
