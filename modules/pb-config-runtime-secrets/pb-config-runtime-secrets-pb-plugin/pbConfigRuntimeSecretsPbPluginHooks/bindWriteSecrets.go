@@ -1,0 +1,13 @@
+package pbConfigRuntimeSecretsPbPluginHooks
+
+import (
+	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+
+	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginHelpers"
+)
+
+func BindWriteSecrets(app pbCore.App) {
+	app.OnRecordAfterCreateSuccess(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName).BindFunc(onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler)
+	app.OnRecordAfterUpdateSuccess(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName).BindFunc(onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler)
+	app.OnRecordAfterDeleteSuccess(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName).BindFunc(onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler)
+}
