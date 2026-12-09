@@ -1,6 +1,6 @@
 # PB Config Helpers Docs
 
-Documentation for the pb-config-helpers PocketBase module, built with [Docusaurus](https://docusaurus.io/).
+Documentation for **pb-config-helpers**, the monorepo module where other `pb-config-*` packages share PocketBase helper code (Go plugin, TypeScript utilities, reference app). Built with [Docusaurus](https://docusaurus.io/).
 
 ## Installation
 

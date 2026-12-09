@@ -4,4 +4,6 @@ sidebar_position: 1
 
 # Getting Started
 
-Import the plugin package, call `BindMigration()` before `migratecmd.MustRegister`, then start PocketBase. (Placeholder — see package READMEs in the repo.)
+Other PocketBase modules in this monorepo import `pb-config-helpers-pb-plugin` when they need shared Go helpers for PocketBase config. Wire the plugin into your module’s PocketBase app the same way `pb-config-helpers-pb-app` does (see `src/main.go` in that package).
+
+Package-level READMEs in the repo describe the current API. This docs site focuses on how **pb-config-helpers** fits together as shared code for sibling modules, not on standalone deployment.
