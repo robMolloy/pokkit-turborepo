@@ -5,4 +5,17 @@ slug: /
 
 # Overview
 
-Minimal **clean-example** module: a PocketBase plugin stub, TS helpers, and a reference app in this monorepo.
+The **go-helpers** module is a small shared Go library used across `pokkit-turborepo`. It holds dependency-free helpers for reading and writing files and JSON on disk—logic that several PocketBase plugins need but should not duplicate.
+
+## Packages
+
+| Package | Path | Role |
+| ------- | ---- | ---- |
+| `go-helpers-go` | `modules/go-helpers/go-helpers-go` | File and JSON utilities |
+| `go-helpers-docs` | `modules/go-helpers/go-helpers-docs` | This documentation site |
+
+Unlike PocketBase-focused modules (for example `pocketbase-helpers`), go-helpers does not ship a plugin, TypeScript helpers, or a reference app—only the Go library.
+
+## Who imports it
+
+Today, workspace packages such as `runtime-secrets-pb-plugin` and `pb-config-write-collections-pb-plugin` import `go-helpers-go` when syncing JSON config or secrets to files on disk.

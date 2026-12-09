@@ -1,30 +1,11 @@
 package goHelpers
 
 import (
-	"fmt"
-	"os"
-	"path/filepath"
-
 	"encoding/json"
-	"errors"
+	"os"
 )
 
-func WriteStringToFile(path string, str string) error {
-	dir := filepath.Dir(path)
-
-	err := os.MkdirAll(dir, 0755)
-	if err != nil {
-		return fmt.Errorf("failed to os.MkdirAll in WriteStringToFile: %w", err)
-	}
-
-	return os.WriteFile(path, []byte(str), 0644)
-}
-
-func FileExists(path string) bool {
-	_, err := os.Stat(path)
-	return !errors.Is(err, os.ErrNotExist)
-}
-
+// WriteDataToFileAsJson marshals data as indented JSON and writes it to filePath.
 func WriteDataToFileAsJson(filePath string, data any) error {
 	jsonData, err := json.MarshalIndent(data, "", "  ")
 	if err != nil {
@@ -34,6 +15,7 @@ func WriteDataToFileAsJson(filePath string, data any) error {
 	return os.WriteFile(filePath, jsonData, 0644)
 }
 
+// ReadJsonFromFile reads a JSON object from filePath into map[string]any.
 func ReadJsonFromFile(filePath string) (map[string]any, error) {
 	jsonBytes, err := os.ReadFile(filePath)
 	if err != nil {
@@ -42,10 +24,11 @@ func ReadJsonFromFile(filePath string) (map[string]any, error) {
 
 	result := map[string]any{}
 
-	err = json.Unmarshal([]byte(jsonBytes), &result)
+	err = json.Unmarshal(jsonBytes, &result)
 	return result, err
 }
 
+// ReadJsonFromFileGeneric reads JSON from filePath into a value of type T.
 func ReadJsonFromFileGeneric[T any](filePath string) (T, error) {
 	var result T
 

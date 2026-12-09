@@ -17,34 +17,26 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        How the module fits together: plugin, TS helpers, and reference app.
+        What the module is for and which monorepo packages import it today.
       </>
     ),
     to: "/docs/",
   },
   {
-    title: "Plugin",
+    title: "Go library",
     Svg: require("@site/static/img/undraw_docusaurus_tree.svg").default,
     description: (
-      <>Wire the Go plugin into PocketBase and run migrations.</>
-    ),
-    to: "/docs/plugin/getting-started",
-  },
-  {
-    title: "TS Helpers",
-    Svg: require("@site/static/img/undraw_docusaurus_react.svg").default,
-    description: (
       <>
-        TypeScript utilities for tests and clients against the reference app.
+        File and JSON helpers: write strings, check paths, read and write JSON.
       </>
     ),
-    to: "/docs/ts-helpers",
+    to: "/docs/go-helpers",
   },
 ];
 
 function Feature({ title, Svg, description, to }: FeatureItem) {
   return (
-    <div className={clsx("col col--4")}>
+    <div className={clsx("col col--6")}>
       <div className="text--center">
         <Svg className={styles.featureSvg} role="img" />
       </div>

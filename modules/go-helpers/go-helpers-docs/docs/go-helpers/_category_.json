@@ -1,0 +1,8 @@
+{
+  "label": "Go library",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "go-helpers/index"
+  }
+}
