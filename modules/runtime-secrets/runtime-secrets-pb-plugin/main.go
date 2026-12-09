@@ -1,0 +1,27 @@
+package runtimeSecretsPbPlugin
+
+import (
+	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+
+	"github.com/robMolloy/pokkit-turborepo/modules/runtime-secrets/runtime-secrets-pb-plugin/runtimeSecretsPbPluginHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/runtime-secrets/runtime-secrets-pb-plugin/runtimeSecretsPbPluginHooks"
+	"github.com/robMolloy/pokkit-turborepo/modules/runtime-secrets/runtime-secrets-pb-plugin/runtimeSecretsPbPluginMigrations"
+)
+
+func RegisterCreateCollectionMigrations() {
+	runtimeSecretsPbPluginMigrations.RegisterCreateRuntimeSecretsCollectionMigration()
+	runtimeSecretsPbPluginMigrations.RegisterUpdateRuntimeSecretsCollectionRulesMigration()
+}
+
+func BindElevateFirstUserToGlobalSuperAdmin(app pbCore.App) {
+	runtimeSecretsPbPluginHooks.BindElevateFirstUserToGlobalSuperAdminOnCreateUserHook(app)
+}
+
+var RuntimeSecretsCollectionName = runtimeSecretsPbPluginHelpers.RuntimeSecretsCollectionName
+
+type RuntimeSecretRecordProxy = runtimeSecretsPbPluginHelpers.RuntimeSecretRecordProxy
+
+var CreateRuntimeSecretRecordProxy = runtimeSecretsPbPluginHelpers.CreateRuntimeSecretRecordProxy
+
+var ConvertUnproxiedRecordToRuntimeSecretRecordProxy = runtimeSecretsPbPluginHelpers.ConvertUnproxiedRecordToRuntimeSecretRecordProxy
+var ConvertUnproxiedRecordsToRuntimeSecretRecordProxies = runtimeSecretsPbPluginHelpers.ConvertUnproxiedRecordsToRuntimeSecretRecordProxies
