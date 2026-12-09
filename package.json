@@ -1,6 +1,6 @@
 {
   "name": "pokkit-turborepo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "scripts": {
     "go:init": "go mod init github.com/robMolloy/pokkit-turborepo && go mod tidy",
@@ -27,9 +27,9 @@
     "user-permissions-organisation-tsc": "turbo run tsc --filter=user-permissions-organisation-*",
     "user-permissions-organisation-dev": "turbo run pre-dev dev tsc --filter=user-permissions-organisation-*",
     "user-permissions-organisation-test": "turbo run pre-test test-companion test --filter=user-permissions-organisation-*",
-    "write-config-tsc": "turbo run tsc --filter=write-config-*",
-    "write-config-dev": "turbo run pre-dev dev tsc --filter=write-config-*",
-    "write-config-test": "turbo run pre-test test-companion test --filter=write-config-*",
+    "pb-config-write-collections-tsc": "turbo run tsc --filter=pb-config-write-collections-*",
+    "pb-config-write-collections-dev": "turbo run pre-dev dev tsc --filter=pb-config-write-collections-*",
+    "pb-config-write-collections-test": "turbo run pre-test test-companion test --filter=pb-config-write-collections-*",
     "runtime-secrets-tsc": "turbo run tsc --filter=runtime-secrets-*",
     "runtime-secrets-dev": "turbo run pre-dev dev tsc --filter=runtime-secrets-*",
     "runtime-secrets-test": "turbo run pre-test test-companion test --filter=runtime-secrets-*",
