@@ -10,6 +10,4 @@ func BindWriteSecrets(app pbCore.App) {
 	app.OnRecordAfterCreateSuccess(runtimeSecretsPbPluginHelpers.RuntimeSecretsCollectionName).BindFunc(onRuntimeSecretRecordChangeWriteSecretsToFileHandler)
 	app.OnRecordAfterUpdateSuccess(runtimeSecretsPbPluginHelpers.RuntimeSecretsCollectionName).BindFunc(onRuntimeSecretRecordChangeWriteSecretsToFileHandler)
 	app.OnRecordAfterDeleteSuccess(runtimeSecretsPbPluginHelpers.RuntimeSecretsCollectionName).BindFunc(onRuntimeSecretRecordChangeWriteSecretsToFileHandler)
-
-	app.OnServe().BindFunc(onServeWriteRuntimeSecretsToSecretsFileHandler)
 }
