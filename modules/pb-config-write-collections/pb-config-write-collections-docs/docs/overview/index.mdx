@@ -5,4 +5,29 @@ slug: /
 
 # Overview
 
-Minimal **pb-config-write-collections** module: a PocketBase plugin stub, TS helpers, and a reference app in this monorepo.
+**pb-config-write-collections** is a PocketBase module that keeps a **version-controlled snapshot** of your collection schemas on disk. When the plugin is wired into a PocketBase app, it writes every collection definition to `pb_config/collections.json` so schema changes made in the Admin UI (or via the API) are reflected in a file you can commit to git.
+
+The file path is resolved relative to PocketBase’s data directory: `pb_config/` sits next to `pb_data/` (for example `<app-root>/pb_config/collections.json`). The JSON is indented and contains the same collection models PocketBase returns from `FindAllCollections()`.
+
+## When to use it
+
+Use this module when you want **database-driven collection edits** to flow into **repo-tracked config**, similar to infrastructure-as-code for your PocketBase schema. Typical workflows:
+
+- Edit collections in the Admin UI during development, then commit the updated `pb_config/collections.json`.
+- Pair with other `pb-config-*` modules that read or apply config from `pb_config/`.
+- Run the reference app or integration tests to verify the file is created and updated on serve and on collection changes.
+
+## What lives here
+
+| Package | Role |
+| --- | --- |
+| `pb-config-write-collections-pb-plugin` | Go plugin: `BindWriteCollections()` registers hooks that export collections to `pb_config/collections.json` |
+| `pb-config-write-collections-ts-helpers` | TypeScript helpers (for example default superuser credentials) used by this module’s tests |
+| `pb-config-write-collections-pb-app` | Reference PocketBase binary that wires in the plugin |
+| `pb-config-write-collections-ts-testing` | Vitest tests that assert the collections file is written on serve and after collection CRUD |
+
+## How sync works
+
+On **serve**, the plugin writes the current collections to disk once (creating `pb_config/` if needed). After any successful **create**, **update**, or **delete** on a collection, it writes the file again. If writing fails, the handlers log a fatal error and stop the process—there is no silent drift between the live database and the file.
+
+Import the Go package from sibling PocketBase apps in this monorepo; see [Getting started](/docs/plugin/getting-started) for wiring.

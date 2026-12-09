@@ -4,4 +4,56 @@ sidebar_position: 1
 
 # Getting Started
 
-Import the plugin package, call `BindMigration()` before `migratecmd.MustRegister`, then start PocketBase. (Placeholder — see package READMEs in the repo.)
+Import **`pb-config-write-collections-pb-plugin`** into your PocketBase app and call **`BindWriteCollections(app)`** before `app.Start()`. That registers all hooks that maintain `pb_config/collections.json`.
+
+## Wire the plugin
+
+The reference app in this module shows the minimal setup:
+
+```go
+package main
+
+import (
+	"log"
+
+	"ganigeorgiev.com/pocketbase/pocketbase"
+	pbConfigWriteCollectionsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-write-collections/pb-config-write-collections-pb-plugin"
+)
+
+func main() {
+	app := pocketbase.New()
+
+	pbConfigWriteCollectionsPbPlugin.BindWriteCollections(app)
+
+	if err := app.Start(); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+See `pb-config-write-collections-pb-app/src/main.go` in the repo for the full binary (including migrate command registration for local `go run`).
+
+## What `BindWriteCollections` does
+
+| Hook | Behavior |
+| --- | --- |
+| `OnServe` | Writes all collections to `pb_config/collections.json` when the server starts |
+| `OnCollectionAfterCreateSuccess` | Rewrites the file after a new collection is created |
+| `OnCollectionAfterUpdateSuccess` | Rewrites the file after a collection is updated |
+| `OnCollectionAfterDeleteSuccess` | Rewrites the file after a collection is deleted |
+
+The output path is `filepath.Join(app.DataDir(), "..", "pb_config", "collections.json")`. The directory is created with mode `0755`; the file is written with mode `0644`.
+
+## Calling the helper directly
+
+Other Go code in your app can export collections on demand via `pbConfigWriteCollectionsPbPluginHelpers.WriteCollectionsToCollectionsFile(app)`. The hooks use this helper internally.
+
+## Verifying behavior
+
+From the monorepo root, build and run the module’s integration tests:
+
+```bash
+pnpm pb-config-write-collections-test
+```
+
+Tests expect `pb_config/collections.json` to exist after serve and to reflect new collections created through the API.

@@ -17,7 +17,8 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        How the module fits together: plugin, TS helpers, and reference app.
+        Export live collection schemas to <code>pb_config/collections.json</code>{" "}
+        on serve and after collection changes.
       </>
     ),
     to: "/docs/",
@@ -26,7 +27,7 @@ const FeatureList: FeatureItem[] = [
     title: "Plugin",
     Svg: require("@site/static/img/undraw_docusaurus_tree.svg").default,
     description: (
-      <>Wire the Go plugin into PocketBase and run migrations.</>
+      <>Call <code>BindWriteCollections(app)</code> to register the export hooks.</>
     ),
     to: "/docs/plugin/getting-started",
   },
@@ -35,7 +36,8 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_react.svg").default,
     description: (
       <>
-        TypeScript utilities for tests and clients against the reference app.
+        Default superuser auth helpers for integration tests against the
+        reference app.
       </>
     ),
     to: "/docs/ts-helpers",

@@ -38,7 +38,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for the pb-config-write-collections PocketBase module."
+      description="PocketBase plugin that syncs collection schemas to pb_config/collections.json for version control."
     >
       <HomepageHeader />
       <main>

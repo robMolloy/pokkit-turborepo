@@ -1,6 +1,6 @@
-# Write Config Docs
+# pb-config-write-collections Docs
 
-Documentation for the pb-config-write-collections PocketBase module, built with [Docusaurus](https://docusaurus.io/).
+Documentation for the **pb-config-write-collections** PocketBase module: a Go plugin that writes collection schemas to `pb_config/collections.json` on serve and after collection CRUD. Built with [Docusaurus](https://docusaurus.io/).
 
 ## Installation
 
