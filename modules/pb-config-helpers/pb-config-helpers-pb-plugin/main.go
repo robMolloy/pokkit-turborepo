@@ -1,0 +1,4 @@
+package pbConfigHelpersPbPlugin
+
+func Bind() {
+}
