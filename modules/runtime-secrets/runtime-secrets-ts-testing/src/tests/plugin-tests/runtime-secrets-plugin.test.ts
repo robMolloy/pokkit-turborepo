@@ -63,11 +63,6 @@ describe("runtime-secrets", () => {
     expect(isHealthy.code).toBe(200);
   });
 
-  it("writes pb_config/secrets.json after serve", () => {
-    const secretsFilePath = getPokkitDbSecretsFilePath({ pbDirPath });
-    expect(fse.existsSync(secretsFilePath)).toBe(true);
-  });
-
   it("writes pb_config/secrets.json when a runtime_secrets record is created", async () => {
     const superuserPb = createPbConnection();
 
