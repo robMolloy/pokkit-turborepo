@@ -1,6 +1,7 @@
 import {
   getPbFilePath,
   getPbServeUrl,
+  getPokkitDbCollectionsFilePath,
   killPbInstance,
   servePb,
   superusersCollectionName,
@@ -8,6 +9,7 @@ import {
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import fse from "fs-extra";
+import fs from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { superuserEmail, superuserPassword } from "../../../../pb-config-write-collections-ts-helpers";
 import { PocketBase } from "../../config/pocketbaseConfig";
@@ -31,6 +33,7 @@ describe("pb-config-write-collections", () => {
 
     fse.removeSync(pbDirPath);
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
+    fse.removeSync(getPokkitDbCollectionsFilePath({ pbDirPath }));
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
     await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
@@ -54,5 +57,10 @@ describe("pb-config-write-collections", () => {
     const pb = createPbConnection();
     const isHealthy = await pb.health.check();
     expect(isHealthy.code).toBe(200);
+  });
+
+  it("writes pb_config/collections.json after serve", () => {
+    const collectionsFilePath = getPokkitDbCollectionsFilePath({ pbDirPath });
+    expect(fs.existsSync(collectionsFilePath)).toBe(true);
   });
 });
