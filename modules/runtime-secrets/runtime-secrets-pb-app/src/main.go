@@ -16,6 +16,7 @@ func main() {
 
 	runtimeSecretsPbPlugin.BindMigration()
 	runtimeSecretsPbPlugin.RegisterCreateCollectionMigrations()
+	runtimeSecretsPbPlugin.BindWriteSecrets(app)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
