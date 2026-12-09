@@ -5,4 +5,6 @@ title: TS Helpers
 
 # TS Helpers
 
-Workspace helpers for tests and clients. (Placeholder — see `pb-config-helpers-ts-helpers`.)
+The `@repo/pb-config-helpers-ts-helpers` workspace package holds TypeScript helpers that **other modules in the monorepo** import when their tests or clients need the same PocketBase config utilities (for example matching the default superuser credentials used by the Go plugin).
+
+Add new shared TS helpers here when multiple `pb-config-*` modules would otherwise copy the same code. See `pb-config-helpers-ts-helpers` in the repo for exports and usage.

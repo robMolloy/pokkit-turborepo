@@ -38,7 +38,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for the pb-config-helpers PocketBase module."
+      description="Shared PocketBase helper code for other pb-config modules in the pokkit-turborepo monorepo."
     >
       <HomepageHeader />
       <main>

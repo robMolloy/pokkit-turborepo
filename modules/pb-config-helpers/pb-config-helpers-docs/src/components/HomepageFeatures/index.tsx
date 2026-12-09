@@ -17,7 +17,8 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        How the module fits together: plugin, TS helpers, and reference app.
+        Shared module layout: Go plugin and TS helpers other pb-config modules
+        import, plus a reference app.
       </>
     ),
     to: "/docs/",

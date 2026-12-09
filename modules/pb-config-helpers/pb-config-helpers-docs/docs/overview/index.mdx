@@ -5,4 +5,17 @@ slug: /
 
 # Overview
 
-Minimal **pb-config-helpers** module: a PocketBase plugin stub, TS helpers, and a reference app in this monorepo.
+**pb-config-helpers** is a shared PocketBase module in this monorepo. Other `pb-config-*` modules depend on it for common helper code instead of duplicating the same utilities in each package.
+
+It is not an end-user product on its own. Treat it as internal infrastructure: import its Go plugin and TypeScript packages from sibling modules when you need the shared behavior.
+
+## What lives here
+
+| Package | Role |
+| --- | --- |
+| `pb-config-helpers-pb-plugin` | Go helpers other PocketBase plugins can wire in |
+| `pb-config-helpers-ts-helpers` | TypeScript helpers (for example default superuser auth constants) reused by tests and clients in other modules |
+| `pb-config-helpers-pb-app` | Reference PocketBase app that exercises the plugin |
+| `pb-config-helpers-ts-testing` | Integration tests for this module |
+
+When you add behavior that more than one `pb-config-*` module needs, put it in **pb-config-helpers** and consume it via workspace dependencies.
