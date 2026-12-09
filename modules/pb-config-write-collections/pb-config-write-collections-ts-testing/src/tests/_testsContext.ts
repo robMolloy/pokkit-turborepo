@@ -1,6 +1,6 @@
 export const testsContext = {
-  addDefaultSuperuser: {
+  pbConfigWriteCollectionsPlugin: {
     portNumber: 9001,
-    name: "addDefaultSuperuser",
+    name: "pbConfigWriteCollectionsPlugin",
   },
 };

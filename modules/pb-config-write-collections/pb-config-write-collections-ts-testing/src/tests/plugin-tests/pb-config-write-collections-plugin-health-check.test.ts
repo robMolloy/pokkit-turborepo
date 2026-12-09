@@ -9,14 +9,17 @@ import {
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import fse from "fs-extra";
-import fs from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { superuserEmail, superuserPassword } from "../../../../pb-config-write-collections-ts-helpers";
+import {
+  superuserEmail,
+  superuserPassword,
+} from "../../../../pb-config-write-collections-ts-helpers";
 import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
-
-const testContext = testsContext.addDefaultSuperuser;
+import { safeJsonParse } from "@repo/pokkit-utils";
+import { collectionsBaseSchema } from "@repo/pocketbase-ts-helpers";
+const testContext = testsContext.pbConfigWriteCollectionsPlugin;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;
@@ -61,6 +64,46 @@ describe("pb-config-write-collections", () => {
 
   it("writes pb_config/collections.json after serve", () => {
     const collectionsFilePath = getPokkitDbCollectionsFilePath({ pbDirPath });
-    expect(fs.existsSync(collectionsFilePath)).toBe(true);
+    expect(fse.existsSync(collectionsFilePath)).toBe(true);
+  });
+  it("writes pb_config/collections.json after serve", async () => {
+    const superuserPb = createPbConnection();
+
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const collectionsFilePath = getPokkitDbCollectionsFilePath({ pbDirPath });
+    const orginalCollectionsFromPbConfigCollectionsFile = safeJsonParse(
+      fse.readFileSync(collectionsFilePath, "utf8"),
+    );
+
+    if (!orginalCollectionsFromPbConfigCollectionsFile.success)
+      return expect(orginalCollectionsFromPbConfigCollectionsFile.success).toBe(true);
+
+    const parsedOrginalCollectionsFromPbConfigCollectionsFile = collectionsBaseSchema.safeParse(
+      orginalCollectionsFromPbConfigCollectionsFile.data,
+    );
+
+    if (!parsedOrginalCollectionsFromPbConfigCollectionsFile.success)
+      return expect(parsedOrginalCollectionsFromPbConfigCollectionsFile.success).toBe(true);
+
+    const exampleCollectionName = "exampleBase";
+    expect(
+      parsedOrginalCollectionsFromPbConfigCollectionsFile.data.some(
+        (c) => c.name === exampleCollectionName,
+      ),
+    ).toBe(false);
+
+    await superuserPb.collections.create({
+      name: exampleCollectionName,
+      type: "base",
+      fields: [{ name: "exampleField", type: "bool" }],
+    });
+
+    const collections = await superuserPb.collections.getFullList();
+    expect(collections.some((c) => c.name === exampleCollectionName)).toBe(true);
+
+    expect(fse.existsSync(collectionsFilePath)).toBe(true);
   });
 });
