@@ -5,8 +5,8 @@ import type * as Preset from "@docusaurus/preset-classic";
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: "clean-example",
-  tagline: "Pocketbase and a little bit more",
+  title: "go-helpers",
+  tagline: "Shared file and JSON utilities for Go in pokkit-turborepo",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -23,7 +23,7 @@ const config: Config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: "pokkit", // Usually your GitHub org/user name.
-  projectName: "clean-example", // Usually your repo name.
+  projectName: "go-helpers", // Usually your repo name.
 
   onBrokenLinks: "throw",
 
@@ -52,7 +52,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            "https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/_clean-example/clean-example-docs",
+            "https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/go-helpers/go-helpers-docs",
         },
         theme: {
           customCss: "./src/css/custom.css",
@@ -68,7 +68,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: "Clean Example",
+      title: "Go Helpers",
       logo: {
         alt: "Pokkit Logo",
         src: "img/logo.svg",
@@ -82,15 +82,9 @@ const config: Config = {
         },
         {
           type: "doc",
-          docId: "plugin/getting-started",
+          docId: "go-helpers/index",
           position: "left",
-          label: "Plugin",
-        },
-        {
-          type: "doc",
-          docId: "ts-helpers/index",
-          position: "left",
-          label: "TsHelpers",
+          label: "Go library",
         },
         {
           href: "https://github.com/robMolloy/pokkit-turborepo",
@@ -107,14 +101,8 @@ const config: Config = {
           items: [{ label: "Overview", to: "/docs/" }],
         },
         {
-          title: "Plugin",
-          items: [
-            { label: "Getting started", to: "/docs/plugin/getting-started" },
-          ],
-        },
-        {
-          title: "TsHelpers",
-          items: [{ label: "TS Helpers", to: "/docs/ts-helpers" }],
+          title: "Library",
+          items: [{ label: "Go helpers", to: "/docs/go-helpers" }],
         },
       ],
       copyright: `Copyright © ${new Date().getFullYear()} Pokkit Starter, Inc. Built with Docusaurus.`,

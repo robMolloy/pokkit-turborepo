@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
-	goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers"
+	goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers-go"
 )
 
 var collectionsFileName = "collections.json"

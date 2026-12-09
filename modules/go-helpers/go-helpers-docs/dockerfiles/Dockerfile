@@ -9,9 +9,9 @@ RUN corepack enable
 
 COPY . .
 
-RUN pnpm install --frozen-lockfile --filter clean-example-docs
+RUN pnpm install --frozen-lockfile --filter go-helpers-docs
 
-WORKDIR /app/modules/_clean-example/clean-example-docs
+WORKDIR /app/modules/go-helpers/go-helpers-docs
 
 RUN pnpm run build
 
@@ -22,7 +22,7 @@ WORKDIR /app
 
 RUN npm install -g serve
 
-COPY --from=build /app/modules/_clean-example/clean-example-docs/build ./build
+COPY --from=build /app/modules/go-helpers/go-helpers-docs/build ./build
 
 USER node
 

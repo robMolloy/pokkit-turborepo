@@ -23,9 +23,9 @@ function HomepageHeader() {
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
-            to="/docs/plugin/getting-started"
+            to="/docs/go-helpers"
           >
-            Get started with the plugin
+            API reference
           </Link>
         </div>
       </div>
@@ -38,7 +38,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for the clean-example PocketBase module."
+      description="Documentation for the go-helpers shared Go library in pokkit-turborepo."
     >
       <HomepageHeader />
       <main>

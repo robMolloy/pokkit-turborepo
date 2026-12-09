@@ -1,0 +1,51 @@
+---
+sidebar_position: 1
+title: Go helpers
+---
+
+# Go helpers (`go-helpers-go`)
+
+Package name: `goHelpers`. Import:
+
+```go
+import goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers-go"
+```
+
+## File helpers
+
+### `WriteStringToFile(path, str string) error`
+
+Writes `str` to `path`. Creates parent directories with mode `0755` before writing the file with mode `0644`.
+
+### `FileExists(path string) bool`
+
+Returns `true` when `path` exists (any result other than “not exist” from `os.Stat`).
+
+## JSON helpers
+
+### `WriteDataToFileAsJson(filePath string, data any) error`
+
+Marshals `data` with two-space indentation and writes the result to `filePath`. Does not create missing parent directories (use `WriteStringToFile` or ensure the directory exists first).
+
+### `ReadJsonFromFile(filePath string) (map[string]any, error)`
+
+Reads a JSON **object** from disk into `map[string]any`.
+
+### `ReadJsonFromFileGeneric[T any](filePath string) (T, error)`
+
+Reads JSON from disk into a value of type `T` (for example a struct or slice).
+
+## Example
+
+```go
+type CollectionsFile struct {
+    Collections []any `json:"collections"`
+}
+
+data, err := goHelpers.ReadJsonFromFileGeneric[CollectionsFile]("/path/to/collections.json")
+if err != nil {
+    return err
+}
+
+err = goHelpers.WriteStringToFile("/path/to/out.json", `{"ok":true}`)
+```

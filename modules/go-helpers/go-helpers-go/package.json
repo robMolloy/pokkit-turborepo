@@ -1,9 +1,8 @@
 {
-  "name": "clean-example-pb-plugin",
+  "name": "go-helpers-go",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {
-  },
+  "scripts": {},
   "dependencies": {},
   "devDependencies": {}
 }
