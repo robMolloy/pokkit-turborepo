@@ -1186,7 +1186,7 @@ importers:
         specifier: ^5.1.4
         version: 5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0)
 
-  modules/runtime-secrets/clean-example-docs:
+  modules/runtime-secrets/runtime-secrets-docs:
     dependencies:
       '@docusaurus/core':
         specifier: 3.10.2
@@ -1229,11 +1229,11 @@ importers:
         specifier: ~6.0.2
         version: 6.0.3
 
-  modules/runtime-secrets/clean-example-pb-app: {}
+  modules/runtime-secrets/runtime-secrets-pb-app: {}
 
-  modules/runtime-secrets/clean-example-pb-plugin: {}
+  modules/runtime-secrets/runtime-secrets-pb-plugin: {}
 
-  modules/runtime-secrets/clean-example-ts-helpers:
+  modules/runtime-secrets/runtime-secrets-ts-helpers:
     dependencies:
       pocketbase:
         specifier: ^0.26.8
@@ -1291,11 +1291,8 @@ importers:
         specifier: ^4.0.18
         version: 4.1.0(@opentelemetry/api@1.9.0)(@types/node@25.9.5)(jsdom@28.1.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(msw@2.12.13(@types/node@25.9.5)(typescript@5.9.2))(vite@5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0))
 
-  modules/runtime-secrets/clean-example-ts-testing:
+  modules/runtime-secrets/runtime-secrets-ts-testing:
     dependencies:
-      '@repo/clean-example-ts-helpers':
-        specifier: workspace:^
-        version: link:../clean-example-ts-helpers
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers
@@ -1308,6 +1305,9 @@ importers:
       '@repo/pokkit-utils':
         specifier: workspace:^
         version: link:../../../packages/pokkit-utils
+      '@repo/runtime-secrets-ts-helpers':
+        specifier: workspace:^
+        version: link:../runtime-secrets-ts-helpers
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
