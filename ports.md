@@ -18,7 +18,7 @@ Ranges are **inclusive** on both ends (for example, `1000–1099` is 100 ports).
 | 1300–1399 | `pb-config-helpers` — e.g. `pb-config-helpers-pb-plugin`, `pb-config-helpers-pb-app`, `pb-config-helpers-ts-testing` |
 | 1400–1499 | `pb-config-write-collections` — e.g. `pb-config-write-collections-pb-plugin`, `pb-config-write-collections-pb-app`, `pb-config-write-collections-ts-testing` |
 | 1500–1599 | `pocketbase-helpers` — e.g. `pocketbase-helpers-go`, `pocketbase-helpers-ts`, module docs dev server |
-| 1600–1699 | `runtime-secrets` — e.g. `runtime-secrets-pb-plugin`, `runtime-secrets-pb-app`, `runtime-secrets-ts-testing` |
+| 1600–1699 | `pb-config-runtime-secrets` — e.g. `pb-config-runtime-secrets-pb-plugin`, `pb-config-runtime-secrets-pb-app`, `pb-config-runtime-secrets-ts-testing` |
 | 1700–1799 | `user-permissions-global` — e.g. `user-permissions-global-pb-plugin`, `user-permissions-global-pb-app`, `user-permissions-global-ts-testing` (including permissions-matrix tests) |
 | 1800–1899 | `user-permissions-organisation` — e.g. `user-permissions-organisation-pb-plugin`, `user-permissions-organisation-pb-app`, `user-permissions-organisation-ts-testing` (including permissions-matrix tests) |
 

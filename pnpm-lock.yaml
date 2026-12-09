@@ -1542,7 +1542,7 @@ importers:
         specifier: ^5.1.4
         version: 5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0)
 
-  modules/runtime-secrets/runtime-secrets-docs:
+  modules/pb-config-runtime-secrets/pb-config-runtime-secrets-docs:
     dependencies:
       '@docusaurus/core':
         specifier: 3.10.2
@@ -1585,11 +1585,11 @@ importers:
         specifier: ~6.0.2
         version: 6.0.3
 
-  modules/runtime-secrets/runtime-secrets-pb-app: {}
+  modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-app: {}
 
-  modules/runtime-secrets/runtime-secrets-pb-plugin: {}
+  modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin: {}
 
-  modules/runtime-secrets/runtime-secrets-ts-helpers:
+  modules/pb-config-runtime-secrets/pb-config-runtime-secrets-ts-helpers:
     dependencies:
       pocketbase:
         specifier: ^0.26.8
@@ -1647,7 +1647,7 @@ importers:
         specifier: ^4.0.18
         version: 4.1.0(@opentelemetry/api@1.9.0)(@types/node@25.9.5)(jsdom@28.1.0(@noble/hashes@1.8.0)(supports-color@8.1.1))(msw@2.12.13(@types/node@25.9.5)(typescript@5.9.2))(vite@5.4.21(@types/node@25.9.5)(lightningcss@1.31.1)(terser@5.49.0))
 
-  modules/runtime-secrets/runtime-secrets-ts-testing:
+  modules/pb-config-runtime-secrets/pb-config-runtime-secrets-ts-testing:
     dependencies:
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
@@ -1661,9 +1661,9 @@ importers:
       '@repo/pokkit-utils':
         specifier: workspace:^
         version: link:../../../packages/pokkit-utils
-      '@repo/runtime-secrets-ts-helpers':
+      '@repo/pb-config-runtime-secrets-ts-helpers':
         specifier: workspace:^
-        version: link:../runtime-secrets-ts-helpers
+        version: link:../pb-config-runtime-secrets-ts-helpers
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
