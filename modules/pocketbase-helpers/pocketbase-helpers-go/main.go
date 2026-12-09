@@ -2,9 +2,12 @@ package pocketbaseGoHelpers
 
 import (
 	"fmt"
+	"io"
+	"os"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
+	pbFilesystem "github.com/pocketbase/pocketbase/tools/filesystem"
 )
 
 const UsersCollectionName = "users"
@@ -87,4 +90,22 @@ func ConvertUnproxiedRecordToSuperuserRecordProxy(unproxiedRecord *pbCore.Record
 	superuserRecordProxy := &SuperuserRecordProxy{}
 	superuserRecordProxy.SetProxyRecord(unproxiedRecord)
 	return superuserRecordProxy
+}
+
+func WriteFileToFileSystemFromKey(fsys *pbFilesystem.System, fileKey string, filePath string) error {
+	buildFileReader, err := fsys.GetReader(fileKey)
+	if err != nil {
+		return err
+	}
+	defer buildFileReader.Close()
+
+	data, err := io.ReadAll(buildFileReader)
+	if err != nil {
+		return err
+	}
+
+	if err := os.WriteFile(filePath, data, 0755); err != nil {
+		return err
+	}
+	return nil
 }

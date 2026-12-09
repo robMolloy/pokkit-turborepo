@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers"
 )
 
 func GetSecretsFilePath(app pbCore.App) string {
@@ -35,9 +36,9 @@ func WriteRuntimeSecretsToSecretsFile(app pbCore.App) error {
 		return fmt.Errorf("failed to json.MarshalIndent in WriteRuntimeSecretsToSecretsFile: %w", err)
 	}
 
-	err = writeStringToFile(secretsFilePath, string(jsonData))
+	err = goHelpers.WriteStringToFile(secretsFilePath, string(jsonData))
 	if err != nil {
-		return fmt.Errorf("failed to writeStringToFile in WriteRuntimeSecretsToSecretsFile: %w", err)
+		return fmt.Errorf("failed to goHelpers.WriteStringToFile in WriteRuntimeSecretsToSecretsFile: %w", err)
 	}
 	return nil
 }

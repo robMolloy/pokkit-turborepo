@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers"
 )
 
 var collectionsFileName = "collections.json"
@@ -27,9 +28,9 @@ func WriteCollectionsToCollectionsFile(app pbCore.App) error {
 		return fmt.Errorf("failed to json.MarshalIndent in WriteCollectionsToCollectionsFile: %w", err)
 	}
 
-	err = writeStringToFile(collectionsFilePath, string(jsonData))
+	err = goHelpers.WriteStringToFile(collectionsFilePath, string(jsonData))
 	if err != nil {
-		return fmt.Errorf("failed to writeDataToFile in WriteCollectionsToCollectionsFile: %w", err)
+		return fmt.Errorf("failed to goHelpers.WriteStringToFile in WriteCollectionsToCollectionsFile: %w", err)
 	}
 	return nil
 }
