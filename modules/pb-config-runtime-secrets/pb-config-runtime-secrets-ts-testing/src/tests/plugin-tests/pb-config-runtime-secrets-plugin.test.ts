@@ -8,6 +8,7 @@ import {
   truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
+import { safeJsonParse } from "@repo/pokkit-utils";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
@@ -63,6 +64,15 @@ describe("pb-config-runtime-secrets", () => {
     const pb = createPbConnection();
     const isHealthy = await pb.health.check();
     expect(isHealthy.code).toBe(200);
+  });
+
+  it("creates pb_config/secrets.json on startup when the file does not exist", async () => {
+    expect(fse.existsSync(secretsFilePath)).toBe(true);
+
+    const secretsFileContent = fse.readFileSync(secretsFilePath, "utf8");
+    const parsedSecrets = safeJsonParse(secretsFileContent);
+    expect(parsedSecrets.success).toBe(true);
+    expect(parsedSecrets.data).toEqual({});
   });
 
   it("exposes pb_config_runtime_secrets collection after migrate up", async () => {
@@ -134,5 +144,55 @@ describe("pb-config-runtime-secrets", () => {
     await superuserPb.collection(pbConfigRuntimeSecretsCollectionName).delete(removed.id);
 
     expect(readSecretsFromFile({ secretsFilePath })).toEqual({ stays: "staysValue" });
+  });
+});
+
+describe("pb-config-runtime-secrets — existing secrets file on startup", () => {
+  const fileTestContext = testsContext.pbConfigRuntimeSecretsPluginSecretsFileOnDisk;
+  const filePbPortNumber = fileTestContext.portNumber;
+  const fileTestSuiteName = fileTestContext.name;
+  const filePbDirPath = `./.test-environments/_sandboxes/${fileTestSuiteName}`;
+  const fileLogFilePath = `./.test-environments/_logs/${fileTestSuiteName}`;
+  const filePbFilePath = getPbFilePath({ pbDirPath: filePbDirPath });
+  const filePbServeUrl = getPbServeUrl({ pbPortNumber: filePbPortNumber });
+  const fileSecretsFilePath = getPokkitDbSecretsFilePath({ pbDirPath: filePbDirPath });
+  const fileSecrets = { fromFileKey: "fromFileValue", anotherKey: "anotherValue" };
+  const createFileTestPbConnection = () => new PocketBase(filePbServeUrl);
+
+  beforeAll(async () => {
+    await killPbInstance({ pbPortNumber: filePbPortNumber });
+
+    fse.removeSync(filePbDirPath);
+    fse.copySync(sourceTestBuildDirPath, filePbDirPath);
+    fse.removeSync(fileSecretsFilePath);
+    fse.ensureDirSync(`${filePbDirPath}/pb_config`);
+    fse.writeFileSync(fileSecretsFilePath, JSON.stringify(fileSecrets, null, 2));
+
+    await servePb({
+      pbFilePath: filePbFilePath,
+      pbPortNumber: filePbPortNumber,
+      logFilePath: fileLogFilePath,
+    });
+    await upsertPbAdminCredentialsFromCli({
+      pbFilePath: filePbFilePath,
+      superuserEmail,
+      superuserPassword,
+    });
+  });
+
+  afterAll(async () => {
+    killPbInstance({ pbPortNumber: filePbPortNumber });
+    await fse.remove(filePbDirPath);
+  });
+
+  it("loads secrets from pb_config/secrets.json into the collection on startup", async () => {
+    const superuserPb = createFileTestPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const records = await superuserPb.collection(pbConfigRuntimeSecretsCollectionName).getFullList();
+    const indexedSecrets = Object.fromEntries(records.map((record) => [record.key, record.value]));
+    expect(indexedSecrets).toEqual(fileSecrets);
   });
 });

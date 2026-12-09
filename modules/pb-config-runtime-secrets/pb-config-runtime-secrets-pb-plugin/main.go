@@ -8,7 +8,8 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginMigrations"
 )
 
-// BindWriteSecrets registers hooks that write pb_config/secrets.json from pb_config_runtime_secrets records.
+// BindWriteSecrets registers serve-time sync with pb_config/secrets.json and hooks that
+// write the file after pb_config_runtime_secrets record changes.
 func BindWriteSecrets(app pbCore.App) {
 	pbConfigRuntimeSecretsPbPluginHooks.BindWriteSecrets(app)
 }

@@ -16,3 +16,12 @@ func onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler(e *pbCore.Reco
 
 	return e.Next()
 }
+
+func onServeSyncPbConfigRuntimeSecretsWithSecretsFileHandler(se *pbCore.ServeEvent) error {
+	err := pbConfigRuntimeSecretsPbPluginHelpers.SyncPbConfigRuntimeSecretsWithSecretsFile(se.App)
+	if err != nil {
+		log.Fatalf("failed to SyncPbConfigRuntimeSecretsWithSecretsFile in onServeSyncPbConfigRuntimeSecretsWithSecretsFileHandler: %v", err)
+	}
+
+	return se.Next()
+}

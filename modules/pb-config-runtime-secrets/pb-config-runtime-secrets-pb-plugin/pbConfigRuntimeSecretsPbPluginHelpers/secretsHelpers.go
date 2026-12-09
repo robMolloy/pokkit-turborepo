@@ -9,6 +9,54 @@ import (
 	goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers-go"
 )
 
+// SyncPbConfigRuntimeSecretsWithSecretsFile loads pb_config_runtime_secrets from
+// pb_config/secrets.json when that file exists; otherwise it creates the file from
+// the current collection records.
+func SyncPbConfigRuntimeSecretsWithSecretsFile(app pbCore.App) error {
+	secretsFilePath := GetSecretsFilePath(app)
+	if goHelpers.FileExists(secretsFilePath) {
+		return LoadPbConfigRuntimeSecretsFromSecretsFile(app)
+	}
+	return WritePbConfigRuntimeSecretsToSecretsFile(app)
+}
+
+func LoadPbConfigRuntimeSecretsFromSecretsFile(app pbCore.App) error {
+	secretsFilePath := GetSecretsFilePath(app)
+
+	secretsMap, err := goHelpers.ReadJsonFromFileGeneric[map[string]string](secretsFilePath)
+	if err != nil {
+		return fmt.Errorf("failed to ReadJsonFromFileGeneric in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
+	}
+
+	secretsCollection, err := app.FindCollectionByNameOrId(PbConfigRuntimeSecretsCollectionName)
+	if err != nil {
+		return fmt.Errorf("failed to find collection %s in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", PbConfigRuntimeSecretsCollectionName, err)
+	}
+
+	existingRecords, err := app.FindAllRecords(secretsCollection)
+	if err != nil {
+		return fmt.Errorf("failed to app.FindAllRecords in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
+	}
+
+	for _, record := range existingRecords {
+		if err := app.Delete(record); err != nil {
+			return fmt.Errorf("failed to app.Delete in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
+		}
+	}
+
+	for key, value := range secretsMap {
+		newRecord := pbCore.NewRecord(secretsCollection)
+		newRecord.Set("key", key)
+		newRecord.Set("value", value)
+
+		if err := app.Save(newRecord); err != nil {
+			return fmt.Errorf("failed to app.Save in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
+		}
+	}
+
+	return nil
+}
+
 func GetSecretsFilePath(app pbCore.App) string {
 	return filepath.Join(GetConfigDirPath(app), SecretsFileName)
 }
