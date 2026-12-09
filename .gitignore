@@ -39,3 +39,4 @@ pb_data
 _deployments
 _sandboxes
 _logs
+secrets.json
