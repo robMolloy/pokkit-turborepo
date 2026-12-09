@@ -5,10 +5,10 @@ import {
   servePb,
   superusersCollectionName,
   truncatePbCollections,
+  upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { superuserEmail, superuserPassword } from "../../../../clean-example-ts-helpers";
 import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
@@ -24,7 +24,10 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-describe("clean-example", () => {
+const superuserEmail = "admin@admin.com";
+const superuserPassword = "admin@admin.com";
+
+describe("clean-example-tests", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
 
@@ -32,6 +35,7 @@ describe("clean-example", () => {
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
+    await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
   });
 
   afterAll(async () => {
