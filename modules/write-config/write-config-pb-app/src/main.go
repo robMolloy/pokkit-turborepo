@@ -5,7 +5,7 @@ import (
 	"log"
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
-	addDefaultSuperuserPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/write-config/write-config-pb-plugin"
+	writeConfigPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/write-config/write-config-pb-plugin"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
@@ -14,8 +14,9 @@ import (
 func main() {
 	app := pocketbase.New()
 
-	addDefaultSuperuserPbPlugin.BindMigration()
+	writeConfigPbPlugin.BindWriteCollections(app)
 
+	// do not include in docs
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
 	})
