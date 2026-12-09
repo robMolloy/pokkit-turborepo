@@ -5,6 +5,8 @@ export const superuserPassword = "admin@admin.com";
 
 export const superusersCollectionName = "_superusers";
 
+export const runtimeSecretsCollectionName = "runtime_secrets";
+
 export const authDefaultSuperuserWithEmailAndPassword = (p: { pb: PocketBase }) =>
   p.pb
     .collection(superusersCollectionName)

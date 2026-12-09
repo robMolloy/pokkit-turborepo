@@ -1,6 +1,6 @@
 export const testsContext = {
-  addDefaultSuperuser: {
+  runtimeSecretsPlugin: {
     portNumber: 9001,
-    name: "addDefaultSuperuser",
+    name: "runtimeSecretsPlugin",
   },
 };

@@ -4,8 +4,14 @@ import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbMigrations "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 
+	"github.com/robMolloy/pokkit-turborepo/modules/runtime-secrets/runtime-secrets-pb-plugin/runtimeSecretsPbPluginHooks"
 	"github.com/robMolloy/pokkit-turborepo/modules/runtime-secrets/runtime-secrets-pb-plugin/runtimeSecretsPbPluginMigrations"
 )
+
+// BindWriteSecrets registers hooks that write pb_config/secrets.json from runtime_secrets records.
+func BindWriteSecrets(app pbCore.App) {
+	runtimeSecretsPbPluginHooks.BindWriteSecrets(app)
+}
 
 func RegisterCreateCollectionMigrations() {
 	runtimeSecretsPbPluginMigrations.RegisterCreateRuntimeSecretsCollectionMigration()
