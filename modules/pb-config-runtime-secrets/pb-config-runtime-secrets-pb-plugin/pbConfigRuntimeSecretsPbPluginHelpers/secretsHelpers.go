@@ -2,7 +2,9 @@ package pbConfigRuntimeSecretsPbPluginHelpers
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
@@ -101,6 +103,7 @@ func LoadSecretsCollectionFromSecretsFile(app pbCore.App) error {
 			if err != nil {
 				return fmt.Errorf("failed to CreatePbConfigRuntimeSecretRecordProxy in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
 			}
+			recordProxy.SetKey(key)
 		}
 		recordProxy.SetValue(value)
 
@@ -112,6 +115,21 @@ func LoadSecretsCollectionFromSecretsFile(app pbCore.App) error {
 	}
 
 	return nil
+}
+
+// SyncSecretsCollectionWithSecretsFileOnServe loads pb_config_runtime_secrets from pb_config/secrets.json
+// when that file exists; otherwise it writes the current collection to the file.
+func SyncSecretsCollectionWithSecretsFileOnServe(app pbCore.App) error {
+	secretsFilePath := GetSecretsFilePath(app)
+	_, err := os.Stat(secretsFilePath)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return WritePbConfigRuntimeSecretsToSecretsFile(app)
+		}
+		return fmt.Errorf("failed to os.Stat secrets file in SyncSecretsCollectionWithSecretsFileOnServe: %w", err)
+	}
+
+	return LoadSecretsCollectionFromSecretsFile(app)
 }
 
 // WritePbConfigRuntimeSecretsToSecretsFile writes pb_config_runtime_secrets records to pb_config/secrets.json.

@@ -7,6 +7,8 @@ import (
 )
 
 func BindWriteSecrets(app pbCore.App) {
+	app.OnServe().BindFunc(onServeSyncSecretsCollectionWithSecretsFileHandler)
+
 	app.OnRecordAfterCreateSuccess(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName).BindFunc(onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler)
 	app.OnRecordAfterUpdateSuccess(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName).BindFunc(onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler)
 	app.OnRecordAfterDeleteSuccess(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName).BindFunc(onPbConfigRuntimeSecretRecordChangeWriteSecretsToFileHandler)
