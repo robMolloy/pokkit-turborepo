@@ -11,11 +11,11 @@ func RegisterCreateGlobalUserPermissionsCollectionMigration() {
 	m.Register(func(app core.App) error {
 		jsonData := `{
     "id": "pbc_2680520508",
-    "listRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\t&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t&& @collection.globalUserPermissions.status ?= \"approved\"\n\t&& userId ?!= @request.auth.id",
-    "viewRule": "@request.auth.id = userId\n|| @collection.globalUserPermissions.userId ?= @request.auth.id \n\t&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t&& @collection.globalUserPermissions.status ?= \"approved\"",
-    "createRule": "@request.auth.id != \"\" \n&& (\n\t(\n\t\tuserId = @request.auth.id \n\t\t&& role = \"standard\" \n\t\t&& status = \"pending\" \n\t\t&& (\n\t\t\t@collection.globalUserPermissions.userId ?!= @request.auth.id \n\t\t\t|| @collection.globalUserPermissions.id ?= id\n\t\t)\n\t)\n\t|| (\n\t\t@collection.globalUserPermissions.userId ?= @request.auth.id \n\t\t&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t\t&& @collection.globalUserPermissions.status ?= \"approved\"\n\t\t&& userId ?!= @request.auth.id\n\t)\n)",
-    "updateRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"\n&& userId ?!= @request.auth.id \n",
-    "deleteRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n\t&& @collection.globalUserPermissions.role ?= \"superadmin\"\n\t&& @collection.globalUserPermissions.status ?= \"approved\"\n\t&& userId ?!= @request.auth.id \n",
+    "listRule": null,
+    "viewRule": null,
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
     "name": "globalUserPermissions",
     "type": "base",
     "fields": [
