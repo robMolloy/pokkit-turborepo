@@ -2,29 +2,79 @@ package pbConfigRuntimeSecretsPbPluginHelpers
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
-	"os"
 	"path/filepath"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	goHelpers "github.com/robMolloy/pokkit-turborepo/modules/go-helpers/go-helpers-go"
 )
 
+const PbConfigRuntimeSecretsCollectionName = "pb_config_runtime_secrets"
+const SecretsFileName = "secrets.json"
+
 func GetSecretsFilePath(app pbCore.App) string {
-	return filepath.Join(GetConfigDirPath(app), SecretsFileName)
+	return filepath.Join(GetPbConfigDirPath(app), SecretsFileName)
 }
 
-// LoadPbConfigRuntimeSecretsFromSecretsFile reads pb_config/secrets.json and syncs
-// pb_config_runtime_secrets records to match the file. A missing secrets file is a no-op.
-func LoadPbConfigRuntimeSecretsFromSecretsFile(app pbCore.App) error {
-	secretsFilePath := GetSecretsFilePath(app)
+var _ pbCore.RecordProxy = (*PbConfigRuntimeSecretRecordProxy)(nil)
 
-	secretsFromFile, err := goHelpers.ReadJsonFromFileGeneric[map[string]string](secretsFilePath)
+type PbConfigRuntimeSecretRecordProxy struct {
+	pbCore.BaseRecordProxy
+}
+
+func (a *PbConfigRuntimeSecretRecordProxy) Id() string {
+	return a.GetString("id")
+}
+func (a *PbConfigRuntimeSecretRecordProxy) Key() string {
+	return a.GetString("key")
+}
+func (a *PbConfigRuntimeSecretRecordProxy) SetKey(key string) {
+	a.Set("key", key)
+}
+func (a *PbConfigRuntimeSecretRecordProxy) Value() string {
+	return a.GetString("value")
+}
+func (a *PbConfigRuntimeSecretRecordProxy) SetValue(value string) {
+	a.Set("value", value)
+}
+
+func CreatePbConfigRuntimeSecretRecordProxy(app pbCore.App) (*PbConfigRuntimeSecretRecordProxy, error) {
+	collection, err := app.FindCollectionByNameOrId(PbConfigRuntimeSecretsCollectionName)
 	if err != nil {
-		if errors.Is(err, os.ErrNotExist) {
-			return nil
-		}
+		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", PbConfigRuntimeSecretsCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
+	proxy := &PbConfigRuntimeSecretRecordProxy{}
+	proxy.SetProxyRecord(record)
+	return proxy, nil
+}
+
+func convertUnproxiedRecordToPbConfigRuntimeSecretRecordProxy(unproxiedRecord *pbCore.Record) *PbConfigRuntimeSecretRecordProxy {
+	proxy := &PbConfigRuntimeSecretRecordProxy{}
+	proxy.SetProxyRecord(unproxiedRecord)
+	return proxy
+}
+
+func convertUnproxiedRecordsToPbConfigRuntimeSecretRecordProxies(unproxiedRecords []*pbCore.Record) []*PbConfigRuntimeSecretRecordProxy {
+	proxies := []*PbConfigRuntimeSecretRecordProxy{}
+	for _, unproxiedRecord := range unproxiedRecords {
+		proxies = append(proxies, convertUnproxiedRecordToPbConfigRuntimeSecretRecordProxy(unproxiedRecord))
+	}
+	return proxies
+}
+
+func GetSecretsMapFromFile(app pbCore.App) (map[string]string, error) {
+	secretsFilePath := GetSecretsFilePath(app)
+	secrets, err := goHelpers.ReadJsonFromFileGeneric[map[string]string](secretsFilePath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to goHelpers.ReadJsonFromFileGeneric in GetSecretsFromFile: %w", err)
+	}
+	return secrets, nil
+}
+
+func LoadSecretsCollectionFromSecretsFile(app pbCore.App) error {
+	secretsFromFile, err := GetSecretsMapFromFile(app)
+	if err != nil {
 		return fmt.Errorf("failed to goHelpers.ReadJsonFromFileGeneric in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
 	}
 
@@ -38,36 +88,27 @@ func LoadPbConfigRuntimeSecretsFromSecretsFile(app pbCore.App) error {
 		return fmt.Errorf("failed to app.FindAllRecords in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
 	}
 
-	existingRecordsByKey := map[string]*pbCore.Record{}
-	for _, record := range existingRecords {
-		existingRecordsByKey[record.GetString("key")] = record
+	existingRecordProxies := convertUnproxiedRecordsToPbConfigRuntimeSecretRecordProxies(existingRecords)
+	existingRecordProxiesByKey := map[string]*PbConfigRuntimeSecretRecordProxy{}
+	for _, recordProxy := range existingRecordProxies {
+		existingRecordProxiesByKey[recordProxy.Key()] = recordProxy
 	}
 
 	for key, value := range secretsFromFile {
-		if record, ok := existingRecordsByKey[key]; ok {
-			record.Set("value", value)
-			err = app.Save(record)
+		recordProxy := existingRecordProxiesByKey[key]
+		if recordProxy == nil {
+			recordProxy, err = CreatePbConfigRuntimeSecretRecordProxy(app)
 			if err != nil {
-				return fmt.Errorf("failed to app.Save existing record in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
+				return fmt.Errorf("failed to CreatePbConfigRuntimeSecretRecordProxy in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
 			}
-			delete(existingRecordsByKey, key)
-			continue
+		}
+		recordProxy.SetValue(value)
+
+		err = app.Save(recordProxy)
+		if err != nil {
+			return fmt.Errorf("failed to app.Save existing record in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
 		}
 
-		newRecord := pbCore.NewRecord(secretsCollection)
-		newRecord.Set("key", key)
-		newRecord.Set("value", value)
-		err = app.Save(newRecord)
-		if err != nil {
-			return fmt.Errorf("failed to app.Save new record in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
-		}
-	}
-
-	for _, record := range existingRecordsByKey {
-		err = app.Delete(record)
-		if err != nil {
-			return fmt.Errorf("failed to app.Delete record in LoadPbConfigRuntimeSecretsFromSecretsFile: %w", err)
-		}
 	}
 
 	return nil
@@ -86,10 +127,11 @@ func WritePbConfigRuntimeSecretsToSecretsFile(app pbCore.App) error {
 	if err != nil {
 		return fmt.Errorf("failed to app.FindAllRecords in WritePbConfigRuntimeSecretsToSecretsFile: %w", err)
 	}
+	recordProxies := convertUnproxiedRecordsToPbConfigRuntimeSecretRecordProxies(records)
 
 	secretsMap := map[string]string{}
-	for _, record := range records {
-		secretsMap[record.GetString("key")] = record.GetString("value")
+	for _, recordProxy := range recordProxies {
+		secretsMap[recordProxy.Key()] = recordProxy.Value()
 	}
 
 	jsonData, err := json.MarshalIndent(secretsMap, "", "  ")
