@@ -1,13 +1,13 @@
-import type PocketBase from "pocketbase";
-
-export const superuserEmail = "admin@admin.com";
-export const superuserPassword = "admin@admin.com";
-
-export const superusersCollectionName = "_superusers";
+import fse from "fs-extra";
+import { safeJsonParse } from "@repo/pokkit-utils";
 
 export const runtimeSecretsCollectionName = "runtime_secrets";
 
-export const authDefaultSuperuserWithEmailAndPassword = (p: { pb: PocketBase }) =>
-  p.pb
-    .collection(superusersCollectionName)
-    .authWithPassword(superuserEmail, superuserPassword);
+export const readSecretsFromFile = (p: { secretsFilePath: string }) => {
+  const parsed = safeJsonParse(fse.readFileSync(p.secretsFilePath, "utf8"));
+
+  if (!parsed.success) {
+    throw new Error("secrets file is not valid JSON");
+  }
+  return parsed.data as Record<string, string>;
+};
