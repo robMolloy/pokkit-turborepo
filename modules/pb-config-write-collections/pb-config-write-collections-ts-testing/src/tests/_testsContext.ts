@@ -1,6 +1,6 @@
 export const testsContext = {
   pbConfigWriteCollectionsPlugin: {
-    portNumber: 9001,
+    portNumber: 1400,
     name: "pbConfigWriteCollectionsPlugin",
   },
 };

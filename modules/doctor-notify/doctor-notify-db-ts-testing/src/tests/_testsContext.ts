@@ -1,6 +1,6 @@
 export const testsContext = {
   simpleTest: {
-    portNumber: 9001,
+    portNumber: 1200,
     name: "simpleTest",
   },
 };
