@@ -40,6 +40,58 @@ doctor-notify-db:
       - any-glob-to-any-file:
           - "modules/doctor-notify/doctor-notify-db/**"
 
+runtime-secrets-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-docs/**"
+
+runtime-secrets-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-pb-app/**"
+
+runtime-secrets-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-pb-plugin/**"
+
+runtime-secrets-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-ts-helpers/**"
+
+runtime-secrets-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/runtime-secrets/runtime-secrets-ts-testing/**"
+          - ".github/workflows/runtime-secrets-ts-testing-test-on-pull-request.yml"
+
+write-config-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-docs/**"
+
+write-config-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-pb-app/**"
+
+write-config-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-pb-plugin/**"
+
+write-config-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-ts-helpers/**"
+
+write-config-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-ts-testing/**"
+          - ".github/workflows/write-config-ts-testing-test-on-pull-request.yml"
+
 user-permissions-docs:
   - changed-files:
       - any-glob-to-any-file:
