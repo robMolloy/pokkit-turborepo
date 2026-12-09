@@ -1,6 +1,6 @@
 export const testsContext = {
   runtimeSecretsPlugin: {
-    portNumber: 9001,
+    portNumber: 1600,
     name: "runtimeSecretsPlugin",
   },
 };

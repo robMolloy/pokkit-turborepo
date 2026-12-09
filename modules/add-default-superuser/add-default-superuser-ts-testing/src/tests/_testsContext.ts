@@ -1,10 +1,10 @@
 export const testsContext = {
   addDefaultSuperuser: {
-    portNumber: 9001,
+    portNumber: 1000,
     name: "addDefaultSuperuser",
   },
   addDefaultSuperuserTsHelpers: {
-    portNumber: 9002,
+    portNumber: 1001,
     name: "addDefaultSuperuserTsHelpers",
   },
 };
