@@ -1,9 +1,15 @@
-package addDefaultSuperuserPbPlugin
+package runtimeSecretsPbPlugin
 
 import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbMigrations "ganigeorgiev.com/pocketbase/pocketbase/migrations"
+
+	"github.com/robMolloy/pokkit-turborepo/modules/runtime-secrets/runtime-secrets-pb-plugin/runtimeSecretsPbPluginMigrations"
 )
+
+func RegisterCreateCollectionMigrations() {
+	runtimeSecretsPbPluginMigrations.RegisterCreateRuntimeSecretsCollectionMigration()
+}
 
 var email = "admin@admin.com"
 var pass = email
