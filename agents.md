@@ -4,12 +4,12 @@
 
 ## Repository context
 
-| Item | Value |
-| --- | --- |
-| Layout | Turborepo monorepo |
-| Contents | Pokkit applications, shared packages, PocketBase modules |
-| CI | GitHub Actions on pull requests |
-| Production deploy | Dokploy; Dockerfiles in this repo are used there |
+| Item              | Value                                                    |
+| ----------------- | -------------------------------------------------------- |
+| Layout            | Turborepo monorepo                                       |
+| Contents          | Pokkit applications, shared packages, PocketBase modules |
+| CI                | GitHub Actions on pull requests                          |
+| Production deploy | Dokploy; Dockerfiles in this repo are used there         |
 
 ## Code and responses
 
@@ -36,12 +36,12 @@
 
 Avoid locally (CI and human-operated environments cover these when needed):
 
-| Kind | Examples in this repo |
-| --- | --- |
-| Preview / production deploy | Dokploy, Docker image builds for deploy |
-| Full or watch-mode tests | `pnpm test`, `turbo run test`, `test-once` across the repo, module `*-test` scripts, Vitest watch (`vitest`, `test-ui`), `test-companion` / nodemon test rebuild loops |
-| Dev servers and background stacks | `turbo run dev`, root and module `*-dev` scripts, PocketBase `serve-dev` / `serve-build`, Stripe `stripe listen`, long-running `pre-dev` hooks |
-| Heavy monorepo builds | `turbo run build` or large filtered builds (for example `build-whisper`, `build-deprecated-pokkit-starter`) when typecheck or a single-package build is enough |
+| Kind                              | Examples in this repo                                                                                                                                                  |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Preview / production deploy       | Dokploy, Docker image builds for deploy                                                                                                                                |
+| Full or watch-mode tests          | `pnpm test`, `turbo run test`, `test-once` across the repo, module `*-test` scripts, Vitest watch (`vitest`, `test-ui`), `test-companion` / nodemon test rebuild loops |
+| Dev servers and background stacks | `turbo run dev`, root and module `*-dev` scripts, PocketBase `serve-dev` / `serve-build`, Stripe `stripe listen`, long-running `pre-dev` hooks                         |
+| Heavy monorepo builds             | `turbo run build` or large filtered builds (for example `build-whisper`, `build-deprecated-pokkit-starter`) when typecheck or a single-package build is enough         |
 
 ## Preview deployments
 
@@ -53,3 +53,7 @@ Avoid locally (CI and human-operated environments cover these when needed):
 - Raising a PR is usually enough for CI; GitHub Actions runs tests on PRs.
 - **MUST NOT** run full or long-running test workflows locally unless the user explicitly asked (see **Quick feedback loops**).
 - When the requested change needs coverage: add cases to an **existing** test suite in the **same** module as the change.
+
+## User Checklist
+
+**IMPORTANT** When each chat starts, present the user with a set of checkboxes so they can confirm which of the above they want to emphasise. Each checkbox should be a succinct version of the points above.
