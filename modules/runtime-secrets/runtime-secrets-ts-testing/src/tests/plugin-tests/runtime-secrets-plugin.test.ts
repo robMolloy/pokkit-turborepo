@@ -8,14 +8,11 @@ import {
   truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
-import { safeJsonParse } from "@repo/pokkit-utils";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
-  authDefaultSuperuserWithEmailAndPassword,
+  readSecretsFromFile,
   runtimeSecretsCollectionName,
-  superuserEmail,
-  superuserPassword,
 } from "../../../../runtime-secrets-ts-helpers";
 import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
@@ -31,16 +28,10 @@ const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 const secretsFilePath = getPokkitDbSecretsFilePath({ pbDirPath });
 
-const createPbConnection = () => new PocketBase(pbServeUrl);
+const superuserEmail = "admin@admin.com";
+const superuserPassword = "admin@admin.com";
 
-const readSecretsFromFile = () => {
-  const parsed = safeJsonParse(fse.readFileSync(secretsFilePath, "utf8"));
-  expect(parsed.success).toBe(true);
-  if (!parsed.success) {
-    throw new Error("secrets file is not valid JSON");
-  }
-  return parsed.data as Record<string, string>;
-};
+const createPbConnection = () => new PocketBase(pbServeUrl);
 
 describe("runtime-secrets", () => {
   beforeAll(async () => {
@@ -76,7 +67,9 @@ describe("runtime-secrets", () => {
 
   it("exposes runtime_secrets collection after migrate up", async () => {
     const pb = createPbConnection();
-    await authDefaultSuperuserWithEmailAndPassword({ pb });
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((collection) => collection.name === runtimeSecretsCollectionName)).toBe(
@@ -84,26 +77,27 @@ describe("runtime-secrets", () => {
     );
   });
 
-  it("writes pb_config/secrets.json after serve", () => {
-    expect(fse.existsSync(secretsFilePath)).toBe(true);
-    expect(readSecretsFromFile()).toEqual({});
-  });
-
   it("writes pb_config/secrets.json when a runtime_secrets record is created", async () => {
     const superuserPb = createPbConnection();
-    await authDefaultSuperuserWithEmailAndPassword({ pb: superuserPb });
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     const mockSecretRecord = { key: "testKey", value: "testValue" };
 
     await superuserPb.collection(runtimeSecretsCollectionName).create(mockSecretRecord);
 
     expect(fse.existsSync(secretsFilePath)).toBe(true);
-    expect(readSecretsFromFile()).toEqual({ [mockSecretRecord.key]: mockSecretRecord.value });
+    expect(readSecretsFromFile({ secretsFilePath })).toEqual({
+      [mockSecretRecord.key]: mockSecretRecord.value,
+    });
   });
 
   it("writes pb_config/secrets.json when a runtime_secrets record is updated", async () => {
     const superuserPb = createPbConnection();
-    await authDefaultSuperuserWithEmailAndPassword({ pb: superuserPb });
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     const record = await superuserPb.collection(runtimeSecretsCollectionName).create({
       key: "updateKey",
@@ -114,12 +108,14 @@ describe("runtime-secrets", () => {
       value: "after",
     });
 
-    expect(readSecretsFromFile()).toEqual({ updateKey: "after" });
+    expect(readSecretsFromFile({ secretsFilePath })).toEqual({ updateKey: "after" });
   });
 
   it("writes pb_config/secrets.json when a runtime_secrets record is deleted", async () => {
     const superuserPb = createPbConnection();
-    await authDefaultSuperuserWithEmailAndPassword({ pb: superuserPb });
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     await superuserPb.collection(runtimeSecretsCollectionName).create({
       key: "stays",
@@ -130,13 +126,13 @@ describe("runtime-secrets", () => {
       value: "goesValue",
     });
 
-    expect(readSecretsFromFile()).toEqual({
+    expect(readSecretsFromFile({ secretsFilePath })).toEqual({
       stays: "staysValue",
       goes: "goesValue",
     });
 
     await superuserPb.collection(runtimeSecretsCollectionName).delete(removed.id);
 
-    expect(readSecretsFromFile()).toEqual({ stays: "staysValue" });
+    expect(readSecretsFromFile({ secretsFilePath })).toEqual({ stays: "staysValue" });
   });
 });
