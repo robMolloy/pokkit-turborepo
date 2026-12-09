@@ -35,6 +35,31 @@ clean-example-pb-app:
       - any-glob-to-any-file:
           - "modules/_clean-example/clean-example-pb-app/**"
 
+write-config-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-docs/**"
+
+write-config-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-pb-app/**"
+
+write-config-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-pb-plugin/**"
+
+write-config-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-ts-helpers/**"
+
+write-config-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/write-config/write-config-ts-testing/**"
+
 doctor-notify-db:
   - changed-files:
       - any-glob-to-any-file:
