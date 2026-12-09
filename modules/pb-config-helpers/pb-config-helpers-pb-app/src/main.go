@@ -15,7 +15,7 @@ func main() {
 	app := pocketbase.New()
 
 	// this plugin doesn't do anything
-	pbConfigHelpersPbPlugin.Bind(app)
+	pbConfigHelpersPbPlugin.Bind()
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
