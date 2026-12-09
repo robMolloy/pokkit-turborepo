@@ -66,31 +66,31 @@ runtime-secrets-ts-testing:
           - "modules/runtime-secrets/runtime-secrets-ts-testing/**"
           - ".github/workflows/runtime-secrets-ts-testing-test-on-pull-request.yml"
 
-write-collections-docs:
+pb-config-write-collections-docs:
   - changed-files:
       - any-glob-to-any-file:
-          - "modules/write-collections/write-collections-docs/**"
+          - "modules/pb-config-write-collections/pb-config-write-collections-docs/**"
 
-write-collections-pb-app:
+pb-config-write-collections-pb-app:
   - changed-files:
       - any-glob-to-any-file:
-          - "modules/write-collections/write-collections-pb-app/**"
+          - "modules/pb-config-write-collections/pb-config-write-collections-pb-app/**"
 
-write-collections-pb-plugin:
+pb-config-write-collections-pb-plugin:
   - changed-files:
       - any-glob-to-any-file:
-          - "modules/write-collections/write-collections-pb-plugin/**"
+          - "modules/pb-config-write-collections/pb-config-write-collections-pb-plugin/**"
 
-write-collections-ts-helpers:
+pb-config-write-collections-ts-helpers:
   - changed-files:
       - any-glob-to-any-file:
-          - "modules/write-collections/write-collections-ts-helpers/**"
+          - "modules/pb-config-write-collections/pb-config-write-collections-ts-helpers/**"
 
-write-collections-ts-testing:
+pb-config-write-collections-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
-          - "modules/write-collections/write-collections-ts-testing/**"
-          - ".github/workflows/write-collections-ts-testing-test-on-pull-request.yml"
+          - "modules/pb-config-write-collections/pb-config-write-collections-ts-testing/**"
+          - ".github/workflows/pb-config-write-collections-ts-testing-test-on-pull-request.yml"
 
 user-permissions-docs:
   - changed-files:
