@@ -5,4 +5,28 @@ title: TS Helpers
 
 # TS Helpers
 
-Workspace helpers for tests and clients. (Placeholder — see `pb-config-write-collections-ts-helpers`.)
+The **`@repo/pb-config-write-collections-ts-helpers`** workspace package holds small TypeScript utilities for **this module’s** integration tests and any clients that talk to the reference PocketBase app.
+
+It is not responsible for writing `collections.json`—that behavior lives entirely in the Go plugin. The TS package mainly standardizes auth and collection names so tests can log in as the default superuser without duplicating strings.
+
+## Exports
+
+| Export | Purpose |
+| --- | --- |
+| `superuserEmail` / `superuserPassword` | Default superuser credentials (`admin@admin.com`) used when seeding or authenticating in tests |
+| `superusersCollectionName` | PocketBase superusers collection name (`_superusers`) |
+| `authDefaultSuperuserWithEmailAndPassword` | Convenience wrapper around `authWithPassword` for the default superuser |
+
+Import from sibling packages with:
+
+```ts
+import {
+  superuserEmail,
+  superuserPassword,
+  authDefaultSuperuserWithEmailAndPassword,
+} from "@repo/pb-config-write-collections-ts-helpers";
+```
+
+For the on-disk collections path in tests, use shared **`@repo/pokkit-testing`** helpers such as `getPokkitDbCollectionsFilePath({ pbDirPath })`, which resolves to `<pbDirPath>/pb_config/collections.json`.
+
+See `pb-config-write-collections-ts-helpers` in the repo for the current source.
