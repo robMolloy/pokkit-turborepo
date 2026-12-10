@@ -1,4 +1,4 @@
-package userPermissionsPbPluginHelpers
+package userPermissionsGlobalPbPluginHelpers
 
 import (
 	"fmt"
@@ -7,6 +7,7 @@ import (
 )
 
 const GlobalUserPermissionsCollectionName = "globalUserPermissions"
+const GlobalUserPermissionsCollectionId = "pbc_2680520508"
 
 var _ pbCore.RecordProxy = (*GlobalUserPermissionRecordProxy)(nil)
 
