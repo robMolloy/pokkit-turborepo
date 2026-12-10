@@ -72,7 +72,7 @@ describe("user-permissions-organisation", () => {
   });
 
   it("does not expose permission collections after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 5 });
+    await migrateDownFromCli({ pbFilePath, qty: 6 });
 
     const pb = createPbConnection();
     await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
