@@ -21,10 +21,9 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { testsContext } from "../_testsContext";
 
-const testMetadata =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionCreate;
+const testMetadata = testsContext.userPermissionsMatrixGlobalUserPermissionsCollectionCreate;
 
 const testSuiteName = testMetadata.name;
 const pbPortNumber = testMetadata.portNumber;
@@ -107,16 +106,13 @@ describe(`${testSuiteName} tests`, () => {
       .create(pendingSuperadminUserPayload);
     await pendingSuperadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(
-        pendingSuperadminUserPayload.email,
-        pendingSuperadminUserPayload.password,
-      );
+      .authWithPassword(pendingSuperadminUserPayload.email, pendingSuperadminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: pendingSuperadminUserRecord.id,
         role: "superadmin",
@@ -156,16 +152,13 @@ describe(`${testSuiteName} tests`, () => {
       .create(blockedSuperadminUserPayload);
     await blockedSuperadminUserPb
       .collection(usersCollectionName)
-      .authWithPassword(
-        blockedSuperadminUserPayload.email,
-        blockedSuperadminUserPayload.password,
-      );
+      .authWithPassword(blockedSuperadminUserPayload.email, blockedSuperadminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: blockedSuperadminUserRecord.id,
         role: "superadmin",
@@ -208,10 +201,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -254,10 +247,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -300,10 +293,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -346,10 +339,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -392,10 +385,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -438,10 +431,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",

@@ -19,7 +19,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 
-const testContext = testsContext.userPermissionsFirstUserIsSuperadmin;
+const testContext = testsContext.userPermissionsGlobalFirstUserIsSuperadmin;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;

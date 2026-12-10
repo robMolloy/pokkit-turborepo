@@ -21,10 +21,9 @@ import {
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
-import { userPermissionsMatrixTestsMetadata } from "./_userPermissionsMatrixTestsMetadata";
+import { testsContext } from "../_testsContext";
 
-const testMetadata =
-  userPermissionsMatrixTestsMetadata.userPermissionsMatrixGlobalUserPermissionsCollectionViewOwn;
+const testMetadata = testsContext.userPermissionsMatrixGlobalUserPermissionsCollectionViewOwn;
 
 const testSuiteName = testMetadata.name;
 const pbPortNumber = testMetadata.portNumber;
@@ -111,10 +110,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -144,10 +143,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -177,10 +176,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(adminUserPayload.email, adminUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: adminUserRecord.id,
         role: "admin",
@@ -210,10 +209,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -221,7 +220,9 @@ describe(`${testSuiteName} tests`, () => {
       }),
     );
 
-    const viewed = await standardUserPb.collection(globalUserPermissionsCollectionName).getOne(gup.id);
+    const viewed = await standardUserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getOne(gup.id);
     expect(viewed).toMatchObject({ role: "standard", status: "pending" });
   });
 
@@ -243,10 +244,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -254,7 +255,9 @@ describe(`${testSuiteName} tests`, () => {
       }),
     );
 
-    const viewed = await standardUserPb.collection(globalUserPermissionsCollectionName).getOne(gup.id);
+    const viewed = await standardUserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getOne(gup.id);
     expect(viewed).toMatchObject({ role: "standard", status: "approved" });
   });
 
@@ -276,10 +279,10 @@ describe(`${testSuiteName} tests`, () => {
       .authWithPassword(standardUserPayload.email, standardUserPayload.password);
 
     const superuserPb = createPbConnection();
-        await superuserPb
-          .collection(superusersCollectionName)
-          .authWithPassword(superuserEmail, superuserPassword);
-        const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    const gup = await superuserPb.collection(globalUserPermissionsCollectionName).create(
       globalUserPermissionsPayloadBuilder.forCreateData({
         userId: standardUserRecord.id,
         role: "standard",
@@ -287,7 +290,9 @@ describe(`${testSuiteName} tests`, () => {
       }),
     );
 
-    const viewed = await standardUserPb.collection(globalUserPermissionsCollectionName).getOne(gup.id);
+    const viewed = await standardUserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getOne(gup.id);
     expect(viewed).toMatchObject({ role: "standard", status: "blocked" });
   });
 });

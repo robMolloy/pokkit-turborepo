@@ -15,7 +15,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 
-const testContext = testsContext.userPermissions;
+const testContext = testsContext.userPermissionsGlobal;
 const testSuiteName = testContext.name;
 
 const pbPortNumber = testContext.portNumber;
@@ -64,7 +64,9 @@ describe("user-permissions-global", () => {
 
   it("exposes globalUserPermissions collection after migrate up", async () => {
     const pb = createPbConnection();
-    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
@@ -72,7 +74,9 @@ describe("user-permissions-global", () => {
 
   it("does not expose globalUserPermissions collection after migrate down", async () => {
     const pb = createPbConnection();
-    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
     await pb.collection(superusersCollectionName).create({
       email: migrateDownHelperSuperuser.email,
       password: migrateDownHelperSuperuser.password,
@@ -82,10 +86,9 @@ describe("user-permissions-global", () => {
     await migrateDownFromCli({ pbFilePath, qty: 3 });
 
     const pbAfterMigrateDown = createPbConnection();
-    await pbAfterMigrateDown.collection(superusersCollectionName).authWithPassword(
-      migrateDownHelperSuperuser.email,
-      migrateDownHelperSuperuser.password,
-    );
+    await pbAfterMigrateDown
+      .collection(superusersCollectionName)
+      .authWithPassword(migrateDownHelperSuperuser.email, migrateDownHelperSuperuser.password);
 
     const collections = await pbAfterMigrateDown.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
