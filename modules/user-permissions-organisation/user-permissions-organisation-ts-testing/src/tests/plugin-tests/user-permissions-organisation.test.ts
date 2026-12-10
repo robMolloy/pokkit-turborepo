@@ -63,23 +63,31 @@ describe("user-permissions-organisation", () => {
 
   it("exposes globalUserPermissions, organisationUserPermissions, and organisations collections after migrate up", async () => {
     const pb = createPbConnection();
-    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(true);
-    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(true);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(
+      true,
+    );
     expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(true);
   });
 
   it("does not expose permission collections after migrate down", async () => {
-    await migrateDownFromCli({ pbFilePath, qty: 5 });
+    await migrateDownFromCli({ pbFilePath, qty: 6 });
 
     const pb = createPbConnection();
-    await pb.collection(superusersCollectionName).authWithPassword(superuserEmail, superuserPassword);
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
     const collections = await pb.collections.getFullList();
     expect(collections.some((c) => c.name === globalUserPermissionsCollectionName)).toBe(false);
-    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(false);
+    expect(collections.some((c) => c.name === organisationUserPermissionsCollectionName)).toBe(
+      false,
+    );
     expect(collections.some((c) => c.name === organisationsCollectionName)).toBe(false);
   });
 });
