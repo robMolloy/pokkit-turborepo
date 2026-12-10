@@ -36,7 +36,8 @@ export const userPermissionsMatrixTestsMetadata = {
     name: "userPermissionsMatrixGlobalUserPermissionsCollectionView",
   },
   userPermissionsMatrixGlobalUserPermissionsCollectionViewOwn: {
-    portNumber: 1719,
+    // 1719–1720 and 1723 are blocked by Node’s fetch (undici “bad port”); use 1721.
+    portNumber: 1721,
     name: "userPermissionsMatrixGlobalUserPermissionsCollectionViewOwn",
   },
   userPermissionsMatrixUsersCollectionPermissions: {
