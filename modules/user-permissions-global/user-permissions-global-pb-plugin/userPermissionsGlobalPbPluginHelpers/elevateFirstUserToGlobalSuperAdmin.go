@@ -1,4 +1,4 @@
-package userPermissionsPbPluginHooks
+package userPermissionsGlobalPbPluginHelpers
 
 import (
 	"fmt"
@@ -6,7 +6,6 @@ import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 
 	pocketbaseGoHelpers "github.com/robMolloy/pokkit-turborepo/modules/pocketbase-helpers/pocketbase-helpers-go"
-	"github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin/userPermissionsPbPluginHelpers"
 )
 
 func getOldestUser(app pbCore.App) (*pocketbaseGoHelpers.UserRecordProxy, error) {
@@ -20,7 +19,7 @@ func getOldestUser(app pbCore.App) (*pocketbaseGoHelpers.UserRecordProxy, error)
 }
 
 func elevateUserToGlobalSuperAdmin(app pbCore.App, record *pocketbaseGoHelpers.UserRecordProxy) error {
-	globalUserPermissionRecordProxy, err := userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy(app)
+	globalUserPermissionRecordProxy, err := CreateGlobalUserPermissionRecordProxy(app)
 	if err != nil {
 		return fmt.Errorf("userPermissionsPbPluginHelpers.CreateGlobalUserPermissionRecordProxy: %w", err)
 	}

@@ -1,4 +1,4 @@
-package userPermissionsPbPluginMigrations
+package userPermissionsGlobalPbPluginHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,16 +7,15 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-func RegisterCreateGlobalUserPermissionsCollectionMigration() {
-	m.Register(func(app core.App) error {
-		jsonData := `{
-    "id": "pbc_2680520508",
+func createGlobalUserPermissionsCollection(app core.App) error {
+	jsonData := `{
+    "id": "` + GlobalUserPermissionsCollectionId + `",
     "listRule": null,
     "viewRule": null,
     "createRule": null,
     "updateRule": null,
     "deleteRule": null,
-    "name": "globalUserPermissions",
+    "name": "` + GlobalUserPermissionsCollectionName + `",
     "type": "base",
     "fields": [
       {
@@ -97,18 +96,27 @@ func RegisterCreateGlobalUserPermissionsCollectionMigration() {
     "system": false
   }`
 
-		collection := &core.Collection{}
-		if err := json.Unmarshal([]byte(jsonData), &collection); err != nil {
-			return err
-		}
+	collection := &core.Collection{}
+	if err := json.Unmarshal([]byte(jsonData), &collection); err != nil {
+		return err
+	}
 
-		return app.Save(collection)
+	return app.Save(collection)
+}
+
+func deleteGlobalUserPermissionsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionId)
+	if err != nil {
+		return err
+	}
+
+	return app.Delete(collection)
+}
+
+func RegisterCreateGlobalUserPermissionsCollectionMigration() {
+	m.Register(func(app core.App) error {
+		return createGlobalUserPermissionsCollection(app)
 	}, func(app core.App) error {
-		collection, err := app.FindCollectionByNameOrId("pbc_2680520508")
-		if err != nil {
-			return err
-		}
-
-		return app.Delete(collection)
+		return deleteGlobalUserPermissionsCollection(app)
 	})
 }
