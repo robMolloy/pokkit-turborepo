@@ -1,98 +1,98 @@
 export const pokkitDbPermissionsTestsMetadata = {
   pokkitDbPermissionsGlobalUserPermissionsCollectionCreateOwn: {
-    portNumber: 8300,
+    portNumber: 18300,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionCreateOwn",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionCreate: {
-    portNumber: 8301,
+    portNumber: 18301,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionCreate",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionDeleteOwn: {
-    portNumber: 8302,
+    portNumber: 18302,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionDeleteOwn",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionDelete: {
-    portNumber: 8303,
+    portNumber: 18303,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionDelete",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionListOwn: {
-    portNumber: 8304,
+    portNumber: 18304,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionListOwn",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionList: {
-    portNumber: 8305,
+    portNumber: 18305,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionList",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionSetup: {
-    portNumber: 8306,
+    portNumber: 18306,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionSetup",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionUpdateOwn: {
-    portNumber: 8307,
+    portNumber: 18307,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionUpdateOwn",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionUpdate: {
-    portNumber: 8308,
+    portNumber: 18308,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionUpdate",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionViewOwn: {
-    portNumber: 8309,
+    portNumber: 18309,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionViewOwn",
   },
   pokkitDbPermissionsGlobalUserPermissionsCollectionView: {
-    portNumber: 8310,
+    portNumber: 18310,
     name: "pokkitDbPermissionsGlobalUserPermissionsCollectionView",
   },
   pokkitDbPermissionsOrganisationsCollectionCreate: {
-    portNumber: 8400,
+    portNumber: 18400,
     name: "pokkitDbPermissionsOrganisationsCollectionCreate",
   },
   pokkitDbPermissionsOrganisationsCollectionDelete: {
-    portNumber: 8401,
+    portNumber: 18401,
     name: "pokkitDbPermissionsOrganisationsCollectionDelete",
   },
   pokkitDbPermissionsOrganisationsCollectionIsolation: {
-    portNumber: 8402,
+    portNumber: 18402,
     name: "pokkitDbPermissionsOrganisationsCollectionIsolation",
   },
   pokkitDbPermissionsOrganisationsCollectionList: {
-    portNumber: 8403,
+    portNumber: 18403,
     name: "pokkitDbPermissionsOrganisationsCollectionList",
   },
   pokkitDbPermissionsOrganisationsCollectionSetup: {
-    portNumber: 8404,
+    portNumber: 18404,
     name: "pokkitDbPermissionsOrganisationsCollectionSetup",
   },
   pokkitDbPermissionsOrganisationsCollectionUpdate: {
-    portNumber: 8405,
+    portNumber: 18405,
     name: "pokkitDbPermissionsOrganisationsCollectionUpdate",
   },
   pokkitDbPermissionsOrganisationsCollectionView: {
-    portNumber: 8406,
+    portNumber: 18406,
     name: "pokkitDbPermissionsOrganisationsCollectionView",
   },
   pokkitDbPermissionsOrganisationUserPermissionsCollectionSetup: {
-    portNumber: 8407,
+    portNumber: 18407,
     name: "pokkitDbPermissionsOrganisationUserPermissionsCollectionSetup",
   },
   pokkitDbPermissionsOrganisationUserPermissionsCollectionCreate: {
-    portNumber: 8408,
+    portNumber: 18408,
     name: "pokkitDbPermissionsOrganisationUserPermissionsCollectionCreate",
   },
   pokkitDbPermissionsOrganisationUserPermissionsCollectionDelete: {
-    portNumber: 8409,
+    portNumber: 18409,
     name: "pokkitDbPermissionsOrganisationUserPermissionsCollectionDelete",
   },
   pokkitDbPermissionsOrganisationUserPermissionsCollectionList: {
-    portNumber: 8410,
+    portNumber: 18410,
     name: "pokkitDbPermissionsOrganisationUserPermissionsCollectionList",
   },
   pokkitDbPermissionsOrganisationUserPermissionsCollectionUpdate: {
-    portNumber: 8411,
+    portNumber: 18411,
     name: "pokkitDbPermissionsOrganisationUserPermissionsCollectionUpdate",
   },
   pokkitDbPermissionsOrganisationUserPermissionsCollectionView: {
-    portNumber: 8412,
+    portNumber: 18412,
     name: "pokkitDbPermissionsOrganisationUserPermissionsCollectionView",
   },
 } as const satisfies { [k: string]: { portNumber: number; name: string } };

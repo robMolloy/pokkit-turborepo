@@ -2,10 +2,10 @@
 
 ## Architecture
 
-**Dual-Database System**: Two PocketBase instances for isolated testing:
+**Dual-Database System**: Two PocketBase instances for isolated testing (see repo root `ports.md`):
 
-- **app-db** (port 8090): Source of truth - schema, migrations, hooks, seed data
-- **test-db** (port 8091): Ephemeral clone, reset before each test run
+- **app-db** (port `12600`): Source of truth — schema, migrations, hooks, seed data
+- **test-db** (ports `18100+` per `*_TestsMetadata.ts`): Ephemeral clone, reset before each test run
 
 ## Development Workflow
 
@@ -31,8 +31,8 @@ Run 5 terminals concurrently:
 
 **Clients** ([pocketbaseConfig.ts](src/config/pocketbaseConfig.ts)):
 
-- `testPb` - Primary (port 8091)
-- `appPb` - Rarely used (port 8090)
+- `testPb` - Primary (`portNumber` from test metadata, `18100+`)
+- `appPb` - Rarely used (port `12600`)
 
 **Collection Names** ([pocketbaseMetadata.ts](src/tests/helpers/pocketbaseMetadata.ts)):
 

@@ -1,4 +1,4 @@
 export const pokkitDbDeploymentsTestsMetadata = {
-  pokkitDeploymentsPokkitDb: { portNumber: 8600, name: "pokkitDeploymentsPokkitDb" },
-  pokkitDeploymentsViteDb: { portNumber: 8601, name: "pokkitDeploymentsViteDb" },
+  pokkitDeploymentsPokkitDb: { portNumber: 18600, name: "pokkitDeploymentsPokkitDb" },
+  pokkitDeploymentsViteDb: { portNumber: 18601, name: "pokkitDeploymentsViteDb" },
 } as const satisfies { [k: string]: { portNumber: number; name: string } };

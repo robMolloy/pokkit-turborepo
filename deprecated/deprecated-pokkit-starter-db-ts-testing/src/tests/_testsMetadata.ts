@@ -1,36 +1,36 @@
 export const testsMetadata = {
-  pocketbaseViewLogs: { portNumber: 8119, name: "pocketbaseViewLogs" },
-  pocketbaseStandardUser: { portNumber: 8120, name: "pocketbaseStandardUser" },
-  pokkitDbConfigSyncCollection: { portNumber: 8121, name: "pokkitDbConfigSyncCollection" },
-  pokkitDbConfigSyncSecretsNoFile: { portNumber: 8122, name: "pokkitDbConfigSyncSecretsNoFile" },
-  pokkitDbConfigSyncSecrets: { portNumber: 8132, name: "pokkitDbConfigSyncSecrets" },
+  pocketbaseViewLogs: { portNumber: 18119, name: "pocketbaseViewLogs" },
+  pocketbaseStandardUser: { portNumber: 18120, name: "pocketbaseStandardUser" },
+  pokkitDbConfigSyncCollection: { portNumber: 18121, name: "pokkitDbConfigSyncCollection" },
+  pokkitDbConfigSyncSecretsNoFile: { portNumber: 18122, name: "pokkitDbConfigSyncSecretsNoFile" },
+  pokkitDbConfigSyncSecrets: { portNumber: 18132, name: "pokkitDbConfigSyncSecrets" },
 
   pokkitDbConfigSyncSettingsCustomFile: {
-    portNumber: 8124,
+    portNumber: 18124,
     name: "pokkitDbConfigSyncSettingsCustomFile",
   },
   pokkitDbConfigSyncSettingsErrorFile: {
-    portNumber: 8125,
+    portNumber: 18125,
     name: "pokkitDbConfigSyncSettingsErrorFile",
   },
-  pokkitDbConfigSyncSettingsNoFile: { portNumber: 8126, name: "pokkitDbConfigSyncSettingsNoFile" },
-  pokkitDbConfigSyncSettings: { portNumber: 8127, name: "pokkitDbConfigSyncSettings" },
+  pokkitDbConfigSyncSettingsNoFile: { portNumber: 18126, name: "pokkitDbConfigSyncSettingsNoFile" },
+  pokkitDbConfigSyncSettings: { portNumber: 18127, name: "pokkitDbConfigSyncSettings" },
 
   pokkitDbPermissionsNoCollectionsFile: {
-    portNumber: 8128,
+    portNumber: 18128,
     name: "pokkitDbPermissionsNoCollectionsFile",
   },
   pokkitDbPermissionsFirstUserIsSuperadmin: {
-    portNumber: 8129,
+    portNumber: 18129,
     name: "pokkitDbPermissionsFirstUserIsSuperadmin",
   },
-  pokkitDbViewLogs: { portNumber: 8130, name: "pokkitDbViewLogs" },
+  pokkitDbViewLogs: { portNumber: 18130, name: "pokkitDbViewLogs" },
   pokkitDbPermissionsMergeAnyCrudActionIfStandardGlobalUserCollectionSchema: {
-    portNumber: 8131,
+    portNumber: 18131,
     name: "pokkitDbPermissionsMergeAnyCrudActionIfStandardGlobalUserCollectionSchema",
   },
   pokkitDbPermissionsServeWithoutCollectionsFile: {
-    portNumber: 8133,
+    portNumber: 18133,
     name: "pokkitDbPermissionsServeWithoutCollectionsFile",
   },
 } as const satisfies { [k: string]: { portNumber: number; name: string } };

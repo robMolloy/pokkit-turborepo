@@ -10,7 +10,7 @@
     "lint": "eslint \"**/*.ts\"",
     "test": "vitest",
     "db:init-dev": "cd pocketbase && go mod init app-db && go mod tidy",
-    "db:serve-dev": "cd pocketbase && go run . serve --http=\"0.0.0.0:8090\"",
+    "db:serve-dev": "cd pocketbase && go run . serve --http=\"0.0.0.0:12400\"",
     "db:build": "cd pocketbase && go build && mkdir -p builds && mv app-db builds/app-db",
     "db:build:on-change-to-dev": "cd pocketbase && node ../../node_modules/nodemon/bin/nodemon.js --delay 1 --watch pocketbase/app-db/main.go --exec \"pnpm run db:build\""
   },

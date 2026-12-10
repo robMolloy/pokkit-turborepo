@@ -1,42 +1,42 @@
 export const pokkitDbBlogTestsMetadata = {
   pokkitDbBlogPostsCollectionCreate: {
-    portNumber: 8500,
+    portNumber: 18500,
     name: "pokkitDbBlogPostsCollectionCreate",
   },
   pokkitDbBlogPostsCollectionDelete: {
-    portNumber: 8501,
+    portNumber: 18501,
     name: "pokkitDbBlogPostsCollectionDelete",
   },
   pokkitDbBlogPostsCollectionList: {
-    portNumber: 8502,
+    portNumber: 18502,
     name: "pokkitDbBlogPostsCollectionList",
   },
   pokkitDbBlogPostsCollectionUpdate: {
-    portNumber: 8503,
+    portNumber: 18503,
     name: "pokkitDbBlogPostsCollectionUpdate",
   },
   pokkitDbBlogPostsCollectionView: {
-    portNumber: 8504,
+    portNumber: 18504,
     name: "pokkitDbBlogPostsCollectionView",
   },
   pokkitDbBlogPostImagesCollectionCreate: {
-    portNumber: 8505,
+    portNumber: 18505,
     name: "pokkitDbBlogPostImagesCollectionCreate",
   },
   pokkitDbBlogPostImagesCollectionDelete: {
-    portNumber: 8506,
+    portNumber: 18506,
     name: "pokkitDbBlogPostImagesCollectionDelete",
   },
   pokkitDbBlogPostImagesCollectionList: {
-    portNumber: 8507,
+    portNumber: 18507,
     name: "pokkitDbBlogPostImagesCollectionList",
   },
   pokkitDbBlogPostImagesCollectionUpdate: {
-    portNumber: 8508,
+    portNumber: 18508,
     name: "pokkitDbBlogPostImagesCollectionUpdate",
   },
   pokkitDbBlogPostImagesCollectionView: {
-    portNumber: 8509,
+    portNumber: 18509,
     name: "pokkitDbBlogPostImagesCollectionView",
   },
 } as const satisfies { [k: string]: { portNumber: number; name: string } };

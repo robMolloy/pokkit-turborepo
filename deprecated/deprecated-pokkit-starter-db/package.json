@@ -7,14 +7,14 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "serve-dev": "cd ./src && go run . serve --http=\"0.0.0.0:8091\"",
+    "serve-dev": "cd ./src && go run . serve --http=\"0.0.0.0:12600\"",
     "copy-pbconfig-to-build": "rm -rf ./build/pb_config && cp -r ./src/pb_config ./build/pb_config",
     "copy-pbconfig-to-test-build": "rm -rf ../deprecated-pokkit-starter-db-ts-testing/source-test-build/pb_config && cp -r ./src/pb_config ../deprecated-pokkit-starter-db-ts-testing/source-test-build/pb_config",
     "build:no-cache": "go build -a -o build/app-db ./src",
     "build:any-changed-deps": "go build -o build/app-db ./src/...",
     "build": "pnpm run build:any-changed-deps && pnpm run copy-pbconfig-to-build",
     "build-only": "pnpm run build:any-changed-deps",
-    "serve-build": "./build/app-db serve --http=\"0.0.0.0:8091\"",
+    "serve-build": "./build/app-db serve --http=\"0.0.0.0:12600\"",
     "test-NOT-SETUP-YET": "go test -v ./...",
     "dev": "pnpm run serve-dev"
   }

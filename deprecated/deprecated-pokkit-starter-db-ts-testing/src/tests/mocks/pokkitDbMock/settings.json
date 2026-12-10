@@ -32,7 +32,7 @@
   "meta": {
     "accentColor": "#1055c9",
     "appName": "Pokkit Blog",
-    "appURL": "http://localhost:8090",
+    "appURL": "http://localhost:12600",
     "senderName": "Support",
     "senderAddress": "romolocodes@gmail.com",
     "hideControls": false

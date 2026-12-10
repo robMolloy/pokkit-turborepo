@@ -207,8 +207,8 @@ func StripeCreateCheckoutSessionRouteHandler(e *pbCore.RequestEvent) error {
 
 		Customer: stripe.String(stripeCustomer.ID),
 
-		SuccessURL: stripe.String("http://localhost:5173/stripe-checkout-session/success?checkoutSessionId={CHECKOUT_SESSION_ID}"),
-		CancelURL:  stripe.String("http://localhost:5173/stripe-checkout-session/cancelled"),
+		SuccessURL: stripe.String("http://localhost:12210/stripe-checkout-session/success?checkoutSessionId={CHECKOUT_SESSION_ID}"),
+		CancelURL:  stripe.String("http://localhost:12210/stripe-checkout-session/cancelled"),
 
 		Metadata: map[string]string{
 			"stripeCustomerId": stripeCustomer.ID,
