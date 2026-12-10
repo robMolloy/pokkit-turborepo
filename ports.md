@@ -71,7 +71,7 @@ Some scripts still hard-code well-known ports for day-to-day app development. Pr
 |        6007 | Storybook (`pokkit-components-storybook` `dev` script)                                                                             |
 |        8090 | PocketBase app DB for several production apps and `pokkit-testing`                                                                 |
 |        8091 | PocketBase app DB for `pokkit-stripe-db` and some deprecated starters                                                              |
-| 8100 / 8101 | Module `*-pb-app` `serve-build` / `serve-dev` scripts (shared defaults today; new module instances should use that module’s block) |
+| *block* / *block+1* | Module `*-pb-app` `serve-build` / `serve-dev` scripts use that module’s port block base (e.g. `10100` / `10101` for `user-permissions-global`) |
 
 ---
 
