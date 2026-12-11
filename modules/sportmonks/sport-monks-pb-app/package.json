@@ -12,7 +12,7 @@
     "build:any-changed-deps": "go build -o ./build/app-db ./src",
     "build": "pnpm run build:any-changed-deps",
     "serve-build": "./build/app-db serve --http=\"0.0.0.0:11900\"",
-    "serve-dev": "cd ./src && go run . serve --http=\"0.0.0.0:11101\"",
+    "serve-dev": "cd ./src && go run . serve --http=\"0.0.0.0:11901\"",
     "dev": "pnpm run serve-dev"
   }
 }

@@ -60,6 +60,11 @@ sport-monks-ts-testing:
       - any-glob-to-any-file:
           - "modules/sportmonks/sport-monks-ts-testing/**"
 
+sport-monks-ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/sportmonks/sport-monks-ui/**"
+
 doctor-notify-db:
   - changed-files:
       - any-glob-to-any-file:
