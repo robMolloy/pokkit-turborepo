@@ -9,14 +9,14 @@ RUN corepack enable
 
 COPY . .
 
-RUN pnpm install --frozen-lockfile --filter doctor-notify-ui
+RUN pnpm install --frozen-lockfile --filter clean-example-ui
 
-WORKDIR /app/modules/doctor-notify/doctor-notify-ui
+WORKDIR /app/modules/_clean-example/clean-example-ui
 
 ARG VITE_POCKETBASE_URL
 ARG VITE_APP_BASE_URL=
-ARG VITE_APP_NAME=doctor-notify
-ARG VITE_APP_DISPLAY_NAME=Doctor Notify
+ARG VITE_APP_NAME=clean-example
+ARG VITE_APP_DISPLAY_NAME=Clean Example
 
 ENV VITE_POCKETBASE_URL=$VITE_POCKETBASE_URL \
     VITE_APP_BASE_URL=$VITE_APP_BASE_URL \
@@ -32,7 +32,7 @@ WORKDIR /app
 
 RUN npm install -g serve
 
-COPY --from=build /app/modules/doctor-notify/doctor-notify-ui/dist ./dist
+COPY --from=build /app/modules/_clean-example/clean-example-ui/dist ./dist
 
 USER node
 

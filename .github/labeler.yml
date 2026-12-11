@@ -35,6 +35,11 @@ clean-example-pb-app:
       - any-glob-to-any-file:
           - "modules/_clean-example/clean-example-pb-app/**"
 
+clean-example-ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/_clean-example/clean-example-ui/**"
+
 sport-monks-docs:
   - changed-files:
       - any-glob-to-any-file:
