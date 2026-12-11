@@ -1,5 +1,5 @@
 {
-  "name": "doctor-notify-ui",
+  "name": "sport-monks-ui",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,7 +9,7 @@
     "compress-build": "../../node_modules/.bin/zip-a-folder dist dist.zip",
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.ts\"",
-    "tsc": "cd ../../.. && modules/doctor-notify/doctor-notify-ui/node_modules/.bin/tsc --project modules/doctor-notify/doctor-notify-ui/tsconfig.json --noemit --watch"
+    "tsc": "cd ../../.. && modules/sportmonks/sport-monks-ui/node_modules/.bin/tsc --project modules/sportmonks/sport-monks-ui/tsconfig.json --noemit --watch"
   },
   "dependencies": {
     "@repo/pokkit-auth": "workspace:*",
