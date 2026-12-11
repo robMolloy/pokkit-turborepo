@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
+	addDefaultSuperuserPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/add-default-superuser/add-default-superuser-pb-plugin"
 	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
@@ -14,7 +15,7 @@ import (
 func main() {
 	app := pocketbase.New()
 
-	// this plugin doesn't do anything
+	addDefaultSuperuserPbPlugin.BindMigration()
 	sportMonksPbPlugin.Bind()
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
