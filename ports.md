@@ -29,6 +29,7 @@ Blocks are listed in numeric order. The next new module should take the first un
 | 11500–11599 | `pocketbase-helpers` — e.g. `pocketbase-helpers-go`, `pocketbase-helpers-ts`, module docs dev server                                                                                                      |
 | 11600–11699 | `pb-config-runtime-secrets` — e.g. `pb-config-runtime-secrets-pb-plugin`, `pb-config-runtime-secrets-pb-app`, `pb-config-runtime-secrets-ts-testing`                                                      |
 | 11800–11899 | `user-permissions-organisation` — e.g. `user-permissions-organisation-pb-plugin`, `user-permissions-organisation-pb-app`, `user-permissions-organisation-ts-testing` (including permissions-matrix tests) |
+| 11900–11999 | `sportmonks` — e.g. `sport-monks-pb-plugin`, `sport-monks-pb-app`, `sport-monks-ts-testing`                                                                                                              |
 
 ---
 

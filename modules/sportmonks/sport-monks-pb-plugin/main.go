@@ -1,0 +1,4 @@
+package sportMonksPbPlugin
+
+func Bind() {
+}

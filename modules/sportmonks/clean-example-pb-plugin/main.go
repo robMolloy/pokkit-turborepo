@@ -1,4 +1,0 @@
-package cleanExamplePbPlugin
-
-func Bind() {
-}
