@@ -1,6 +1,6 @@
-# doctor-notify-ui
+# clean-example-ui
 
-React UI for the doctor-notify module.
+React UI for the clean-example module.
 
 ## Docker
 
@@ -8,7 +8,7 @@ From the repository root:
 
 ```bash
 docker build \
-  -f modules/doctor-notify/doctor-notify-ui/dockerfiles/Dockerfile \
+  -f modules/_clean-example/clean-example-ui/dockerfiles/Dockerfile \
   --build-arg VITE_POCKETBASE_URL=https://your-pocketbase.example \
-  -t doctor-notify-ui .
+  -t clean-example-ui .
 ```

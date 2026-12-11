@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   server: {
-    port: 11210,
+    port: 11110,
   },
   plugins: [
     react(),
