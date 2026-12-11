@@ -35,6 +35,31 @@ clean-example-pb-app:
       - any-glob-to-any-file:
           - "modules/_clean-example/clean-example-pb-app/**"
 
+sport-monks-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/sportmonks/sport-monks-docs/**"
+
+sport-monks-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/sportmonks/sport-monks-pb-app/**"
+
+sport-monks-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/sportmonks/sport-monks-pb-plugin/**"
+
+sport-monks-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/sportmonks/sport-monks-ts-helpers/**"
+
+sport-monks-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/sportmonks/sport-monks-ts-testing/**"
+
 doctor-notify-db:
   - changed-files:
       - any-glob-to-any-file:
