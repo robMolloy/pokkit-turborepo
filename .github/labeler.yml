@@ -45,6 +45,31 @@ doctor-notify-ui:
       - any-glob-to-any-file:
           - "modules/doctor-notify/doctor-notify-ui/**"
 
+pb-config-helpers-docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/pb-config-helpers/pb-config-helpers-docs/**"
+
+pb-config-helpers-pb-app:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/pb-config-helpers/pb-config-helpers-pb-app/**"
+
+pb-config-helpers-pb-plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/pb-config-helpers/pb-config-helpers-pb-plugin/**"
+
+pb-config-helpers-ts-helpers:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/pb-config-helpers/pb-config-helpers-ts-helpers/**"
+
+pb-config-helpers-ts-testing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "modules/pb-config-helpers/pb-config-helpers-ts-testing/**"
+
 pb-config-runtime-secrets-docs:
   - changed-files:
       - any-glob-to-any-file:
