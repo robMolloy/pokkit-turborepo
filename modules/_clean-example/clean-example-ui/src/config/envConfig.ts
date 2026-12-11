@@ -9,11 +9,11 @@ const envSchema = z.object({
   VITE_APP_NAME: z
     .string()
     .optional()
-    .transform((val) => val || "clean-example"),
+    .transform((val) => val || "unknown-app"),
   VITE_APP_DISPLAY_NAME: z
     .string()
     .optional()
-    .transform((val) => val || "Clean Example"),
+    .transform((val) => val || "Unknown App"),
 });
 
 export const envConfig = (() => {
