@@ -47,13 +47,6 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
             View Env
           </SidebarButton>
           <SidebarButton
-            href="/view-stores"
-            isHighlighted={location.pathname === "/view-stores"}
-            iconName="Home"
-          >
-            View Stores
-          </SidebarButton>
-          <SidebarButton
             href="/manage-user-global-permissions"
             isHighlighted={location.pathname === "/manage-user-global-permissions"}
             iconName="Home"
