@@ -1,3 +1,3 @@
 # sport-monks-pb-plugin
 
-Go library in the `pokkit-turborepo` sport-monks module. Exposes `BindMigration()` to register a PocketBase migration that seeds the default superuser `admin@admin.com` on up and removes that record on down.
+PocketBase plugin for the sport-monks module: fetch data from the Sport Monks API and ingest it into the database.

@@ -17,7 +17,7 @@ const FeatureList: FeatureItem[] = [
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        How the module fits together: plugin, TS helpers, and reference app.
+        Pull Sport Monks data into PocketBase—plugin, app, helpers, and UI.
       </>
     ),
     to: "/docs/",
@@ -26,7 +26,7 @@ const FeatureList: FeatureItem[] = [
     title: "Plugin",
     Svg: require("@site/static/img/undraw_docusaurus_tree.svg").default,
     description: (
-      <>Wire the Go plugin into PocketBase and run migrations.</>
+      <>Go plugin that ingests Sport Monks API data into the database.</>
     ),
     to: "/docs/plugin/getting-started",
   },
