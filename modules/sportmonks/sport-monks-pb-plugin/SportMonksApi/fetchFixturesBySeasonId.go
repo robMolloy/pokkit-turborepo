@@ -12,11 +12,12 @@ import (
 // FetchFixturesBySeasonId loads fixtures for a season with participants from Sport Monks
 // (GET /v3/football/fixtures/seasons/{id}?include=participants).
 func FetchFixturesBySeasonId(apiToken string, seasonID int) (any, error) {
-	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/fixtures/seasons/%d", seasonID)
+	// https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/leagues-and-seasons/seasons#adding-useful-information
+	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/seasons/%d", seasonID)
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	params.Set("include", "participants")
+	params.Set("include", "fixtures")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {
@@ -32,8 +33,11 @@ func FetchFixturesBySeasonId(apiToken string, seasonID int) (any, error) {
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
+		fmt.Println("error requesting fixtures by season: %w", err)
 		return nil, fmt.Errorf("read body: %w", err)
 	}
+
+	fmt.Println("error requesting fixtures by season: %w", resp)
 
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil, fmt.Errorf("unexpected status %s: %s", resp.Status, string(body))
