@@ -7,6 +7,9 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
+const SportMonksRequestsCollectionName = "sport_monks_requests"
+const SportMonksRequestsCollectionId = "pbc_1680342683"
+
 func CreateSportMonksRequestsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
@@ -74,10 +77,10 @@ func CreateSportMonksRequestsCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "pbc_1680342683",
+			"id": "` + SportMonksRequestsCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "sport_monks_requests",
+			"name": "` + SportMonksRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -93,7 +96,7 @@ func CreateSportMonksRequestsCollection(app core.App) error {
 }
 
 func deleteSportMonksRequestsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId("pbc_1680342683")
+	collection, err := app.FindCollectionByNameOrId(SportMonksRequestsCollectionId)
 	if err != nil {
 		return err
 	}

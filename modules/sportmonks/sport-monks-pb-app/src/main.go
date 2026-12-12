@@ -6,6 +6,7 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
 	addDefaultSuperuserPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/add-default-superuser/add-default-superuser-pb-plugin"
+	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
 	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
@@ -16,7 +17,9 @@ func main() {
 	app := pocketbase.New()
 
 	addDefaultSuperuserPbPlugin.BindMigration()
-	sportMonksPbPlugin.Bind()
+	pbConfigRuntimeSecretsPbPlugin.Bind(app)
+
+	sportMonksPbPlugin.Bind(app)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
