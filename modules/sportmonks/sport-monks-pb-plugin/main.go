@@ -19,12 +19,12 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("GetSecretByKey error in onRecordCreate: %w", err)
 		}
 
-		leagueSeasons, err := SportMonksApi.FetchLeagueSeasons(apiToken, 8)
+		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, 25583)
 		if err != nil {
-			return fmt.Errorf("request league seasons: %w", err)
+			return fmt.Errorf("request fixtures by season: %w", err)
 		}
 
-		e.Record.Set("response", leagueSeasons)
+		e.Record.Set("response", fixtures)
 
 		return e.Next()
 
