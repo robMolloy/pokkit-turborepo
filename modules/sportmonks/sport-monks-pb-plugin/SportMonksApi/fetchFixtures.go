@@ -1,4 +1,4 @@
-package SportMonksRequestsHelpers
+package SportMonksApi
 
 import (
 	"encoding/json"
@@ -7,11 +7,9 @@ import (
 	"net/http"
 	"net/url"
 	"time"
-
-	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
-func FetchFixtures(app pbCore.App, apiToken string) (any, error) {
+func FetchFixtures(apiToken string) (any, error) {
 	base := "https://api.sportmonks.com/v3/football/fixtures"
 
 	params := url.Values{}

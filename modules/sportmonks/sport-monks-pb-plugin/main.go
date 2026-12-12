@@ -5,6 +5,7 @@ import (
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksRequestsHelpers"
 )
 
@@ -18,7 +19,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("GetSecretByKey error in onRecordCreate: %w", err)
 		}
 
-		fixtures, err := SportMonksRequestsHelpers.FetchFixtures(app, apiToken)
+		fixtures, err := SportMonksApi.FetchFixtures(apiToken)
 		if err != nil {
 			return fmt.Errorf("request fixtures: %w", err)
 		}
