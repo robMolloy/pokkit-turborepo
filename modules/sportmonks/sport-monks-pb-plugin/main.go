@@ -2,6 +2,7 @@ package sportMonksPbPlugin
 
 import (
 	"fmt"
+	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
@@ -19,12 +20,17 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("GetSecretByKey error in onRecordCreate: %w", err)
 		}
 
-		fixtures, err := SportMonksApi.FetchFixtures(apiToken)
+		leagueID, err := strconv.Atoi(e.Record.GetString("urlPath"))
 		if err != nil {
-			return fmt.Errorf("request fixtures: %w", err)
+			return fmt.Errorf("parse league id from urlPath: %w", err)
 		}
 
-		e.Record.Set("response", fixtures)
+		leagueSeasons, err := SportMonksApi.FetchLeagueSeasons(apiToken, leagueID)
+		if err != nil {
+			return fmt.Errorf("request league seasons: %w", err)
+		}
+
+		e.Record.Set("response", leagueSeasons)
 
 		return e.Next()
 
