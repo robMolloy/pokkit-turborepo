@@ -1,4 +1,4 @@
-package pbConfigRuntimeSecretsPbPluginHelpers
+package pbConfigHelpersPbPlugin
 
 import (
 	"path/filepath"

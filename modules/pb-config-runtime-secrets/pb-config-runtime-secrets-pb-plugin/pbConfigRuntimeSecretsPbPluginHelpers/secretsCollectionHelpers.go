@@ -1,0 +1,3 @@
+package pbConfigRuntimeSecretsPbPluginHelpers
+
+const PbConfigRuntimeSecretsCollectionName = "pb_config_runtime_secrets"
