@@ -18,8 +18,7 @@ WORKDIR /app
 
 COPY --from=build /pocketbase /app/pocketbase
 
-RUN mkdir -p /app && \
-    mkdir -p /app/pb_config && \
+RUN mkdir -p /app/pb_config && \
     printf '{"sportmonks_api_token": "%s"}' "$SPORTMONKS_API_TOKEN" > /app/pb_config/secrets.json
 
 EXPOSE 8090
