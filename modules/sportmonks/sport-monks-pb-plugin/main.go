@@ -2,31 +2,30 @@ package sportMonksPbPlugin
 
 import (
 	"fmt"
+	"net/http"
 
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
-	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
-	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
-	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksRequestsHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
 )
 
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
-	pbConfigRuntimeSecretsPbPlugin.Bind(app)
-	SportMonksRequestsHelpers.RegisterSportMonksRequestsCollection()
+	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesCollectionMigration()
 
-	app.OnRecordCreate(SportMonksRequestsHelpers.SportMonksRequestsCollectionName).BindFunc(func(e *pbCore.RecordEvent) error {
-		apiToken, err := getSportMonksApiToken()
-		if err != nil {
-			return fmt.Errorf("GetSecretByKey error in onRecordCreate: %w", err)
-		}
+	app.OnServe().BindFunc(func(se *core.ServeEvent) error {
+		se.Router.POST("/api/sportmonks/populate-leagues-collection", func(e *core.RequestEvent) error {
+			apiToken, err := getSportMonksApiToken()
+			if err != nil {
+				return fmt.Errorf("getSportMonksApiToken error in onRecordCreate: %w", err)
+			}
+			err = SportMonksLeaguesHelpers.PopulateLeaguesCollection(app, apiToken)
+			if err != nil {
+				return fmt.Errorf("PopulateLeaguesCollection error in onServe: %w", err)
+			}
 
-		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, 25583)
-		if err != nil {
-			return fmt.Errorf("request fixtures by season: %w", err)
-		}
+			return e.JSON(http.StatusOK, map[string]bool{"success": true})
+		})
 
-		e.Record.Set("response", fixtures)
-
-		return e.Next()
-
+		return se.Next()
 	})
 }
