@@ -38,7 +38,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for the sport-monks PocketBase module."
+      description="Fetch Sport Monks football data and ingest it into PocketBase."
     >
       <HomepageHeader />
       <main>
