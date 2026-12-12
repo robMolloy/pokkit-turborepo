@@ -5,21 +5,20 @@ import (
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
-	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksRequestsHelpers"
 )
 
-func Bind(app pbCore.App) {
+func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	pbConfigRuntimeSecretsPbPlugin.Bind(app)
 	SportMonksRequestsHelpers.RegisterSportMonksRequestsCollection()
 
 	app.OnRecordCreate(SportMonksRequestsHelpers.SportMonksRequestsCollectionName).BindFunc(func(e *pbCore.RecordEvent) error {
-		secret, err := pbConfigRuntimeSecretsPbPluginHelpers.GetSecretByKey(app, "sportmonks_api_token")
+		apiToken, err := getSportMonksApiToken()
 		if err != nil {
 			return fmt.Errorf("GetSecretByKey error in onRecordCreate: %w", err)
 		}
 
-		fixtures, err := SportMonksRequestsHelpers.FetchFixtures(app, secret.GetString("value"))
+		fixtures, err := SportMonksRequestsHelpers.FetchFixtures(app, apiToken)
 		if err != nil {
 			return fmt.Errorf("request fixtures: %w", err)
 		}
