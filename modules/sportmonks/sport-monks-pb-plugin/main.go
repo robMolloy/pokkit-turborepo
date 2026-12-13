@@ -7,11 +7,13 @@ import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
 )
 
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesCollectionMigration()
 	SportMonksFixturesHelpers.RegisterSportMonksFixturesCollectionMigration()
+	SportMonksSeasonsHelpers.RegisterSportMonksSeasonsCollectionMigration()
 
 	app.OnServe().BindFunc(func(se *pbCore.ServeEvent) error {
 		se.Router.POST("/api/sportmonks/populate-leagues-collection", func(e *pbCore.RequestEvent) error {
