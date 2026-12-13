@@ -6,14 +6,20 @@ import (
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesRequestsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesRequestsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsRequestsHelpers"
 )
 
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesCollectionMigration()
 	SportMonksFixturesHelpers.RegisterSportMonksFixturesCollectionMigration()
 	SportMonksSeasonsHelpers.RegisterSportMonksSeasonsCollectionMigration()
+	SportMonksLeaguesRequestsHelpers.RegisterSportMonksLeaguesRequestsCollectionMigration()
+	SportMonksFixturesRequestsHelpers.RegisterSportMonksFixturesRequestsCollectionMigration()
+	SportMonksSeasonsRequestsHelpers.RegisterSportMonksSeasonsRequestsCollectionMigration()
 
 	app.OnServe().BindFunc(func(se *pbCore.ServeEvent) error {
 		se.Router.POST("/api/sportmonks/populate-leagues-collection", func(e *pbCore.RequestEvent) error {
