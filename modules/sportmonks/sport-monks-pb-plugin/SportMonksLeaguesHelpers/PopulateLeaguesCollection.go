@@ -28,6 +28,7 @@ func PopulateLeaguesCollection(app pbCore.App, apiToken string) error {
 		record.Set("leagueId", league.ID)
 		record.Set("leagueName", league.Name)
 		record.Set("leagueImageUrl", league.ImagePath)
+		record.Set("json", league)
 
 		err = app.Save(record)
 		if err != nil {

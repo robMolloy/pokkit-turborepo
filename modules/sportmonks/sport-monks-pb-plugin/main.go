@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 
-	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
 )
@@ -12,8 +11,8 @@ import (
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesCollectionMigration()
 
-	app.OnServe().BindFunc(func(se *core.ServeEvent) error {
-		se.Router.POST("/api/sportmonks/populate-leagues-collection", func(e *core.RequestEvent) error {
+	app.OnServe().BindFunc(func(se *pbCore.ServeEvent) error {
+		se.Router.POST("/api/sportmonks/populate-leagues-collection", func(e *pbCore.RequestEvent) error {
 			apiToken, err := getSportMonksApiToken()
 			if err != nil {
 				return fmt.Errorf("getSportMonksApiToken error in onRecordCreate: %w", err)
