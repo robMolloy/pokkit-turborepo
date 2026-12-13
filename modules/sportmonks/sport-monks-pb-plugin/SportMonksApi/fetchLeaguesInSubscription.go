@@ -32,6 +32,7 @@ func FetchLeaguesInSubscription(apiToken string) (*LeaguesResponse, error) {
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
+	params.Set("include", "seasons")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {

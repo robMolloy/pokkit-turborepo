@@ -9,9 +9,9 @@ import (
 	"time"
 )
 
-// FetchLeagueSeasons loads a league record with nested seasons from Sport Monks
+// FetchSeasonsByLeagueId loads a league record with nested seasons from Sport Monks
 // (GET /v3/football/leagues/{id}?include=seasons).
-func FetchLeagueSeasons(apiToken string, leagueID int) (any, error) {
+func FetchSeasonsByLeagueId(apiToken string, leagueID int) (any, error) {
 	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/leagues/%d", leagueID)
 
 	params := url.Values{}
