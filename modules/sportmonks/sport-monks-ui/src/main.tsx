@@ -14,6 +14,7 @@ import "@repo/pokkit-auth/styles.css";
 import "@repo/pokkit-components/styles.css";
 import "@repo/pokkit-shadcn/styles.css";
 import { useSportMonksLeaguesRequestsStoreSync } from "./modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
+import { useSportMonksSeasonsRequestsStoreSync } from "./modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 
 const Routes = () => {
   return useRoutes(routes);
@@ -22,6 +23,7 @@ const Routes = () => {
 const App = () => {
   useAuthSync({ pb });
   useSportMonksLeaguesRequestsStoreSync({ pb });
+  useSportMonksSeasonsRequestsStoreSync({ pb });
 
   return (
     <>

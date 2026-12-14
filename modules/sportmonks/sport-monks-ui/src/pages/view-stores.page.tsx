@@ -1,4 +1,5 @@
 import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
+import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import {
   useAuthMethodsListStore,
   useGlobalUserPermissionsStore,
@@ -27,6 +28,7 @@ const Page = () => {
     useGlobalUserPermissionsStore,
     useAuthMethodsListStore,
     useSportMonksLeaguesRequestsStore,
+    useSportMonksSeasonsRequestsStore,
   });
 
   return (
