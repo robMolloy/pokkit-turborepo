@@ -41,7 +41,7 @@ func CreateSportMonksFixturesBySeasonIdRequestsCollection(app core.App) error {
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
-					"required": false,
+					"required": true,
 					"system": false,
 					"type": "text"
 				},
