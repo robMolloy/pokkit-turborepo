@@ -13,6 +13,7 @@ import { pb } from "./config/pocketbaseConfig";
 import "@repo/pokkit-auth/styles.css";
 import "@repo/pokkit-components/styles.css";
 import "@repo/pokkit-shadcn/styles.css";
+import { useSportMonksFixturesBySeasonIdRequestsStoreSync } from "./modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsStore";
 import { useSportMonksLeaguesRequestsStoreSync } from "./modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 
 const Routes = () => {
@@ -22,6 +23,7 @@ const Routes = () => {
 const App = () => {
   useAuthSync({ pb });
   useSportMonksLeaguesRequestsStoreSync({ pb });
+  useSportMonksFixturesBySeasonIdRequestsStoreSync({ pb });
 
   return (
     <>

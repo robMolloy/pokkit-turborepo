@@ -1,3 +1,4 @@
+import { useSportMonksFixturesBySeasonIdRequestsStore } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsStore";
 import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 import {
   useAuthMethodsListStore,
@@ -27,6 +28,7 @@ const Page = () => {
     useGlobalUserPermissionsStore,
     useAuthMethodsListStore,
     useSportMonksLeaguesRequestsStore,
+    useSportMonksFixturesBySeasonIdRequestsStore,
   });
 
   return (
