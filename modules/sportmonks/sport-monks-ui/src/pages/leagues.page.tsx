@@ -1,10 +1,12 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
 import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 import { Button } from "@repo/pokkit-components";
 
 const IndexPage = () => {
   const sportMonksLeaguesRequestsStore = useSportMonksLeaguesRequestsStore();
+  const sportMonksLeaguesStore = useSportMonksLeaguesStore();
   return (
     <div>
       <h1>Leagues</h1>
@@ -20,8 +22,17 @@ const IndexPage = () => {
       <div>Requests</div>
 
       {sportMonksLeaguesRequestsStore.data?.map((request) => (
-        <div>
+        <div key={request.id}>
           <h2>{request.id}</h2>
+          <div>status: {request.status}</div>
+        </div>
+      ))}
+
+      <div>Leagues</div>
+
+      {sportMonksLeaguesStore.data?.map((league) => (
+        <div key={league.id}>
+          <h2>{league.id}</h2>
         </div>
       ))}
     </div>
