@@ -12,8 +12,8 @@ const SportMonksFixturesBySeasonIdRequestsCollectionName = "sportmonks_fixtures_
 
 func CreateSportMonksFixturesBySeasonIdRequestsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": null,
-			"deleteRule": null,
+			"createRule": "",
+			"deleteRule": "",
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -96,12 +96,12 @@ func CreateSportMonksFixturesBySeasonIdRequestsCollection(app core.App) error {
 			],
 			"id": "` + SportMonksFixturesBySeasonIdRequestsCollectionId + `",
 			"indexes": [],
-			"listRule": null,
+			"listRule": "",
 			"name": "` + SportMonksFixturesBySeasonIdRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": null,
-			"viewRule": null
+			"updateRule": "",
+			"viewRule": ""
 		}`
 
 	collection := &core.Collection{}

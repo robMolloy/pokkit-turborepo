@@ -12,8 +12,8 @@ const SportMonksFixturesCollectionName = "sportmonks_fixtures"
 
 func CreateSportMonksFixturesCollection(app core.App) error {
 	jsonData := `{
-			"createRule": null,
-			"deleteRule": null,
+			"createRule": "",
+			"deleteRule": "",
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -64,12 +64,12 @@ func CreateSportMonksFixturesCollection(app core.App) error {
 			],
 			"id": "` + SportMonksFixturesCollectionId + `",
 			"indexes": [],
-			"listRule": null,
+			"listRule": "",
 			"name": "` + SportMonksFixturesCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": null,
-			"viewRule": null
+			"updateRule": "",
+			"viewRule": ""
 		}`
 
 	collection := &core.Collection{}

@@ -12,8 +12,8 @@ const SportMonksSeasonsCollectionName = "sportmonks_seasons"
 
 func CreateSportMonksSeasonsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": null,
-			"deleteRule": null,
+			"createRule": "",
+			"deleteRule": "",
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -64,12 +64,12 @@ func CreateSportMonksSeasonsCollection(app core.App) error {
 			],
 			"id": "pbc_4107461592",
 			"indexes": [],
-			"listRule": null,
+			"listRule": "",
 			"name": "sportmonks_seasons",
 			"system": false,
 			"type": "base",
-			"updateRule": null,
-			"viewRule": null
+			"updateRule": "",
+			"viewRule": ""
 		}`
 
 	collection := &core.Collection{}

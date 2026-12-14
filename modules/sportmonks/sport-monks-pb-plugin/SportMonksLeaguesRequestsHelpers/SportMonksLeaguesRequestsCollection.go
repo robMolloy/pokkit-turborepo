@@ -12,8 +12,8 @@ const SportMonksLeaguesRequestsCollectionName = "sportmonks_leagues_requests"
 
 func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": null,
-			"deleteRule": null,
+			"createRule": "",
+			"deleteRule": "",
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -81,12 +81,12 @@ func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
 			],
 			"id": "` + SportMonksLeaguesRequestsCollectionId + `",
 			"indexes": [],
-			"listRule": null,
+			"listRule": "",
 			"name": "` + SportMonksLeaguesRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": null,
-			"viewRule": null
+			"updateRule": "",
+			"viewRule": ""
 		}`
 
 	collection := &core.Collection{}
