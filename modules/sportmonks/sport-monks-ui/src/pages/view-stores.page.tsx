@@ -1,4 +1,7 @@
+import { useSportMonksFixturesBySeasonIdRequestsStore } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsStore";
+import { useSportMonksFixturesStore } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
 import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
+import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import {
@@ -28,6 +31,9 @@ const Page = () => {
     useGlobalUserPermissionStore,
     useGlobalUserPermissionsStore,
     useAuthMethodsListStore,
+    useSportMonksFixturesStore,
+    useSportMonksFixturesBySeasonIdRequestsStore,
+    useSportMonksLeaguesStore,
     useSportMonksLeaguesRequestsStore,
     useSportMonksSeasonsStore,
     useSportMonksSeasonsRequestsStore,
