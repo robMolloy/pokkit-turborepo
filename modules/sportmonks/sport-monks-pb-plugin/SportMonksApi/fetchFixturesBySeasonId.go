@@ -11,13 +11,16 @@ import (
 
 // FetchFixturesBySeasonId loads fixtures for a season with participants from Sport Monks
 // (GET /v3/football/fixtures/seasons/{id}?include=participants).
-func FetchFixturesBySeasonId(apiToken string, seasonID int) (any, error) {
+func FetchFixturesBySeasonId(apiToken string, seasonID string) (any, error) {
 	// https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/leagues-and-seasons/seasons#adding-useful-information
-	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/seasons/%d", seasonID)
+	base := "https://api.sportmonks.com/v3/football/fixtures"
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	params.Set("include", "fixtures")
+	// params.Set("filter", "populate")
+	parma := fmt.Sprintf("populate;fixtureSeasons:%s", seasonID)
+	fmt.Println("parma", parma)
+	params.Set("filter", parma)
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {

@@ -5,8 +5,8 @@ import (
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
+	SportMonksFixturesBySeasonIdRequestsHelpers "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesByLeagueIdRequestsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesHelpers"
-	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesRequestsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesRequestsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
@@ -18,7 +18,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksFixturesHelpers.RegisterSportMonksFixturesCollectionMigration()
 	SportMonksSeasonsHelpers.RegisterSportMonksSeasonsCollectionMigration()
 	SportMonksLeaguesRequestsHelpers.RegisterSportMonksLeaguesRequestsCollectionMigration()
-	SportMonksFixturesRequestsHelpers.RegisterSportMonksFixturesRequestsCollectionMigration()
+	SportMonksFixturesBySeasonIdRequestsHelpers.RegisterSportMonksFixturesBySeasonIdRequestsCollectionMigration()
 	SportMonksSeasonsRequestsHelpers.RegisterSportMonksSeasonsRequestsCollectionMigration()
 
 	app.OnRecordAfterCreateSuccess(SportMonksLeaguesRequestsHelpers.SportMonksLeaguesRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
@@ -48,7 +48,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		seasons, err := SportMonksApi.FetchSeasonsByLeagueId(apiToken, 8)
+		seasons, err := SportMonksApi.FetchSeasonsInSubscription(apiToken)
 		if err != nil {
 			e.Record.Set("raw_data", err.Error())
 			e.Record.Set("status", "error")
@@ -61,13 +61,14 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
-	app.OnRecordAfterCreateSuccess(SportMonksFixturesRequestsHelpers.SportMonksFixturesRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+	app.OnRecordAfterCreateSuccess(SportMonksFixturesBySeasonIdRequestsHelpers.SportMonksFixturesBySeasonIdRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		fmt.Println("OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess")
 		apiToken, err := getSportMonksApiToken()
 		if err != nil {
-			return fmt.Errorf("getSportMonksApiToken error in OnFixturesRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("getSportMonksApiToken error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		fixtures, err := SportMonksApi.FetchFixtures(apiToken)
+		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, e.Record.GetString("sportmonks_seasonId"))
 		if err != nil {
 			e.Record.Set("raw_data", err.Error())
 			e.Record.Set("status", "error")
@@ -80,33 +81,4 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
-	// app.OnServe().BindFunc(func(se *pbCore.ServeEvent) error {
-	// 	se.Router.POST("/api/sportmonks/populate-leagues-collection", func(e *pbCore.RequestEvent) error {
-	// 		apiToken, err := getSportMonksApiToken()
-	// 		if err != nil {
-	// 			return fmt.Errorf("getSportMonksApiToken error in POST /api/sportmonks/populate-leagues-collection: %w", err)
-	// 		}
-	// 		err = SportMonksLeaguesHelpers.PopulateLeaguesCollection(app, apiToken)
-	// 		if err != nil {
-	// 			return fmt.Errorf("PopulateLeaguesCollection error in POST /api/sportmonks/populate-leagues-collection: %w", err)
-	// 		}
-
-	// 		return e.JSON(http.StatusOK, map[string]bool{"success": true})
-	// 	})
-
-	// 	se.Router.POST("/api/sportmonks/populate-fixtures-collection", func(e *pbCore.RequestEvent) error {
-	// 		apiToken, err := getSportMonksApiToken()
-	// 		if err != nil {
-	// 			return fmt.Errorf("getSportMonksApiToken error in POST /api/sportmonks/populate-fixtures-collection: %w", err)
-	// 		}
-	// 		err = SportMonksFixturesHelpers.PopulateFixturesCollection(app, apiToken)
-	// 		if err != nil {
-	// 			return fmt.Errorf("PopulateFixturesCollection error in POST /api/sportmonks/populate-fixtures-collection: %w", err)
-	// 		}
-
-	// 		return e.JSON(http.StatusOK, map[string]bool{"success": true})
-	// 	})
-
-	// 	return se.Next()
-	// })
 }

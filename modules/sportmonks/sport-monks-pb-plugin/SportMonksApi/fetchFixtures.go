@@ -14,6 +14,7 @@ func FetchFixtures(apiToken string) (any, error) {
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
+	params.Set("filter", "populate")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {
