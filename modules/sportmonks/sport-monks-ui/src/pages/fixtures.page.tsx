@@ -26,10 +26,9 @@ const FixturesPage = () => {
 
       <Button
         onClick={() => {
-          if (!sportmonksSeasonId.trim()) return;
           createSportMonksFixturesBySeasonIdRequest({
             pb,
-            sportmonks_seasonId: sportmonksSeasonId.trim(),
+            sportmonks_seasonId: sportmonksSeasonId,
           });
         }}
       >
