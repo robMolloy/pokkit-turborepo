@@ -1,3 +1,4 @@
+import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 import {
   useAuthMethodsListStore,
   useGlobalUserPermissionsStore,
@@ -25,6 +26,7 @@ const Page = () => {
     useGlobalUserPermissionStore,
     useGlobalUserPermissionsStore,
     useAuthMethodsListStore,
+    useSportMonksLeaguesRequestsStore,
   });
 
   return (

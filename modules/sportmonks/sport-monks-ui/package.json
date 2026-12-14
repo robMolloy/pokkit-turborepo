@@ -12,10 +12,10 @@
     "tsc": "cd ../../.. && modules/sportmonks/sport-monks-ui/node_modules/.bin/tsc --project modules/sportmonks/sport-monks-ui/tsconfig.json --noemit --watch"
   },
   "dependencies": {
+    "@repo/deprecated-pokkit-db-permissions-ts-helpers": "workspace:^",
     "@repo/pokkit-auth": "workspace:*",
     "@repo/pokkit-components": "workspace:^",
     "@repo/pokkit-shadcn": "workspace:^",
-    "@repo/deprecated-pokkit-db-permissions-ts-helpers": "workspace:^",
     "@repo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.2.1",
     "class-variance-authority": "^0.7.1",
@@ -30,7 +30,8 @@
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.1",
     "vite-plugin-pages": "^0.33.3",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

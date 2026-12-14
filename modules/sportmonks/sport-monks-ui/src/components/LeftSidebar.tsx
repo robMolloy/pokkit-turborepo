@@ -60,6 +60,13 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
           >
             Manage User Global Permissions
           </SidebarButton>
+          <SidebarButton
+            href="/leagues"
+            isHighlighted={location.pathname === "/leagues"}
+            iconName="Home"
+          >
+            Leagues
+          </SidebarButton>
         </>
       }
       bottom={
