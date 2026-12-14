@@ -1,10 +1,6 @@
-import { PocketBase } from "@/config/pocketbaseConfig";
-import { smartSubscribeToAllRecords, useReactiveAuthStore } from "@repo/pokkit-auth";
-import { useEffect } from "react";
 import z from "zod";
-import { create } from "zustand";
 
-// const sportMonksLeaguesRequestsCollectionId = "pbc_1167727602";
+// const sportMonksLeaguesRequestsCollectionId = "pbc_1167727601";
 export const sportMonksLeaguesRequestsCollectionName = "sportmonks_leagues_requests";
 
 export const sportMonksLeaguesRequestSchema = z.object({
