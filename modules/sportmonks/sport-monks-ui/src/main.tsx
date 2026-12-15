@@ -19,6 +19,7 @@ import { useSportMonksLeaguesRequestsStoreSync } from "./modules/sportMonksLeagu
 import { useSportMonksLeaguesStoreSync } from "./modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { useSportMonksSeasonsRequestsStoreSync } from "./modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsStoreSync } from "./modules/sportMonksSeasons/sportMonksSeasonsStore";
+import { useSportMonksLeaguesResponsesStoreSync } from "./modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 
 const Routes = () => {
   return useRoutes(routes);
@@ -30,6 +31,7 @@ const App = () => {
   useSportMonksFixturesBySeasonIdRequestsStoreSync({ pb });
   useSportMonksLeaguesStoreSync({ pb });
   useSportMonksLeaguesRequestsStoreSync({ pb });
+  useSportMonksLeaguesResponsesStoreSync({ pb });
   useSportMonksSeasonsStoreSync({ pb });
   useSportMonksSeasonsRequestsStoreSync({ pb });
 
