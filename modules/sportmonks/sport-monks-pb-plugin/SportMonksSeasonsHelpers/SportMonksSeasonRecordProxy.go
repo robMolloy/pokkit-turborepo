@@ -1,0 +1,46 @@
+package SportMonksSeasonsHelpers
+
+import (
+	"fmt"
+
+	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+)
+
+var _ pbCore.RecordProxy = (*SportMonksSeasonRecordProxy)(nil)
+
+type SportMonksSeasonRecordProxy struct {
+	pbCore.BaseRecordProxy
+}
+
+func (a *SportMonksSeasonRecordProxy) RawData() any {
+	return a.Get("raw_data")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetRawData(rawData any) {
+	a.Set("raw_data", rawData)
+}
+
+func CreateSportMonksSeasonRecordProxy(app pbCore.App) (*SportMonksSeasonRecordProxy, error) {
+	collection, err := app.FindCollectionByNameOrId(SportMonksSeasonsCollectionName)
+	if err != nil {
+		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", SportMonksSeasonsCollectionName, err)
+	}
+	record := pbCore.NewRecord(collection)
+	proxy := &SportMonksSeasonRecordProxy{}
+	proxy.SetProxyRecord(record)
+	return proxy, nil
+}
+
+func ConvertUnproxiedRecordToSportMonksSeasonRecordProxy(unproxiedRecord *pbCore.Record) SportMonksSeasonRecordProxy {
+	proxy := &SportMonksSeasonRecordProxy{}
+	proxy.SetProxyRecord(unproxiedRecord)
+	return *proxy
+}
+
+func ConvertUnproxiedRecordsToSportMonksSeasonRecordProxies(unproxiedRecords []*pbCore.Record) []SportMonksSeasonRecordProxy {
+	proxies := []SportMonksSeasonRecordProxy{}
+	for _, unproxiedRecord := range unproxiedRecords {
+		proxies = append(proxies, ConvertUnproxiedRecordToSportMonksSeasonRecordProxy(unproxiedRecord))
+	}
+	return proxies
+}
