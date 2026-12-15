@@ -2,6 +2,7 @@ package sportMonksPbPlugin
 
 import (
 	"fmt"
+	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -38,8 +39,10 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("CreateSportMonksLeaguesResponseRecordProxy error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
+		leaguesRequestRecord := SportMonksLeaguesRequestsHelpers.ConvertUnproxiedRecordToSportMonksLeaguesRequestRecordProxy(e.Record)
+
 		leaguesResponseRecord.SetStatus("pending")
-		leaguesResponseRecord.SetRequestRelationId(e.Record.Id)
+		leaguesResponseRecord.SetRequestRelationId(leaguesRequestRecord.Id)
 		err = app.Save(leaguesResponseRecord)
 		if err != nil {
 			return fmt.Errorf("save error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
@@ -73,8 +76,10 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("CreateSportMonksSeasonsResponseRecordProxy error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
+		seasonsRequestRecord := SportMonksSeasonsRequestsHelpers.ConvertUnproxiedRecordToSportMonksSeasonsRequestRecordProxy(e.Record)
+
 		seasonsResponseRecord.SetStatus("pending")
-		seasonsResponseRecord.SetRequestRelationId(e.Record.Id)
+		seasonsResponseRecord.SetRequestRelationId(seasonsRequestRecord.Id)
 		err = app.Save(seasonsResponseRecord)
 		if err != nil {
 			return fmt.Errorf("save error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
@@ -133,31 +138,29 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
-	// app.OnRecordAfterUpdateSuccess(SportMonksLeaguesResponsesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-	// 	status := e.Record.GetString("status")
-	// 	if status != "success" {
-	// 		return e.Next()
-	// 	}
-	// 	rawData := e.Record.GetString("raw_data")
-	// 	leagues, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
-	// 	if err != nil {
-	// 		return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
-	// 	}
+	app.OnRecordAfterUpdateSuccess(SportMonksLeaguesResponsesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecord := SportMonksLeaguesResponsesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
+		if responseRecord.Status() != "success" {
+			return e.Next()
+		}
+		rawData := responseRecord.GetString("raw_data")
+		leagues, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
+		if err != nil {
+			return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+		}
 
-	// 	leaguesCollection, err := app.FindCollectionByNameOrId(SportMonksLeaguesHelpers.SportMonksLeaguesCollectionId)
-	// 	if err != nil {
-	// 		return fmt.Errorf("findCollectionByNameOrId error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
-	// 	}
+		for _, league := range leagues.Data {
+			leagueRecord, err := SportMonksLeaguesHelpers.CreateSportMonksLeagueRecordProxy(app)
+			if err != nil {
+				return fmt.Errorf("CreateSportMonksLeagueRecordProxy error in OnLeaguesResponsesRecordAfterUpdateSuccess: %w", err)
+			}
+			leagueRecord.SetLeagueId(strconv.Itoa(league.ID))
+			leagueRecord.SetLeagueName(league.Name)
+			leagueRecord.SetLeagueImageUrl(league.ImagePath)
+			app.Save(leagueRecord)
+		}
 
-	// 	for _, league := range leagues.Data {
-	// 		leagueRecord := pbCore.NewRecord(leaguesCollection)
-	// 		leagueRecord.Set("leagueId", league.ID)
-	// 		leagueRecord.Set("leagueName", league.Name)
-	// 		leagueRecord.Set("leagueImageUrl", league.ImagePath)
-	// 		app.Save(leagueRecord)
-	// 	}
-
-	// 	return e.Next()
-	// })
+		return e.Next()
+	})
 
 }
