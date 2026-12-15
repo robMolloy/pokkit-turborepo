@@ -167,6 +167,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		if responseRecord.Status() != "success" {
 			return e.Next()
 		}
+		// todo: use proxy
 		rawData := responseRecord.GetString("raw_data")
 		seasons, err := SportMonksApi.ConvertJsonToSeasonsResponse(rawData)
 		if err != nil {
