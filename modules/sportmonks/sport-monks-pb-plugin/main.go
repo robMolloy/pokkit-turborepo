@@ -162,5 +162,28 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 		return e.Next()
 	})
+	app.OnRecordAfterUpdateSuccess(SportMonksSeasonsResponsesHelpers.SportMonksSeasonsResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecord := SportMonksSeasonsResponsesHelpers.ConvertUnproxiedRecordToSportMonksSeasonsResponseRecordProxy(e.Record)
+		if responseRecord.Status() != "success" {
+			return e.Next()
+		}
+		rawData := responseRecord.GetString("raw_data")
+		seasons, err := SportMonksApi.ConvertJsonToSeasonsResponse(rawData)
+		if err != nil {
+			return fmt.Errorf("convertJsonToSeasonsResponse error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+
+		for _, season := range seasons.Data {
+			seasonRecordProxy, err := SportMonksSeasonsHelpers.CreateSportMonksSeasonRecordProxy(app)
+			if err != nil {
+				return fmt.Errorf("CreateSportMonksSeasonRecordProxy error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
+			}
+			seasonRecordProxy.SetSeasonId(strconv.Itoa(season.ID))
+			seasonRecordProxy.SetSeasonName(season.Name)
+			app.Save(seasonRecordProxy)
+		}
+
+		return e.Next()
+	})
 
 }

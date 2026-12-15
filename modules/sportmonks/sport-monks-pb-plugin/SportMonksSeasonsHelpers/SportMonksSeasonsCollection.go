@@ -31,6 +31,36 @@ func CreateSportMonksSeasonsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text1487914206",
+					"max": 0,
+					"min": 0,
+					"name": "season_id",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text1579384326",
+					"max": 0,
+					"min": 0,
+					"name": "season_name",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",

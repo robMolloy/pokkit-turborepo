@@ -12,12 +12,20 @@ type SportMonksSeasonRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
-func (a *SportMonksSeasonRecordProxy) RawData() any {
-	return a.Get("raw_data")
+func (a *SportMonksSeasonRecordProxy) SeasonId() string {
+	return a.GetString("season_id")
 }
 
-func (a *SportMonksSeasonRecordProxy) SetRawData(rawData any) {
-	a.Set("raw_data", rawData)
+func (a *SportMonksSeasonRecordProxy) SetSeasonId(seasonId string) {
+	a.Set("season_id", seasonId)
+}
+
+func (a *SportMonksSeasonRecordProxy) SeasonName() string {
+	return a.GetString("season_name")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetSeasonName(seasonName string) {
+	a.Set("season_name", seasonName)
 }
 
 func CreateSportMonksSeasonRecordProxy(app pbCore.App) (*SportMonksSeasonRecordProxy, error) {

@@ -9,24 +9,6 @@ import (
 	"time"
 )
 
-type LeaguesResponse struct {
-	Data []League `json:"data"`
-}
-type League struct {
-	Active       bool   `json:"active"`
-	Category     int    `json:"category"`
-	CountryID    int    `json:"country_id"`
-	HasJerseys   bool   `json:"has_jerseys"`
-	ID           int    `json:"id"`
-	ImagePath    string `json:"image_path"`
-	LastPlayedAt string `json:"last_played_at"`
-	Name         string `json:"name"`
-	ShortCode    string `json:"short_code"`
-	SportID      int    `json:"sport_id"`
-	SubType      string `json:"sub_type"`
-	Type         string `json:"type"`
-}
-
 func FetchLeaguesInSubscription(apiToken string) (*LeaguesResponse, error) {
 	base := "https://api.sportmonks.com/v3/football/leagues"
 
@@ -60,14 +42,5 @@ func FetchLeaguesInSubscription(apiToken string) (*LeaguesResponse, error) {
 		return nil, fmt.Errorf("decode json: %w", err)
 	}
 
-	return result, nil
-}
-
-func ConvertJsonToLeaguesResponse(jsonStr string) (*LeaguesResponse, error) {
-	var result *LeaguesResponse
-	err := json.Unmarshal([]byte(jsonStr), &result)
-	if err != nil {
-		return nil, fmt.Errorf("decode json: %w", err)
-	}
 	return result, nil
 }
