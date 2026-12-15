@@ -33,14 +33,13 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		leaguesResponsesCollection, err := app.FindCollectionByNameOrId(SportMonksLeaguesResponsesHelpers.SportMonksLeaguesResponsesCollectionId)
+		leaguesResponseRecord, err := SportMonksLeaguesResponsesHelpers.CreateSportMonksLeaguesResponseRecordProxy(app)
 		if err != nil {
-			return fmt.Errorf("findCollectionByNameOrId error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("CreateSportMonksLeaguesResponseRecordProxy error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		leaguesResponseRecord := pbCore.NewRecord(leaguesResponsesCollection)
-		leaguesResponseRecord.Set("status", "pending")
-		leaguesResponseRecord.Set("requestRelationId", e.Record.Id)
+		leaguesResponseRecord.SetStatus("pending")
+		leaguesResponseRecord.SetRequestRelationId(e.Record.Id)
 		err = app.Save(leaguesResponseRecord)
 		if err != nil {
 			return fmt.Errorf("save error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
@@ -48,14 +47,17 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 		leagues, err := SportMonksApi.FetchLeaguesInSubscription(apiToken)
 		if err != nil {
-			leaguesResponseRecord.Set("raw_data", err.Error())
-			leaguesResponseRecord.Set("status", "error")
+			leaguesResponseRecord.SetRawData(err.Error())
+			leaguesResponseRecord.SetStatus("error")
 		} else {
-			leaguesResponseRecord.Set("raw_data", leagues)
-			leaguesResponseRecord.Set("status", "success")
+			leaguesResponseRecord.SetRawData(leagues)
+			leaguesResponseRecord.SetStatus("success")
 		}
 
-		app.Save(leaguesResponseRecord)
+		err = app.Save(leaguesResponseRecord)
+		if err != nil {
+			return fmt.Errorf("save error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+		}
 
 		return e.Next()
 	})
@@ -66,14 +68,13 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		seasonsResponsesCollection, err := app.FindCollectionByNameOrId(SportMonksSeasonsResponsesHelpers.SportMonksSeasonsResponsesCollectionId)
+		seasonsResponseRecord, err := SportMonksSeasonsResponsesHelpers.CreateSportMonksSeasonsResponseRecordProxy(app)
 		if err != nil {
-			return fmt.Errorf("findCollectionByNameOrId error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("CreateSportMonksSeasonsResponseRecordProxy error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		seasonsResponseRecord := pbCore.NewRecord(seasonsResponsesCollection)
-		seasonsResponseRecord.Set("status", "pending")
-		seasonsResponseRecord.Set("requestRelationId", e.Record.Id)
+		seasonsResponseRecord.SetStatus("pending")
+		seasonsResponseRecord.SetRequestRelationId(e.Record.Id)
 		err = app.Save(seasonsResponseRecord)
 		if err != nil {
 			return fmt.Errorf("save error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
@@ -81,11 +82,11 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 		seasons, err := SportMonksApi.FetchSeasonsInSubscription(apiToken)
 		if err != nil {
-			seasonsResponseRecord.Set("status", "error")
-			seasonsResponseRecord.Set("raw_data", err.Error())
+			seasonsResponseRecord.SetStatus("error")
+			seasonsResponseRecord.SetRawData(err.Error())
 		} else {
-			seasonsResponseRecord.Set("status", "success")
-			seasonsResponseRecord.Set("raw_data", seasons)
+			seasonsResponseRecord.SetStatus("success")
+			seasonsResponseRecord.SetRawData(seasons)
 		}
 
 		err = app.Save(seasonsResponseRecord)
@@ -97,32 +98,32 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	})
 
 	app.OnRecordAfterCreateSuccess(SportMonksFixturesBySeasonIdRequestsHelpers.SportMonksFixturesBySeasonIdRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		fmt.Println("OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess")
 		apiToken, err := getSportMonksApiToken()
 		if err != nil {
 			return fmt.Errorf("getSportMonksApiToken error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		fixturesResponsesCollection, err := app.FindCollectionByNameOrId(SportMonksFixturesBySeasonIdResponsesHelpers.SportMonksFixturesBySeasonIdResponsesCollectionId)
+		requestRecord := SportMonksFixturesBySeasonIdRequestsHelpers.ConvertUnproxiedRecordToSportMonksFixturesBySeasonIdRequestRecordProxy(e.Record)
+
+		fixturesResponseRecord, err := SportMonksFixturesBySeasonIdResponsesHelpers.CreateSportMonksFixturesBySeasonIdResponseRecordProxy(app)
 		if err != nil {
-			return fmt.Errorf("findCollectionByNameOrId error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("CreateSportMonksFixturesBySeasonIdResponseRecordProxy error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		fixturesResponseRecord := pbCore.NewRecord(fixturesResponsesCollection)
-		fixturesResponseRecord.Set("status", "pending")
-		fixturesResponseRecord.Set("requestRelationId", e.Record.Id)
+		fixturesResponseRecord.SetStatus("pending")
+		fixturesResponseRecord.SetRequestRelationId(e.Record.Id)
 		err = app.Save(fixturesResponseRecord)
 		if err != nil {
 			return fmt.Errorf("save error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, e.Record.GetString("sportmonks_seasonId"))
+		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, requestRecord.SportmonksSeasonId())
 		if err != nil {
-			fixturesResponseRecord.Set("status", "error")
-			fixturesResponseRecord.Set("raw_data", err.Error())
+			fixturesResponseRecord.SetStatus("error")
+			fixturesResponseRecord.SetRawData(err.Error())
 		} else {
-			fixturesResponseRecord.Set("status", "success")
-			fixturesResponseRecord.Set("raw_data", fixtures)
+			fixturesResponseRecord.SetStatus("success")
+			fixturesResponseRecord.SetRawData(fixtures)
 		}
 		err = app.Save(fixturesResponseRecord)
 		if err != nil {
