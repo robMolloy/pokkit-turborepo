@@ -7,7 +7,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksSeasonsRequestsCollectionId = "pbc_1167727603"
+const SportMonksSeasonsRequestsCollectionId = "pbc_1167727905"
 const SportMonksSeasonsRequestsCollectionName = "sportmonks_seasons_requests"
 
 func CreateSportMonksSeasonsRequestsCollection(app core.App) error {
@@ -29,34 +29,6 @@ func CreateSportMonksSeasonsRequestsCollection(app core.App) error {
 					"required": true,
 					"system": true,
 					"type": "text"
-				},
-				{
-					"help": "",
-					"hidden": false,
-					"id": "select2063623452",
-					"maxSelect": 0,
-					"name": "status",
-					"presentable": false,
-					"required": false,
-					"system": false,
-					"type": "select",
-					"values": [
-						"pending",
-						"running",
-						"success",
-						"failed"
-					]
-				},
-				{
-					"help": "",
-					"hidden": false,
-					"id": "json2252687305",
-					"maxSize": 0,
-					"name": "raw_data",
-					"presentable": false,
-					"required": false,
-					"system": false,
-					"type": "json"
 				},
 				{
 					"hidden": false,

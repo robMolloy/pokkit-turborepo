@@ -7,7 +7,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksFixturesBySeasonIdRequestsCollectionId = "pbc_1167727602"
+const SportMonksFixturesBySeasonIdRequestsCollectionId = "pbc_1167727900"
 const SportMonksFixturesBySeasonIdRequestsCollectionName = "sportmonks_fixtures_by_season_id_requests"
 
 func CreateSportMonksFixturesBySeasonIdRequestsCollection(app core.App) error {
@@ -29,49 +29,6 @@ func CreateSportMonksFixturesBySeasonIdRequestsCollection(app core.App) error {
 					"required": true,
 					"system": true,
 					"type": "text"
-				},
-				{
-					"autogeneratePattern": "",
-					"help": "",
-					"hidden": false,
-					"id": "text1966946874",
-					"max": 0,
-					"min": 0,
-					"name": "sportmonks_seasonId",
-					"pattern": "",
-					"presentable": false,
-					"primaryKey": false,
-					"required": true,
-					"system": false,
-					"type": "text"
-				},
-				{
-					"help": "",
-					"hidden": false,
-					"id": "select2063623452",
-					"maxSelect": 0,
-					"name": "status",
-					"presentable": false,
-					"required": false,
-					"system": false,
-					"type": "select",
-					"values": [
-						"pending",
-						"running",
-						"success",
-						"failed"
-					]
-				},
-				{
-					"help": "",
-					"hidden": false,
-					"id": "json2252687305",
-					"maxSize": 0,
-					"name": "raw_data",
-					"presentable": false,
-					"required": false,
-					"system": false,
-					"type": "json"
 				},
 				{
 					"hidden": false,
