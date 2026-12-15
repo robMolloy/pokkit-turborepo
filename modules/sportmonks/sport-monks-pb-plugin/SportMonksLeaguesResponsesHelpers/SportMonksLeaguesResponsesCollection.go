@@ -5,6 +5,7 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesRequestsHelpers"
 )
 
 const SportMonksLeaguesResponsesCollectionId = "pbc_1167727904"
@@ -46,6 +47,20 @@ func CreateSportMonksLeaguesResponsesCollection(app core.App) error {
 						"success",
 						"failed"
 					]
+				},
+				{
+					"cascadeDelete": false,
+					"collectionId": "` + SportMonksLeaguesRequestsHelpers.SportMonksLeaguesRequestsCollectionId + `",
+					"help": "",
+					"hidden": false,
+					"id": "relation2861453934",
+					"maxSelect": 0,
+					"minSelect": 0,
+					"name": "requestRelationId",
+					"presentable": false,
+					"required": true,
+					"system": false,
+					"type": "relation"
 				},
 				{
 					"help": "",

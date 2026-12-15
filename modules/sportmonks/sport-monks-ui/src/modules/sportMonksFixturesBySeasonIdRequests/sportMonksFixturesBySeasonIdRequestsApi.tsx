@@ -6,12 +6,12 @@ import {
 
 export const createSportMonksFixturesBySeasonIdRequest = async (p: {
   pb: PocketBase;
-  sportmonks_seasonId: string;
+  seasonId: string;
 }) => {
   try {
     const response = await p.pb
       .collection(sportMonksFixturesBySeasonIdRequestsCollectionName)
-      .create({ sportmonks_seasonId: p.sportmonks_seasonId });
+      .create({ seasonid: p.seasonId });
     const parsedResponse = sportMonksFixturesBySeasonIdRequestSchema.safeParse(response);
     if (!parsedResponse.success)
       return {

@@ -5,6 +5,7 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesBySeasonIdRequestsHelpers"
 )
 
 const SportMonksFixturesBySeasonIdResponsesCollectionId = "pbc_1167727901"
@@ -31,21 +32,6 @@ func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
-					"help": "",
-					"hidden": false,
-					"id": "text1966946874",
-					"max": 0,
-					"min": 0,
-					"name": "sportmonks_seasonId",
-					"pattern": "",
-					"presentable": false,
-					"primaryKey": false,
-					"required": true,
-					"system": false,
-					"type": "text"
-				},
-				{
 					"help": "",
 					"hidden": false,
 					"id": "select2063623452",
@@ -61,6 +47,20 @@ func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 						"success",
 						"failed"
 					]
+				},
+				{
+					"cascadeDelete": false,
+					"collectionId": "` + SportMonksFixturesBySeasonIdRequestsHelpers.SportMonksFixturesBySeasonIdRequestsCollectionId + `",
+					"help": "",
+					"hidden": false,
+					"id": "relation2861453934",
+					"maxSelect": 0,
+					"minSelect": 0,
+					"name": "requestRelationId",
+					"presentable": false,
+					"required": true,
+					"system": false,
+					"type": "relation"
 				},
 				{
 					"help": "",
