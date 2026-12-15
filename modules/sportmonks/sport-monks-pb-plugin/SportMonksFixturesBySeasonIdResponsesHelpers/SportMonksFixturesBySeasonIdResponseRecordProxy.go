@@ -28,8 +28,8 @@ func (a *SportMonksFixturesBySeasonIdResponseRecordProxy) SetRequestRelationId(r
 	a.Set("requestRelationId", requestRelationId)
 }
 
-func (a *SportMonksFixturesBySeasonIdResponseRecordProxy) RawData() any {
-	return a.Get("raw_data")
+func (a *SportMonksFixturesBySeasonIdResponseRecordProxy) RawData() string {
+	return a.GetString("raw_data")
 }
 
 func (a *SportMonksFixturesBySeasonIdResponseRecordProxy) SetRawData(rawData any) {

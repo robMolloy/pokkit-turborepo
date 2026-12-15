@@ -143,7 +143,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		if responseRecord.Status() != "success" {
 			return e.Next()
 		}
-		rawData := responseRecord.GetString("raw_data")
+		rawData := responseRecord.RawData()
 		leagues, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
 		if err != nil {
 			return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
@@ -168,7 +168,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return e.Next()
 		}
 		// todo: use proxy
-		rawData := responseRecord.GetString("raw_data")
+		rawData := responseRecord.RawData()
 		seasons, err := SportMonksApi.ConvertJsonToSeasonsResponse(rawData)
 		if err != nil {
 			return fmt.Errorf("convertJsonToSeasonsResponse error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
@@ -182,6 +182,28 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			seasonRecordProxy.SetSeasonId(strconv.Itoa(season.ID))
 			seasonRecordProxy.SetSeasonName(season.Name)
 			app.Save(seasonRecordProxy)
+		}
+
+		return e.Next()
+	})
+	app.OnRecordAfterUpdateSuccess(SportMonksFixturesBySeasonIdResponsesHelpers.SportMonksFixturesBySeasonIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecord := SportMonksFixturesBySeasonIdResponsesHelpers.ConvertUnproxiedRecordToSportMonksFixturesBySeasonIdResponseRecordProxy(e.Record)
+		if responseRecord.Status() != "success" {
+			return e.Next()
+		}
+		rawData := responseRecord.RawData()
+		fixtures, err := SportMonksApi.ConvertJsonToFixturesResponse(rawData)
+		if err != nil {
+			return fmt.Errorf("convertJsonToFixturesResponse error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+		for _, fixture := range fixtures.Data {
+			fixtureRecordProxy, err := SportMonksFixturesHelpers.CreateSportMonksFixtureRecordProxy(app)
+			if err != nil {
+				return fmt.Errorf("CreateSportMonksFixtureRecordProxy error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
+			}
+			fixtureRecordProxy.SetFixtureId(strconv.Itoa(fixture.ID))
+			fixtureRecordProxy.SetFixtureName(fixture.Name)
+			app.Save(fixtureRecordProxy)
 		}
 
 		return e.Next()

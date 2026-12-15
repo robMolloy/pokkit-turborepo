@@ -12,12 +12,36 @@ type SportMonksFixtureRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
-func (a *SportMonksFixtureRecordProxy) RawData() any {
-	return a.Get("raw_data")
+func (a *SportMonksFixtureRecordProxy) LeagueId() string {
+	return a.GetString("league_id")
 }
 
-func (a *SportMonksFixtureRecordProxy) SetRawData(rawData any) {
-	a.Set("raw_data", rawData)
+func (a *SportMonksFixtureRecordProxy) SetLeagueId(leagueId string) {
+	a.Set("league_id", leagueId)
+}
+
+func (a *SportMonksFixtureRecordProxy) SeasonId() string {
+	return a.GetString("season_id")
+}
+
+func (a *SportMonksFixtureRecordProxy) SetSeasonId(seasonId string) {
+	a.Set("season_id", seasonId)
+}
+
+func (a *SportMonksFixtureRecordProxy) FixtureId() string {
+	return a.GetString("fixture_id")
+}
+
+func (a *SportMonksFixtureRecordProxy) SetFixtureId(fixtureId string) {
+	a.Set("fixture_id", fixtureId)
+}
+
+func (a *SportMonksFixtureRecordProxy) FixtureName() string {
+	return a.GetString("fixture_name")
+}
+
+func (a *SportMonksFixtureRecordProxy) SetFixtureName(fixtureName string) {
+	a.Set("fixture_name", fixtureName)
 }
 
 func CreateSportMonksFixtureRecordProxy(app pbCore.App) (*SportMonksFixtureRecordProxy, error) {
