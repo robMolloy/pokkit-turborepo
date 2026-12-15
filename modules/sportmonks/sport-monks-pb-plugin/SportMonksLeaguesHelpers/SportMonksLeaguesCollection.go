@@ -77,17 +77,6 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "url"
 				},
 				{
-					"help": "",
-					"hidden": false,
-					"id": "json1795630405",
-					"maxSize": 0,
-					"name": "raw_data",
-					"presentable": false,
-					"required": false,
-					"system": false,
-					"type": "json"
-				},
-				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
