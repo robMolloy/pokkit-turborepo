@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 
 const FixturesPage = () => {
-  const [sportmonksSeasonId, setSportmonksSeasonId] = useState<string>();
+  const [sportmonks_seasonId, setSportmonks_seasonId] = useState<string>();
   const sportMonksFixturesBySeasonIdRequestsStore = useSportMonksFixturesBySeasonIdRequestsStore();
   const sportMonksFixturesStore = useSportMonksFixturesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
@@ -21,22 +21,19 @@ const FixturesPage = () => {
         <input
           id="sportmonks-season-id"
           type="text"
-          value={sportmonksSeasonId}
-          onChange={(e) => setSportmonksSeasonId(e.target.value)}
+          value={sportmonks_seasonId}
+          onChange={(e) => setSportmonks_seasonId(e.target.value)}
         />
       </div>
 
       <Button
-        disabled={!sportmonksSeasonId}
+        disabled={!sportmonks_seasonId}
         onClick={() => {
-          if (!sportmonksSeasonId) return;
-          createSportMonksFixturesBySeasonIdRequest({
-            pb,
-            sportmonks_seasonId: sportmonksSeasonId,
-          });
+          if (!sportmonks_seasonId) return;
+          createSportMonksFixturesBySeasonIdRequest({ pb, data: { sportmonks_seasonId } });
         }}
       >
-        Create Fixtures By Season Id Request {sportmonksSeasonId ? `(${sportmonksSeasonId})` : ""}
+        Create Fixtures By Season Id Request {sportmonks_seasonId ? `(${sportmonks_seasonId})` : ""}
       </Button>
 
       <div>Requests</div>
@@ -59,7 +56,7 @@ const FixturesPage = () => {
       <div>Seasons</div>
 
       {sportMonksSeasonsStore.data?.map((season) => (
-        <div key={season.id} onClick={() => setSportmonksSeasonId(season.season_id)}>
+        <div key={season.id} onClick={() => setSportmonks_seasonId(season.season_id)}>
           <h2>{season.id}</h2>
           <p>{season.season_name}</p>
           <p>{season.season_id}</p>

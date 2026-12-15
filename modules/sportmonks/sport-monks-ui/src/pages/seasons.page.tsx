@@ -1,5 +1,4 @@
 import { pb } from "@/config/pocketbaseConfig";
-import { useSportMonksFixturesStore } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
 import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
@@ -8,17 +7,12 @@ import { Button } from "@repo/pokkit-components";
 const IndexPage = () => {
   const sportMonksSeasonsRequestsStore = useSportMonksSeasonsRequestsStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
+
   return (
     <div>
       <h1>Seasons</h1>
 
-      <Button
-        onClick={() => {
-          createSportMonksSeasonsRequest({ pb });
-        }}
-      >
-        Create Seasons Request
-      </Button>
+      <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
 
       <div>Requests</div>
 
