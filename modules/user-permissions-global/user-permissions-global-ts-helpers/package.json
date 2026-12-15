@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@repo/pocketbase-ts-helpers": "workspace:*",
-    "pocketbase": "^0.26.8",
+    "pocketbase": "^0.29.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
