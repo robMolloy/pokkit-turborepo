@@ -14,10 +14,12 @@ import "@repo/pokkit-auth/styles.css";
 import "@repo/pokkit-components/styles.css";
 import "@repo/pokkit-shadcn/styles.css";
 import { useSportMonksFixturesBySeasonIdRequestsStoreSync } from "./modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsStore";
+import { useSportMonksFixturesBySeasonIdResponsesStoreSync } from "./modules/sportMonksFixturesBySeasonIdResponses/sportMonksFixturesBySeasonIdResponsesStore";
 import { useSportMonksFixturesStoreSync } from "./modules/sportMonksFixtures/sportMonksFixturesStore";
 import { useSportMonksLeaguesRequestsStoreSync } from "./modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 import { useSportMonksLeaguesStoreSync } from "./modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { useSportMonksSeasonsRequestsStoreSync } from "./modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
+import { useSportMonksSeasonsResponsesStoreSync } from "./modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { useSportMonksSeasonsStoreSync } from "./modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { useSportMonksLeaguesResponsesStoreSync } from "./modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 
@@ -29,11 +31,13 @@ const App = () => {
   useAuthSync({ pb });
   useSportMonksFixturesStoreSync({ pb });
   useSportMonksFixturesBySeasonIdRequestsStoreSync({ pb });
+  useSportMonksFixturesBySeasonIdResponsesStoreSync({ pb });
   useSportMonksLeaguesStoreSync({ pb });
   useSportMonksLeaguesRequestsStoreSync({ pb });
   useSportMonksLeaguesResponsesStoreSync({ pb });
   useSportMonksSeasonsStoreSync({ pb });
   useSportMonksSeasonsRequestsStoreSync({ pb });
+  useSportMonksSeasonsResponsesStoreSync({ pb });
 
   return (
     <>
