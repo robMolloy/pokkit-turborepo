@@ -17,10 +17,7 @@ func FetchFixturesBySeasonId(apiToken string, seasonID string) (any, error) {
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	// params.Set("filter", "populate")
-	parma := fmt.Sprintf("populate;fixtureSeasons:%s", seasonID)
-	fmt.Println("parma", parma)
-	params.Set("filter", parma)
+	params.Set("filter", fmt.Sprintf("populate;fixtureSeasons:%s", seasonID))
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {

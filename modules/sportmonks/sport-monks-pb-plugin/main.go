@@ -202,7 +202,10 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 				return fmt.Errorf("CreateSportMonksFixtureRecordProxy error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
 			}
 			fixtureRecordProxy.SetFixtureId(strconv.Itoa(fixture.ID))
+			fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
+			fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
 			fixtureRecordProxy.SetFixtureName(fixture.Name)
+			fixtureRecordProxy.SetResultInfo(fixture.ResultInfo)
 			app.Save(fixtureRecordProxy)
 		}
 

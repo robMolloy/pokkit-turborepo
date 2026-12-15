@@ -44,6 +44,14 @@ func (a *SportMonksFixtureRecordProxy) SetFixtureName(fixtureName string) {
 	a.Set("fixture_name", fixtureName)
 }
 
+func (a *SportMonksFixtureRecordProxy) ResultInfo() string {
+	return a.GetString("result_info")
+}
+
+func (a *SportMonksFixtureRecordProxy) SetResultInfo(resultInfo string) {
+	a.Set("result_info", resultInfo)
+}
+
 func CreateSportMonksFixtureRecordProxy(app pbCore.App) (*SportMonksFixtureRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesCollectionName)
 	if err != nil {
