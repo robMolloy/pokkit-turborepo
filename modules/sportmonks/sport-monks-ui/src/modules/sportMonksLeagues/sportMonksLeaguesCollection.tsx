@@ -8,7 +8,6 @@ export const sportMonksLeagueSchema = z.object({
   leagueName: z.string(),
   leagueId: z.string(),
   leagueImageUrl: z.string(),
-  raw_data: z.unknown(),
   created: z.string(),
   updated: z.string(),
 });

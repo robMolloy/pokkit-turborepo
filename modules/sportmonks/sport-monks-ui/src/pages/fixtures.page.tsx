@@ -4,11 +4,13 @@ import { useSportMonksFixturesBySeasonIdRequestsStore } from "@/modules/sportMon
 import { useSportMonksFixturesStore } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
 import { Button } from "@repo/pokkit-components";
 import { useState } from "react";
+import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 
 const FixturesPage = () => {
-  const [sportmonksSeasonId, setSportmonksSeasonId] = useState("");
+  const [sportmonksSeasonId, setSportmonksSeasonId] = useState<string>();
   const sportMonksFixturesBySeasonIdRequestsStore = useSportMonksFixturesBySeasonIdRequestsStore();
   const sportMonksFixturesStore = useSportMonksFixturesStore();
+  const sportMonksSeasonsStore = useSportMonksSeasonsStore();
 
   return (
     <div>
@@ -25,14 +27,16 @@ const FixturesPage = () => {
       </div>
 
       <Button
+        disabled={!sportmonksSeasonId}
         onClick={() => {
+          if (!sportmonksSeasonId) return;
           createSportMonksFixturesBySeasonIdRequest({
             pb,
             sportmonks_seasonId: sportmonksSeasonId,
           });
         }}
       >
-        Create Fixtures By Season Id Request
+        Create Fixtures By Season Id Request {sportmonksSeasonId ? `(${sportmonksSeasonId})` : ""}
       </Button>
 
       <div>Requests</div>
@@ -41,7 +45,6 @@ const FixturesPage = () => {
         <div key={request.id}>
           <h2>{request.id}</h2>
           <div>season: {request.sportmonks_seasonId}</div>
-          <div>status: {request.status}</div>
         </div>
       ))}
 
@@ -50,6 +53,16 @@ const FixturesPage = () => {
       {sportMonksFixturesStore.data?.map((fixture) => (
         <div key={fixture.id}>
           <h2>{fixture.id}</h2>
+        </div>
+      ))}
+
+      <div>Seasons</div>
+
+      {sportMonksSeasonsStore.data?.map((season) => (
+        <div key={season.id} onClick={() => setSportmonksSeasonId(season.season_id)}>
+          <h2>{season.id}</h2>
+          <p>{season.season_name}</p>
+          <p>{season.season_id}</p>
         </div>
       ))}
     </div>

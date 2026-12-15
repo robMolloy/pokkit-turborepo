@@ -5,7 +5,8 @@ export const sportMonksSeasonsCollectionName = "sportmonks_seasons";
 
 export const sportMonksSeasonSchema = z.object({
   id: z.string(),
-  raw_data: z.unknown(),
+  season_id: z.string(),
+  season_name: z.string(),
   created: z.string(),
   updated: z.string(),
 });

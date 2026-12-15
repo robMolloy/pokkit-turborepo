@@ -1,14 +1,18 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
+import { TSportMonksFixturesBySeasonIdRequest } from "../sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsCollection";
 import {
   sportMonksFixtureSchema,
   sportMonksFixturesCollectionName,
 } from "./sportMonksFixturesCollection";
 
-export const createSportMonksFixture = async (p: { pb: PocketBase; raw_data?: unknown }) => {
+export const createSportMonksFixture = async (p: {
+  pb: PocketBase;
+  data: Pick<TSportMonksFixturesBySeasonIdRequest, "sportmonks_seasonId">;
+}) => {
   try {
     const response = await p.pb
       .collection(sportMonksFixturesCollectionName)
-      .create(p.raw_data !== undefined ? { raw_data: p.raw_data } : {});
+      .create({ sportmonksSeasonId: p.data.sportmonks_seasonId });
     const parsedResponse = sportMonksFixtureSchema.safeParse(response);
     if (!parsedResponse.success)
       return {

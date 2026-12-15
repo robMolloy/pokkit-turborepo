@@ -5,8 +5,6 @@ export const sportMonksLeaguesRequestsCollectionName = "sportmonks_leagues_reque
 
 export const sportMonksLeaguesRequestSchema = z.object({
   id: z.string(),
-  status: z.string(),
-  raw_data: z.unknown(),
   created: z.string(),
   updated: z.string(),
 });
