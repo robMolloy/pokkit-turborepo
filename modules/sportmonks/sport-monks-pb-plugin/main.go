@@ -116,7 +116,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("save error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, e.Record.GetString("seasonid"))
+		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, e.Record.GetString("sportmonks_seasonId"))
 		if err != nil {
 			fixturesResponseRecord.Set("status", "error")
 			fixturesResponseRecord.Set("raw_data", err.Error())
