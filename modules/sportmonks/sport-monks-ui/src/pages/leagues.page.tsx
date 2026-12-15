@@ -41,6 +41,9 @@ const IndexPage = () => {
         {sportMonksLeaguesStore.data?.map((league) => (
           <div key={league.id}>
             <h2>{league.id}</h2>
+            <div>leagueName: {league.leagueName}</div>
+            <div>leagueId: {league.leagueId}</div>
+            <img src={league.leagueImageUrl} className="bg-white" />
           </div>
         ))}
       </div>

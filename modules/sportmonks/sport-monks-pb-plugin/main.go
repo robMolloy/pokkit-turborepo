@@ -28,7 +28,6 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		}
 
 		leagues, err := SportMonksApi.FetchLeaguesInSubscription(apiToken)
-		fmt.Println(leagues)
 		if err != nil {
 			e.Record.Set("raw_data", err.Error())
 			e.Record.Set("status", "error")
@@ -78,6 +77,33 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		}
 
 		app.Save(e.Record)
+		return e.Next()
+	})
+
+	app.OnRecordAfterCreateSuccess(SportMonksLeaguesRequestsHelpers.SportMonksLeaguesRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		status := e.Record.GetString("status")
+		if status != "success" {
+			return e.Next()
+		}
+		rawData := e.Record.GetString("raw_data")
+		leagues, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
+		if err != nil {
+			return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		leaguesCollection, err := app.FindCollectionByNameOrId(SportMonksLeaguesHelpers.SportMonksLeaguesCollectionId)
+		if err != nil {
+			return fmt.Errorf("findCollectionByNameOrId error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		for _, league := range leagues.Data {
+			leagueRecord := pbCore.NewRecord(leaguesCollection)
+			leagueRecord.Set("leagueId", league.ID)
+			leagueRecord.Set("leagueName", league.Name)
+			leagueRecord.Set("leagueImageUrl", league.ImagePath)
+			app.Save(leagueRecord)
+		}
+
 		return e.Next()
 	})
 

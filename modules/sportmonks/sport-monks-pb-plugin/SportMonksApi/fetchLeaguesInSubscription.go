@@ -62,3 +62,12 @@ func FetchLeaguesInSubscription(apiToken string) (*LeaguesResponse, error) {
 
 	return result, nil
 }
+
+func ConvertJsonToLeaguesResponse(jsonStr string) (*LeaguesResponse, error) {
+	var result *LeaguesResponse
+	err := json.Unmarshal([]byte(jsonStr), &result)
+	if err != nil {
+		return nil, fmt.Errorf("decode json: %w", err)
+	}
+	return result, nil
+}
