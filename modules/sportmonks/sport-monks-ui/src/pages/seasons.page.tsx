@@ -15,8 +15,8 @@ import {
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
-import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
-import { useMemo } from "react";
+import { Card, CardContent, CardHeader, CardTitle, Checkbox } from "@repo/pokkit-shadcn";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const IndexPage = () => {
@@ -45,9 +45,26 @@ const IndexPage = () => {
     return groupFixturesBySeasonId(sportMonksFixturesStore.data);
   }, [sportMonksFixturesStore.data]);
 
+  const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
+
+  const toggleSeasonSelected = (seasonId: string) => {
+    setSelectedSeasonIds((previous) => {
+      const next = new Set(previous);
+      if (next.has(seasonId)) {
+        next.delete(seasonId);
+      } else {
+        next.add(seasonId);
+      }
+      return next;
+    });
+  };
+
   return (
     <MainLayout>
       <h1>Seasons</h1>
+      <p className="text-muted-foreground">
+        Each season card has a checkbox in the top right corner where the season is displayed.
+      </p>
 
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
       <br />
@@ -97,9 +114,19 @@ const IndexPage = () => {
                 {seasons.map((season) => (
                   <Card
                     key={season.id}
-                    className="hover:bg-secondary cursor-pointer"
+                    className="relative hover:bg-secondary cursor-pointer"
                     onClick={() => appNavigation.navigateToFixtures({ seasonId: season.season_id })}
                   >
+                    <div
+                      className="absolute top-3 right-3 z-10"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <Checkbox
+                        checked={selectedSeasonIds.has(season.season_id)}
+                        onCheckedChange={() => toggleSeasonSelected(season.season_id)}
+                        aria-label={`Select ${season.season_name}`}
+                      />
+                    </div>
                     <CardHeader>
                       <CardTitle>
                         {league ? (
