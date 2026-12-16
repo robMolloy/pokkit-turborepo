@@ -1,9 +1,11 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import {
   groupFixturesBySeasonId,
   useSportMonksFixturesStore,
 } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
+import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import {
   indexSportMonksLeagues,
   useSportMonksLeaguesStore,
@@ -15,9 +17,10 @@ import {
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
-import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
-import { useMemo } from "react";
+import { Card, CardContent, CardHeader, CardTitle, Checkbox } from "@repo/pokkit-shadcn";
+import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
@@ -45,11 +48,38 @@ const IndexPage = () => {
     return groupFixturesBySeasonId(sportMonksFixturesStore.data);
   }, [sportMonksFixturesStore.data]);
 
+  const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
+
   return (
     <MainLayout>
       <h1>Seasons</h1>
+      <p className="text-muted-foreground">
+        Each season card has a checkbox in the top right corner where the season is displayed.
+      </p>
 
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
+      {(() => {
+        const seasonCount = Array.from(selectedSeasonIds).length;
+
+        return (
+          <Button
+            disabled={seasonCount === 0}
+            onClick={async () => {
+              Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
+                const resp = await createSportMonksFixturesBySeasonIdRequest({
+                  pb,
+                  data: { sportmonks_seasonId: selectedSeasonId },
+                });
+
+                const toastFn = resp.success ? toast.success : toast.error;
+                toastFn(...createToastProps(resp.messages));
+              });
+            }}
+          >
+            Create Fixtures for {seasonCount} season{seasonCount > 1 ? "s" : ""}
+          </Button>
+        );
+      })()}
       <br />
       <br />
 
@@ -87,7 +117,7 @@ const IndexPage = () => {
       <div className="flex flex-col gap-8">
         {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
           const isSelected = selectedLeagueId === leagueId;
-          if (!isSelected && selectedLeagueId) return <></>;
+          if (!isSelected && selectedLeagueId) return <React.Fragment key={leagueId} />;
 
           const league = indexedSportMonksLeagues?.[leagueId];
           return (
@@ -97,9 +127,27 @@ const IndexPage = () => {
                 {seasons.map((season) => (
                   <Card
                     key={season.id}
-                    className="hover:bg-secondary cursor-pointer"
+                    className="relative hover:bg-secondary cursor-pointer"
                     onClick={() => appNavigation.navigateToFixtures({ seasonId: season.season_id })}
                   >
+                    <div
+                      className="absolute top-3 right-3 z-10 p-2"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <Checkbox
+                        checked={selectedSeasonIds.has(season.season_id)}
+                        onCheckedChange={() => {
+                          setSelectedSeasonIds((previous) => {
+                            const next = new Set(previous);
+                            if (next.has(season.season_id)) next.delete(season.season_id);
+                            else next.add(season.season_id);
+
+                            return next;
+                          });
+                        }}
+                        aria-label={`Select ${season.season_name}`}
+                      />
+                    </div>
                     <CardHeader>
                       <CardTitle>
                         {league ? (
