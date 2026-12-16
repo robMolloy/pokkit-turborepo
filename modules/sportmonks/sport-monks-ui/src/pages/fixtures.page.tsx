@@ -1,4 +1,5 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
@@ -10,10 +11,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@repo/pokkit-shadcn";
+import { ArrowLeft } from "lucide-react";
 import React from "react";
 import { useSearchParams } from "react-router-dom";
 
 const FixturesPage = () => {
+  const appNavigation = useAppNavigation();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
@@ -24,8 +27,25 @@ const FixturesPage = () => {
     indexedSportMonksSeasons,
   } = useSportMonksData();
 
+  const selectedSeason = selectedSeasonId
+    ? indexedSportMonksSeasons?.[selectedSeasonId]
+    : undefined;
+
   return (
     <MainLayout>
+      <Button
+        variant="link"
+        className="w-fit p-0 h-auto text-muted-foreground gap-1 mb-4"
+        onClick={() =>
+          appNavigation.navigateToSeasons(
+            selectedSeason?.league_id ? { leagueId: selectedSeason.league_id } : undefined,
+          )
+        }
+      >
+        <ArrowLeft className="size-4" />
+        Back to seasons
+      </Button>
+
       <h1>Fixtures</h1>
 
       <Button
