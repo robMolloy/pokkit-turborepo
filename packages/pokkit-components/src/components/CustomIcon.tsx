@@ -57,6 +57,8 @@ import {
   Minus,
   Mic,
   Square,
+  PanelLeft,
+  PanelLeftClose,
 } from "lucide-react";
 
 const iconMap = {
@@ -117,6 +119,8 @@ const iconMap = {
   Minus,
   Mic,
   Square,
+  PanelLeft,
+  PanelLeftClose,
 };
 
 export const iconSizeClass = {
