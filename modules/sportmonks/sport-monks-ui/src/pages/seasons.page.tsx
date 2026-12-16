@@ -18,11 +18,13 @@ import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsReque
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
+  buttonVariants,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   Checkbox,
+  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -120,11 +122,11 @@ const IndexPage = () => {
         </div>
 
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="shrink-0 gap-1">
-              Bulk actions
-              <ChevronDown className="size-4" />
-            </Button>
+          <DropdownMenuTrigger
+            className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
+          >
+            Bulk actions
+            <ChevronDown className="size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-56">
             <DropdownMenuItem
