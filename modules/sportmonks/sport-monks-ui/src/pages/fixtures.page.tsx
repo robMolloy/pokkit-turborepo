@@ -3,14 +3,14 @@ import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
-  Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@repo/pokkit-shadcn";
-import React from "react";
+import { Card } from "@repo/pokkit-components";
+import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const FixturesPage = () => {
@@ -23,6 +23,9 @@ const FixturesPage = () => {
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
   } = useSportMonksData();
+
+  const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
+  const selectedFixturesCount = Array.from(selectedFixtureIds).length;
 
   return (
     <MainLayout>
@@ -74,8 +77,8 @@ const FixturesPage = () => {
       <br />
 
       {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
-        const isSelected = selectedSeasonId === seasonId;
-        if (!isSelected && selectedSeasonId) return <React.Fragment key={seasonId} />;
+        const isSeasonSelected = selectedSeasonId === seasonId;
+        if (!isSeasonSelected && selectedSeasonId) return <React.Fragment key={seasonId} />;
 
         const season = indexedSportMonksSeasons?.[seasonId];
         const league = season?.league_id ? indexedSportMonksLeagues?.[season.league_id] : undefined;
@@ -87,7 +90,23 @@ const FixturesPage = () => {
             </h2>
             <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
               {fixtures.map((fixture) => (
-                <Card key={fixture.id}>
+                <Card
+                  key={fixture.id}
+                  checkbox
+                  checkboxProps={{
+                    checked: selectedFixtureIds.has(fixture.id),
+                    onCheckedChange: () => {
+                      setSelectedFixtureIds((previous) => {
+                        const next = new Set(previous);
+                        if (next.has(fixture.id)) next.delete(fixture.id);
+                        else next.add(fixture.id);
+
+                        return next;
+                      });
+                    },
+                    "aria-label": `Select ${fixture.fixture_name}`,
+                  }}
+                >
                   <CardHeader>
                     <CardTitle>
                       <div className="text-center">{fixture.fixture_name}</div>
