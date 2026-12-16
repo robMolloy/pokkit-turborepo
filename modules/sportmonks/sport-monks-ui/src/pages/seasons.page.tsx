@@ -17,7 +17,20 @@ import {
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
-import { Card, CardContent, CardHeader, CardTitle, Checkbox } from "@repo/pokkit-shadcn";
+import {
+  buttonVariants,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  cn,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@repo/pokkit-shadcn";
+import { ChevronDown } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -49,6 +62,7 @@ const IndexPage = () => {
   }, [sportMonksFixturesStore.data]);
 
   const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
+  const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
 
   return (
     <MainLayout>
@@ -58,28 +72,6 @@ const IndexPage = () => {
       </p>
 
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
-      {(() => {
-        const seasonCount = Array.from(selectedSeasonIds).length;
-
-        return (
-          <Button
-            disabled={seasonCount === 0}
-            onClick={async () => {
-              Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
-                const resp = await createSportMonksFixturesBySeasonIdRequest({
-                  pb,
-                  data: { sportmonks_seasonId: selectedSeasonId },
-                });
-
-                const toastFn = resp.success ? toast.success : toast.error;
-                toastFn(...createToastProps(resp.messages));
-              });
-            }}
-          >
-            Create Fixtures for {seasonCount} season{seasonCount > 1 ? "s" : ""}
-          </Button>
-        );
-      })()}
       <br />
       <br />
 
@@ -90,27 +82,60 @@ const IndexPage = () => {
           : "..."}
       </div>
 
-      <br />
-      <br />
-
-      <span>Filters:</span>
-
-      <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedLeagueId}>
-        Clear all filters
-      </Button>
-      <div className="flex flex-wrap gap-4">
-        {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId]) => {
-          const league = indexedSportMonksLeagues?.[leagueId];
-          return (
-            <Button
-              key={leagueId}
-              onClick={() => setSearchParams(leagueId === selectedLeagueId ? {} : { leagueId })}
-              variant={selectedLeagueId === leagueId ? "default" : "secondary"}
-            >
-              {league?.leagueName ?? `Unknown League => ${leagueId}`} ({leagueId})
+      <div className="flex flex-row gap-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span>Filters:</span>
+            <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedLeagueId}>
+              Clear all filters
             </Button>
-          );
-        })}
+          </div>
+          <div className="flex flex-wrap gap-4">
+            {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId]) => {
+              const league = indexedSportMonksLeagues?.[leagueId];
+              return (
+                <Button
+                  key={leagueId}
+                  onClick={() => setSearchParams(leagueId === selectedLeagueId ? {} : { leagueId })}
+                  variant={selectedLeagueId === leagueId ? "default" : "secondary"}
+                >
+                  {league?.leagueName ?? `Unknown League => ${leagueId}`} ({leagueId})
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}>
+            Bulk actions
+            <ChevronDown className="size-4" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-56">
+            <DropdownMenuItem
+              disabled={selectedSeasonsCount === 0}
+              onClick={async () => {
+                const promises = Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
+                  const resp = await createSportMonksFixturesBySeasonIdRequest({
+                    pb,
+                    data: { sportmonks_seasonId: selectedSeasonId },
+                  });
+
+                  const toastFn = resp.success ? toast.success : toast.error;
+                  toastFn(...createToastProps(resp.messages));
+
+                  return resp;
+                });
+
+                await Promise.all(promises);
+                setSelectedSeasonIds(new Set());
+              }}
+            >
+              Create fixtures for {selectedSeasonsCount} season
+              {selectedSeasonsCount === 1 ? "" : "s"}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <br />
       <br />
