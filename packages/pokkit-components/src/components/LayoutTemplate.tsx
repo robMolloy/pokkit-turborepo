@@ -36,10 +36,11 @@ export const LayoutTemplate = (p: {
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <div
           className={cn(
-            "h-full min-h-0 shrink-0",
-            isOpen === true && "flex",
-            isOpen === false && "hidden",
-            isOpen === undefined && "hidden lg:flex",
+            "h-full min-h-0 shrink-0 overflow-hidden transition-[width,opacity] duration-300 ease-in-out",
+            isOpen === true && "w-64 opacity-100",
+            isOpen === false && "w-0 opacity-0 pointer-events-none",
+            isOpen === undefined &&
+              "w-0 opacity-0 pointer-events-none lg:w-64 lg:opacity-100 lg:pointer-events-auto",
           )}
         >
           {p.LeftSidebar}
