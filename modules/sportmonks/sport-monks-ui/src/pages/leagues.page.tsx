@@ -2,7 +2,6 @@ import { pb } from "@/config/pocketbaseConfig";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
-import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 import { useSportMonksLeaguesResponsesStore } from "@/modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import {
   groupSeasonsByLeagueId,
@@ -15,7 +14,6 @@ import { useMemo } from "react";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
-  const sportMonksLeaguesRequestsStore = useSportMonksLeaguesRequestsStore();
   const sportMonksLeaguesResponsesStore = useSportMonksLeaguesResponsesStore();
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
@@ -33,8 +31,12 @@ const IndexPage = () => {
         <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
         <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
 
-        <div>Requests: {sportMonksLeaguesRequestsStore.data?.length ?? 0}</div>
-        <div>Responses: {sportMonksLeaguesResponsesStore.data?.length ?? 0}</div>
+        <div>
+          isLoaded:{" "}
+          {sportMonksLeaguesResponsesStore.data?.every((response) => response.status === "success")
+            ? "✅"
+            : "..."}
+        </div>
 
         <div>Leagues</div>
         <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
@@ -53,7 +55,7 @@ const IndexPage = () => {
                 </div>
               </CardContent>
               <CardFooter>
-                <div>Seasons: {groupedSeasonsByLeagueId?.[league.id]?.length ?? 0}</div>
+                <div>Seasons: {groupedSeasonsByLeagueId?.[league.leagueId]?.length ?? 0}</div>
               </CardFooter>
             </Card>
           ))}

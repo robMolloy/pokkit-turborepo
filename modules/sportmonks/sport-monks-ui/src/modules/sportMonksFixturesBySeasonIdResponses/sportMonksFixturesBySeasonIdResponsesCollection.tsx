@@ -6,6 +6,7 @@ export const sportMonksFixturesBySeasonIdResponsesCollectionName =
 
 export const sportMonksFixturesBySeasonIdResponseSchema = z.object({
   id: z.string(),
+  status: z.enum(["pending", "running", "success", "failed"]),
   created: z.string(),
   updated: z.string(),
 });

@@ -1,29 +1,34 @@
 import { pb } from "@/config/pocketbaseConfig";
-import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import { useSportMonksFixturesBySeasonIdRequestsStore } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsStore";
 import {
   groupFixturesBySeasonId,
   useSportMonksFixturesStore,
 } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
-import { Button, MainLayout } from "@repo/pokkit-components";
-import { useMemo, useState } from "react";
-import {
-  indexSportMonksSeasons,
-  useSportMonksSeasonsStore,
-} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
-import { useSearchParams } from "react-router-dom";
+import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { useSportMonksFixturesBySeasonIdResponsesStore } from "@/modules/sportMonksFixturesBySeasonIdResponses/sportMonksFixturesBySeasonIdResponsesStore";
 import {
   indexSportMonksLeagues,
   useSportMonksLeaguesStore,
 } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
-import { Card, CardDescription, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
+import {
+  indexSportMonksSeasons,
+  useSportMonksSeasonsStore,
+} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
+import { Button, MainLayout } from "@repo/pokkit-components";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@repo/pokkit-shadcn";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const FixturesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
-  const sportMonksFixturesBySeasonIdRequestsStore = useSportMonksFixturesBySeasonIdRequestsStore();
   const sportMonksFixturesBySeasonIdResponsesStore =
     useSportMonksFixturesBySeasonIdResponsesStore();
 
@@ -65,8 +70,14 @@ const FixturesPage = () => {
       <br />
       <br />
 
-      <div>Requests ({sportMonksFixturesBySeasonIdRequestsStore.data?.length ?? 0})</div>
-      <div>Responses ({sportMonksFixturesBySeasonIdResponsesStore.data?.length ?? 0})</div>
+      <div>
+        isLoaded:{" "}
+        {sportMonksFixturesBySeasonIdResponsesStore.data?.every(
+          (response) => response.status === "success",
+        )
+          ? "✅"
+          : "..."}
+      </div>
 
       <br />
 
@@ -77,24 +88,33 @@ const FixturesPage = () => {
       </Button>
 
       <div className="flex gap-4 flex-wrap">
-        {sportMonksSeasonsStore.data?.map((season) => (
-          <Button
-            key={season.id}
-            onClick={() =>
-              setSearchParams(
-                selectedSeasonId === season.season_id ? {} : { seasonId: season.season_id },
-              )
-            }
-            variant={selectedSeasonId === season.season_id ? "default" : "secondary"}
-          >
-            {indexedSportMonksLeagues?.[season.league_id]?.leagueName}: {season.season_name}
-          </Button>
-        ))}
+        {sportMonksSeasonsStore.data
+          ?.sort((a, b) => (parseInt(a.league_id) < parseInt(b.league_id) ? -1 : 1))
+          .map((season) => {
+            const seasonFixtures = groupedFixturesBySeasonId?.[season.season_id];
+            return (
+              <Button
+                key={season.id}
+                onClick={() =>
+                  setSearchParams(
+                    selectedSeasonId === season.season_id ? {} : { seasonId: season.season_id },
+                  )
+                }
+                variant={selectedSeasonId === season.season_id ? "default" : "secondary"}
+              >
+                {indexedSportMonksLeagues?.[season.league_id]?.leagueName}: {season.season_name}{" "}
+                {seasonFixtures?.length ? `(${seasonFixtures.length})` : ""}
+              </Button>
+            );
+          })}
       </div>
       <br />
       <br />
 
       {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
+        const isSelected = selectedSeasonId === seasonId;
+        if (!isSelected && selectedSeasonId) return <></>;
+
         const season = indexedSportMonksSeasons?.[seasonId];
         const league = season?.league_id ? indexedSportMonksLeagues?.[season.league_id] : undefined;
 
@@ -108,10 +128,19 @@ const FixturesPage = () => {
                 <Card key={fixture.id}>
                   <CardHeader>
                     <CardTitle>
-                      {league?.leagueImageUrl ? <img src={league.leagueImageUrl} /> : null}
+                      <div className="text-center">{fixture.fixture_name}</div>
                     </CardTitle>
-                    <CardDescription>season: {fixture.fixture_id}</CardDescription>
                   </CardHeader>
+                  <CardContent>
+                    <CardDescription>
+                      <div className="rounded-md p-2 bg-white">
+                        {league?.leagueImageUrl ? <img src={league.leagueImageUrl} /> : null}
+                      </div>
+                    </CardDescription>
+                  </CardContent>
+                  <CardFooter>
+                    <div className="text-center">{fixture.result_info}</div>
+                  </CardFooter>
                 </Card>
               ))}
             </div>
