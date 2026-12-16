@@ -43,3 +43,9 @@ export const groupSeasonsByLeagueId = (seasons: TSportMonksSeason[]) => {
   seasons.forEach((season) => result[season.league_id]!.push(season));
   return result;
 };
+
+export const indexSportMonksSeasons = (seasons: TSportMonksSeason[]) => {
+  const result: Record<string, TSportMonksSeason> = {};
+  seasons.forEach((season) => (result[season.season_id] = season));
+  return result;
+};

@@ -1,68 +1,124 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { useSportMonksFixturesBySeasonIdRequestsStore } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsStore";
-import { useSportMonksFixturesStore } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
-import { Button } from "@repo/pokkit-components";
-import { useState } from "react";
-import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
+import {
+  groupFixturesBySeasonId,
+  useSportMonksFixturesStore,
+} from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
+import { Button, MainLayout } from "@repo/pokkit-components";
+import { useMemo, useState } from "react";
+import {
+  indexSportMonksSeasons,
+  useSportMonksSeasonsStore,
+} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
+import { useSearchParams } from "react-router-dom";
+import { useSportMonksFixturesBySeasonIdResponsesStore } from "@/modules/sportMonksFixturesBySeasonIdResponses/sportMonksFixturesBySeasonIdResponsesStore";
+import {
+  indexSportMonksLeagues,
+  useSportMonksLeaguesStore,
+} from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
+import { Card, CardDescription, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
 
 const FixturesPage = () => {
-  const [sportmonks_seasonId, setSportmonks_seasonId] = useState<string>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
+
   const sportMonksFixturesBySeasonIdRequestsStore = useSportMonksFixturesBySeasonIdRequestsStore();
+  const sportMonksFixturesBySeasonIdResponsesStore =
+    useSportMonksFixturesBySeasonIdResponsesStore();
+
   const sportMonksFixturesStore = useSportMonksFixturesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
+  const sportMonksLeaguesStore = useSportMonksLeaguesStore();
+
+  const groupedFixturesBySeasonId = useMemo(() => {
+    if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
+    return groupFixturesBySeasonId(sportMonksFixturesStore.data);
+  }, [sportMonksFixturesStore.data]);
+
+  const indexedSportMonksSeasons = useMemo(() => {
+    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
+    return indexSportMonksSeasons(sportMonksSeasonsStore.data);
+  }, [sportMonksSeasonsStore.data]);
+
+  const indexedSportMonksLeagues = useMemo(() => {
+    if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
+    return indexSportMonksLeagues(sportMonksLeaguesStore.data);
+  }, [sportMonksLeaguesStore.data]);
 
   return (
-    <div>
+    <MainLayout>
       <h1>Fixtures</h1>
 
-      <div>
-        <label htmlFor="sportmonks-season-id">SportMonks season id</label>
-        <input
-          id="sportmonks-season-id"
-          type="text"
-          value={sportmonks_seasonId}
-          onChange={(e) => setSportmonks_seasonId(e.target.value)}
-        />
-      </div>
-
       <Button
-        disabled={!sportmonks_seasonId}
+        disabled={!selectedSeasonId}
         onClick={() => {
-          if (!sportmonks_seasonId) return;
-          createSportMonksFixturesBySeasonIdRequest({ pb, data: { sportmonks_seasonId } });
+          createSportMonksFixturesBySeasonIdRequest({
+            pb,
+            data: { sportmonks_seasonId: selectedSeasonId! }, // disabled if no selectedSeasonId
+          });
         }}
       >
-        Create Fixtures By Season Id Request {sportmonks_seasonId ? `(${sportmonks_seasonId})` : ""}
+        Create Fixtures By Season Id Request {selectedSeasonId ? `(${selectedSeasonId})` : ""}
       </Button>
 
-      <div>Requests</div>
+      <br />
+      <br />
 
-      {sportMonksFixturesBySeasonIdRequestsStore.data?.map((request) => (
-        <div key={request.id}>
-          <h2>{request.id}</h2>
-          <div>season: {request.sportmonks_seasonId}</div>
-        </div>
-      ))}
+      <div>Requests ({sportMonksFixturesBySeasonIdRequestsStore.data?.length ?? 0})</div>
+      <div>Responses ({sportMonksFixturesBySeasonIdResponsesStore.data?.length ?? 0})</div>
 
-      <div>Fixtures</div>
+      <br />
 
-      {sportMonksFixturesStore.data?.map((fixture) => (
-        <div key={fixture.id}>
-          <h2>{fixture.id}</h2>
-        </div>
-      ))}
+      <span>Season filters:</span>
 
-      <div>Seasons</div>
+      <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedSeasonId}>
+        Clear all filters
+      </Button>
 
-      {sportMonksSeasonsStore.data?.map((season) => (
-        <div key={season.id} onClick={() => setSportmonks_seasonId(season.season_id)}>
-          <h2>{season.id}</h2>
-          <p>{season.season_name}</p>
-          <p>{season.season_id}</p>
-        </div>
-      ))}
-    </div>
+      <div className="flex gap-4 flex-wrap">
+        {sportMonksSeasonsStore.data?.map((season) => (
+          <Button
+            key={season.id}
+            onClick={() =>
+              setSearchParams(
+                selectedSeasonId === season.season_id ? {} : { seasonId: season.season_id },
+              )
+            }
+            variant={selectedSeasonId === season.season_id ? "default" : "secondary"}
+          >
+            {indexedSportMonksLeagues?.[season.league_id]?.leagueName}: {season.season_name}
+          </Button>
+        ))}
+      </div>
+      <br />
+      <br />
+
+      {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
+        const season = indexedSportMonksSeasons?.[seasonId];
+        const league = season?.league_id ? indexedSportMonksLeagues?.[season.league_id] : undefined;
+
+        return (
+          <div key={seasonId}>
+            <h2>
+              {league?.leagueName}: {season?.season_name}
+            </h2>
+            <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+              {fixtures.map((fixture) => (
+                <Card key={fixture.id}>
+                  <CardHeader>
+                    <CardTitle>
+                      {league?.leagueImageUrl ? <img src={league.leagueImageUrl} /> : null}
+                    </CardTitle>
+                    <CardDescription>season: {fixture.fixture_id}</CardDescription>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </MainLayout>
   );
 };
 

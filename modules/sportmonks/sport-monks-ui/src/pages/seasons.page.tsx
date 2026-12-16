@@ -85,7 +85,7 @@ const IndexPage = () => {
                   <Card
                     key={season.id}
                     className="hover:bg-secondary cursor-pointer"
-                    onClick={() => appNavigation.navigateToFixtures({ seasonId: season.id })}
+                    onClick={() => appNavigation.navigateToFixtures({ seasonId: season.season_id })}
                   >
                     <CardHeader>
                       <CardTitle>
