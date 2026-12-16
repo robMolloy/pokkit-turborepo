@@ -7,6 +7,7 @@ export const sportMonksSeasonSchema = z.object({
   id: z.string(),
   season_id: z.string(),
   season_name: z.string(),
+  league_id: z.string(),
   created: z.string(),
   updated: z.string(),
 });

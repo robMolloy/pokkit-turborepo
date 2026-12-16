@@ -28,6 +28,14 @@ func (a *SportMonksSeasonRecordProxy) SetSeasonName(seasonName string) {
 	a.Set("season_name", seasonName)
 }
 
+func (a *SportMonksSeasonRecordProxy) LeagueId() string {
+	return a.GetString("league_id")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetLeagueId(leagueId string) {
+	a.Set("league_id", leagueId)
+}
+
 func CreateSportMonksSeasonRecordProxy(app pbCore.App) (*SportMonksSeasonRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksSeasonsCollectionName)
 	if err != nil {

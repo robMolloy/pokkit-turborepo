@@ -1,12 +1,27 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
+import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
+import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { Button } from "@repo/pokkit-components";
+import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
+import { useMemo } from "react";
 
 const IndexPage = () => {
   const sportMonksSeasonsRequestsStore = useSportMonksSeasonsRequestsStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
+  const sportMonksSeasonsResponsesStore = useSportMonksSeasonsResponsesStore();
+
+  const sportMonksLeaguesStore = useSportMonksLeaguesStore();
+  const indexedSportMonksLeagues = useMemo(() => {
+    const result: Record<string, TSportMonksLeague> = {};
+    sportMonksLeaguesStore.data?.forEach((league) => {
+      result[league.leagueId] = league;
+    });
+    return result;
+  }, [sportMonksLeaguesStore.data]);
 
   return (
     <div>
@@ -16,21 +31,28 @@ const IndexPage = () => {
 
       <div>Requests</div>
 
-      {sportMonksSeasonsRequestsStore.data?.map((request) => (
-        <div key={request.id}>
-          <h2>{request.id}</h2>
-        </div>
-      ))}
+      <div>Requests: {sportMonksSeasonsRequestsStore.data?.length ?? 0}</div>
+      <div>Responses: {sportMonksSeasonsResponsesStore.data?.length ?? 0}</div>
 
-      <div>Fixtures</div>
+      <div>Seasons</div>
 
-      {sportMonksSeasonsStore.data?.map((season) => (
-        <div key={season.id}>
-          <h2>{season.id}</h2>
-          <p>{season.season_name}</p>
-          <p>{season.season_id}</p>
-        </div>
-      ))}
+      <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+        {sportMonksSeasonsStore.data?.map((season) => {
+          const league = indexedSportMonksLeagues[season.league_id];
+          return (
+            <Card key={season.id}>
+              <CardHeader>
+                <CardTitle>{league?.leagueName}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>{season.season_name}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+      <pre>{JSON.stringify({ indexedSportMonksLeagues }, null, 2)}</pre>
+      <pre>{JSON.stringify({ sportMonksSeasonsStore }, null, 2)}</pre>
     </div>
   );
 };

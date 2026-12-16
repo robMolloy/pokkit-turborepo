@@ -61,6 +61,21 @@ func CreateSportMonksSeasonsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text14879142062",
+					"max": 0,
+					"min": 0,
+					"name": "league_id",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
@@ -82,7 +97,9 @@ func CreateSportMonksSeasonsCollection(app core.App) error {
 				}
 			],
 			"id": "pbc_4107461592",
-			"indexes": [],
+			"indexes": [
+				"CREATE UNIQUE INDEX ` + "`" + `idx_awawdwm982` + "`" + ` ON ` + "`" + `sportmonks_seasons` + "`" + ` (` + "`" + `season_id` + "`" + `)"
+			],
 			"listRule": "",
 			"name": "sportmonks_seasons",
 			"system": false,

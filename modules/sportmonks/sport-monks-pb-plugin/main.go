@@ -51,7 +51,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		leagues, err := SportMonksApi.FetchLeaguesInSubscription(apiToken)
 		if err != nil {
 			leaguesResponseRecord.SetRawData(err.Error())
-			leaguesResponseRecord.SetStatus("error")
+			leaguesResponseRecord.SetStatus("failed")
 		} else {
 			leaguesResponseRecord.SetRawData(leagues)
 			leaguesResponseRecord.SetStatus("success")
@@ -87,7 +87,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 		seasons, err := SportMonksApi.FetchSeasonsInSubscription(apiToken)
 		if err != nil {
-			seasonsResponseRecord.SetStatus("error")
+			seasonsResponseRecord.SetStatus("failed")
 			seasonsResponseRecord.SetRawData(err.Error())
 		} else {
 			seasonsResponseRecord.SetStatus("success")
@@ -124,7 +124,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 		fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, requestRecord.SportmonksSeasonId())
 		if err != nil {
-			fixturesResponseRecord.SetStatus("error")
+			fixturesResponseRecord.SetStatus("failed")
 			fixturesResponseRecord.SetRawData(err.Error())
 		} else {
 			fixturesResponseRecord.SetStatus("success")
@@ -181,6 +181,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			}
 			seasonRecordProxy.SetSeasonId(strconv.Itoa(season.ID))
 			seasonRecordProxy.SetSeasonName(season.Name)
+			seasonRecordProxy.SetLeagueId(strconv.Itoa(season.LeagueID))
 			app.Save(seasonRecordProxy)
 		}
 
