@@ -1,5 +1,4 @@
 import { pb } from "@/config/pocketbaseConfig";
-import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
 import {
   indexSportMonksLeagues,
   useSportMonksLeaguesStore,
@@ -11,7 +10,7 @@ import {
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
-import { Button } from "@repo/pokkit-components";
+import { Button, MainLayout } from "@repo/pokkit-components";
 import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -36,7 +35,7 @@ const IndexPage = () => {
   }, [sportMonksSeasonsStore.data]);
 
   return (
-    <div>
+    <MainLayout>
       <h1>Seasons</h1>
 
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
@@ -60,7 +59,7 @@ const IndexPage = () => {
           return (
             <Button
               key={leagueId}
-              onClick={() => setSearchParams({ leagueId })}
+              onClick={() => setSearchParams(leagueId === selectedLeagueId ? {} : { leagueId })}
               variant={selectedLeagueId === leagueId ? "default" : "secondary"}
             >
               {league?.leagueName ?? `Unknown League => ${leagueId}`} ({leagueId})
@@ -94,7 +93,7 @@ const IndexPage = () => {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p>{season.season_name}</p>
+                      <p className="text-center">{season.season_name}</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -103,7 +102,7 @@ const IndexPage = () => {
           );
         })}
       </div>
-    </div>
+    </MainLayout>
   );
 };
 
