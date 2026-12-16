@@ -4,12 +4,14 @@ import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
-import { Button, MainLayout, SelectCard, SelectCardGrid } from "@repo/pokkit-components";
+import { Button, MainLayout } from "@repo/pokkit-components";
 import {
   buttonVariants,
+  Card,
   CardContent,
   CardHeader,
   CardTitle,
+  Checkbox,
   cn,
   DropdownMenu,
   DropdownMenuContent,
@@ -110,24 +112,31 @@ const IndexPage = () => {
           return (
             <div key={leagueId}>
               <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
-              <SelectCardGrid>
+              <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                 {seasons.map((season) => (
-                  <SelectCard
+                  <Card
                     key={season.id}
-                    checked={selectedSeasonIds.has(season.season_id)}
-                    onCheckedChange={(checked) => {
-                      setSelectedSeasonIds((previous) => {
-                        const next = new Set(previous);
-                        if (checked) next.add(season.season_id);
-                        else next.delete(season.season_id);
-                        return next;
-                      });
-                    }}
-                    selectAriaLabel={`Select ${season.season_name}`}
-                    onCardClick={() =>
-                      appNavigation.navigateToFixtures({ seasonId: season.season_id })
-                    }
+                    className="relative overflow-visible hover:bg-secondary cursor-pointer"
+                    onClick={() => appNavigation.navigateToFixtures({ seasonId: season.season_id })}
                   >
+                    <Checkbox
+                      checked={selectedSeasonIds.has(season.season_id)}
+                      onCheckedChange={() => {
+                        setSelectedSeasonIds((previous) => {
+                          const next = new Set(previous);
+                          if (next.has(season.season_id)) next.delete(season.season_id);
+                          else next.add(season.season_id);
+
+                          return next;
+                        });
+                      }}
+                      onClick={(event) => event.stopPropagation()}
+                      aria-label={`Select ${season.season_name}`}
+                      className={cn(
+                        "absolute top-0 right-0 z-10 size-8 -translate-y-1/2 translate-x-1/2 rounded-full border-2 bg-card shadow-md",
+                        "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+                      )}
+                    />
                     <CardHeader>
                       <CardTitle>
                         {league ? (
@@ -145,9 +154,9 @@ const IndexPage = () => {
                         {groupedFixturesBySeasonId?.[season.season_id]?.length ?? 0} fixtures
                       </p>
                     </CardContent>
-                  </SelectCard>
+                  </Card>
                 ))}
-              </SelectCardGrid>
+              </div>
             </div>
           );
         })}
