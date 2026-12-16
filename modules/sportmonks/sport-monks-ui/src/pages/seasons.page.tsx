@@ -68,7 +68,8 @@ const IndexPage = () => {
     <MainLayout>
       <h1>Seasons</h1>
       <p className="text-muted-foreground">
-        Each season card has a checkbox in the top right corner where the season is displayed.
+        Each season card has a circular selector on the top-right corner, half on and half off the
+        card.
       </p>
 
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
@@ -148,31 +149,31 @@ const IndexPage = () => {
           return (
             <div key={leagueId}>
               <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
-              <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+              <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                 {seasons.map((season) => (
                   <Card
                     key={season.id}
-                    className="relative hover:bg-secondary cursor-pointer"
+                    className="relative overflow-visible hover:bg-secondary cursor-pointer"
                     onClick={() => appNavigation.navigateToFixtures({ seasonId: season.season_id })}
                   >
-                    <div
-                      className="absolute top-3 right-3 z-10 p-2"
-                      onClick={(event) => event.stopPropagation()}
-                    >
-                      <Checkbox
-                        checked={selectedSeasonIds.has(season.season_id)}
-                        onCheckedChange={() => {
-                          setSelectedSeasonIds((previous) => {
-                            const next = new Set(previous);
-                            if (next.has(season.season_id)) next.delete(season.season_id);
-                            else next.add(season.season_id);
+                    <Checkbox
+                      checked={selectedSeasonIds.has(season.season_id)}
+                      onCheckedChange={() => {
+                        setSelectedSeasonIds((previous) => {
+                          const next = new Set(previous);
+                          if (next.has(season.season_id)) next.delete(season.season_id);
+                          else next.add(season.season_id);
 
-                            return next;
-                          });
-                        }}
-                        aria-label={`Select ${season.season_name}`}
-                      />
-                    </div>
+                          return next;
+                        });
+                      }}
+                      onClick={(event) => event.stopPropagation()}
+                      aria-label={`Select ${season.season_name}`}
+                      className={cn(
+                        "absolute top-0 right-0 z-10 size-8 -translate-y-1/2 translate-x-1/2 rounded-full border-2 bg-card shadow-md",
+                        "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+                      )}
+                    />
                     <CardHeader>
                       <CardTitle>
                         {league ? (
