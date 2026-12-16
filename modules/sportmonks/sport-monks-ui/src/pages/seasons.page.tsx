@@ -14,8 +14,12 @@ import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsR
 import { Button } from "@repo/pokkit-components";
 import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
 import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const IndexPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedLeagueId = searchParams.get("leagueId") ?? undefined;
+
   const sportMonksSeasonsRequestsStore = useSportMonksSeasonsRequestsStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
   const sportMonksSeasonsResponsesStore = useSportMonksSeasonsResponsesStore();
@@ -44,8 +48,33 @@ const IndexPage = () => {
 
       <br />
       <br />
+
+      <span>Filters:</span>
+
+      <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedLeagueId}>
+        Clear all filters
+      </Button>
+      <div className="flex gap-4">
+        {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId]) => {
+          const league = indexedSportMonksLeagues?.[leagueId];
+          return (
+            <Button
+              key={leagueId}
+              onClick={() => setSearchParams({ leagueId })}
+              variant={selectedLeagueId === leagueId ? "default" : "secondary"}
+            >
+              {league?.leagueName ?? `Unknown League => ${leagueId}`} ({leagueId})
+            </Button>
+          );
+        })}
+      </div>
+      <br />
+      <br />
       <div className="flex flex-col gap-8">
         {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
+          const isSelected = selectedLeagueId === leagueId;
+          if (!isSelected && selectedLeagueId) return <></>;
+
           const league = indexedSportMonksLeagues?.[leagueId];
           return (
             <div key={leagueId}>
