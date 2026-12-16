@@ -5,7 +5,6 @@ export * from "./DisplayMarkdown";
 export * from "./Header";
 export * from "./input";
 export * from "./label";
-export * from "./DocumentScrollLayoutTemplate";
 export * from "./LayoutTemplate";
 export * from "./LeftSidebar";
 export * from "./Modal";

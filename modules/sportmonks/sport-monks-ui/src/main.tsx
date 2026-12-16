@@ -1,5 +1,5 @@
 import { useAuthSync } from "@repo/pokkit-auth";
-import { DocumentScrollLayoutTemplate, Modal } from "@repo/pokkit-components";
+import { LayoutTemplate, Modal } from "@repo/pokkit-components";
 import { Toaster } from "@repo/pokkit-shadcn";
 import { StrictMode } from "react";
 import { createRoot, Root } from "react-dom/client";
@@ -44,12 +44,9 @@ const App = () => {
       <Toaster />
       <Modal />
 
-      <DocumentScrollLayoutTemplate
-        Header={<Header pb={pb} />}
-        LeftSidebar={<LeftSidebar pb={pb} />}
-      >
+      <LayoutTemplate Header={<Header pb={pb} />} LeftSidebar={<LeftSidebar pb={pb} />}>
         <Routes />
-      </DocumentScrollLayoutTemplate>
+      </LayoutTemplate>
     </>
   );
 };
