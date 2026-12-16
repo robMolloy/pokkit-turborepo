@@ -1,3 +1,4 @@
+import { cn } from "@repo/pokkit-shadcn";
 import { Modal } from "./Modal";
 import { useSidebarStore } from "./SidebarToggle";
 
@@ -26,14 +27,23 @@ export const LayoutTemplate = (p: {
   Header: React.ReactNode;
   LeftSidebar: React.ReactNode;
 }) => {
-  const sidebarOpen = useSidebarStore((state) => state.isOpen);
+  const isOpen = useSidebarStore((state) => state.isOpen);
 
   return (
     <div className="flex h-dvh max-h-dvh flex-col">
       <div className="shrink-0">{p.Header}</div>
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        {sidebarOpen ? p.LeftSidebar : null}
+        <div
+          className={cn(
+            "h-full min-h-0 shrink-0",
+            isOpen === true && "flex",
+            isOpen === false && "hidden",
+            isOpen === undefined && "hidden lg:flex",
+          )}
+        >
+          {p.LeftSidebar}
+        </div>
 
         <PreserveScrollAbility className="flex-1 overflow-y-auto">
           {p.children}
