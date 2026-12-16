@@ -17,41 +17,37 @@ export const SelectCardGrid = ({ className, ...props }: React.ComponentProps<"di
   />
 );
 
-type SelectCardProps = Omit<React.ComponentProps<typeof Card>, "onClick"> & {
-  checked: boolean;
-  onCheckedChange: (checked: boolean) => void;
-  selectAriaLabel: string;
-  onCardClick?: React.MouseEventHandler<HTMLDivElement>;
+type SelectCardProps = React.ComponentProps<typeof Card> & {
+  checkboxProps: React.ComponentProps<typeof Checkbox>;
 };
 
 export const SelectCard = ({
-  checked,
-  onCheckedChange,
-  selectAriaLabel,
-  onCardClick,
+  checkboxProps,
   className,
+  onClick,
   children,
   ...cardProps
 }: SelectCardProps) => {
+  const { className: checkboxClassName, onClick: onCheckboxClick, ...restCheckboxProps } =
+    checkboxProps;
+
   return (
     <Card
       className={cn(
         "relative overflow-visible",
-        onCardClick && "cursor-pointer hover:bg-secondary",
+        onClick && "cursor-pointer hover:bg-secondary",
         className,
       )}
-      onClick={onCardClick}
+      onClick={onClick}
       {...cardProps}
     >
       <Checkbox
-        checked={checked}
-        onCheckedChange={(value) => {
-          if (value === "indeterminate") return;
-          onCheckedChange(value);
+        {...restCheckboxProps}
+        className={cn(cornerCheckboxClassName, checkboxClassName)}
+        onClick={(event) => {
+          event.stopPropagation();
+          onCheckboxClick?.(event);
         }}
-        onClick={(event) => event.stopPropagation()}
-        aria-label={selectAriaLabel}
-        className={cornerCheckboxClassName}
       />
       {children}
     </Card>
