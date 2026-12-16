@@ -1,7 +1,13 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
-import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
-import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
+import {
+  indexSportMonksLeagues,
+  useSportMonksLeaguesStore,
+} from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
+import {
+  groupSeasonsByLeagueId,
+  useSportMonksSeasonsStore,
+} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
@@ -16,43 +22,58 @@ const IndexPage = () => {
 
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
   const indexedSportMonksLeagues = useMemo(() => {
-    const result: Record<string, TSportMonksLeague> = {};
-    sportMonksLeaguesStore.data?.forEach((league) => {
-      result[league.leagueId] = league;
-    });
-    return result;
+    if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
+    return indexSportMonksLeagues(sportMonksLeaguesStore.data);
   }, [sportMonksLeaguesStore.data]);
+
+  const groupedSeasonsByLeagueId = useMemo(() => {
+    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
+    return groupSeasonsByLeagueId(sportMonksSeasonsStore.data);
+  }, [sportMonksSeasonsStore.data]);
 
   return (
     <div>
       <h1>Seasons</h1>
 
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
-
-      <div>Requests</div>
+      <br />
+      <br />
 
       <div>Requests: {sportMonksSeasonsRequestsStore.data?.length ?? 0}</div>
       <div>Responses: {sportMonksSeasonsResponsesStore.data?.length ?? 0}</div>
 
-      <div>Seasons</div>
-
-      <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
-        {sportMonksSeasonsStore.data?.map((season) => {
-          const league = indexedSportMonksLeagues[season.league_id];
+      <br />
+      <br />
+      <div className="flex flex-col gap-8">
+        {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
+          const league = indexedSportMonksLeagues?.[leagueId];
           return (
-            <Card key={season.id}>
-              <CardHeader>
-                <CardTitle>{league?.leagueName}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>{season.season_name}</p>
-              </CardContent>
-            </Card>
+            <div key={leagueId}>
+              <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
+              <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+                {seasons.map((season) => (
+                  <Card key={season.id} className="hover:bg-secondary cursor-pointer">
+                    <CardHeader>
+                      <CardTitle>
+                        {league ? (
+                          <div className="bg-white rounded-sm p-2">
+                            <img src={league.leagueImageUrl} />
+                          </div>
+                        ) : (
+                          <div>Unknown League ({leagueId})</div>
+                        )}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p>{season.season_name}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
           );
         })}
       </div>
-      <pre>{JSON.stringify({ indexedSportMonksLeagues }, null, 2)}</pre>
-      <pre>{JSON.stringify({ sportMonksSeasonsStore }, null, 2)}</pre>
     </div>
   );
 };
