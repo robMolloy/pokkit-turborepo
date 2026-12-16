@@ -2,7 +2,6 @@ import { pb } from "@/config/pocketbaseConfig";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
-import { useSportMonksLeaguesResponsesStore } from "@/modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import {
   groupSeasonsByLeagueId,
   useSportMonksSeasonsStore,
@@ -14,7 +13,6 @@ import { useMemo } from "react";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
-  const sportMonksLeaguesResponsesStore = useSportMonksLeaguesResponsesStore();
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
 
@@ -30,14 +28,8 @@ const IndexPage = () => {
 
         <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
         <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
-
-        <div>
-          isLoaded:{" "}
-          {sportMonksLeaguesResponsesStore.data?.every((response) => response.status === "success")
-            ? "✅"
-            : "..."}
-        </div>
-
+        <br />
+        <br />
         <div>Leagues</div>
         <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
           {sportMonksLeaguesStore.data?.map((league) => (

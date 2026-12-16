@@ -4,12 +4,12 @@ import {
   useSportMonksFixturesStore,
 } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import { useSportMonksFixturesBySeasonIdResponsesStore } from "@/modules/sportMonksFixturesBySeasonIdResponses/sportMonksFixturesBySeasonIdResponsesStore";
 import {
   indexSportMonksLeagues,
   useSportMonksLeaguesStore,
 } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import {
+  groupSeasonsByLeagueId,
   indexSportMonksSeasons,
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
@@ -25,31 +25,53 @@ import {
 import React, { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
-const FixturesPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
-
-  const sportMonksFixturesBySeasonIdResponsesStore =
-    useSportMonksFixturesBySeasonIdResponsesStore();
-
+const useSportMonksData = () => {
   const sportMonksFixturesStore = useSportMonksFixturesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
 
-  const groupedFixturesBySeasonId = useMemo(() => {
-    if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
-    return groupFixturesBySeasonId(sportMonksFixturesStore.data);
-  }, [sportMonksFixturesStore.data]);
+  const indexedSportMonksLeagues = useMemo(() => {
+    if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
+    return indexSportMonksLeagues(sportMonksLeaguesStore.data);
+  }, [sportMonksLeaguesStore.data]);
 
   const indexedSportMonksSeasons = useMemo(() => {
     if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
     return indexSportMonksSeasons(sportMonksSeasonsStore.data);
   }, [sportMonksSeasonsStore.data]);
 
-  const indexedSportMonksLeagues = useMemo(() => {
-    if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
-    return indexSportMonksLeagues(sportMonksLeaguesStore.data);
-  }, [sportMonksLeaguesStore.data]);
+  const groupedSeasonsByLeagueId = useMemo(() => {
+    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
+    return groupSeasonsByLeagueId(sportMonksSeasonsStore.data);
+  }, [sportMonksSeasonsStore.data]);
+
+  const groupedFixturesBySeasonId = useMemo(() => {
+    if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
+    return groupFixturesBySeasonId(sportMonksFixturesStore.data);
+  }, [sportMonksFixturesStore.data]);
+
+  return {
+    sportMonksFixturesStore,
+    sportMonksSeasonsStore,
+    sportMonksLeaguesStore,
+
+    groupedFixturesBySeasonId,
+    groupedSeasonsByLeagueId,
+    indexedSportMonksSeasons,
+    indexedSportMonksLeagues,
+  };
+};
+
+const FixturesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
+
+  const {
+    sportMonksSeasonsStore,
+    groupedFixturesBySeasonId,
+    indexedSportMonksLeagues,
+    indexedSportMonksSeasons,
+  } = useSportMonksData();
 
   return (
     <MainLayout>
@@ -68,17 +90,6 @@ const FixturesPage = () => {
       </Button>
 
       <br />
-      <br />
-
-      <div>
-        isLoaded:{" "}
-        {sportMonksFixturesBySeasonIdResponsesStore.data?.every(
-          (response) => response.status === "success",
-        )
-          ? "✅"
-          : "..."}
-      </div>
-
       <br />
 
       <span>Season filters:</span>

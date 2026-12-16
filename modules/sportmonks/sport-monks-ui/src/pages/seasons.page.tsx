@@ -15,7 +15,6 @@ import {
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
-import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
   buttonVariants,
@@ -39,8 +38,6 @@ const IndexPage = () => {
   const appNavigation = useAppNavigation();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedLeagueId = searchParams.get("leagueId") ?? undefined;
-
-  const sportMonksSeasonsResponsesStore = useSportMonksSeasonsResponsesStore();
 
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
@@ -75,13 +72,6 @@ const IndexPage = () => {
       <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons Request</Button>
       <br />
       <br />
-
-      <div>
-        isLoaded:{" "}
-        {sportMonksSeasonsResponsesStore.data?.every((response) => response.status === "success")
-          ? "✅"
-          : "..."}
-      </div>
 
       <div className="flex flex-row gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
