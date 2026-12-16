@@ -22,7 +22,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@repo/pokkit-shadcn";
-import { useMemo } from "react";
+import React, { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const FixturesPage = () => {
@@ -113,7 +113,7 @@ const FixturesPage = () => {
 
       {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
         const isSelected = selectedSeasonId === seasonId;
-        if (!isSelected && selectedSeasonId) return <></>;
+        if (!isSelected && selectedSeasonId) return <React.Fragment key={seasonId} />;
 
         const season = indexedSportMonksSeasons?.[seasonId];
         const league = season?.league_id ? indexedSportMonksLeagues?.[season.league_id] : undefined;
