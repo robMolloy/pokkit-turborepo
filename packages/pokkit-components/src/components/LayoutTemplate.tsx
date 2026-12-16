@@ -35,21 +35,25 @@ export const LayoutTemplate = (p: {
     <div className="min-h-dvh">
       {p.Header}
 
-      {overlayOpen ? (
-        <button
-          type="button"
-          aria-label="Close sidebar"
-          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
-          onClick={() => setIsOpen(false)}
-        />
-      ) : null}
+      <button
+        type="button"
+        aria-label="Close sidebar"
+        aria-hidden={!overlayOpen}
+        tabIndex={overlayOpen ? 0 : -1}
+        className={cn(
+          "fixed inset-0 z-30 bg-black/50 transition-opacity duration-300 ease-in-out lg:hidden",
+          overlayOpen ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+        onClick={() => setIsOpen(false)}
+      />
 
       <div className="flex min-w-0">
         <aside
           className={cn(
-            "sticky top-14 flex h-[calc(100dvh-3.5rem)] w-64 shrink-0 flex-col border-r bg-background",
-            "max-lg:fixed max-lg:left-0 max-lg:z-40 max-lg:shadow-xl max-lg:transition-transform",
-            isOpen === true && "max-lg:translate-x-0",
+            "sticky top-14 flex h-[calc(100dvh-3.5rem)] w-64 shrink-0 flex-col overflow-hidden border-r bg-background",
+            "max-lg:fixed max-lg:left-0 max-lg:z-40 max-lg:shadow-xl max-lg:transition-transform max-lg:duration-300 max-lg:ease-in-out",
+            "lg:transition-[width] lg:duration-300 lg:ease-in-out",
+            isOpen === true && "max-lg:translate-x-0 lg:w-64",
             isOpen === false &&
               "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-0 lg:min-w-0 lg:overflow-hidden lg:border-r-0 lg:pointer-events-none",
             isOpen === undefined &&
