@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
 import { Card } from "@repo/pokkit-components";
-import { ChevronDown } from "lucide-react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -40,6 +40,15 @@ const IndexPage = () => {
   return (
     <MainLayout>
       <div className="flex flex-col gap-4">
+        <Button
+          variant="link"
+          className="w-fit p-0 h-auto text-muted-foreground gap-1"
+          onClick={() => appNavigation.navigateToLeagues()}
+        >
+          <ArrowLeft className="size-4" />
+          Back to leagues
+        </Button>
+
         <div className="flex justify-between">
           <h1>Seasons</h1>
 
