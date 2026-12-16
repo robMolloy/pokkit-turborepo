@@ -51,7 +51,7 @@ export const LayoutTemplate = (p: {
             "max-lg:fixed max-lg:left-0 max-lg:z-40 max-lg:shadow-xl max-lg:transition-transform",
             isOpen === true && "max-lg:translate-x-0",
             isOpen === false &&
-              "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-0 lg:border-r-0",
+              "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-0 lg:min-w-0 lg:overflow-hidden lg:border-r-0 lg:pointer-events-none",
             isOpen === undefined &&
               "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-64",
           )}
