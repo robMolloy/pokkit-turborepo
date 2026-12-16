@@ -9,7 +9,7 @@ export * from "./LayoutTemplate";
 export * from "./LeftSidebar";
 export * from "./Modal";
 export * from "./Separator";
-export * from "./SelectCard";
+export * from "./Card";
 export * from "./SimpleCard";
 export * from "./StatusIndicator";
 export * from "./ThemeToggle";
