@@ -98,7 +98,7 @@ func CreateSportMonksSeasonsCollection(app core.App) error {
 			],
 			"id": "pbc_4107461592",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_awawdwm982` + "`" + ` ON ` + "`" + `sportmonks_seasons` + "`" + ` (` + "`" + `season_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_awawdwm982` + "`" + ` ON ` + "`" + SportMonksSeasonsCollectionName + "`" + ` (` + "`" + `season_id` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "sportmonks_seasons",

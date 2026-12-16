@@ -127,7 +127,9 @@ func CreateSportMonksFixturesCollection(app core.App) error {
 				}
 			],
 			"id": "` + SportMonksFixturesCollectionId + `",
-			"indexes": [],
+			"indexes": [
+				"CREATE UNIQUE INDEX ` + "`" + `idx_a5tibnn82g` + "`" + ` ON ` + "`" + SportMonksFixturesCollectionName + "`" + ` (` + "`" + `fixture_id` + "`" + `)"
+			],
 			"listRule": "",
 			"name": "` + SportMonksFixturesCollectionName + `",
 			"system": false,

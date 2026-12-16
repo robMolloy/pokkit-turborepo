@@ -99,7 +99,7 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 			],
 			"id": "` + SportMonksLeaguesCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + `sportmonks_leagues` + "`" + ` (` + "`" + `leagueId` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + SportMonksLeaguesCollectionName + "`" + ` (` + "`" + `leagueId` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "` + SportMonksLeaguesCollectionName + `",
