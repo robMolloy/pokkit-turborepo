@@ -1,4 +1,5 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import {
   indexSportMonksLeagues,
   useSportMonksLeaguesStore,
@@ -16,6 +17,7 @@ import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const IndexPage = () => {
+  const appNavigation = useAppNavigation();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedLeagueId = searchParams.get("leagueId") ?? undefined;
 
@@ -80,7 +82,11 @@ const IndexPage = () => {
               <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
               <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
                 {seasons.map((season) => (
-                  <Card key={season.id} className="hover:bg-secondary cursor-pointer">
+                  <Card
+                    key={season.id}
+                    className="hover:bg-secondary cursor-pointer"
+                    onClick={() => appNavigation.navigateToFixtures({ seasonId: season.id })}
+                  >
                     <CardHeader>
                       <CardTitle>
                         {league ? (
