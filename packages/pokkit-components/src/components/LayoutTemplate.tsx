@@ -28,19 +28,30 @@ export const LayoutTemplate = (p: {
   LeftSidebar: React.ReactNode;
 }) => {
   const isOpen = useSidebarStore((state) => state.isOpen);
+  const setIsOpen = useSidebarStore((state) => state.setIsOpen);
 
   return (
     <div className="flex h-dvh max-h-dvh flex-col">
       <div className="shrink-0">{p.Header}</div>
 
-      <div className="flex min-h-0 flex-1 overflow-hidden">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
+        {isOpen === true && (
+          <button
+            type="button"
+            aria-label="Close sidebar"
+            className="absolute inset-0 z-30 bg-black/50 lg:hidden"
+            onClick={() => setIsOpen(false)}
+          />
+        )}
+
         <div
           className={cn(
-            "h-full min-h-0 shrink-0 overflow-hidden transition-[width,opacity] duration-300 ease-in-out",
-            isOpen === true && "w-64 opacity-100",
-            isOpen === false && "w-0 opacity-0 pointer-events-none",
+            "absolute inset-y-0 left-0 z-40 h-full min-h-0 w-64 overflow-hidden border-r bg-background shadow-xl transition-[transform,width,opacity] duration-300 ease-in-out lg:relative lg:z-auto lg:shrink-0 lg:shadow-none",
+            isOpen === true && "translate-x-0 opacity-100",
+            isOpen === false &&
+              "-translate-x-full opacity-0 pointer-events-none lg:translate-x-0 lg:w-0 lg:max-w-0 lg:opacity-0",
             isOpen === undefined &&
-              "w-0 opacity-0 pointer-events-none lg:w-64 lg:opacity-100 lg:pointer-events-auto",
+              "-translate-x-full opacity-0 pointer-events-none lg:translate-x-0 lg:w-64 lg:max-w-64 lg:opacity-100 lg:pointer-events-auto",
           )}
         >
           {p.LeftSidebar}
