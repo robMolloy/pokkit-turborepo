@@ -82,7 +82,7 @@ export const LeftSidebar = (p: {
   bottom?: React.ReactNode;
 }) => {
   return (
-    <PreserveScrollAbility className="border-r max-w-64">
+    <PreserveScrollAbility className="h-full min-h-0 w-full max-w-64 shrink-0 border-r">
       {p.top && <div className="flex flex-col gap-1 border-b p-2">{p.top}</div>}
       <div className="flex flex-1 flex-col gap-1 overflow-y-auto p-2">{p.middle}</div>
       {p.bottom && <div className="flex flex-col gap-1 border-t p-2">{p.bottom}</div>}

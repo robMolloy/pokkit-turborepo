@@ -29,10 +29,10 @@ export const LayoutTemplate = (p: {
   const sidebarOpen = useSidebarStore((state) => state.isOpen);
 
   return (
-    <div className="flex h-screen max-h-screen flex-col">
-      {p.Header}
+    <div className="flex h-dvh max-h-dvh flex-col">
+      <div className="shrink-0">{p.Header}</div>
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex min-h-0 flex-1 overflow-hidden">
         {sidebarOpen ? p.LeftSidebar : null}
 
         <PreserveScrollAbility className="flex-1 overflow-y-auto">
