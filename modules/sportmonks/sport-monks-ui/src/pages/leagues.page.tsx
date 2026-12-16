@@ -13,14 +13,16 @@ const IndexPage = () => {
 
   return (
     <MainLayout>
-      <div>
-        <h1>Leagues </h1>
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between">
+          <h1>Leagues </h1>
 
-        <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
-        <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
-        <br />
-        <br />
-        <div>Leagues</div>
+          <div className="flex gap-2">
+            <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
+            <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
+          </div>
+        </div>
+
         <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
           {sportMonksLeaguesStore.data?.map((league) => (
             <Card
