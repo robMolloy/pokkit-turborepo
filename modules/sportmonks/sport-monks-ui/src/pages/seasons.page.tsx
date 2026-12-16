@@ -7,17 +7,16 @@ import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsReque
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
   buttonVariants,
-  Card,
   CardContent,
   CardHeader,
   CardTitle,
-  Checkbox,
   cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
+import { Card } from "@repo/pokkit-components";
 import { ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -118,10 +117,10 @@ const IndexPage = () => {
                     key={season.id}
                     className="relative overflow-visible hover:bg-secondary cursor-pointer"
                     onClick={() => appNavigation.navigateToFixtures({ seasonId: season.season_id })}
-                  >
-                    <Checkbox
-                      checked={selectedSeasonIds.has(season.season_id)}
-                      onCheckedChange={() => {
+                    checkbox
+                    checkboxProps={{
+                      checked: selectedSeasonIds.has(season.season_id),
+                      onCheckedChange: () => {
                         setSelectedSeasonIds((previous) => {
                           const next = new Set(previous);
                           if (next.has(season.season_id)) next.delete(season.season_id);
@@ -129,14 +128,10 @@ const IndexPage = () => {
 
                           return next;
                         });
-                      }}
-                      onClick={(event) => event.stopPropagation()}
-                      aria-label={`Select ${season.season_name}`}
-                      className={cn(
-                        "absolute top-0 right-0 z-10 size-8 -translate-y-1/2 translate-x-1/2 rounded-full border-2 bg-card shadow-md",
-                        "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
-                      )}
-                    />
+                      },
+                      "aria-label": `Select ${season.season_name}`,
+                    }}
+                  >
                     <CardHeader>
                       <CardTitle>
                         {league ? (
