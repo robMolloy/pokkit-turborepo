@@ -1,5 +1,6 @@
 import { Modal } from "./Modal";
 import { useSidebarStore } from "./SidebarToggle";
+import { sidebarNavWrapperClassName } from "./sidebarOpen";
 
 export const PreserveScrollAbility = (p: {
   children: React.ReactNode;
@@ -26,14 +27,14 @@ export const LayoutTemplate = (p: {
   Header: React.ReactNode;
   LeftSidebar: React.ReactNode;
 }) => {
-  const sidebarOpen = useSidebarStore((state) => state.isOpen);
+  const sidebarOpenPreference = useSidebarStore((state) => state.isOpen);
 
   return (
     <div className="flex h-dvh max-h-dvh flex-col">
       <div className="shrink-0">{p.Header}</div>
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        {sidebarOpen ? p.LeftSidebar : null}
+        <div className={sidebarNavWrapperClassName(sidebarOpenPreference)}>{p.LeftSidebar}</div>
 
         <PreserveScrollAbility className="flex-1 overflow-y-auto">
           {p.children}
