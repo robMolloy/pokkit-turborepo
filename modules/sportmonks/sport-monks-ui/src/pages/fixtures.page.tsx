@@ -1,18 +1,6 @@
 import { pb } from "@/config/pocketbaseConfig";
-import {
-  groupFixturesBySeasonId,
-  useSportMonksFixturesStore,
-} from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
+import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import {
-  indexSportMonksLeagues,
-  useSportMonksLeaguesStore,
-} from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
-import {
-  groupSeasonsByLeagueId,
-  indexSportMonksSeasons,
-  useSportMonksSeasonsStore,
-} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
   Card,
@@ -22,45 +10,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@repo/pokkit-shadcn";
-import React, { useMemo } from "react";
+import React from "react";
 import { useSearchParams } from "react-router-dom";
-
-const useSportMonksData = () => {
-  const sportMonksFixturesStore = useSportMonksFixturesStore();
-  const sportMonksSeasonsStore = useSportMonksSeasonsStore();
-  const sportMonksLeaguesStore = useSportMonksLeaguesStore();
-
-  const indexedSportMonksLeagues = useMemo(() => {
-    if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
-    return indexSportMonksLeagues(sportMonksLeaguesStore.data);
-  }, [sportMonksLeaguesStore.data]);
-
-  const indexedSportMonksSeasons = useMemo(() => {
-    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
-    return indexSportMonksSeasons(sportMonksSeasonsStore.data);
-  }, [sportMonksSeasonsStore.data]);
-
-  const groupedSeasonsByLeagueId = useMemo(() => {
-    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
-    return groupSeasonsByLeagueId(sportMonksSeasonsStore.data);
-  }, [sportMonksSeasonsStore.data]);
-
-  const groupedFixturesBySeasonId = useMemo(() => {
-    if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
-    return groupFixturesBySeasonId(sportMonksFixturesStore.data);
-  }, [sportMonksFixturesStore.data]);
-
-  return {
-    sportMonksFixturesStore,
-    sportMonksSeasonsStore,
-    sportMonksLeaguesStore,
-
-    groupedFixturesBySeasonId,
-    groupedSeasonsByLeagueId,
-    indexedSportMonksSeasons,
-    indexedSportMonksLeagues,
-  };
-};
 
 const FixturesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();

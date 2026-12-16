@@ -1,25 +1,15 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
-import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
+import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
-import {
-  groupSeasonsByLeagueId,
-  useSportMonksSeasonsStore,
-} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
-import { useMemo } from "react";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
-  const sportMonksLeaguesStore = useSportMonksLeaguesStore();
-  const sportMonksSeasonsStore = useSportMonksSeasonsStore();
 
-  const groupedSeasonsByLeagueId = useMemo(() => {
-    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
-    return groupSeasonsByLeagueId(sportMonksSeasonsStore.data);
-  }, [sportMonksSeasonsStore.data]);
+  const { groupedSeasonsByLeagueId, sportMonksLeaguesStore } = useSportMonksData();
 
   return (
     <MainLayout>

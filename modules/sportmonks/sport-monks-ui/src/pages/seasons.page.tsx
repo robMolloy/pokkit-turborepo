@@ -1,19 +1,8 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
-import {
-  groupFixturesBySeasonId,
-  useSportMonksFixturesStore,
-} from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
+import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import {
-  indexSportMonksLeagues,
-  useSportMonksLeaguesStore,
-} from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
-import {
-  groupSeasonsByLeagueId,
-  useSportMonksSeasonsStore,
-} from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
@@ -30,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -39,24 +28,8 @@ const IndexPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedLeagueId = searchParams.get("leagueId") ?? undefined;
 
-  const sportMonksSeasonsStore = useSportMonksSeasonsStore();
-  const sportMonksLeaguesStore = useSportMonksLeaguesStore();
-  const sportMonksFixturesStore = useSportMonksFixturesStore();
-
-  const indexedSportMonksLeagues = useMemo(() => {
-    if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
-    return indexSportMonksLeagues(sportMonksLeaguesStore.data);
-  }, [sportMonksLeaguesStore.data]);
-
-  const groupedSeasonsByLeagueId = useMemo(() => {
-    if (!sportMonksSeasonsStore.data) return sportMonksSeasonsStore.data;
-    return groupSeasonsByLeagueId(sportMonksSeasonsStore.data);
-  }, [sportMonksSeasonsStore.data]);
-
-  const groupedFixturesBySeasonId = useMemo(() => {
-    if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
-    return groupFixturesBySeasonId(sportMonksFixturesStore.data);
-  }, [sportMonksFixturesStore.data]);
+  const { groupedSeasonsByLeagueId, indexedSportMonksLeagues, groupedFixturesBySeasonId } =
+    useSportMonksData();
 
   const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
   const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
