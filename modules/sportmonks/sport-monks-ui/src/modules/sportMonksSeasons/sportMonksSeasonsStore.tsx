@@ -36,3 +36,10 @@ export const useSportMonksSeasonsStoreSync = (p: { pb: PocketBase }) => {
     };
   }, [reactiveAuthStore?.record.id]);
 };
+
+export const groupSeasonsByLeagueId = (seasons: TSportMonksSeason[]) => {
+  const result: Record<string, TSportMonksSeason[]> = {};
+  seasons.forEach((season) => (result[season.league_id] = []));
+  seasons.forEach((season) => result[season.league_id]!.push(season));
+  return result;
+};
