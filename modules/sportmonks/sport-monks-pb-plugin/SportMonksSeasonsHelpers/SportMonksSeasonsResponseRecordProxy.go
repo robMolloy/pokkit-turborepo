@@ -1,4 +1,4 @@
-package SportMonksSeasonsResponsesHelpers
+package SportMonksSeasonsHelpers
 
 import (
 	"fmt"

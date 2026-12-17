@@ -1,4 +1,4 @@
-package SportMonksMatchDetailsByFixtureIdResponsesHelpers
+package SportMonksMatchDetailsHelpers
 
 import (
 	"fmt"

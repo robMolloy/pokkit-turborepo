@@ -1,4 +1,4 @@
-package SportMonksLeaguesResponsesHelpers
+package SportMonksLeaguesHelpers
 
 import (
 	"fmt"

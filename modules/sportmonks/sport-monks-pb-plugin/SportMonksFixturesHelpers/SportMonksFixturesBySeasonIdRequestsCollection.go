@@ -1,4 +1,4 @@
-package SportMonksFixturesBySeasonIdRequestsHelpers
+package SportMonksFixturesHelpers
 
 import (
 	"encoding/json/v2"
