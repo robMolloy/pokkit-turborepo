@@ -163,5 +163,32 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 		return e.Next()
 	})
+	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecord := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(e.Record)
+		if responseRecord.Status() != "success" {
+			return e.Next()
+		}
+		rawData := responseRecord.RawData()
+		matchDetails, err := SportMonksApi.ConvertJsonToMatchDetailsResponse(rawData)
+		if err != nil {
+			return fmt.Errorf("ConvertJsonToMatchDetailsResponse error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+
+		scoreString, err := SportMonksApi.GetFinalScoreFromScores(matchDetails.Data.Scores)
+		if err != nil {
+			return fmt.Errorf("GetFinalScoreFromScores error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+
+		matchDetailsRecordProxy, err := SportMonksMatchDetailsHelpers.CreateSportMonksMatchDetailsRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksMatchDetailsRecordProxy error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+		matchDetailsRecordProxy.SetScore(scoreString)
+		if err := app.Save(matchDetailsRecordProxy); err != nil {
+			return fmt.Errorf("save error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+
+		return e.Next()
+	})
 
 }
