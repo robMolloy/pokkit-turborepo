@@ -2046,6 +2046,9 @@ importers:
       '@repo/pokkit-shadcn':
         specifier: workspace:^
         version: link:../../../packages/pokkit-shadcn
+      '@repo/sport-monks-ts-helpers':
+        specifier: workspace:^
+        version: link:../sport-monks-ts-helpers
       '@repo/ui':
         specifier: workspace:*
         version: link:../../../packages/ui
