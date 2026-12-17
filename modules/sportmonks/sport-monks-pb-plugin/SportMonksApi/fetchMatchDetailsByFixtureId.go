@@ -10,7 +10,7 @@ import (
 )
 
 func FetchMatchDetailsByFixtureId(apiToken string, fixtureId string) (any, error) {
-	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/fixture/%s", fixtureId)
+	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/fixtures/%s", fixtureId)
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
