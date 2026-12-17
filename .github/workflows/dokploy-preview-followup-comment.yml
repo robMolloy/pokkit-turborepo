@@ -1,12 +1,15 @@
 # When Dokploy posts or updates its preview table on a PR, add a separate follow-up comment.
 # Dokploy edits the same comment as builds progress; this workflow updates one follow-up comment
 # per PR instead of posting a new one on every edit.
+# Runs only for PRs with the sport-monks-ui label.
 
 name: Dokploy preview follow-up comment
 
 on:
   issue_comment:
     types: [created, edited]
+  pull_request:
+    types: [labeled]
 
 permissions:
   contents: read
@@ -14,6 +17,7 @@ permissions:
   pull-requests: write
 
 env:
+  PREVIEW_LABEL: sport-monks-ui
   # Edit this message (Markdown supported). It is shown on the PR below Dokploy’s preview table.
   FOLLOWUP_COMMENT_BODY: |
     ### Preview environment
@@ -22,11 +26,12 @@ env:
 
 jobs:
   followup-comment:
-    # PR comments only; ignore issue threads and comments on fork PRs we cannot write to.
     if: |
+      github.event_name == 'issue_comment' &&
       github.event.issue.pull_request &&
       contains(github.event.comment.body, 'Dokploy Preview Deployment') &&
-      !startsWith(github.event.comment.body, '<!-- dokploy-preview-followup -->')
+      !startsWith(github.event.comment.body, '<!-- dokploy-preview-followup -->') &&
+      contains(github.event.issue.labels.*.name, env.PREVIEW_LABEL)
     runs-on: ubuntu-latest
     steps:
       - name: Post or update follow-up comment
@@ -37,3 +42,50 @@ jobs:
           body: |
             <!-- dokploy-preview-followup -->
             ${{ env.FOLLOWUP_COMMENT_BODY }}
+
+  followup-on-label:
+    if: |
+      github.event_name == 'pull_request' &&
+      github.event.action == 'labeled' &&
+      github.event.label.name == env.PREVIEW_LABEL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post follow-up when Dokploy comment already exists
+        uses: actions/github-script@v7
+        env:
+          FOLLOWUP_BODY: ${{ env.FOLLOWUP_COMMENT_BODY }}
+        with:
+          script: |
+            const marker = 'Dokploy Preview Deployment';
+            const followupMarker = '<!-- dokploy-preview-followup -->';
+            const issue_number = context.payload.pull_request.number;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number,
+              per_page: 100,
+            });
+            const hasDokploy = comments.some(
+              (c) => c.body?.includes(marker) && !c.body?.startsWith(followupMarker),
+            );
+            if (!hasDokploy) {
+              core.info('No Dokploy preview comment yet; skipping follow-up.');
+              return;
+            }
+            const body = `${followupMarker}\n${process.env.FOLLOWUP_BODY}`;
+            const existing = comments.find((c) => c.body?.startsWith(followupMarker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number,
+                body,
+              });
+            }
