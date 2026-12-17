@@ -12,37 +12,17 @@ jobs:
   comment:
     if: >-
       github.event.issue.pull_request
-      && startsWith(github.event.comment.body, 'Dokploy Preview Deployment')
+      && contains(github.event.comment.body, 'Dokploy Preview Deployment')
+      && contains(github.event.issue.labels.*.name, 'sport-monks-ui')
     runs-on: ubuntu-latest
     steps:
       - name: Post test comment
         uses: actions/github-script@v7
         with:
           script: |
-            const { owner, repo } = context.repo;
-            const pullNumber = context.issue.number;
-
-            const { data: pr } = await github.rest.pulls.get({
-              owner,
-              repo,
-              pull_number: pullNumber,
-            });
-
-            if (pr.head.repo.full_name !== context.payload.repository.full_name) {
-              core.info('Skipping fork pull request.');
-              return;
-            }
-
-            const labels = pr.labels.map((label) => label.name);
-            if (!labels.includes('sport-monks-ui')) {
-              core.info('Pull request does not have the sport-monks-ui label; skipping.');
-              return;
-            }
-
-            await github.rest.issues.createComment({
-              owner,
-              repo,
-              issue_number: pullNumber,
-              body:
-                'Test comment: received a Dokploy preview deployment comment on a pull request with the `sport-monks-ui` label.',
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'Test comment: received a Dokploy preview deployment comment on a pull request with the `sport-monks-ui` label.',
             });
