@@ -10,7 +10,6 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksMatchDetailsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
-	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSharedHelpers"
 )
 
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
@@ -30,59 +29,10 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdRequestsCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration()
 
-	SportMonksSharedHelpers.BindOnSportMonksRequestRecordAfterCreateSuccess(
-		app,
-		SportMonksLeaguesHelpers.SportMonksLeaguesRequestsCollectionId,
-		"OnLeaguesRequestsRecordAfterCreateSuccess",
-		getSportMonksApiToken,
-		func(app pbCore.App) (SportMonksSharedHelpers.SportMonksApiResponseRecordProxy, error) {
-			return SportMonksLeaguesHelpers.CreateSportMonksLeaguesResponseRecordProxy(app)
-		},
-		func(apiToken string, _ *pbCore.Record) (any, error) {
-			return SportMonksApi.FetchLeaguesInSubscription(apiToken)
-		},
-	)
-
-	SportMonksSharedHelpers.BindOnSportMonksRequestRecordAfterCreateSuccess(
-		app,
-		SportMonksSeasonsHelpers.SportMonksSeasonsRequestsCollectionId,
-		"OnSeasonsRequestsRecordAfterCreateSuccess",
-		getSportMonksApiToken,
-		func(app pbCore.App) (SportMonksSharedHelpers.SportMonksApiResponseRecordProxy, error) {
-			return SportMonksSeasonsHelpers.CreateSportMonksSeasonsResponseRecordProxy(app)
-		},
-		func(apiToken string, _ *pbCore.Record) (any, error) {
-			return SportMonksApi.FetchSeasonsInSubscription(apiToken)
-		},
-	)
-
-	SportMonksSharedHelpers.BindOnSportMonksRequestRecordAfterCreateSuccess(
-		app,
-		SportMonksFixturesHelpers.SportMonksFixturesBySeasonIdRequestsCollectionId,
-		"OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess",
-		getSportMonksApiToken,
-		func(app pbCore.App) (SportMonksSharedHelpers.SportMonksApiResponseRecordProxy, error) {
-			return SportMonksFixturesHelpers.CreateSportMonksFixturesBySeasonIdResponseRecordProxy(app)
-		},
-		func(apiToken string, requestRecord *pbCore.Record) (any, error) {
-			request := SportMonksFixturesHelpers.ConvertUnproxiedRecordToSportMonksFixturesBySeasonIdRequestRecordProxy(requestRecord)
-			return SportMonksApi.FetchFixturesBySeasonId(apiToken, request.SportmonksSeasonId())
-		},
-	)
-
-	SportMonksSharedHelpers.BindOnSportMonksRequestRecordAfterCreateSuccess(
-		app,
-		SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdRequestsCollectionId,
-		"OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess",
-		getSportMonksApiToken,
-		func(app pbCore.App) (SportMonksSharedHelpers.SportMonksApiResponseRecordProxy, error) {
-			return SportMonksMatchDetailsHelpers.CreateSportMonksMatchDetailsByFixtureIdResponseRecordProxy(app)
-		},
-		func(apiToken string, requestRecord *pbCore.Record) (any, error) {
-			request := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdRequestRecordProxy(requestRecord)
-			return SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, request.SportmonksFixtureId())
-		},
-	)
+	SportMonksLeaguesHelpers.BindOnSportMonksLeaguesRequestRecordAfterCreateSuccess(app, getSportMonksApiToken)
+	SportMonksSeasonsHelpers.BindOnSportMonksSeasonsRequestRecordAfterCreateSuccess(app, getSportMonksApiToken)
+	SportMonksFixturesHelpers.BindOnSportMonksFixturesBySeasonIdRequestRecordAfterCreateSuccess(app, getSportMonksApiToken)
+	SportMonksMatchDetailsHelpers.BindOnSportMonksMatchDetailsByFixtureIdRequestRecordAfterCreateSuccess(app, getSportMonksApiToken)
 
 	app.OnRecordAfterUpdateSuccess(SportMonksLeaguesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecord := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
