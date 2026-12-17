@@ -51,9 +51,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		err = SportMonksSeasonsHelpers.CreateAndSaveSeasonsResponseRecord(app, &seasonsRequestRecordProxy, apiToken)
+		err = SportMonksSeasonsHelpers.FetchSeasonsInSubscriptionAndPersistResponseForRequestRecord(app, &seasonsRequestRecordProxy, apiToken)
 		if err != nil {
-			return fmt.Errorf("CreateAndSaveSeasonsResponseRecord error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("FetchSeasonsInSubscriptionAndPersistResponseForRequestRecord error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
