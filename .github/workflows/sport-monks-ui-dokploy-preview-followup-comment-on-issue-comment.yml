@@ -1,4 +1,4 @@
-name: Sport Monks UI test comment on Dokploy preview
+name: Sport Monks UI Dokploy Preview Followup Comment on Issue Comment
 
 on:
   issue_comment:
@@ -16,7 +16,7 @@ jobs:
       && contains(github.event.issue.labels.*.name, 'sport-monks-ui')
     runs-on: ubuntu-latest
     steps:
-      - name: Post test comment
+      - name: Post Dokploy preview follow-up comment
         uses: actions/github-script@v7
         with:
           script: |
