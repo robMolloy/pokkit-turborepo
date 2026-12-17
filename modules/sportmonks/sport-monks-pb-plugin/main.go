@@ -36,9 +36,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		err = SportMonksLeaguesHelpers.CreateAndSaveLeaguesResponseRecord(app, &leaguesRequestRecordProxy, apiToken)
+		err = SportMonksLeaguesHelpers.FetchLeaguesResponseFromRequestRecord(app, &leaguesRequestRecordProxy, apiToken)
 		if err != nil {
-			return fmt.Errorf("CreateAndSaveLeaguesResponseRecord error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("FetchLeaguesResponseFromRequestRecord error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
@@ -51,9 +51,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		err = SportMonksSeasonsHelpers.CreateAndSaveSeasonsResponseRecord(app, &seasonsRequestRecordProxy, apiToken)
+		err = SportMonksSeasonsHelpers.FetchSeasonsResponseFromRequestRecord(app, &seasonsRequestRecordProxy, apiToken)
 		if err != nil {
-			return fmt.Errorf("CreateAndSaveSeasonsResponseRecord error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("FetchSeasonsResponseFromRequestRecord error in OnSeasonsRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
@@ -66,9 +66,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		err = SportMonksFixturesHelpers.CreateAndSaveFixturesBySeasonIdResponseRecord(app, &fixturesBySeasonIdRequestRecordProxy, apiToken)
+		err = SportMonksFixturesHelpers.FetchFixturesResponseFromRequestRecord(app, &fixturesBySeasonIdRequestRecordProxy, apiToken)
 		if err != nil {
-			return fmt.Errorf("CreateAndSaveFixturesBySeasonIdResponseRecord error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("FetchFixturesResponseFromRequestRecord error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
@@ -81,9 +81,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("getSportMonksApiToken error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		err = SportMonksMatchDetailsHelpers.CreateAndSaveMatchDetailsByFixtureIdResponseRecord(app, &matchDetailsByFixtureIdRequestRecordProxy, apiToken)
+		err = SportMonksMatchDetailsHelpers.FetchMatchDetailsResponseFromRequestRecord(app, &matchDetailsByFixtureIdRequestRecordProxy, apiToken)
 		if err != nil {
-			return fmt.Errorf("CreateAndSaveMatchDetailsByFixtureIdResponseRecord error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("FetchMatchDetailsResponseFromRequestRecord error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()

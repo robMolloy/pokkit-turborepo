@@ -7,7 +7,7 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
-func CreateAndSaveLeaguesResponseRecord(app pbCore.App, leaguesRequestRecordProxy *SportMonksLeaguesRequestRecordProxy, apiToken string) error {
+func FetchLeaguesResponseFromRequestRecord(app pbCore.App, leaguesRequestRecordProxy *SportMonksLeaguesRequestRecordProxy, apiToken string) error {
 	leaguesResponseRecordProxy, err := CreateSportMonksLeaguesResponseRecordProxy(app)
 	if err != nil {
 		return fmt.Errorf("CreateSportMonksLeaguesResponseRecordProxy error in createAndSaveLeaguesResponseRecord: %w", err)

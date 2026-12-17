@@ -7,7 +7,7 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
-func CreateAndSaveFixturesBySeasonIdResponseRecord(app pbCore.App, fixturesBySeasonIdRequestRecordProxy *SportMonksFixturesBySeasonIdRequestRecordProxy, apiToken string) error {
+func FetchFixturesResponseFromRequestRecord(app pbCore.App, fixturesBySeasonIdRequestRecordProxy *SportMonksFixturesBySeasonIdRequestRecordProxy, apiToken string) error {
 	fixturesResponseRecordProxy, err := CreateSportMonksFixturesBySeasonIdResponseRecordProxy(app)
 	if err != nil {
 		return fmt.Errorf("CreateSportMonksFixturesBySeasonIdResponseRecordProxy error in createAndSaveFixturesBySeasonIdResponseRecord: %w", err)
