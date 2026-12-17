@@ -1,0 +1,28 @@
+name: Sport Monks UI Dokploy Preview Followup Comment on Issue Comment
+
+on:
+  issue_comment:
+    types:
+      - created
+
+permissions:
+  pull-requests: write
+
+jobs:
+  comment:
+    if: >-
+      github.event.issue.pull_request
+      && contains(github.event.comment.body, 'Dokploy Preview Deployment')
+      && contains(github.event.issue.labels.*.name, 'sport-monks-ui')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post Dokploy preview follow-up comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '[Dokploy preview deployments](https://dokploy.pokkit.cloud/dashboard/project/licIDfzj2NetuknPFitra/environment/reEc49Ji9V7DnHzawHEK0/services/application/hBfzsTDVWZmXoXkhD5hre?tab=preview-deployments)',
+            });
