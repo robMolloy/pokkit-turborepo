@@ -6,11 +6,12 @@ import { CustomIcon } from "./CustomIcon";
 /** Matches Tailwind `lg` — sidebar is open by default from this width when `isOpen` is undefined. */
 export const SIDEBAR_DEFAULT_OPEN_MEDIA_QUERY = "(min-width: 1024px)";
 
+export const isSmallScreen = () =>
+  typeof window !== "undefined" &&
+  !window.matchMedia(SIDEBAR_DEFAULT_OPEN_MEDIA_QUERY).matches;
+
 export const closeSidebarIfSmallScreen = () => {
-  if (
-    typeof window !== "undefined" &&
-    !window.matchMedia(SIDEBAR_DEFAULT_OPEN_MEDIA_QUERY).matches
-  ) {
+  if (isSmallScreen()) {
     useInitSidebarStore.getState().setIsOpen(false);
   }
 };
