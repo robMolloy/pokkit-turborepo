@@ -1,11 +1,25 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
 import { SignedInRouteProtector, SignedOutRouteProtector, signOut } from "@repo/pokkit-auth";
-import { LeftSidebar as LeftSidebarTemplate, SidebarButton } from "@repo/pokkit-components";
+import {
+  LeftSidebar as LeftSidebarTemplate,
+  SidebarButton,
+  closeSidebarIfSmallScreen,
+} from "@repo/pokkit-components";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export const LeftSidebar = (p: { pb: PocketBase }) => {
   const location = useLocation();
   const navigate = useNavigate();
+
+  const navigateFromSidebar = (path: string) => {
+    closeSidebarIfSmallScreen();
+    navigate(path);
+  };
+
+  const signOutFromSidebar = () => {
+    closeSidebarIfSmallScreen();
+    signOut({ pb: p.pb });
+  };
 
   return (
     <LeftSidebarTemplate
@@ -65,11 +79,7 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
       bottom={
         <>
           <SignedInRouteProtector>
-            <SidebarButton
-              iconName="LogOut"
-              onClick={() => signOut({ pb: p.pb })}
-              isHighlighted={false}
-            >
+            <SidebarButton iconName="LogOut" onClick={signOutFromSidebar} isHighlighted={false}>
               Sign Out
             </SidebarButton>
           </SignedInRouteProtector>
@@ -77,14 +87,14 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
           <SignedOutRouteProtector>
             <SidebarButton
               iconName="UserPlus"
-              onClick={() => navigate("/auth/sign-up")}
+              onClick={() => navigateFromSidebar("/auth/sign-up")}
               isHighlighted={location.pathname.startsWith("/auth/sign-up")}
             >
               Sign Up
             </SidebarButton>
             <SidebarButton
               iconName="LogIn"
-              onClick={() => navigate("/auth/sign-in")}
+              onClick={() => navigateFromSidebar("/auth/sign-in")}
               isHighlighted={location.pathname.startsWith("/auth/sign-in")}
             >
               Sign In
