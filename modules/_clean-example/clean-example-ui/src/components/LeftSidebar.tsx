@@ -11,16 +11,6 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const navigateFromSidebar = (path: string) => {
-    closeSidebarIfSmallScreen();
-    navigate(path);
-  };
-
-  const signOutFromSidebar = () => {
-    closeSidebarIfSmallScreen();
-    signOut({ pb: p.pb });
-  };
-
   return (
     <LeftSidebarTemplate
       top={
@@ -79,7 +69,14 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
       bottom={
         <>
           <SignedInRouteProtector>
-            <SidebarButton iconName="LogOut" onClick={signOutFromSidebar} isHighlighted={false}>
+            <SidebarButton
+              iconName="LogOut"
+              onClick={() => {
+                closeSidebarIfSmallScreen();
+                signOut({ pb: p.pb });
+              }}
+              isHighlighted={false}
+            >
               Sign Out
             </SidebarButton>
           </SignedInRouteProtector>
@@ -87,14 +84,20 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
           <SignedOutRouteProtector>
             <SidebarButton
               iconName="UserPlus"
-              onClick={() => navigateFromSidebar("/auth/sign-up")}
+              onClick={() => {
+                closeSidebarIfSmallScreen();
+                navigate("/auth/sign-up");
+              }}
               isHighlighted={location.pathname.startsWith("/auth/sign-up")}
             >
               Sign Up
             </SidebarButton>
             <SidebarButton
               iconName="LogIn"
-              onClick={() => navigateFromSidebar("/auth/sign-in")}
+              onClick={() => {
+                closeSidebarIfSmallScreen();
+                navigate("/auth/sign-in");
+              }}
               isHighlighted={location.pathname.startsWith("/auth/sign-in")}
             >
               Sign In
