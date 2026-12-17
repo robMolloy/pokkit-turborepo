@@ -20,12 +20,12 @@ func FetchMatchDetailsResponseFromRequestRecord(app pbCore.App, matchDetailsByFi
 		return fmt.Errorf("save error in createAndSaveMatchDetailsByFixtureIdResponseRecord: %w", err)
 	}
 
-	matchDetails, err := SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, matchDetailsByFixtureIdRequestRecordProxy.SportmonksFixtureId())
+	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, matchDetailsByFixtureIdRequestRecordProxy.SportmonksFixtureId())
 	if err != nil {
 		matchDetailsResponseRecordProxy.SetRawData(err.Error())
 		matchDetailsResponseRecordProxy.SetStatus("failed")
 	} else {
-		matchDetailsResponseRecordProxy.SetRawData(matchDetails)
+		matchDetailsResponseRecordProxy.SetRawData(matchDetailsResp.Raw)
 		matchDetailsResponseRecordProxy.SetStatus("success")
 	}
 

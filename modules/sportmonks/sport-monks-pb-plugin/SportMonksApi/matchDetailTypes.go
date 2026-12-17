@@ -6,7 +6,7 @@ import (
 )
 
 type MatchDetailsResponse struct {
-	Data []MatchDetail `json:"data"`
+	Data MatchDetail `json:"data"`
 }
 
 type MatchDetail struct {
