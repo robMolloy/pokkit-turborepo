@@ -142,6 +142,42 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
+	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsByFixtureIdRequestsHelpers.SportMonksMatchDetailsByFixtureIdRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		apiToken, err := getSportMonksApiToken()
+		if err != nil {
+			return fmt.Errorf("getSportMonksApiToken error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		requestRecord := SportMonksMatchDetailsByFixtureIdRequestsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdRequestRecordProxy(e.Record)
+
+		matchDetailsResponseRecord, err := SportMonksMatchDetailsByFixtureIdResponsesHelpers.CreateSportMonksMatchDetailsByFixtureIdResponseRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksMatchDetailsByFixtureIdResponseRecordProxy error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		matchDetailsResponseRecord.SetStatus("pending")
+		matchDetailsResponseRecord.SetRequestRelationId(e.Record.Id)
+		err = app.Save(matchDetailsResponseRecord)
+		if err != nil {
+			return fmt.Errorf("save error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		matchDetails, err := SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, requestRecord.SportmonksFixtureId())
+		if err != nil {
+			matchDetailsResponseRecord.SetStatus("failed")
+			matchDetailsResponseRecord.SetRawData(err.Error())
+		} else {
+			matchDetailsResponseRecord.SetStatus("success")
+			matchDetailsResponseRecord.SetRawData(matchDetails)
+		}
+		err = app.Save(matchDetailsResponseRecord)
+		if err != nil {
+			return fmt.Errorf("save error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		return e.Next()
+	})
+
 	app.OnRecordAfterUpdateSuccess(SportMonksLeaguesResponsesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecord := SportMonksLeaguesResponsesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
 		if responseRecord.Status() != "success" {
