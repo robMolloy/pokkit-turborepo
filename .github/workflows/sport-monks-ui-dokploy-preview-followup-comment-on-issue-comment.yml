@@ -1,6 +1,9 @@
 name: Sport Monks UI Dokploy Preview Followup Comment on Issue Comment
 
 on:
+  pull_request:
+    paths:
+      - "modules/sportmonks/sport-monks-ui/**"
   issue_comment:
     types:
       - created
@@ -11,7 +14,8 @@ permissions:
 jobs:
   comment:
     if: >-
-      github.event.issue.pull_request
+      github.event_name == 'issue_comment'
+      && github.event.issue.pull_request
       && contains(github.event.comment.body, 'Dokploy Preview Deployment')
     runs-on: ubuntu-latest
     steps:
@@ -19,52 +23,9 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const pullNumber = context.issue.number;
-            const { data: pr } = await github.rest.pulls.get({
+            github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: pullNumber,
-            });
-
-            if (pr.head.repo.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
-              return;
-            }
-
-            const prefix = 'modules/sportmonks/sport-monks-ui/';
-            let page = 1;
-            let touchesSportMonksUi = false;
-
-            while (!touchesSportMonksUi) {
-              const { data: files } = await github.rest.pulls.listFiles({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: pullNumber,
-                per_page: 100,
-                page,
-              });
-
-              if (files.length === 0) {
-                break;
-              }
-
-              touchesSportMonksUi = files.some((file) =>
-                file.filename.startsWith(prefix),
-              );
-
-              if (files.length < 100) {
-                break;
-              }
-
-              page += 1;
-            }
-
-            if (!touchesSportMonksUi) {
-              return;
-            }
-
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: pullNumber,
+              issue_number: context.issue.number,
               body: '[Dokploy preview deployments](https://dokploy.pokkit.cloud/dashboard/project/licIDfzj2NetuknPFitra/environment/reEc49Ji9V7DnHzawHEK0/services/application/hBfzsTDVWZmXoXkhD5hre?tab=preview-deployments)',
             });
