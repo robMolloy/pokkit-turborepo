@@ -4,9 +4,12 @@ import (
 	"fmt"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSharedHelpers"
 )
 
 var _ pbCore.RecordProxy = (*SportMonksFixturesBySeasonIdResponseRecordProxy)(nil)
+
+var _ SportMonksSharedHelpers.SportMonksApiResponseRecordProxy = (*SportMonksFixturesBySeasonIdResponseRecordProxy)(nil)
 
 type SportMonksFixturesBySeasonIdResponseRecordProxy struct {
 	pbCore.BaseRecordProxy
