@@ -1,0 +1,13 @@
+import z from "zod";
+
+// const sportMonksMatchDetailsCollectionId = "pbc_1167727909";
+export const sportMonksMatchDetailsCollectionName = "sportmonks_match_details";
+
+export const sportMonksMatchDetailsSchema = z.object({
+  id: z.string(),
+  score: z.string(),
+  created: z.string(),
+  updated: z.string(),
+});
+
+export type TSportMonksMatchDetails = z.infer<typeof sportMonksMatchDetailsSchema>;
