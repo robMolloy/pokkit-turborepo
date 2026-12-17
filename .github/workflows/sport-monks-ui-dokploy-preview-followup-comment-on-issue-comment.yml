@@ -4,25 +4,100 @@ on:
   issue_comment:
     types:
       - created
+  pull_request:
+    types:
+      - labeled
 
 permissions:
-  pull-requests: write
+  pull-requests: read
+  issues: write
 
 jobs:
   comment:
     if: >-
-      github.event.issue.pull_request
-      && contains(github.event.comment.body, 'Dokploy Preview Deployment')
-      && contains(github.event.comment.body, 'Sport monks ui')
+      (github.event_name == 'issue_comment'
+        && github.event.issue.pull_request
+        && contains(github.event.comment.body, 'Dokploy Preview Deployment'))
+      || (github.event_name == 'pull_request'
+        && github.event.action == 'labeled'
+        && github.event.label.name == 'sport-monks-ui')
     runs-on: ubuntu-latest
     steps:
       - name: Post Dokploy preview follow-up comment
         uses: actions/github-script@v7
         with:
           script: |
-            github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: '[Preview deployments in Dokploy](https://dokploy.pokkit.cloud/dashboard/project/licIDfzj2NetuknPFitra/environment/reEc49Ji9V7DnHzawHEK0/services/application/hBfzsTDVWZmXoXkhD5hre?tab=preview-deployments)',
+            const followUpBody =
+              '[Preview deployments in Dokploy](https://dokploy.pokkit.cloud/dashboard/project/licIDfzj2NetuknPFitra/environment/reEc49Ji9V7DnHzawHEK0/services/application/hBfzsTDVWZmXoXkhD5hre?tab=preview-deployments)';
+            const followUpMarker = 'tab=preview-deployments';
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const issueNumber =
+              context.eventName === 'issue_comment'
+                ? context.issue.number
+                : context.payload.pull_request.number;
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: issueNumber,
+            });
+
+            const hasSportMonksUiLabel = pr.labels.some(
+              (label) => label.name === 'sport-monks-ui',
+            );
+
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner,
+              repo,
+              pull_number: issueNumber,
+              per_page: 100,
+            });
+            const touchesSportMonksUi = files.some(
+              (file) =>
+                file.filename.startsWith('modules/sportmonks/sport-monks-ui/') ||
+                file.filename ===
+                  '.github/workflows/sport-monks-ui-dokploy-preview-followup-comment-on-issue-comment.yml',
+            );
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: issueNumber,
+            });
+
+            const hasDokployPreviewComment = comments.some(
+              (comment) =>
+                comment.body.includes('Dokploy Preview Deployment') &&
+                (comment.body.includes('Sport monks ui') ||
+                  hasSportMonksUiLabel ||
+                  touchesSportMonksUi),
+            );
+
+            if (!hasDokployPreviewComment) {
+              core.info('No matching Dokploy preview comment yet; skipping follow-up.');
+              return;
+            }
+
+            if (!hasSportMonksUiLabel && !touchesSportMonksUi) {
+              core.info('PR is not scoped to sport-monks-ui; skipping follow-up.');
+              return;
+            }
+
+            const alreadyPosted = comments.some(
+              (comment) =>
+                comment.body.includes(followUpMarker) &&
+                comment.body.includes('Preview deployments in Dokploy'),
+            );
+            if (alreadyPosted) {
+              core.info('Follow-up comment already present; skipping.');
+              return;
+            }
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: issueNumber,
+              body: followUpBody,
             });
