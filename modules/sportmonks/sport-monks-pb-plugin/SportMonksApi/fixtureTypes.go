@@ -36,7 +36,7 @@ func ConvertJsonToFixturesResponse(jsonStr string) (*FixturesResponse, error) {
 	var result *FixturesResponse
 	err := json.Unmarshal([]byte(jsonStr), &result)
 	if err != nil {
-		return nil, fmt.Errorf("decode json: %w", err)
+		return nil, fmt.Errorf("error json.Unmarshal in ConvertJsonToFixturesResponse: %w", err)
 	}
 	return result, nil
 }

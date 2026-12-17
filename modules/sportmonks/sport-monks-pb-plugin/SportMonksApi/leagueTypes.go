@@ -27,7 +27,7 @@ func ConvertJsonToLeaguesResponse(jsonStr string) (*LeaguesResponse, error) {
 	var result *LeaguesResponse
 	err := json.Unmarshal([]byte(jsonStr), &result)
 	if err != nil {
-		return nil, fmt.Errorf("decode json: %w", err)
+		return nil, fmt.Errorf("error json.Unmarshal in ConvertJsonToLeaguesResponse: %w", err)
 	}
 	return result, nil
 }

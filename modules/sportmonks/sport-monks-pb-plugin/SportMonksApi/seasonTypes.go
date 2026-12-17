@@ -28,7 +28,7 @@ func ConvertJsonToSeasonsResponse(jsonStr string) (*SeasonsResponse, error) {
 	var result *SeasonsResponse
 	err := json.Unmarshal([]byte(jsonStr), &result)
 	if err != nil {
-		return nil, fmt.Errorf("decode json: %w", err)
+		return nil, fmt.Errorf("error json.Unmarshal in ConvertJsonToSeasonsResponse: %w", err)
 	}
 	return result, nil
 }

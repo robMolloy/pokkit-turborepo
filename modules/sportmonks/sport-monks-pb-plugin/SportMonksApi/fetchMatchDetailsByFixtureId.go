@@ -9,12 +9,14 @@ import (
 	"time"
 )
 
-func FetchMatchDetailsByFixtureId(apiToken string, fixtureId string) (any, error) {
+type FetchMatchDetailsByFixtureIdResp apiResponse[MatchDetailsResponse]
+
+func FetchMatchDetailsByFixtureId(apiToken string, fixtureId string) (*FetchMatchDetailsByFixtureIdResp, error) {
 	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/fixtures/%s", fixtureId)
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	params.Set("include", "scores")
+	params.Set("include", "scores;lineups")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {
@@ -37,10 +39,14 @@ func FetchMatchDetailsByFixtureId(apiToken string, fixtureId string) (any, error
 		return nil, fmt.Errorf("unexpected status %s: %s", resp.Status, string(body))
 	}
 
-	var result any
-	if err := json.Unmarshal(body, &result); err != nil {
+	var matchDetailsResponse MatchDetailsResponse
+	if err := json.Unmarshal(body, &matchDetailsResponse); err != nil {
 		return nil, fmt.Errorf("decode json: %w", err)
 	}
 
-	return result, nil
+	return &FetchMatchDetailsByFixtureIdResp{
+		Json:  string(body),
+		Raw:   body,
+		Typed: matchDetailsResponse,
+	}, nil
 }
