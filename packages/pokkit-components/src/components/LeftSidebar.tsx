@@ -3,6 +3,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@repo/
 import { Link } from "react-router-dom";
 import { CustomIcon } from "./CustomIcon";
 import { Scroll } from "./LayoutTemplate";
+import { closeMobileSidebar } from "./SidebarToggle";
 
 const SidebarButtonWrapper = (p: {
   children: React.ReactNode;
@@ -10,7 +11,11 @@ const SidebarButtonWrapper = (p: {
   disabled?: boolean;
 }) => {
   return p.href ? (
-    <Link to={p.disabled ? "#" : p.href} className={p.disabled ? "pointer-events-none" : ""}>
+    <Link
+      to={p.disabled ? "#" : p.href}
+      className={p.disabled ? "pointer-events-none" : ""}
+      onClick={() => closeMobileSidebar()}
+    >
       {p.children}
     </Link>
   ) : (
@@ -50,7 +55,10 @@ export const SidebarButton = (p: {
         <Button
           variant={p.isHighlighted ? "secondary" : "ghost"}
           className={`w-full justify-between ${p.disabled ? "pointer-events-none" : ""}`}
-          onClick={p.onClick}
+          onClick={() => {
+            p.onClick?.();
+            closeMobileSidebar();
+          }}
           disabled={p.disabled}
         >
           <span className="flex w-full items-center gap-2 text-left">

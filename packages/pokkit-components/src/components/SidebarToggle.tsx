@@ -4,7 +4,16 @@ import { Button } from "./button";
 import { CustomIcon } from "./CustomIcon";
 
 /** Matches Tailwind `lg` — sidebar is open by default from this width when `isOpen` is undefined. */
-const SIDEBAR_DEFAULT_OPEN_MEDIA_QUERY = "(min-width: 1024px)";
+export const SIDEBAR_DEFAULT_OPEN_MEDIA_QUERY = "(min-width: 1024px)";
+
+export const closeMobileSidebar = () => {
+  if (
+    typeof window !== "undefined" &&
+    !window.matchMedia(SIDEBAR_DEFAULT_OPEN_MEDIA_QUERY).matches
+  ) {
+    useInitSidebarStore.getState().setIsOpen(false);
+  }
+};
 
 interface SidebarState {
   isOpen: boolean | undefined;
