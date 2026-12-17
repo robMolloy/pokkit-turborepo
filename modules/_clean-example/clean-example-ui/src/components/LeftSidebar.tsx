@@ -1,6 +1,10 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
 import { SignedInRouteProtector, SignedOutRouteProtector, signOut } from "@repo/pokkit-auth";
-import { LeftSidebar as LeftSidebarTemplate, SidebarButton } from "@repo/pokkit-components";
+import {
+  LeftSidebar as LeftSidebarTemplate,
+  SidebarButton,
+  closeSidebarIfSmallScreen,
+} from "@repo/pokkit-components";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export const LeftSidebar = (p: { pb: PocketBase }) => {
@@ -67,7 +71,10 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
           <SignedInRouteProtector>
             <SidebarButton
               iconName="LogOut"
-              onClick={() => signOut({ pb: p.pb })}
+              onClick={() => {
+                closeSidebarIfSmallScreen();
+                signOut({ pb: p.pb });
+              }}
               isHighlighted={false}
             >
               Sign Out
@@ -77,14 +84,20 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
           <SignedOutRouteProtector>
             <SidebarButton
               iconName="UserPlus"
-              onClick={() => navigate("/auth/sign-up")}
+              onClick={() => {
+                closeSidebarIfSmallScreen();
+                navigate("/auth/sign-up");
+              }}
               isHighlighted={location.pathname.startsWith("/auth/sign-up")}
             >
               Sign Up
             </SidebarButton>
             <SidebarButton
               iconName="LogIn"
-              onClick={() => navigate("/auth/sign-in")}
+              onClick={() => {
+                closeSidebarIfSmallScreen();
+                navigate("/auth/sign-in");
+              }}
               isHighlighted={location.pathname.startsWith("/auth/sign-in")}
             >
               Sign In
