@@ -69,6 +69,7 @@ sport-monks-ui:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/sportmonks/sport-monks-ui/**"
+          - ".github/workflows/sport-monks-ui-dokploy-preview-followup-comment-on-issue-comment.yml"
 
 doctor-notify-db:
   - changed-files:
