@@ -13,7 +13,7 @@ jobs:
     if: >-
       github.event.issue.pull_request
       && contains(github.event.comment.body, 'Dokploy Preview Deployment')
-      && contains(github.event.issue.labels.*.name, 'sport-monks-ui')
+      && contains(github.event.comment.body, 'Sport monks ui')
     runs-on: ubuntu-latest
     steps:
       - name: Post Dokploy preview follow-up comment
