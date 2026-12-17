@@ -1,0 +1,39 @@
+# When Dokploy posts or updates its preview table on a PR, add a separate follow-up comment.
+# Dokploy edits the same comment as builds progress; this workflow updates one follow-up comment
+# per PR instead of posting a new one on every edit.
+
+name: Dokploy preview follow-up comment
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+env:
+  # Edit this message (Markdown supported). It is shown on the PR below Dokploy’s preview table.
+  FOLLOWUP_COMMENT_BODY: |
+    ### Preview environment
+
+    A Dokploy preview deployment is available for this PR. Use the **Preview** links in the comment above.
+
+jobs:
+  followup-comment:
+    # PR comments only; ignore issue threads and comments on fork PRs we cannot write to.
+    if: |
+      github.event.issue.pull_request &&
+      contains(github.event.comment.body, 'Dokploy Preview Deployment') &&
+      !startsWith(github.event.comment.body, '<!-- dokploy-preview-followup -->')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post or update follow-up comment
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.issue.number }}
+          edit-mode: replace
+          body: |
+            <!-- dokploy-preview-followup -->
+            ${{ env.FOLLOWUP_COMMENT_BODY }}
