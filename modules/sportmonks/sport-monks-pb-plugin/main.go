@@ -12,6 +12,36 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
 )
 
+func CreateAndSaveLeaguesResponseRecord(app pbCore.App, leaguesRequestRecordProxy *SportMonksLeaguesHelpers.SportMonksLeaguesRequestRecordProxy, apiToken string) error {
+	leaguesResponseRecordProxy, err := SportMonksLeaguesHelpers.CreateSportMonksLeaguesResponseRecordProxy(app)
+	if err != nil {
+		return fmt.Errorf("CreateSportMonksLeaguesResponseRecordProxy error in createAndSaveLeaguesResponseRecord: %w", err)
+	}
+
+	leaguesResponseRecordProxy.SetStatus("pending")
+	leaguesResponseRecordProxy.SetRequestRelationId(leaguesRequestRecordProxy.Id)
+	err = app.Save(leaguesResponseRecordProxy)
+	if err != nil {
+		return fmt.Errorf("save error in createAndSaveLeaguesResponseRecord: %w", err)
+	}
+
+	leagues, err := SportMonksApi.FetchLeaguesInSubscription(apiToken)
+	if err != nil {
+		leaguesResponseRecordProxy.SetRawData(err.Error())
+		leaguesResponseRecordProxy.SetStatus("failed")
+	} else {
+		leaguesResponseRecordProxy.SetRawData(leagues)
+		leaguesResponseRecordProxy.SetStatus("success")
+	}
+
+	err = app.Save(leaguesResponseRecordProxy)
+	if err != nil {
+		return fmt.Errorf("save error in createAndSaveLeaguesResponseRecord: %w", err)
+	}
+
+	return nil
+}
+
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesCollectionMigration()
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesRequestsCollectionMigration()
@@ -30,37 +60,15 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration()
 
 	app.OnRecordAfterCreateSuccess(SportMonksLeaguesHelpers.SportMonksLeaguesRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		leaguesRequestRecordProxy := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesRequestRecordProxy(e.Record)
 		apiToken, err := getSportMonksApiToken()
 		if err != nil {
 			return fmt.Errorf("getSportMonksApiToken error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
-		leaguesResponseRecord, err := SportMonksLeaguesHelpers.CreateSportMonksLeaguesResponseRecordProxy(app)
+		err = CreateAndSaveLeaguesResponseRecord(app, &leaguesRequestRecordProxy, apiToken)
 		if err != nil {
-			return fmt.Errorf("CreateSportMonksLeaguesResponseRecordProxy error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
-		}
-
-		leaguesRequestRecord := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesRequestRecordProxy(e.Record)
-
-		leaguesResponseRecord.SetStatus("pending")
-		leaguesResponseRecord.SetRequestRelationId(leaguesRequestRecord.Id)
-		err = app.Save(leaguesResponseRecord)
-		if err != nil {
-			return fmt.Errorf("save error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
-		}
-
-		leagues, err := SportMonksApi.FetchLeaguesInSubscription(apiToken)
-		if err != nil {
-			leaguesResponseRecord.SetRawData(err.Error())
-			leaguesResponseRecord.SetStatus("failed")
-		} else {
-			leaguesResponseRecord.SetRawData(leagues)
-			leaguesResponseRecord.SetStatus("success")
-		}
-
-		err = app.Save(leaguesResponseRecord)
-		if err != nil {
-			return fmt.Errorf("save error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("CreateAndSaveLeaguesResponseRecord error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
