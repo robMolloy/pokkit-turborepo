@@ -3,7 +3,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@repo/
 import { Link } from "react-router-dom";
 import { CustomIcon } from "./CustomIcon";
 import { Scroll } from "./LayoutTemplate";
-import { closeMobileSidebar } from "./SidebarToggle";
+import { closeSidebarIfSmallScreen } from "./SidebarToggle";
 
 const SidebarButtonWrapper = (p: {
   children: React.ReactNode;
@@ -14,7 +14,7 @@ const SidebarButtonWrapper = (p: {
     <Link
       to={p.disabled ? "#" : p.href}
       className={p.disabled ? "pointer-events-none" : ""}
-      onClick={() => closeMobileSidebar()}
+      onClick={() => closeSidebarIfSmallScreen()}
     >
       {p.children}
     </Link>
@@ -57,7 +57,7 @@ export const SidebarButton = (p: {
           className={`w-full justify-between ${p.disabled ? "pointer-events-none" : ""}`}
           onClick={() => {
             p.onClick?.();
-            closeMobileSidebar();
+            closeSidebarIfSmallScreen();
           }}
           disabled={p.disabled}
         >
