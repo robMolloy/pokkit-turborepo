@@ -1,6 +1,6 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
 import { smartSubscribeToAllRecords, useReactiveAuthStore } from "@repo/pokkit-auth";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { create } from "zustand";
 import {
   sportMonksMatchDetailsCollectionName,
@@ -8,13 +8,32 @@ import {
   TSportMonksMatchDetails,
 } from "./sportMonksMatchDetailsCollection";
 
-export const useSportMonksMatchDetailsStore = create<{
+const useInitSportMonksMatchDetailsStore = create<{
   data: TSportMonksMatchDetails[] | undefined | null;
   setData: (x: TSportMonksMatchDetails[] | undefined | null) => void;
 }>()((set) => ({
   data: undefined,
   setData: (data) => set(() => ({ data })),
 }));
+
+export const useSportMonksMatchDetailsStore = () => {
+  const initSportMonksMatchDetailsStore = useInitSportMonksMatchDetailsStore();
+  const [isThrottled, setIsThrottled] = useState(false);
+  const [unthrottledCopy, setUnthrottledCopy] = useState<
+    TSportMonksMatchDetails[] | undefined | null
+  >(initSportMonksMatchDetailsStore.data);
+
+  useEffect(() => {
+    if (!isThrottled) setUnthrottledCopy(initSportMonksMatchDetailsStore.data);
+  }, [isThrottled, initSportMonksMatchDetailsStore.data]);
+
+  return {
+    ...initSportMonksMatchDetailsStore,
+    data: isThrottled ? unthrottledCopy : initSportMonksMatchDetailsStore.data,
+    throttle: () => setIsThrottled(true),
+    unthrottle: () => setIsThrottled(false),
+  };
+};
 
 export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
   const reactiveAuthStore = useReactiveAuthStore();
@@ -37,9 +56,7 @@ export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
   }, [reactiveAuthStore?.record.id]);
 };
 
-export const indexSportMonksMatchDetailsByFixtureId = (
-  matchDetails: TSportMonksMatchDetails[],
-) => {
+export const indexSportMonksMatchDetailsByFixtureId = (matchDetails: TSportMonksMatchDetails[]) => {
   const result: Record<string, TSportMonksMatchDetails> = {};
   matchDetails.forEach((detail) => (result[detail.fixture_id] = detail));
   return result;
