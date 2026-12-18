@@ -2,7 +2,6 @@ import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { useSportMonksMatchDetailsStore } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
-import { useSportMonksMatchDetailsByFixtureIdResponsesStore } from "@/modules/sportMonksMatchDetailsByFixtureIdResponses/sportMonksMatchDetailsByFixtureIdResponsesStore";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, Card, MainLayout } from "@repo/pokkit-components";
@@ -44,8 +43,6 @@ const FixturesPage = () => {
     indexedSportMonksMatchDetailsByFixtureId,
   } = useSportMonksData();
   const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
-  const sportMonksMatchDetailsByFixtureIdResponsesStore =
-    useSportMonksMatchDetailsByFixtureIdResponsesStore();
 
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
@@ -134,7 +131,6 @@ const FixturesPage = () => {
                 <DropdownMenuItem
                   onClick={async () => {
                     sportMonksMatchDetailsStore.throttleSubscription();
-                    sportMonksMatchDetailsByFixtureIdResponsesStore.throttleSubscription();
                     try {
                       const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
                         pb,
@@ -146,7 +142,6 @@ const FixturesPage = () => {
 
                       setSelectedFixtureIds(new Set());
                     } finally {
-                      sportMonksMatchDetailsByFixtureIdResponsesStore.unthrottleSubscription();
                       sportMonksMatchDetailsStore.unthrottleSubscription();
                     }
                   }}
