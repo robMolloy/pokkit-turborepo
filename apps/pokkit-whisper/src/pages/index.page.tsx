@@ -64,11 +64,13 @@ const IndexPage = () => {
 
             if (!createResp.success) return;
 
-            setAudioBlobsAndIds((prev) => {
-              const index = prev.findIndex((item) => item.tempId === tempId);
-              if (index !== -1) prev[index] = { ...prev[index], audioRecordId: createResp.data.id };
-              return [...prev];
-            });
+            setAudioBlobsAndIds((prev) =>
+              prev.map((item) =>
+                item.tempId === tempId
+                  ? { ...item, audioRecordId: createResp.data.id }
+                  : item,
+              ),
+            );
           }}
         />
         <br />
