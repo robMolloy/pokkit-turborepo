@@ -29,7 +29,11 @@ const formatFixtureStartingAt = (startingAt: string | undefined) => {
   return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 };
 
+const countRef = { value: 0 };
 const FixturesPage = () => {
+  countRef.value += 1;
+  console.log(`FixturesPage:${countRef.value}`);
+
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
