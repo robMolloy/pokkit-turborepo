@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
@@ -28,6 +29,13 @@ func CreateFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesR
 		fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
 		fixtureRecordProxy.SetFixtureName(fixture.Name)
 		fixtureRecordProxy.SetResultInfo(fixture.ResultInfo)
+		if fixture.StartingAt != "" {
+			startingAt, err := types.ParseDateTime(fixture.StartingAt)
+			if err != nil {
+				return fmt.Errorf("types.ParseDateTime(%q) error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", fixture.StartingAt, err)
+			}
+			fixtureRecordProxy.SetStartingAt(startingAt)
+		}
 		app.Save(fixtureRecordProxy)
 	}
 
