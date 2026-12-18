@@ -39,7 +39,6 @@ export const subscribeToAllRecords = async <T extends z.ZodSchema>(p: {
         const parseResp = p.itemSchema.safeParse(e.record);
 
         if (parseResp.success)
-          // implement a debounce here
           p.onChange({
             action: e.action as "create" | "update" | "delete",
             record: parseResp.data,
@@ -83,6 +82,7 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
       if (x.action === "update")
         allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
 
+      // implement a debounce here
       p.onChange([...allRecords]);
     },
     signal: abortController.signal,
