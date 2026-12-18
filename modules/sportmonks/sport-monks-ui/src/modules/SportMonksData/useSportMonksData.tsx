@@ -15,7 +15,7 @@ import {
   indexSportMonksSeasons,
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export const useSportMonksData = () => {
   const sportMonksFixturesStore = useSportMonksFixturesStore();
@@ -64,17 +64,46 @@ export const useSportMonksData = () => {
 
 export const useThrottledSportMonksData = () => {
   const sportMonksData = useSportMonksData();
+  const sportMonksDataRef = useRef(sportMonksData);
+  sportMonksDataRef.current = sportMonksData;
+
+  const {
+    sportMonksFixturesStore,
+    sportMonksSeasonsStore,
+    sportMonksLeaguesStore,
+    sportMonksMatchDetailsStore,
+    groupedFixturesBySeasonId,
+    groupedSeasonsByLeagueId,
+    indexedSportMonksSeasons,
+    indexedSportMonksLeagues,
+    indexedSportMonksMatchDetailsByFixtureId,
+  } = sportMonksData;
 
   const isThrottledRef = useRef(false);
-  const throttle = () => (isThrottledRef.current = true);
-  const unthrottle = () => (isThrottledRef.current = false);
+  const throttle = useCallback(() => {
+    isThrottledRef.current = true;
+  }, []);
+  const unthrottle = useCallback(() => {
+    isThrottledRef.current = false;
+    setThrottledSportMonksData(sportMonksDataRef.current);
+  }, []);
   const [throttledSportMonksData, setThrottledSportMonksData] = useState(sportMonksData);
 
   useEffect(() => {
     if (isThrottledRef.current) return;
 
-    setThrottledSportMonksData(sportMonksData);
-  }, [sportMonksData]);
+    setThrottledSportMonksData(sportMonksDataRef.current);
+  }, [
+    sportMonksFixturesStore.data,
+    sportMonksSeasonsStore.data,
+    sportMonksLeaguesStore.data,
+    sportMonksMatchDetailsStore.data,
+    groupedFixturesBySeasonId,
+    groupedSeasonsByLeagueId,
+    indexedSportMonksSeasons,
+    indexedSportMonksLeagues,
+    indexedSportMonksMatchDetailsByFixtureId,
+  ]);
 
   return { throttle, unthrottle, ...throttledSportMonksData };
 };
