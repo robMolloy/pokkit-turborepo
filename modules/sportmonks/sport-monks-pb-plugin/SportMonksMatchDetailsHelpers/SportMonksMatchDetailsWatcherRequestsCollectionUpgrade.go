@@ -18,12 +18,6 @@ func UpgradeSportMonksMatchDetailsWatcherRequestsCollection(app core.App) error 
 		})
 	}
 
-	if collection.Fields.GetByName("cronJobId") == nil {
-		collection.Fields.Add(&core.TextField{
-			Name: "cronJobId",
-		})
-	}
-
 	return app.Save(collection)
 }
 
