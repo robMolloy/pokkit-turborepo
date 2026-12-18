@@ -1,7 +1,6 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
-import { useSportMonksMatchDetailsStore } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, Card, MainLayout } from "@repo/pokkit-components";
@@ -35,6 +34,7 @@ const FixturesPage = () => {
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
   const {
+    sportMonksMatchDetailsStore,
     sportMonksSeasonsStore,
     sportMonksFixturesStore,
     groupedFixturesBySeasonId,
@@ -42,7 +42,6 @@ const FixturesPage = () => {
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
   } = useSportMonksData();
-  const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
 
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
@@ -130,7 +129,7 @@ const FixturesPage = () => {
               <DropdownMenuContent align="end" className="min-w-56">
                 <DropdownMenuItem
                   onClick={async () => {
-                    sportMonksMatchDetailsStore.throttleSubscription();
+                    sportMonksMatchDetailsStore.throttle();
                     try {
                       const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
                         pb,
@@ -142,7 +141,7 @@ const FixturesPage = () => {
 
                       setSelectedFixtureIds(new Set());
                     } finally {
-                      sportMonksMatchDetailsStore.unthrottleSubscription();
+                      sportMonksMatchDetailsStore.unthrottle();
                     }
                   }}
                 >
