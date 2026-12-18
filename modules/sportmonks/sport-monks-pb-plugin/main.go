@@ -12,6 +12,30 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
 )
 
+func createLeagueRecordsFromLeaguesResponseIfSuccess(app pbCore.App, leaguesResponseRecordProxy *SportMonksLeaguesHelpers.SportMonksLeaguesResponseRecordProxy) error {
+	if leaguesResponseRecordProxy.Status() != "success" {
+		return nil
+	}
+	rawData := leaguesResponseRecordProxy.RawData()
+	leaguesResponse, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
+	if err != nil {
+		return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+	}
+
+	for _, league := range leaguesResponse.Data {
+		leagueRecordProxy, err := SportMonksLeaguesHelpers.CreateSportMonksLeagueRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksLeagueRecordProxy error in createLeagueRecordsFromLeaguesResponseIfSuccess: %w", err)
+		}
+		leagueRecordProxy.SetLeagueId(strconv.Itoa(league.ID))
+		leagueRecordProxy.SetLeagueName(league.Name)
+		leagueRecordProxy.SetLeagueImageUrl(league.ImagePath)
+		app.Save(leagueRecordProxy)
+	}
+
+	return nil
+}
+
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesCollectionMigration()
 	SportMonksLeaguesHelpers.RegisterSportMonksLeaguesRequestsCollectionMigration()
@@ -90,27 +114,11 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	})
 
 	app.OnRecordAfterUpdateSuccess(SportMonksLeaguesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		responseRecord := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
-		if responseRecord.Status() != "success" {
-			return e.Next()
-		}
-		rawData := responseRecord.RawData()
-		leagues, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
+		responseRecordProxy := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
+		err := createLeagueRecordsFromLeaguesResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+			return fmt.Errorf("createLeagueRecordsFromLeaguesResponseIfSuccess error in OnLeaguesResponsesRecordAfterUpdateSuccess: %w", err)
 		}
-
-		for _, league := range leagues.Data {
-			leagueRecord, err := SportMonksLeaguesHelpers.CreateSportMonksLeagueRecordProxy(app)
-			if err != nil {
-				return fmt.Errorf("CreateSportMonksLeagueRecordProxy error in OnLeaguesResponsesRecordAfterUpdateSuccess: %w", err)
-			}
-			leagueRecord.SetLeagueId(strconv.Itoa(league.ID))
-			leagueRecord.SetLeagueName(league.Name)
-			leagueRecord.SetLeagueImageUrl(league.ImagePath)
-			app.Save(leagueRecord)
-		}
-
 		return e.Next()
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksSeasonsHelpers.SportMonksSeasonsResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
