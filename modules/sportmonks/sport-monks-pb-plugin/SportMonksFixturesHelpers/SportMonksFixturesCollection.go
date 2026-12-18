@@ -106,6 +106,18 @@ func CreateSportMonksFixturesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "date4892015634",
+					"max": "",
+					"min": "",
+					"name": "starting_at",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "date"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
