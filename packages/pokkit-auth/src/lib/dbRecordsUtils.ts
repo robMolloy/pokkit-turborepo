@@ -64,6 +64,16 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
   const abortController = new AbortController();
 
   let allRecords: z.infer<T>[] = [];
+  let onChangeDebounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const notifyChangeDebounced = () => {
+    if (onChangeDebounceTimer !== undefined) clearTimeout(onChangeDebounceTimer);
+    onChangeDebounceTimer = setTimeout(() => {
+      onChangeDebounceTimer = undefined;
+      p.onChange([...allRecords]);
+    }, 100);
+  };
+
   const getAllRecordsRespPromise = getAllRecords({
     pb: p.pb,
     collectionName: p.collectionName,
@@ -82,8 +92,7 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
       if (x.action === "update")
         allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
 
-      // implement a debounce here
-      p.onChange([...allRecords]);
+      notifyChangeDebounced();
     },
     signal: abortController.signal,
     onParsedItemFailedFn: p.onParsedItemFailedFn,
@@ -97,6 +106,10 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
   const subscribeResp = await subscribeRespPromise;
 
   const unsubscribe = () => {
+    if (onChangeDebounceTimer !== undefined) {
+      clearTimeout(onChangeDebounceTimer);
+      onChangeDebounceTimer = undefined;
+    }
     abortController.abort();
     subscribeResp.data?.then((unsub) => unsub());
   };
