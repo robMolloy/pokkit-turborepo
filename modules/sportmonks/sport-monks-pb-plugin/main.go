@@ -76,6 +76,21 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
+	app.OnRecordAfterCreateSuccess(SportMonksTeamsHelpers.SportMonksTeamsBySeasonIdRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		teamsBySeasonIdRequestRecordProxy := SportMonksTeamsHelpers.ConvertUnproxiedRecordToSportMonksTeamsBySeasonIdRequestRecordProxy(e.Record)
+		apiToken, err := getSportMonksApiToken()
+		if err != nil {
+			return fmt.Errorf("getSportMonksApiToken error in OnTeamsBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		err = SportMonksTeamsHelpers.FetchTeamsResponseFromRequestRecord(app, &teamsBySeasonIdRequestRecordProxy, apiToken)
+		if err != nil {
+			return fmt.Errorf("FetchTeamsResponseFromRequestRecord error in OnTeamsBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		return e.Next()
+	})
+
 	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		matchDetailsByFixtureIdRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdRequestRecordProxy(e.Record)
 		apiToken, err := getSportMonksApiToken()
