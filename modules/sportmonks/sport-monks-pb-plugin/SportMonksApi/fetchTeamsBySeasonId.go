@@ -16,7 +16,7 @@ func FetchTeamsBySeasonId(apiToken string, seasonId string) (*FetchTeamsBySeason
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	params.Set("include", "populate")
+	params.Set("filter", "populate")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {
