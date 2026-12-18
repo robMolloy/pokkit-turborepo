@@ -81,7 +81,32 @@ func CreateSportMonksMatchDetailsWatcherRequestsCollection(app core.App) error {
 		return err
 	}
 
-	return app.Save(collection)
+	if err := app.Save(collection); err != nil {
+		return err
+	}
+
+	existing, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsWatcherRequestsCollectionId)
+	if err != nil {
+		return err
+	}
+
+	changed := false
+	if existing.Fields.GetByName("status") == nil {
+		existing.Fields.Add(&core.SelectField{
+			Name:   "status",
+			Values: []string{"pending", "running"},
+		})
+		changed = true
+	}
+	if existing.Fields.GetByName("cronJobId") != nil {
+		existing.Fields.RemoveByName("cronJobId")
+		changed = true
+	}
+	if !changed {
+		return nil
+	}
+
+	return app.Save(existing)
 }
 
 func DeleteSportMonksMatchDetailsWatcherRequestsCollection(app core.App) error {
