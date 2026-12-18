@@ -130,19 +130,16 @@ const FixturesPage = () => {
                 <DropdownMenuItem
                   onClick={async () => {
                     sportMonksMatchDetailsStore.throttle();
-                    try {
-                      const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
-                        pb,
-                        fixtureIds: selectedFixtures.map((fixture) => fixture.fixture_id),
-                      });
+                    const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
+                      pb,
+                      fixtureIds: selectedFixtures.map((fixture) => fixture.fixture_id),
+                    });
+                    sportMonksMatchDetailsStore.unthrottle();
 
-                      const toastFn = bulkResponse.success ? toast.success : toast.error;
-                      toastFn(...createToastProps(bulkResponse.messages));
+                    const toastFn = bulkResponse.success ? toast.success : toast.error;
+                    toastFn(...createToastProps(bulkResponse.messages));
 
-                      setSelectedFixtureIds(new Set());
-                    } finally {
-                      sportMonksMatchDetailsStore.unthrottle();
-                    }
+                    setSelectedFixtureIds(new Set());
                   }}
                 >
                   Create match details for {selectedFixtureIdsCount} fixture

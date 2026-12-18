@@ -8,44 +8,47 @@ import {
   TSportMonksMatchDetails,
 } from "./sportMonksMatchDetailsCollection";
 
+type TMatchDetailsData = TSportMonksMatchDetails[] | undefined | null;
+
+let isThrottled = false;
+let pendingDataWhileThrottled: TMatchDetailsData | undefined;
+
 export const useSportMonksMatchDetailsStore = create<{
-  data: TSportMonksMatchDetails[] | undefined | null;
-  bufferedData: TSportMonksMatchDetails[] | undefined | null;
-  isThrottled: boolean;
-  setData: (x: TSportMonksMatchDetails[] | undefined | null) => void;
+  data: TMatchDetailsData;
+  setData: (x: TMatchDetailsData) => void;
   throttle: () => void;
   unthrottle: () => void;
-}>()((set, get) => ({
+}>()((set) => ({
   data: undefined,
-  bufferedData: undefined,
-  isThrottled: false,
   setData: (incoming) => {
-    if (get().isThrottled) {
-      set({ bufferedData: incoming });
+    if (isThrottled) {
+      pendingDataWhileThrottled = incoming;
       return;
     }
     set({ data: incoming });
   },
-  throttle: () => set({ isThrottled: true }),
+  throttle: () => {
+    isThrottled = true;
+    pendingDataWhileThrottled = undefined;
+  },
   unthrottle: () => {
-    const { bufferedData, data } = get();
-    set({
-      isThrottled: false,
-      data: bufferedData !== undefined ? bufferedData : data,
-      bufferedData: undefined,
-    });
+    isThrottled = false;
+    const pending = pendingDataWhileThrottled;
+    pendingDataWhileThrottled = undefined;
+    if (pending !== undefined) set({ data: pending });
   },
 }));
 
 export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
   const reactiveAuthStore = useReactiveAuthStore();
+  const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
 
   useEffect(() => {
     const unsubPromise = smartSubscribeToAllRecords({
       pb: p.pb,
       collectionName: sportMonksMatchDetailsCollectionName,
       itemSchema: sportMonksMatchDetailsSchema,
-      onChange: (x) => useSportMonksMatchDetailsStore.getState().setData(x),
+      onChange: (x) => sportMonksMatchDetailsStore.setData(x),
       onParsedItemFailedFn: (x) => {
         console.log(`useSportMonksMatchDetailsStoreSync.tsx:${/*LL*/ 39}`, { x });
       },
