@@ -2,8 +2,8 @@ import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useThrottledSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import { createSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
-import { Button, MainLayout } from "@repo/pokkit-components";
+import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
+import { Button, Card, MainLayout } from "@repo/pokkit-components";
 import {
   buttonVariants,
   CardContent,
@@ -17,7 +17,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
-import { Card } from "@repo/pokkit-components";
 import { ChevronDown } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -132,35 +131,16 @@ const FixturesPage = () => {
                 <DropdownMenuItem
                   onClick={async () => {
                     throttle();
-                    const promises = Array.from(selectedFixtures).map(async (fixture) => {
-                      return createSportMonksMatchDetailsByFixtureIdRequest({
-                        pb,
-                        data: { sportmonks_fixtureId: fixture.fixture_id },
-                      });
+                    const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
+                      pb,
+                      fixtureIds: selectedFixtures.map((fixture) => fixture.fixture_id),
                     });
+                    unthrottle();
 
-                    const resps = await Promise.all(promises);
-
-                    const successCount = resps.filter((resp) => resp.success).length;
-                    const failureCount = resps.filter((resp) => !resp.success).length;
-                    const successStatus = (() => {
-                      if (failureCount > 0 && successCount === 0) return "all_failed" as const;
-                      if (failureCount > 0 && successCount > 0) return "some_failed" as const;
-                      if (failureCount === 0 && successCount > 0) return "all_succeeded" as const;
-                    })();
-
-                    const toastFn = successStatus === "all_succeeded" ? toast.success : toast.error;
-                    const toastMessages = (() => {
-                      if (successStatus === "all_succeeded")
-                        return ["All match details created successfully"];
-                      if (successStatus === "some_failed")
-                        return ["Some match details failed to create"];
-                      return ["All match details failed to create"];
-                    })();
-                    toastFn(...createToastProps(toastMessages));
+                    const toastFn = bulkResponse.success ? toast.success : toast.error;
+                    toastFn(...createToastProps(bulkResponse.messages));
 
                     setSelectedFixtureIds(new Set());
-                    unthrottle();
                   }}
                 >
                   Create match details for {selectedFixtureIdsCount} fixture

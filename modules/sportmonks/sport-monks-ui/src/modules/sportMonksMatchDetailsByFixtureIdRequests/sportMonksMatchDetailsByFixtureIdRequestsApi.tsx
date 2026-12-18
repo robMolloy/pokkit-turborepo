@@ -40,3 +40,54 @@ export const createSportMonksMatchDetailsByFixtureIdRequest = async (p: {
     };
   }
 };
+
+export const bulkCreateSportMonksMatchDetailsByFixtureIdRequest = async (p: {
+  pb: PocketBase;
+  fixtureIds: string[];
+}) => {
+  const promises = p.fixtureIds.map(async (fixtureId) => {
+    return createSportMonksMatchDetailsByFixtureIdRequest({
+      pb: p.pb,
+      data: { sportmonks_fixtureId: fixtureId },
+    });
+  });
+
+  const resps = await Promise.all(promises);
+
+  const successCount = resps.filter((resp) => resp.success).length;
+  const failureCount = resps.filter((resp) => !resp.success).length;
+  const status = (() => {
+    if (failureCount > 0 && successCount > 0) return "some_failed" as const;
+    if (failureCount > 0) return "all_failed" as const;
+    return "all_succeeded" as const;
+  })();
+
+  return (() => {
+    if (status === "all_succeeded")
+      return {
+        success: true,
+        status,
+        messages: [
+          "All match details created successfully",
+          `${successCount} match details created successfully`,
+        ] as string[],
+      } as const;
+    if (status === "some_failed")
+      return {
+        success: false,
+        status,
+        messages: [
+          "Some match details failed to create",
+          `${failureCount} match details failed to create, ${successCount} match details created successfully`,
+        ] as string[],
+      } as const;
+    return {
+      success: false,
+      status,
+      messages: [
+        "All match details failed to create",
+        `${failureCount} match details failed to create`,
+      ] as string[],
+    } as const;
+  })();
+};
