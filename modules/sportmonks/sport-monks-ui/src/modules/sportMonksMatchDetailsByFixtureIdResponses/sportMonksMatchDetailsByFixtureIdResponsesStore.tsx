@@ -8,12 +8,23 @@ import {
   TSportMonksMatchDetailsByFixtureIdResponse,
 } from "./sportMonksMatchDetailsByFixtureIdResponsesCollection";
 
+const matchDetailsByFixtureIdResponsesSubscriptionThrottleRef: {
+  throttle: (() => void) | null;
+  unthrottle: (() => void) | null;
+} = { throttle: null, unthrottle: null };
+
 export const useSportMonksMatchDetailsByFixtureIdResponsesStore = create<{
   data: TSportMonksMatchDetailsByFixtureIdResponse[] | undefined | null;
   setData: (x: TSportMonksMatchDetailsByFixtureIdResponse[] | undefined | null) => void;
+  throttleSubscription: () => void;
+  unthrottleSubscription: () => void;
 }>()((set) => ({
   data: undefined,
   setData: (data) => set(() => ({ data })),
+  throttleSubscription: () =>
+    matchDetailsByFixtureIdResponsesSubscriptionThrottleRef.throttle?.(),
+  unthrottleSubscription: () =>
+    matchDetailsByFixtureIdResponsesSubscriptionThrottleRef.unthrottle?.(),
 }));
 
 export const useSportMonksMatchDetailsByFixtureIdResponsesStoreSync = (p: { pb: PocketBase }) => {
@@ -34,7 +45,15 @@ export const useSportMonksMatchDetailsByFixtureIdResponsesStoreSync = (p: { pb: 
       },
     });
 
+    unsubPromise.then((x) => {
+      if (!x.success) return;
+      matchDetailsByFixtureIdResponsesSubscriptionThrottleRef.throttle = x.throttle;
+      matchDetailsByFixtureIdResponsesSubscriptionThrottleRef.unthrottle = x.unthrottle;
+    });
+
     return () => {
+      matchDetailsByFixtureIdResponsesSubscriptionThrottleRef.throttle = null;
+      matchDetailsByFixtureIdResponsesSubscriptionThrottleRef.unthrottle = null;
       unsubPromise.then((x) => x.unsubscribe());
     };
   }, [reactiveAuthStore?.record.id]);

@@ -8,12 +8,21 @@ import {
   TSportMonksMatchDetails,
 } from "./sportMonksMatchDetailsCollection";
 
+const matchDetailsSubscriptionThrottleRef: {
+  throttle: (() => void) | null;
+  unthrottle: (() => void) | null;
+} = { throttle: null, unthrottle: null };
+
 export const useSportMonksMatchDetailsStore = create<{
   data: TSportMonksMatchDetails[] | undefined | null;
   setData: (x: TSportMonksMatchDetails[] | undefined | null) => void;
+  throttleSubscription: () => void;
+  unthrottleSubscription: () => void;
 }>()((set) => ({
   data: undefined,
   setData: (data) => set(() => ({ data })),
+  throttleSubscription: () => matchDetailsSubscriptionThrottleRef.throttle?.(),
+  unthrottleSubscription: () => matchDetailsSubscriptionThrottleRef.unthrottle?.(),
 }));
 
 export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
@@ -31,7 +40,15 @@ export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
       },
     });
 
+    unsubPromise.then((x) => {
+      if (!x.success) return;
+      matchDetailsSubscriptionThrottleRef.throttle = x.throttle;
+      matchDetailsSubscriptionThrottleRef.unthrottle = x.unthrottle;
+    });
+
     return () => {
+      matchDetailsSubscriptionThrottleRef.throttle = null;
+      matchDetailsSubscriptionThrottleRef.unthrottle = null;
       unsubPromise.then((x) => x.unsubscribe());
     };
   }, [reactiveAuthStore?.record.id]);

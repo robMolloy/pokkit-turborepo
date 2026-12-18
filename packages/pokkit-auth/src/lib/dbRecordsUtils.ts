@@ -24,6 +24,36 @@ const getAllRecords = async <T extends z.ZodSchema>(p: {
   }
 };
 
+type RecordListAction<T extends { id: string }> = {
+  action: "create" | "update" | "delete";
+  record: T;
+};
+
+const applyRecordListAction = <T extends { id: string }>(
+  allRecords: T[],
+  action: RecordListAction<T>,
+) => {
+  if (action.action === "create") return [...allRecords, action.record];
+  if (action.action === "delete")
+    return allRecords.filter((item) => item.id !== action.record.id);
+  return allRecords.map((itm) => (itm.id === action.record.id ? action.record : itm));
+};
+
+const createSubscriptionThrottle = (p: { onFlush: () => void }) => {
+  let throttleDepth = 0;
+
+  return {
+    throttle: () => {
+      throttleDepth += 1;
+    },
+    unthrottle: () => {
+      throttleDepth = Math.max(0, throttleDepth - 1);
+      if (throttleDepth === 0) p.onFlush();
+    },
+    shouldNotify: () => throttleDepth === 0,
+  };
+};
+
 export const subscribeToAllRecords = async <T extends z.ZodSchema>(p: {
   pb: PocketBase;
   collectionName: string;
@@ -64,6 +94,10 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
   const abortController = new AbortController();
 
   let allRecords: z.infer<T>[] = [];
+  const subscriptionThrottle = createSubscriptionThrottle({
+    onFlush: () => p.onChange([...allRecords]),
+  });
+
   const getAllRecordsRespPromise = getAllRecords({
     pb: p.pb,
     collectionName: p.collectionName,
@@ -77,26 +111,8 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
     collectionName: p.collectionName,
     itemSchema: p.itemSchema,
     onChange: (x) => {
-      // type TAction = typeof x;
-      // const unappliedActions: TAction = [];
-      // const applyAction = () => {
-      //   if (x.action === "create") allRecords.push(x.record);
-      //   if (x.action === "delete")
-      //     allRecords = allRecords.filter((item) => item.id !== x.record.id);
-      //   if (x.action === "update")
-      //     allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
-      //   p.onChange([...allRecords]);
-      // };
-      // if throttled then add to unappliedActions
-      // if not throttled then applyAction
-      // when changing from throttled to unthrottled then apply all unappliedActions
-
-      if (x.action === "create") allRecords.push(x.record);
-      if (x.action === "delete") allRecords = allRecords.filter((item) => item.id !== x.record.id);
-      if (x.action === "update")
-        allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
-
-      p.onChange([...allRecords]);
+      allRecords = applyRecordListAction(allRecords, x);
+      if (subscriptionThrottle.shouldNotify()) p.onChange([...allRecords]);
     },
     signal: abortController.signal,
     onParsedItemFailedFn: p.onParsedItemFailedFn,
@@ -114,5 +130,10 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
     subscribeResp.data?.then((unsub) => unsub());
   };
 
-  return { ...subscribeResp, unsubscribe };
+  return {
+    ...subscribeResp,
+    unsubscribe,
+    throttle: subscriptionThrottle.throttle,
+    unthrottle: subscriptionThrottle.unthrottle,
+  };
 };

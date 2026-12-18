@@ -1,6 +1,8 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
-import { useThrottledSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import { useSportMonksMatchDetailsStore } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
+import { useSportMonksMatchDetailsByFixtureIdResponsesStore } from "@/modules/sportMonksMatchDetailsByFixtureIdResponses/sportMonksMatchDetailsByFixtureIdResponsesStore";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, Card, MainLayout } from "@repo/pokkit-components";
@@ -34,15 +36,16 @@ const FixturesPage = () => {
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
   const {
-    throttle,
-    unthrottle,
     sportMonksSeasonsStore,
     sportMonksFixturesStore,
     groupedFixturesBySeasonId,
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
-  } = useThrottledSportMonksData();
+  } = useSportMonksData();
+  const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
+  const sportMonksMatchDetailsByFixtureIdResponsesStore =
+    useSportMonksMatchDetailsByFixtureIdResponsesStore();
 
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
@@ -130,17 +133,22 @@ const FixturesPage = () => {
               <DropdownMenuContent align="end" className="min-w-56">
                 <DropdownMenuItem
                   onClick={async () => {
-                    throttle();
-                    const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
-                      pb,
-                      fixtureIds: selectedFixtures.map((fixture) => fixture.fixture_id),
-                    });
-                    unthrottle();
+                    sportMonksMatchDetailsStore.throttleSubscription();
+                    sportMonksMatchDetailsByFixtureIdResponsesStore.throttleSubscription();
+                    try {
+                      const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
+                        pb,
+                        fixtureIds: selectedFixtures.map((fixture) => fixture.fixture_id),
+                      });
 
-                    const toastFn = bulkResponse.success ? toast.success : toast.error;
-                    toastFn(...createToastProps(bulkResponse.messages));
+                      const toastFn = bulkResponse.success ? toast.success : toast.error;
+                      toastFn(...createToastProps(bulkResponse.messages));
 
-                    setSelectedFixtureIds(new Set());
+                      setSelectedFixtureIds(new Set());
+                    } finally {
+                      sportMonksMatchDetailsByFixtureIdResponsesStore.unthrottleSubscription();
+                      sportMonksMatchDetailsStore.unthrottleSubscription();
+                    }
                   }}
                 >
                   Create match details for {selectedFixtureIdsCount} fixture
