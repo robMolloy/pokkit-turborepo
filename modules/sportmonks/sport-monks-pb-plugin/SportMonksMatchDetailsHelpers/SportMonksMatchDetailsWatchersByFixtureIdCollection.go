@@ -123,6 +123,9 @@ func DeleteSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 	return app.Delete(collection)
 }
 
+// RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration must live in a
+// source file that sorts after SportMonksMatchDetailsWatcherRequestsByFixtureIdCollection.go
+// because PocketBase runs plugin migrations in filename order.
 func RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration() {
 	m.Register(CreateSportMonksMatchDetailsWatcherByFixtureIdCollection, DeleteSportMonksMatchDetailsWatcherByFixtureIdCollection)
 }
