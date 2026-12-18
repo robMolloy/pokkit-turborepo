@@ -15,7 +15,7 @@ import {
   indexSportMonksSeasons,
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export const useSportMonksData = () => {
   const sportMonksFixturesStore = useSportMonksFixturesStore();
@@ -60,4 +60,21 @@ export const useSportMonksData = () => {
     indexedSportMonksLeagues,
     indexedSportMonksMatchDetailsByFixtureId,
   };
+};
+
+export const useThrottledSportMonksData = () => {
+  const sportMonksData = useSportMonksData();
+
+  const isThrottledRef = useRef(false);
+  const throttle = () => (isThrottledRef.current = true);
+  const unthrottle = () => (isThrottledRef.current = false);
+  const [throttledSportMonksData, setThrottledSportMonksData] = useState(sportMonksData);
+
+  useEffect(() => {
+    if (isThrottledRef.current) return;
+
+    setThrottledSportMonksData(sportMonksData);
+  }, [sportMonksData]);
+
+  return { throttle, unthrottle, ...throttledSportMonksData };
 };

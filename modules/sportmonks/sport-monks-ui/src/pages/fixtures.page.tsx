@@ -1,6 +1,9 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
-import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import {
+  useSportMonksData,
+  useThrottledSportMonksData,
+} from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { createSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
@@ -35,13 +38,15 @@ const FixturesPage = () => {
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
   const {
+    throttle,
+    unthrottle,
     sportMonksSeasonsStore,
     sportMonksFixturesStore,
     groupedFixturesBySeasonId,
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
-  } = useSportMonksData();
+  } = useThrottledSportMonksData();
 
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
@@ -129,6 +134,7 @@ const FixturesPage = () => {
               <DropdownMenuContent align="end" className="min-w-56">
                 <DropdownMenuItem
                   onClick={async () => {
+                    throttle();
                     const promises = Array.from(selectedFixtures).map(async (fixture) => {
                       return createSportMonksMatchDetailsByFixtureIdRequest({
                         pb,
@@ -157,6 +163,7 @@ const FixturesPage = () => {
                     toastFn(...createToastProps(toastMessages));
 
                     setSelectedFixtureIds(new Set());
+                    unthrottle();
                   }}
                 >
                   Create match details for {selectedFixtureIdsCount} fixture
