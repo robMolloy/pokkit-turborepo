@@ -20,11 +20,12 @@ func CreateFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesR
 	}
 
 	for _, fixture := range fixturesResponse.Data {
-		fixtureRecordProxy, err := CreateSportMonksFixtureRecordProxy(app)
+		fixtureId := strconv.Itoa(fixture.ID)
+		fixtureRecordProxy, err := GetOrCreateSportMonksFixtureRecordProxyByFixtureId(app, fixtureId)
 		if err != nil {
-			return fmt.Errorf("CreateSportMonksFixtureRecordProxy error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+			return fmt.Errorf("GetOrCreateSportMonksFixtureRecordProxyByFixtureId error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
 		}
-		fixtureRecordProxy.SetFixtureId(strconv.Itoa(fixture.ID))
+		fixtureRecordProxy.SetFixtureId(fixtureId)
 		fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
 		fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
 		fixtureRecordProxy.SetFixtureName(fixture.Name)
@@ -36,7 +37,9 @@ func CreateFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesR
 			}
 			fixtureRecordProxy.SetStartingAt(startingAt)
 		}
-		app.Save(fixtureRecordProxy)
+		if err := app.Save(fixtureRecordProxy); err != nil {
+			return fmt.Errorf("save error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+		}
 	}
 
 	return nil
