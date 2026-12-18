@@ -109,6 +109,16 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
+	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		watcherRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsWatcherRequestByFixtureIdRecordProxy(e.Record)
+		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsWatcherRecordFromWatcherRequestRecord(app, &watcherRequestRecordProxy)
+		if err != nil {
+			return fmt.Errorf("CreateMatchDetailsWatcherRecordFromWatcherRequestRecord error in OnMatchDetailsWatcherRequestsByFixtureIdRecordAfterCreateSuccess: %w", err)
+		}
+
+		return e.Next()
+	})
+
 	app.OnRecordAfterUpdateSuccess(SportMonksLeaguesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
 		err := SportMonksLeaguesHelpers.CreateLeagueRecordsFromLeaguesResponseIfSuccess(app, &responseRecordProxy)
