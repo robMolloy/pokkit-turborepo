@@ -23,6 +23,13 @@ import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
+const formatFixtureStartingAt = (startingAt: string | undefined) => {
+  if (!startingAt) return undefined;
+  const date = new Date(startingAt);
+  if (Number.isNaN(date.getTime())) return startingAt;
+  return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+};
+
 const FixturesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
@@ -164,6 +171,7 @@ const FixturesPage = () => {
                 {fixtures.map((fixture) => {
                   const matchDetailsScore =
                     indexedSportMonksMatchDetailsByFixtureId?.[fixture.fixture_id]?.score;
+                  const startingAtLabel = formatFixtureStartingAt(fixture.starting_at);
 
                   return (
                   <Card
@@ -186,6 +194,11 @@ const FixturesPage = () => {
                     <CardHeader>
                       <CardTitle>
                         <div className="text-center">{fixture.fixture_name}</div>
+                        {startingAtLabel ? (
+                          <div className="text-center text-sm font-normal text-muted-foreground mt-1">
+                            {startingAtLabel}
+                          </div>
+                        ) : null}
                         {matchDetailsScore ? (
                           <div className="text-center text-lg font-semibold mt-1">
                             {matchDetailsScore}

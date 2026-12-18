@@ -10,7 +10,7 @@ export const sportMonksFixtureSchema = z.object({
   fixture_id: z.string(),
   fixture_name: z.string(),
   result_info: z.string(),
-  starting_at: z.string(),
+  starting_at: z.string().optional(),
   created: z.string(),
   updated: z.string(),
 });
