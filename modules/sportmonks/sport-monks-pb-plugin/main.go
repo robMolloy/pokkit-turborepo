@@ -19,7 +19,7 @@ func createLeagueRecordsFromLeaguesResponseIfSuccess(app pbCore.App, leaguesResp
 	rawData := leaguesResponseRecordProxy.RawData()
 	leaguesResponse, err := SportMonksApi.ConvertJsonToLeaguesResponse(rawData)
 	if err != nil {
-		return fmt.Errorf("convertJsonToLeaguesResponse error in OnLeaguesRequestsRecordAfterCreateSuccess: %w", err)
+		return fmt.Errorf("convertJsonToLeaguesResponse error in createLeagueRecordsFromLeaguesResponseIfSuccess: %w", err)
 	}
 
 	for _, league := range leaguesResponse.Data {
@@ -31,6 +31,83 @@ func createLeagueRecordsFromLeaguesResponseIfSuccess(app pbCore.App, leaguesResp
 		leagueRecordProxy.SetLeagueName(league.Name)
 		leagueRecordProxy.SetLeagueImageUrl(league.ImagePath)
 		app.Save(leagueRecordProxy)
+	}
+
+	return nil
+}
+
+func createSeasonRecordsFromSeasonsResponseIfSuccess(app pbCore.App, seasonsResponseRecordProxy *SportMonksSeasonsHelpers.SportMonksSeasonsResponseRecordProxy) error {
+	if seasonsResponseRecordProxy.Status() != "success" {
+		return nil
+	}
+	rawData := seasonsResponseRecordProxy.RawData()
+	seasonsResponse, err := SportMonksApi.ConvertJsonToSeasonsResponse(rawData)
+	if err != nil {
+		return fmt.Errorf("convertJsonToSeasonsResponse error in createSeasonRecordsFromSeasonsResponseIfSuccess: %w", err)
+	}
+
+	for _, season := range seasonsResponse.Data {
+		seasonRecordProxy, err := SportMonksSeasonsHelpers.CreateSportMonksSeasonRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksSeasonRecordProxy error in createSeasonRecordsFromSeasonsResponseIfSuccess: %w", err)
+		}
+		seasonRecordProxy.SetSeasonId(strconv.Itoa(season.ID))
+		seasonRecordProxy.SetSeasonName(season.Name)
+		seasonRecordProxy.SetLeagueId(strconv.Itoa(season.LeagueID))
+		app.Save(seasonRecordProxy)
+	}
+
+	return nil
+}
+
+func createFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesResponseRecordProxy *SportMonksFixturesHelpers.SportMonksFixturesBySeasonIdResponseRecordProxy) error {
+	if fixturesResponseRecordProxy.Status() != "success" {
+		return nil
+	}
+	rawData := fixturesResponseRecordProxy.RawData()
+	fixturesResponse, err := SportMonksApi.ConvertJsonToFixturesResponse(rawData)
+	if err != nil {
+		return fmt.Errorf("convertJsonToFixturesResponse error in createFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+	}
+
+	for _, fixture := range fixturesResponse.Data {
+		fixtureRecordProxy, err := SportMonksFixturesHelpers.CreateSportMonksFixtureRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksFixtureRecordProxy error in createFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+		}
+		fixtureRecordProxy.SetFixtureId(strconv.Itoa(fixture.ID))
+		fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
+		fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
+		fixtureRecordProxy.SetFixtureName(fixture.Name)
+		fixtureRecordProxy.SetResultInfo(fixture.ResultInfo)
+		app.Save(fixtureRecordProxy)
+	}
+
+	return nil
+}
+
+func createMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app pbCore.App, matchDetailsResponseRecordProxy *SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdResponseRecordProxy) error {
+	if matchDetailsResponseRecordProxy.Status() != "success" {
+		return nil
+	}
+	rawData := matchDetailsResponseRecordProxy.RawData()
+	matchDetailsResponse, err := SportMonksApi.ConvertJsonToMatchDetailsResponse(rawData)
+	if err != nil {
+		return fmt.Errorf("ConvertJsonToMatchDetailsResponse error in createMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
+	}
+
+	scoreString, err := SportMonksApi.GetFinalScoreFromScores(matchDetailsResponse.Data.Scores)
+	if err != nil {
+		return fmt.Errorf("GetFinalScoreFromScores error in createMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
+	}
+
+	matchDetailsRecordProxy, err := SportMonksMatchDetailsHelpers.CreateSportMonksMatchDetailsRecordProxy(app)
+	if err != nil {
+		return fmt.Errorf("CreateSportMonksMatchDetailsRecordProxy error in createMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
+	}
+	matchDetailsRecordProxy.SetScore(scoreString)
+	if err := app.Save(matchDetailsRecordProxy); err != nil {
+		return fmt.Errorf("save error in createMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
 	}
 
 	return nil
@@ -122,80 +199,27 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksSeasonsHelpers.SportMonksSeasonsResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		responseRecord := SportMonksSeasonsHelpers.ConvertUnproxiedRecordToSportMonksSeasonsResponseRecordProxy(e.Record)
-		if responseRecord.Status() != "success" {
-			return e.Next()
-		}
-		// todo: use proxy
-		rawData := responseRecord.RawData()
-		seasons, err := SportMonksApi.ConvertJsonToSeasonsResponse(rawData)
+		responseRecordProxy := SportMonksSeasonsHelpers.ConvertUnproxiedRecordToSportMonksSeasonsResponseRecordProxy(e.Record)
+		err := createSeasonRecordsFromSeasonsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("convertJsonToSeasonsResponse error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("createSeasonRecordsFromSeasonsResponseIfSuccess error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
 		}
-
-		for _, season := range seasons.Data {
-			seasonRecordProxy, err := SportMonksSeasonsHelpers.CreateSportMonksSeasonRecordProxy(app)
-			if err != nil {
-				return fmt.Errorf("CreateSportMonksSeasonRecordProxy error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
-			}
-			seasonRecordProxy.SetSeasonId(strconv.Itoa(season.ID))
-			seasonRecordProxy.SetSeasonName(season.Name)
-			seasonRecordProxy.SetLeagueId(strconv.Itoa(season.LeagueID))
-			app.Save(seasonRecordProxy)
-		}
-
 		return e.Next()
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksFixturesHelpers.SportMonksFixturesBySeasonIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		responseRecord := SportMonksFixturesHelpers.ConvertUnproxiedRecordToSportMonksFixturesBySeasonIdResponseRecordProxy(e.Record)
-		if responseRecord.Status() != "success" {
-			return e.Next()
-		}
-		rawData := responseRecord.RawData()
-		fixtures, err := SportMonksApi.ConvertJsonToFixturesResponse(rawData)
+		responseRecordProxy := SportMonksFixturesHelpers.ConvertUnproxiedRecordToSportMonksFixturesBySeasonIdResponseRecordProxy(e.Record)
+		err := createFixtureRecordsFromFixturesResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("convertJsonToFixturesResponse error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("createFixtureRecordsFromFixturesResponseIfSuccess error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
 		}
-		for _, fixture := range fixtures.Data {
-			fixtureRecordProxy, err := SportMonksFixturesHelpers.CreateSportMonksFixtureRecordProxy(app)
-			if err != nil {
-				return fmt.Errorf("CreateSportMonksFixtureRecordProxy error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
-			}
-			fixtureRecordProxy.SetFixtureId(strconv.Itoa(fixture.ID))
-			fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
-			fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
-			fixtureRecordProxy.SetFixtureName(fixture.Name)
-			fixtureRecordProxy.SetResultInfo(fixture.ResultInfo)
-			app.Save(fixtureRecordProxy)
-		}
-
 		return e.Next()
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		responseRecord := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(e.Record)
-		if responseRecord.Status() != "success" {
-			return e.Next()
-		}
-		rawData := responseRecord.RawData()
-		matchDetails, err := SportMonksApi.ConvertJsonToMatchDetailsResponse(rawData)
+		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(e.Record)
+		err := createMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("ConvertJsonToMatchDetailsResponse error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("createMatchDetailsRecordFromMatchDetailsResponseIfSuccess error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
 		}
-
-		scoreString, err := SportMonksApi.GetFinalScoreFromScores(matchDetails.Data.Scores)
-		if err != nil {
-			return fmt.Errorf("GetFinalScoreFromScores error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
-		}
-
-		matchDetailsRecordProxy, err := SportMonksMatchDetailsHelpers.CreateSportMonksMatchDetailsRecordProxy(app)
-		if err != nil {
-			return fmt.Errorf("CreateSportMonksMatchDetailsRecordProxy error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
-		}
-		matchDetailsRecordProxy.SetScore(scoreString)
-		if err := app.Save(matchDetailsRecordProxy); err != nil {
-			return fmt.Errorf("save error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
-		}
-
 		return e.Next()
 	})
 
