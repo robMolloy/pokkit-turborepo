@@ -2,6 +2,7 @@ package SportMonksMatchDetailsHelpers
 
 import (
 	"fmt"
+	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -26,6 +27,10 @@ func CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app pbCore.App, m
 	if err != nil {
 		return fmt.Errorf("CreateSportMonksMatchDetailsRecordProxy error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
 	}
+	detail := matchDetailsResponse.Data
+	matchDetailsRecordProxy.SetLeagueId(strconv.Itoa(detail.LeagueID))
+	matchDetailsRecordProxy.SetSeasonId(strconv.Itoa(detail.SeasonID))
+	matchDetailsRecordProxy.SetFixtureId(strconv.Itoa(detail.ID))
 	matchDetailsRecordProxy.SetScore(scoreString)
 	if err := app.Save(matchDetailsRecordProxy); err != nil {
 		return fmt.Errorf("save error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
