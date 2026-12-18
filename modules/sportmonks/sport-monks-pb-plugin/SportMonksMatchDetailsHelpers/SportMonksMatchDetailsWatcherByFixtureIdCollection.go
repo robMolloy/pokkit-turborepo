@@ -7,9 +7,8 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsWatcherByFixtureIdCollectionId = "pbc_1167727913"
+const SportMonksMatchDetailsWatcherByFixtureIdCollectionId = "pbc_1167727914"
 const SportMonksMatchDetailsWatcherByFixtureIdCollectionName = "sportmonks_match_details_watcher_by_fixture_id"
-const legacySportMonksMatchDetailsWatcherByFixtureIdCollectionName = "sportmonks_match_details_watcher_requests_by_fixture_id"
 
 func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) error {
 	jsonData := `{
@@ -32,6 +31,22 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 					"type": "text"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "select2063623453",
+					"maxSelect": 0,
+					"name": "status",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "select",
+					"values": [
+						"pending",
+						"running",
+						"failed"
+					]
+				},
+				{
 					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
@@ -48,7 +63,7 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 				},
 				{
 					"cascadeDelete": false,
-					"collectionId": "` + SportMonksMatchDetailsWatcherRequestsCollectionId + `",
+					"collectionId": "` + SportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionId + `",
 					"help": "",
 					"hidden": false,
 					"id": "relation2861453935",
@@ -96,36 +111,7 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 		return err
 	}
 
-	if err := app.Save(collection); err != nil {
-		return err
-	}
-
-	existing, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsWatcherByFixtureIdCollectionId)
-	if err != nil {
-		existing, err = app.FindCollectionByNameOrId(legacySportMonksMatchDetailsWatcherByFixtureIdCollectionName)
-		if err != nil {
-			return err
-		}
-	}
-
-	changed := false
-	if existing.Name != SportMonksMatchDetailsWatcherByFixtureIdCollectionName {
-		existing.Name = SportMonksMatchDetailsWatcherByFixtureIdCollectionName
-		changed = true
-	}
-	if existing.Fields.GetByName("requestRelationId") == nil {
-		existing.Fields.Add(&core.RelationField{
-			Name:         "requestRelationId",
-			Required:     true,
-			CollectionId: SportMonksMatchDetailsWatcherRequestsCollectionId,
-		})
-		changed = true
-	}
-	if !changed {
-		return nil
-	}
-
-	return app.Save(existing)
+	return app.Save(collection)
 }
 
 func DeleteSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) error {

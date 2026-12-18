@@ -12,6 +12,14 @@ type SportMonksMatchDetailsWatcherByFixtureIdRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
+func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) Status() string {
+	return a.GetString("status")
+}
+
+func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SetStatus(status string) {
+	a.Set("status", status)
+}
+
 func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SportmonksFixtureId() string {
 	return a.GetString("sportmonks_fixtureId")
 }
