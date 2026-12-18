@@ -10,10 +10,6 @@ import (
 const SportMonksTeamsCollectionId = "pbc_1167727912"
 const SportMonksTeamsCollectionName = "sportmonks_teams"
 
-func GetSportMonksTeamsCollection(app core.App) (*core.Collection, error) {
-	return app.FindCollectionByNameOrId(SportMonksTeamsCollectionId)
-}
-
 func CreateSportMonksTeamsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
@@ -38,7 +34,7 @@ func CreateSportMonksTeamsCollection(app core.App) error {
 					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text1579384326",
+					"id": "text3114135623",
 					"max": 0,
 					"min": 0,
 					"name": "name",
@@ -89,7 +85,7 @@ func CreateSportMonksTeamsCollection(app core.App) error {
 }
 
 func DeleteSportMonksTeamsCollection(app core.App) error {
-	collection, err := GetSportMonksTeamsCollection(app)
+	collection, err := app.FindCollectionByNameOrId(SportMonksTeamsCollectionId)
 	if err != nil {
 		return err
 	}
