@@ -2,6 +2,7 @@ import { useSportMonksFixturesBySeasonIdRequestsStore } from "@/modules/sportMon
 import { useSportMonksFixturesStore } from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
 import { useSportMonksLeaguesRequestsStore } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsStore";
 import { useSportMonksLeaguesStore } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
+import { useSportMonksMatchDetailsStore } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import {
@@ -37,6 +38,7 @@ const Page = () => {
     useSportMonksLeaguesRequestsStore,
     useSportMonksSeasonsStore,
     useSportMonksSeasonsRequestsStore,
+    useSportMonksMatchDetailsStore,
   });
 
   return (
