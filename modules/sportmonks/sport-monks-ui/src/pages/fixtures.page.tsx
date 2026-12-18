@@ -33,6 +33,7 @@ const FixturesPage = () => {
     groupedFixturesBySeasonId,
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
+    indexedSportMonksMatchDetailsByFixtureId,
   } = useSportMonksData();
 
   const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
@@ -160,7 +161,11 @@ const FixturesPage = () => {
                 {league?.leagueName}: {season?.season_name}
               </h2>
               <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
-                {fixtures.map((fixture) => (
+                {fixtures.map((fixture) => {
+                  const matchDetailsScore =
+                    indexedSportMonksMatchDetailsByFixtureId?.[fixture.fixture_id]?.score;
+
+                  return (
                   <Card
                     key={fixture.id}
                     checkbox
@@ -181,6 +186,11 @@ const FixturesPage = () => {
                     <CardHeader>
                       <CardTitle>
                         <div className="text-center">{fixture.fixture_name}</div>
+                        {matchDetailsScore ? (
+                          <div className="text-center text-lg font-semibold mt-1">
+                            {matchDetailsScore}
+                          </div>
+                        ) : null}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -194,7 +204,8 @@ const FixturesPage = () => {
                       <div className="text-center">{fixture.result_info}</div>
                     </CardFooter>
                   </Card>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );
