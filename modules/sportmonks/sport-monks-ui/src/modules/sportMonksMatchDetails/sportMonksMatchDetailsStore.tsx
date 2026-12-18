@@ -36,3 +36,11 @@ export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
     };
   }, [reactiveAuthStore?.record.id]);
 };
+
+export const indexSportMonksMatchDetailsByFixtureId = (
+  matchDetails: TSportMonksMatchDetails[],
+) => {
+  const result: Record<string, TSportMonksMatchDetails> = {};
+  matchDetails.forEach((detail) => (result[detail.fixture_id] = detail));
+  return result;
+};

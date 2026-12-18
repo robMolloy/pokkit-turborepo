@@ -7,6 +7,10 @@ import {
   useSportMonksLeaguesStore,
 } from "@/modules/sportMonksLeagues/sportMonksLeaguesStore";
 import {
+  indexSportMonksMatchDetailsByFixtureId,
+  useSportMonksMatchDetailsStore,
+} from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
+import {
   groupSeasonsByLeagueId,
   indexSportMonksSeasons,
   useSportMonksSeasonsStore,
@@ -17,6 +21,7 @@ export const useSportMonksData = () => {
   const sportMonksFixturesStore = useSportMonksFixturesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
+  const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
 
   const indexedSportMonksLeagues = useMemo(() => {
     if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
@@ -38,14 +43,21 @@ export const useSportMonksData = () => {
     return groupFixturesBySeasonId(sportMonksFixturesStore.data);
   }, [sportMonksFixturesStore.data]);
 
+  const indexedSportMonksMatchDetailsByFixtureId = useMemo(() => {
+    if (!sportMonksMatchDetailsStore.data) return sportMonksMatchDetailsStore.data;
+    return indexSportMonksMatchDetailsByFixtureId(sportMonksMatchDetailsStore.data);
+  }, [sportMonksMatchDetailsStore.data]);
+
   return {
     sportMonksFixturesStore,
     sportMonksSeasonsStore,
     sportMonksLeaguesStore,
+    sportMonksMatchDetailsStore,
 
     groupedFixturesBySeasonId,
     groupedSeasonsByLeagueId,
     indexedSportMonksSeasons,
     indexedSportMonksLeagues,
+    indexedSportMonksMatchDetailsByFixtureId,
   };
 };
