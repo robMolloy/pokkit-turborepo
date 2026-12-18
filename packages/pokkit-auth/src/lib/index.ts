@@ -12,6 +12,7 @@ export * from "./dbCreateRecordUtils";
 export * from "./dbErrorUtils";
 export * from "./dbRecordUtils";
 export * from "./dbRecordsUtils";
+export * from "./recordCollectionActions";
 export * from "./dbSignInUtils";
 export * from "./dbSignUpUtils";
 export * from "./dbUserUtils";

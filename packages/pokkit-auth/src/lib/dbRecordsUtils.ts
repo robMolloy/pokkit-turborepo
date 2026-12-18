@@ -1,5 +1,10 @@
 import z from "zod";
 import PocketBase from "pocketbase";
+import {
+  applyRecordCollectionAction,
+  applyRecordCollectionActions,
+  type RecordCollectionAction,
+} from "./recordCollectionActions";
 
 const getAllRecords = async <T extends z.ZodSchema>(p: {
   pb: PocketBase;
@@ -54,16 +59,66 @@ export const subscribeToAllRecords = async <T extends z.ZodSchema>(p: {
   }
 };
 
+export type SmartSubscribeToAllRecordsControls = {
+  throttle: () => void;
+  unthrottle: () => void;
+  isThrottled: () => boolean;
+};
+
 export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: string }>>(p: {
   pb: PocketBase;
   collectionName: string;
   itemSchema: T;
   onChange: (e: z.infer<T>[]) => void;
   onParsedItemFailedFn?: (x: unknown) => void;
+  /** Debounce time before calling `onChange` after record updates (initial load is not delayed). */
+  onChangeDelayMs?: number;
 }) => {
+  type TRecord = z.infer<T>;
+  type TAction = RecordCollectionAction<TRecord>;
+
   const abortController = new AbortController();
 
-  let allRecords: z.infer<T>[] = [];
+  let allRecords: TRecord[] = [];
+  let isThrottled = false;
+  const pendingActions: TAction[] = [];
+  let notifyTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  const clearScheduledNotify = () => {
+    if (notifyTimeout !== undefined) {
+      clearTimeout(notifyTimeout);
+      notifyTimeout = undefined;
+    }
+  };
+
+  const notify = () => {
+    clearScheduledNotify();
+    p.onChange([...allRecords]);
+  };
+
+  const scheduleNotify = () => {
+    if (isThrottled) return;
+
+    const delayMs = p.onChangeDelayMs;
+    if (delayMs !== undefined && delayMs > 0) {
+      clearScheduledNotify();
+      notifyTimeout = setTimeout(notify, delayMs);
+      return;
+    }
+
+    notify();
+  };
+
+  const applySubscriptionAction = (action: TAction) => {
+    if (isThrottled) {
+      pendingActions.push(action);
+      return;
+    }
+
+    allRecords = applyRecordCollectionAction(allRecords, action);
+    scheduleNotify();
+  };
+
   const getAllRecordsRespPromise = getAllRecords({
     pb: p.pb,
     collectionName: p.collectionName,
@@ -76,28 +131,7 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
     pb: p.pb,
     collectionName: p.collectionName,
     itemSchema: p.itemSchema,
-    onChange: (x) => {
-      // type TAction = typeof x;
-      // const unappliedActions: TAction = [];
-      // const applyAction = () => {
-      //   if (x.action === "create") allRecords.push(x.record);
-      //   if (x.action === "delete")
-      //     allRecords = allRecords.filter((item) => item.id !== x.record.id);
-      //   if (x.action === "update")
-      //     allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
-      //   p.onChange([...allRecords]);
-      // };
-      // if throttled then add to unappliedActions
-      // if not throttled then applyAction
-      // when changing from throttled to unthrottled then apply all unappliedActions
-
-      if (x.action === "create") allRecords.push(x.record);
-      if (x.action === "delete") allRecords = allRecords.filter((item) => item.id !== x.record.id);
-      if (x.action === "update")
-        allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
-
-      p.onChange([...allRecords]);
-    },
+    onChange: (x) => applySubscriptionAction(x),
     signal: abortController.signal,
     onParsedItemFailedFn: p.onParsedItemFailedFn,
   });
@@ -105,14 +139,36 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
   const getAllRecordsResp = await getAllRecordsRespPromise;
   if (getAllRecordsResp.success) allRecords = getAllRecordsResp.data;
 
-  p.onChange(allRecords);
+  if (!isThrottled) p.onChange([...allRecords]);
 
   const subscribeResp = await subscribeRespPromise;
 
+  const throttle = () => {
+    isThrottled = true;
+    clearScheduledNotify();
+  };
+
+  const unthrottle = () => {
+    if (!isThrottled && pendingActions.length === 0) return;
+
+    isThrottled = false;
+    if (pendingActions.length > 0) {
+      allRecords = applyRecordCollectionActions(allRecords, pendingActions.splice(0));
+    }
+    scheduleNotify();
+  };
+
+  const controls: SmartSubscribeToAllRecordsControls = {
+    throttle,
+    unthrottle,
+    isThrottled: () => isThrottled,
+  };
+
   const unsubscribe = () => {
+    clearScheduledNotify();
     abortController.abort();
     subscribeResp.data?.then((unsub) => unsub());
   };
 
-  return { ...subscribeResp, unsubscribe };
+  return { ...subscribeResp, unsubscribe, ...controls };
 };
