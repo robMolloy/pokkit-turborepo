@@ -8,12 +8,22 @@ import {
   TSportMonksMatchDetails,
 } from "./sportMonksMatchDetailsCollection";
 
+type TSportMonksMatchDetailsStoreData = TSportMonksMatchDetails[] | undefined | null;
 export const useSportMonksMatchDetailsStore = create<{
-  data: TSportMonksMatchDetails[] | undefined | null;
-  setData: (x: TSportMonksMatchDetails[] | undefined | null) => void;
-}>()((set) => ({
+  data: TSportMonksMatchDetailsStoreData;
+  setData: (x: TSportMonksMatchDetailsStoreData) => void;
+  isThrottled: boolean;
+  throttledData: TSportMonksMatchDetailsStoreData;
+  throttle: () => void;
+  unthrottle: () => void;
+}>()((set, get) => ({
   data: undefined,
-  setData: (data) => set(() => ({ data })),
+  getData: () => (get().isThrottled ? get().throttledData : get().data),
+  setData: (data) => set(() => (get().isThrottled ? { data, unthrottledData: data } : { data })),
+  isThrottled: false,
+  throttledData: undefined,
+  throttle: () => set(() => ({ isThrottled: true })),
+  unthrottle: () => set(() => ({ isThrottled: false })),
 }));
 
 export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
@@ -37,9 +47,7 @@ export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
   }, [reactiveAuthStore?.record.id]);
 };
 
-export const indexSportMonksMatchDetailsByFixtureId = (
-  matchDetails: TSportMonksMatchDetails[],
-) => {
+export const indexSportMonksMatchDetailsByFixtureId = (matchDetails: TSportMonksMatchDetails[]) => {
   const result: Record<string, TSportMonksMatchDetails> = {};
   matchDetails.forEach((detail) => (result[detail.fixture_id] = detail));
   return result;

@@ -15,7 +15,7 @@ import {
   indexSportMonksSeasons,
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 
 export const useSportMonksData = () => {
   const sportMonksFixturesStore = useSportMonksFixturesStore();
@@ -60,50 +60,4 @@ export const useSportMonksData = () => {
     indexedSportMonksLeagues,
     indexedSportMonksMatchDetailsByFixtureId,
   };
-};
-
-export const useThrottledSportMonksData = () => {
-  const sportMonksData = useSportMonksData();
-  const sportMonksDataRef = useRef(sportMonksData);
-  sportMonksDataRef.current = sportMonksData;
-
-  const {
-    sportMonksFixturesStore,
-    sportMonksSeasonsStore,
-    sportMonksLeaguesStore,
-    sportMonksMatchDetailsStore,
-    groupedFixturesBySeasonId,
-    groupedSeasonsByLeagueId,
-    indexedSportMonksSeasons,
-    indexedSportMonksLeagues,
-    indexedSportMonksMatchDetailsByFixtureId,
-  } = sportMonksData;
-
-  const isThrottledRef = useRef(false);
-  const throttle = useCallback(() => {
-    isThrottledRef.current = true;
-  }, []);
-  const unthrottle = useCallback(() => {
-    isThrottledRef.current = false;
-    setThrottledSportMonksData(sportMonksDataRef.current);
-  }, []);
-  const [throttledSportMonksData, setThrottledSportMonksData] = useState(sportMonksData);
-
-  useEffect(() => {
-    if (isThrottledRef.current) return;
-
-    setThrottledSportMonksData(sportMonksDataRef.current);
-  }, [
-    sportMonksFixturesStore.data,
-    sportMonksSeasonsStore.data,
-    sportMonksLeaguesStore.data,
-    sportMonksMatchDetailsStore.data,
-    groupedFixturesBySeasonId,
-    groupedSeasonsByLeagueId,
-    indexedSportMonksSeasons,
-    indexedSportMonksLeagues,
-    indexedSportMonksMatchDetailsByFixtureId,
-  ]);
-
-  return { throttle, unthrottle, ...throttledSportMonksData };
 };
