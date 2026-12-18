@@ -1,17 +1,27 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { createToastProps } from "@/lib/createToastProps";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
+import { createSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
+  buttonVariants,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
+  cn,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
 import { Card } from "@repo/pokkit-components";
-import React, { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 const FixturesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,6 +29,7 @@ const FixturesPage = () => {
 
   const {
     sportMonksSeasonsStore,
+    sportMonksFixturesStore,
     groupedFixturesBySeasonId,
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
@@ -26,6 +37,11 @@ const FixturesPage = () => {
 
   const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
   const selectedFixturesCount = Array.from(selectedFixtureIds).length;
+
+  const indexedSportMonksFixtures = useMemo(() => {
+    if (!sportMonksFixturesStore.data) return undefined;
+    return Object.fromEntries(sportMonksFixturesStore.data.map((fixture) => [fixture.id, fixture]));
+  }, [sportMonksFixturesStore.data]);
 
   return (
     <MainLayout>
@@ -76,9 +92,58 @@ const FixturesPage = () => {
                 );
               })}
           </div>
-        </div>
 
-        <div>{selectedFixturesCount} fixtures selected</div>
+          <div className="flex gap-1 items-center justify-end">
+            <Button
+              variant="link"
+              onClick={() =>
+                setSelectedFixtureIds(
+                  new Set(sportMonksFixturesStore.data?.map((fixture) => fixture.id) ?? []),
+                )
+              }
+            >
+              Select all
+            </Button>
+            <Button variant="link" onClick={() => setSelectedFixtureIds(new Set())}>
+              Deselect all
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                disabled={selectedFixturesCount === 0}
+                className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
+              >
+                Bulk actions
+                <ChevronDown className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-56">
+                <DropdownMenuItem
+                  onClick={async () => {
+                    const promises = Array.from(selectedFixtureIds).map(async (selectedFixtureId) => {
+                      const fixture = indexedSportMonksFixtures?.[selectedFixtureId];
+                      if (!fixture) return undefined;
+
+                      const resp = await createSportMonksMatchDetailsByFixtureIdRequest({
+                        pb,
+                        data: { sportmonks_fixtureId: fixture.fixture_id },
+                      });
+
+                      const toastFn = resp.success ? toast.success : toast.error;
+                      toastFn(...createToastProps(resp.messages));
+
+                      return resp;
+                    });
+
+                    await Promise.all(promises);
+                    setSelectedFixtureIds(new Set());
+                  }}
+                >
+                  Create match details for {selectedFixturesCount} fixture
+                  {selectedFixturesCount === 1 ? "" : "s"}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
 
         {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
           const isSeasonSelected = selectedSeasonId === seasonId;
