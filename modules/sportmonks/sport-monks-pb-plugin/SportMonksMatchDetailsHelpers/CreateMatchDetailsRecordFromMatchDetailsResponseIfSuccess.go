@@ -23,14 +23,24 @@ func CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app pbCore.App, m
 		return fmt.Errorf("GetFinalScoreFromScores error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
 	}
 
-	matchDetailsRecordProxy, err := CreateSportMonksMatchDetailsRecordProxy(app)
-	if err != nil {
-		return fmt.Errorf("CreateSportMonksMatchDetailsRecordProxy error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
-	}
 	detail := matchDetailsResponse.Data
+	fixtureId := strconv.Itoa(detail.ID)
+
+	matchDetailsRecordProxy, err := FindMatchDetailsRecordByFixtureId(app, fixtureId)
+	if err != nil {
+		return fmt.Errorf("FindMatchDetailsRecordByFixtureId error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
+	}
+	if matchDetailsRecordProxy == nil {
+		created, err := CreateSportMonksMatchDetailsRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksMatchDetailsRecordProxy error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
+		}
+		matchDetailsRecordProxy = created
+	}
+
 	matchDetailsRecordProxy.SetLeagueId(strconv.Itoa(detail.LeagueID))
 	matchDetailsRecordProxy.SetSeasonId(strconv.Itoa(detail.SeasonID))
-	matchDetailsRecordProxy.SetFixtureId(strconv.Itoa(detail.ID))
+	matchDetailsRecordProxy.SetFixtureId(fixtureId)
 	matchDetailsRecordProxy.SetScore(scoreString)
 	if err := app.Save(matchDetailsRecordProxy); err != nil {
 		return fmt.Errorf("save error in CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess: %w", err)
