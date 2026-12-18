@@ -12,6 +12,22 @@ type SportMonksMatchDetailsWatcherRequestRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
+func (a *SportMonksMatchDetailsWatcherRequestRecordProxy) Status() string {
+	return a.GetString("status")
+}
+
+func (a *SportMonksMatchDetailsWatcherRequestRecordProxy) SetStatus(status string) {
+	a.Set("status", status)
+}
+
+func (a *SportMonksMatchDetailsWatcherRequestRecordProxy) CronJobId() string {
+	return a.GetString("cronJobId")
+}
+
+func (a *SportMonksMatchDetailsWatcherRequestRecordProxy) SetCronJobId(cronJobId string) {
+	a.Set("cronJobId", cronJobId)
+}
+
 func CreateSportMonksMatchDetailsWatcherRequestRecordProxy(app pbCore.App) (*SportMonksMatchDetailsWatcherRequestRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsWatcherRequestsCollectionName)
 	if err != nil {

@@ -31,6 +31,36 @@ func CreateSportMonksMatchDetailsWatcherRequestsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "select2063623453",
+					"maxSelect": 0,
+					"name": "status",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "select",
+					"values": [
+						"pending",
+						"running"
+					]
+				},
+				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text2011161194",
+					"max": 0,
+					"min": 0,
+					"name": "cronJobId",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
