@@ -8,6 +8,7 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksMatchDetailsHelpers"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSeasonsHelpers"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksTeamsHelpers"
 )
 
 func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
@@ -26,6 +27,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdRequestsCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration()
+
+	SportMonksTeamsHelpers.RegisterSportMonksTeamsBySeasonIdRequestsCollectionMigration()
+	SportMonksTeamsHelpers.RegisterSportMonksTeamsBySeasonIdResponsesCollectionMigration()
 
 	app.OnRecordAfterCreateSuccess(SportMonksLeaguesHelpers.SportMonksLeaguesRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		leaguesRequestRecordProxy := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesRequestRecordProxy(e.Record)
@@ -67,6 +71,21 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		err = SportMonksFixturesHelpers.FetchFixturesResponseFromRequestRecord(app, &fixturesBySeasonIdRequestRecordProxy, apiToken)
 		if err != nil {
 			return fmt.Errorf("FetchFixturesResponseFromRequestRecord error in OnFixturesBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		return e.Next()
+	})
+
+	app.OnRecordAfterCreateSuccess(SportMonksTeamsHelpers.SportMonksTeamsBySeasonIdRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		teamsBySeasonIdRequestRecordProxy := SportMonksTeamsHelpers.ConvertUnproxiedRecordToSportMonksTeamsBySeasonIdRequestRecordProxy(e.Record)
+		apiToken, err := getSportMonksApiToken()
+		if err != nil {
+			return fmt.Errorf("getSportMonksApiToken error in OnTeamsBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		err = SportMonksTeamsHelpers.FetchTeamsResponseFromRequestRecord(app, &teamsBySeasonIdRequestRecordProxy, apiToken)
+		if err != nil {
+			return fmt.Errorf("FetchTeamsResponseFromRequestRecord error in OnTeamsBySeasonIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
