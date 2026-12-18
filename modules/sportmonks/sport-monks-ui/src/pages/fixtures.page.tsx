@@ -1,6 +1,6 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
-import { useThrottledSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, Card, MainLayout } from "@repo/pokkit-components";
@@ -29,20 +29,22 @@ const formatFixtureStartingAt = (startingAt: string | undefined) => {
   return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 };
 
+const countRef = { value: 0 };
 const FixturesPage = () => {
+  countRef.value += 1;
+  console.log(`FixturesPage:${countRef.value}`);
+
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
   const {
-    throttle,
-    unthrottle,
     sportMonksSeasonsStore,
     sportMonksFixturesStore,
     groupedFixturesBySeasonId,
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
-  } = useThrottledSportMonksData();
+  } = useSportMonksData();
 
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
@@ -130,12 +132,10 @@ const FixturesPage = () => {
               <DropdownMenuContent align="end" className="min-w-56">
                 <DropdownMenuItem
                   onClick={async () => {
-                    throttle();
                     const bulkResponse = await bulkCreateSportMonksMatchDetailsByFixtureIdRequest({
                       pb,
                       fixtureIds: selectedFixtures.map((fixture) => fixture.fixture_id),
                     });
-                    unthrottle();
 
                     const toastFn = bulkResponse.success ? toast.success : toast.error;
                     toastFn(...createToastProps(bulkResponse.messages));

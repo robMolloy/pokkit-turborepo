@@ -64,6 +64,16 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
   const abortController = new AbortController();
 
   let allRecords: z.infer<T>[] = [];
+  let onChangeDebounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const notifyChangeDebounced = () => {
+    if (onChangeDebounceTimer !== undefined) clearTimeout(onChangeDebounceTimer);
+    onChangeDebounceTimer = setTimeout(() => {
+      onChangeDebounceTimer = undefined;
+      p.onChange([...allRecords]);
+    }, 100);
+  };
+
   const getAllRecordsRespPromise = getAllRecords({
     pb: p.pb,
     collectionName: p.collectionName,
@@ -77,26 +87,12 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
     collectionName: p.collectionName,
     itemSchema: p.itemSchema,
     onChange: (x) => {
-      // type TAction = typeof x;
-      // const unappliedActions: TAction = [];
-      // const applyAction = () => {
-      //   if (x.action === "create") allRecords.push(x.record);
-      //   if (x.action === "delete")
-      //     allRecords = allRecords.filter((item) => item.id !== x.record.id);
-      //   if (x.action === "update")
-      //     allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
-      //   p.onChange([...allRecords]);
-      // };
-      // if throttled then add to unappliedActions
-      // if not throttled then applyAction
-      // when changing from throttled to unthrottled then apply all unappliedActions
-
       if (x.action === "create") allRecords.push(x.record);
       if (x.action === "delete") allRecords = allRecords.filter((item) => item.id !== x.record.id);
       if (x.action === "update")
         allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
 
-      p.onChange([...allRecords]);
+      notifyChangeDebounced();
     },
     signal: abortController.signal,
     onParsedItemFailedFn: p.onParsedItemFailedFn,
@@ -110,6 +106,10 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
   const subscribeResp = await subscribeRespPromise;
 
   const unsubscribe = () => {
+    if (onChangeDebounceTimer !== undefined) {
+      clearTimeout(onChangeDebounceTimer);
+      onChangeDebounceTimer = undefined;
+    }
     abortController.abort();
     subscribeResp.data?.then((unsub) => unsub());
   };
