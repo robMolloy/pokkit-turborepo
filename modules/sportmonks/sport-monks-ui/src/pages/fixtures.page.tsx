@@ -43,13 +43,16 @@ const FixturesPage = () => {
     indexedSportMonksMatchDetailsByFixtureId,
   } = useSportMonksData();
 
-  const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
-  const selectedFixturesCount = Array.from(selectedFixtureIds).length;
-
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
     return Object.fromEntries(sportMonksFixturesStore.data.map((fixture) => [fixture.id, fixture]));
   }, [sportMonksFixturesStore.data]);
+
+  const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
+  const selectedFixtureIdsCount = Array.from(selectedFixtureIds).length;
+  const selectedFixtures = Array.from(selectedFixtureIds)
+    .map((fixtureId) => indexedSportMonksFixtures?.[fixtureId])
+    .filter((fixture) => fixture !== undefined);
 
   return (
     <MainLayout>
@@ -117,7 +120,7 @@ const FixturesPage = () => {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
-                disabled={selectedFixturesCount === 0}
+                disabled={selectedFixtureIdsCount === 0}
                 className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
               >
                 Bulk actions
@@ -126,27 +129,38 @@ const FixturesPage = () => {
               <DropdownMenuContent align="end" className="min-w-56">
                 <DropdownMenuItem
                   onClick={async () => {
-                    const promises = Array.from(selectedFixtureIds).map(async (selectedFixtureId) => {
-                      const fixture = indexedSportMonksFixtures?.[selectedFixtureId];
-                      if (!fixture) return undefined;
-
-                      const resp = await createSportMonksMatchDetailsByFixtureIdRequest({
+                    const promises = Array.from(selectedFixtures).map(async (fixture) => {
+                      return createSportMonksMatchDetailsByFixtureIdRequest({
                         pb,
                         data: { sportmonks_fixtureId: fixture.fixture_id },
                       });
-
-                      const toastFn = resp.success ? toast.success : toast.error;
-                      toastFn(...createToastProps(resp.messages));
-
-                      return resp;
                     });
 
-                    await Promise.all(promises);
+                    const resps = await Promise.all(promises);
+
+                    const successCount = resps.filter((resp) => resp.success).length;
+                    const failureCount = resps.filter((resp) => !resp.success).length;
+                    const successStatus = (() => {
+                      if (failureCount > 0 && successCount === 0) return "all_failed" as const;
+                      if (failureCount > 0 && successCount > 0) return "some_failed" as const;
+                      if (failureCount === 0 && successCount > 0) return "all_succeeded" as const;
+                    })();
+
+                    const toastFn = successStatus === "all_succeeded" ? toast.success : toast.error;
+                    const toastMessages = (() => {
+                      if (successStatus === "all_succeeded")
+                        return ["All match details created successfully"];
+                      if (successStatus === "some_failed")
+                        return ["Some match details failed to create"];
+                      return ["All match details failed to create"];
+                    })();
+                    toastFn(...createToastProps(toastMessages));
+
                     setSelectedFixtureIds(new Set());
                   }}
                 >
-                  Create match details for {selectedFixturesCount} fixture
-                  {selectedFixturesCount === 1 ? "" : "s"}
+                  Create match details for {selectedFixtureIdsCount} fixture
+                  {selectedFixtureIdsCount === 1 ? "" : "s"}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -174,49 +188,49 @@ const FixturesPage = () => {
                   const startingAtLabel = formatFixtureStartingAt(fixture.starting_at);
 
                   return (
-                  <Card
-                    key={fixture.id}
-                    checkbox
-                    checkboxProps={{
-                      checked: selectedFixtureIds.has(fixture.id),
-                      onCheckedChange: () => {
-                        setSelectedFixtureIds((previous) => {
-                          const next = new Set(previous);
-                          if (next.has(fixture.id)) next.delete(fixture.id);
-                          else next.add(fixture.id);
+                    <Card
+                      key={fixture.id}
+                      checkbox
+                      checkboxProps={{
+                        checked: selectedFixtureIds.has(fixture.id),
+                        onCheckedChange: () => {
+                          setSelectedFixtureIds((previous) => {
+                            const next = new Set(previous);
+                            if (next.has(fixture.id)) next.delete(fixture.id);
+                            else next.add(fixture.id);
 
-                          return next;
-                        });
-                      },
-                      "aria-label": `Select ${fixture.fixture_name}`,
-                    }}
-                  >
-                    <CardHeader>
-                      <CardTitle>
-                        <div className="text-center">{fixture.fixture_name}</div>
-                        {startingAtLabel ? (
-                          <div className="text-center text-sm font-normal text-muted-foreground mt-1">
-                            {startingAtLabel}
+                            return next;
+                          });
+                        },
+                        "aria-label": `Select ${fixture.fixture_name}`,
+                      }}
+                    >
+                      <CardHeader>
+                        <CardTitle>
+                          <div className="text-center">{fixture.fixture_name}</div>
+                          {startingAtLabel ? (
+                            <div className="text-center text-sm font-normal text-muted-foreground mt-1">
+                              {startingAtLabel}
+                            </div>
+                          ) : null}
+                          {matchDetailsScore ? (
+                            <div className="text-center text-lg font-semibold mt-1">
+                              {matchDetailsScore}
+                            </div>
+                          ) : null}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <CardDescription>
+                          <div className="rounded-md p-2 bg-white">
+                            {league?.leagueImageUrl ? <img src={league.leagueImageUrl} /> : null}
                           </div>
-                        ) : null}
-                        {matchDetailsScore ? (
-                          <div className="text-center text-lg font-semibold mt-1">
-                            {matchDetailsScore}
-                          </div>
-                        ) : null}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription>
-                        <div className="rounded-md p-2 bg-white">
-                          {league?.leagueImageUrl ? <img src={league.leagueImageUrl} /> : null}
-                        </div>
-                      </CardDescription>
-                    </CardContent>
-                    <CardFooter>
-                      <div className="text-center">{fixture.result_info}</div>
-                    </CardFooter>
-                  </Card>
+                        </CardDescription>
+                      </CardContent>
+                      <CardFooter>
+                        <div className="text-center">{fixture.result_info}</div>
+                      </CardFooter>
+                    </Card>
                   );
                 })}
               </div>

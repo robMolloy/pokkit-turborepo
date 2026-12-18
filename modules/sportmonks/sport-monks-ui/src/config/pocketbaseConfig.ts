@@ -1,4 +1,4 @@
-import PocketBase from "pocketbase";
+import PocketBase, { type BatchService } from "pocketbase";
 import { envConfig } from "./envConfig";
 
 export const createPbConnection = () => {
@@ -8,4 +8,4 @@ export const createPbConnection = () => {
 };
 export const pb = createPbConnection();
 
-export { PocketBase };
+export { PocketBase, BatchService };

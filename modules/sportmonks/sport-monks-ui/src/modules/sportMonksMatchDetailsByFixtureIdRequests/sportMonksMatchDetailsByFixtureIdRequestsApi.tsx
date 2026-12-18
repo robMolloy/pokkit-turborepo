@@ -1,4 +1,4 @@
-import { PocketBase } from "@/config/pocketbaseConfig";
+import { BatchService, PocketBase } from "@/config/pocketbaseConfig";
 import {
   sportMonksMatchDetailsByFixtureIdRequestSchema,
   sportMonksMatchDetailsByFixtureIdRequestsCollectionName,
@@ -6,7 +6,7 @@ import {
 } from "./sportMonksMatchDetailsByFixtureIdRequestsCollection";
 
 export const createSportMonksMatchDetailsByFixtureIdRequest = async (p: {
-  pb: PocketBase;
+  pb: PocketBase | BatchService;
   data: Pick<TSportMonksMatchDetailsByFixtureIdRequest, "sportmonks_fixtureId">;
 }) => {
   try {
