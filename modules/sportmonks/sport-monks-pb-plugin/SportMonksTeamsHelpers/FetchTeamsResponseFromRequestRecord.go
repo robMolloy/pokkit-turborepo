@@ -25,7 +25,7 @@ func FetchTeamsResponseFromRequestRecord(app pbCore.App, teamsBySeasonIdRequestR
 		teamsResponseRecordProxy.SetRawData(err.Error())
 		teamsResponseRecordProxy.SetStatus("failed")
 	} else {
-		teamsResponseRecordProxy.SetRawData(teams)
+		teamsResponseRecordProxy.SetRawData(teams.Raw)
 		teamsResponseRecordProxy.SetStatus("success")
 	}
 
