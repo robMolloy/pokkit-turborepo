@@ -39,6 +39,7 @@ export const subscribeToAllRecords = async <T extends z.ZodSchema>(p: {
         const parseResp = p.itemSchema.safeParse(e.record);
 
         if (parseResp.success)
+          // implement a debounce here
           p.onChange({
             action: e.action as "create" | "update" | "delete",
             record: parseResp.data,
@@ -77,20 +78,6 @@ export const smartSubscribeToAllRecords = async <T extends z.ZodSchema<{ id: str
     collectionName: p.collectionName,
     itemSchema: p.itemSchema,
     onChange: (x) => {
-      // type TAction = typeof x;
-      // const unappliedActions: TAction = [];
-      // const applyAction = () => {
-      //   if (x.action === "create") allRecords.push(x.record);
-      //   if (x.action === "delete")
-      //     allRecords = allRecords.filter((item) => item.id !== x.record.id);
-      //   if (x.action === "update")
-      //     allRecords = allRecords.map((itm) => (itm.id === x.record.id ? x.record : itm));
-      //   p.onChange([...allRecords]);
-      // };
-      // if throttled then add to unappliedActions
-      // if not throttled then applyAction
-      // when changing from throttled to unthrottled then apply all unappliedActions
-
       if (x.action === "create") allRecords.push(x.record);
       if (x.action === "delete") allRecords = allRecords.filter((item) => item.id !== x.record.id);
       if (x.action === "update")
