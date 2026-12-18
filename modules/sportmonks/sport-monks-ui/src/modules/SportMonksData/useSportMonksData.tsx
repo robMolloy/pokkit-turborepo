@@ -21,7 +21,17 @@ export const useSportMonksData = () => {
   const sportMonksFixturesStore = useSportMonksFixturesStore();
   const sportMonksSeasonsStore = useSportMonksSeasonsStore();
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
-  const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
+  const sportMonksMatchDetailsData = useSportMonksMatchDetailsStore((s) => s.data);
+  const sportMonksMatchDetailsThrottle = useSportMonksMatchDetailsStore((s) => s.throttle);
+  const sportMonksMatchDetailsUnthrottle = useSportMonksMatchDetailsStore((s) => s.unthrottle);
+  const sportMonksMatchDetailsStore = useMemo(
+    () => ({
+      data: sportMonksMatchDetailsData,
+      throttle: sportMonksMatchDetailsThrottle,
+      unthrottle: sportMonksMatchDetailsUnthrottle,
+    }),
+    [sportMonksMatchDetailsData, sportMonksMatchDetailsThrottle, sportMonksMatchDetailsUnthrottle],
+  );
 
   const indexedSportMonksLeagues = useMemo(() => {
     if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
@@ -46,7 +56,7 @@ export const useSportMonksData = () => {
   const indexedSportMonksMatchDetailsByFixtureId = useMemo(() => {
     if (!sportMonksMatchDetailsStore.data) return sportMonksMatchDetailsStore.data;
     return indexSportMonksMatchDetailsByFixtureId(sportMonksMatchDetailsStore.data);
-  }, [sportMonksMatchDetailsStore.data]);
+  }, [sportMonksMatchDetailsData]);
 
   return {
     sportMonksFixturesStore,
