@@ -1,0 +1,35 @@
+package SportMonksFixturesHelpers
+
+import (
+	"fmt"
+	"strconv"
+
+	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
+)
+
+func CreateFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesResponseRecordProxy *SportMonksFixturesBySeasonIdResponseRecordProxy) error {
+	if fixturesResponseRecordProxy.Status() != "success" {
+		return nil
+	}
+	rawData := fixturesResponseRecordProxy.RawData()
+	fixturesResponse, err := SportMonksApi.ConvertJsonToFixturesResponse(rawData)
+	if err != nil {
+		return fmt.Errorf("convertJsonToFixturesResponse error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+	}
+
+	for _, fixture := range fixturesResponse.Data {
+		fixtureRecordProxy, err := CreateSportMonksFixtureRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksFixtureRecordProxy error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+		}
+		fixtureRecordProxy.SetFixtureId(strconv.Itoa(fixture.ID))
+		fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
+		fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
+		fixtureRecordProxy.SetFixtureName(fixture.Name)
+		fixtureRecordProxy.SetResultInfo(fixture.ResultInfo)
+		app.Save(fixtureRecordProxy)
+	}
+
+	return nil
+}
