@@ -6,6 +6,8 @@ export const sportMonksTeamsCollectionName = "sportmonks_teams";
 export const sportMonksTeamSchema = z.object({
   id: z.string(),
   name: z.string(),
+  team_id: z.string(),
+  teamImageUrl: z.string(),
   created: z.string(),
   updated: z.string(),
 });
