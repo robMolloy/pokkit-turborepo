@@ -2,6 +2,7 @@ package sportMonksPbPlugin
 
 import (
 	"fmt"
+	"log"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesHelpers"
@@ -183,6 +184,13 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess error in OnMatchDetailsPluralResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
+	})
+
+	app.Cron().MustAdd("sportmonks_match_details_by_date_range", "* * * * *", func() {
+		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow(app)
+		if err != nil {
+			log.Println(err)
+		}
 	})
 
 }
