@@ -45,3 +45,29 @@ export const groupFixturesBySeasonId = (fixtures: TSportMonksFixture[]) => {
 
   return result;
 };
+
+export const isFixtureOnLocalCalendarDay = (
+  fixture: Pick<TSportMonksFixture, "starting_at">,
+  day: Date,
+) => {
+  if (!fixture.starting_at) return false;
+  const startingAt = new Date(fixture.starting_at);
+  if (Number.isNaN(startingAt.getTime())) return false;
+
+  return (
+    startingAt.getFullYear() === day.getFullYear() &&
+    startingAt.getMonth() === day.getMonth() &&
+    startingAt.getDate() === day.getDate()
+  );
+};
+
+export const filterFixturesForLocalCalendarDay = (fixtures: TSportMonksFixture[], day: Date) =>
+  fixtures.filter((fixture) => isFixtureOnLocalCalendarDay(fixture, day));
+
+export const sortFixturesByStartingAt = (fixtures: TSportMonksFixture[]) =>
+  [...fixtures].sort((a, b) => {
+    const aTime = a.starting_at ? new Date(a.starting_at).getTime() : Number.POSITIVE_INFINITY;
+    const bTime = b.starting_at ? new Date(b.starting_at).getTime() : Number.POSITIVE_INFINITY;
+    if (aTime !== bTime) return aTime - bTime;
+    return a.fixture_name.localeCompare(b.fixture_name);
+  });
