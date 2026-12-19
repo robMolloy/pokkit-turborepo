@@ -22,7 +22,7 @@ import { useSportMonksSeasonsRequestsStoreSync } from "./modules/sportMonksSeaso
 import { useSportMonksSeasonsResponsesStoreSync } from "./modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { useSportMonksSeasonsStoreSync } from "./modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { useSportMonksLeaguesResponsesStoreSync } from "./modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
-import { useSportMonksMatchDetailSingularResponsesStoreSync } from "./modules/sportMonksMatchDetailsByFixtureIdResponses/sportMonksMatchDetailsByFixtureIdResponsesStore";
+import { useSportMonksMatchDetailSingularResponsesStoreSync } from "./modules/sportMonksMatchDetailSingularResponses/sportMonksMatchDetailSingularResponsesStore";
 import { useSportMonksMatchDetailsStoreSync } from "./modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
 import { useSportMonksTeamsBySeasonIdResponsesStoreSync } from "./modules/sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
 import { useSportMonksTeamsStoreSync } from "./modules/sportMonksTeams/sportMonksTeamsStore";

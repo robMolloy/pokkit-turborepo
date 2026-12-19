@@ -6,7 +6,7 @@ import {
   sportMonksMatchDetailSingularResponseSchema,
   sportMonksMatchDetailSingularResponsesCollectionName,
   TSportMonksMatchDetailSingularResponse,
-} from "./sportMonksMatchDetailsByFixtureIdResponsesCollection";
+} from "./sportMonksMatchDetailSingularResponsesCollection";
 
 export const useSportMonksMatchDetailSingularResponsesStore = create<{
   data: TSportMonksMatchDetailSingularResponse[] | undefined | null;
