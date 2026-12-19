@@ -10,8 +10,22 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
-func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksApi.MatchDetail, scoreString string) error {
+func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksApi.MatchDetail) error {
 	fixtureId := strconv.Itoa(detail.ID)
+
+	homeScore, err := SportMonksApi.GetCurrentHomeTeamScoreFromScores(detail.Scores)
+	if err != nil {
+		return fmt.Errorf("GetCurrentHomeTeamScoreFromScores in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %q): %w", fixtureId, err)
+	}
+
+	awayScore, err := SportMonksApi.GetCurrentAwayTeamScoreFromScores(detail.Scores)
+	if err != nil {
+		return fmt.Errorf("GetCurrentAwayTeamScoreFromScores in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %q): %w", fixtureId, err)
+	}
+
+	scoreString := fmt.Sprintf("%d - %d", homeScore.Score.Goals, awayScore.Score.Goals)
+	homeTeamId := strconv.FormatInt(homeScore.ParticipantID, 10)
+	awayTeamId := strconv.FormatInt(awayScore.ParticipantID, 10)
 
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsCollectionName)
 	if err != nil {
@@ -30,6 +44,8 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	matchDetailsRecordProxy.SetLeagueId(strconv.Itoa(detail.LeagueID))
 	matchDetailsRecordProxy.SetSeasonId(strconv.Itoa(detail.SeasonID))
 	matchDetailsRecordProxy.SetFixtureId(fixtureId)
+	matchDetailsRecordProxy.SetHomeTeamId(homeTeamId)
+	matchDetailsRecordProxy.SetAwayTeamId(awayTeamId)
 	matchDetailsRecordProxy.SetScore(scoreString)
 
 	if err := app.Save(&matchDetailsRecordProxy); err != nil {

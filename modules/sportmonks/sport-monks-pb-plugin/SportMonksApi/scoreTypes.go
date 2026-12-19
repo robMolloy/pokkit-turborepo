@@ -18,29 +18,30 @@ type ScoreDetail struct {
 	Participant string `json:"participant"` // "home" or "away"
 }
 
-func GetFinalScoreFromScores(scores []Score) (string, error) {
-	var current struct {
-		Home *Score
-		Away *Score
-	}
-
+func GetCurrentHomeTeamScoreFromScores(scores []Score) (*Score, error) {
 	for i := range scores {
-
 		score := &scores[i]
 		if score.Description != "CURRENT" {
 			continue
 		}
 		if score.Score.Participant == "home" {
-			current.Home = score
+			return score, nil
+		}
+	}
+
+	return nil, fmt.Errorf("unable to find current home team score from scores: %v", scores)
+}
+
+func GetCurrentAwayTeamScoreFromScores(scores []Score) (*Score, error) {
+	for i := range scores {
+		score := &scores[i]
+		if score.Description != "CURRENT" {
+			continue
 		}
 		if score.Score.Participant == "away" {
-			current.Away = score
+			return score, nil
 		}
 	}
 
-	if current.Home == nil || current.Away == nil {
-		return "", fmt.Errorf("Unable to create a score string from the scores with this object: %v", scores)
-	}
-
-	return fmt.Sprintf("%d - %d", current.Home.Score.Goals, current.Away.Score.Goals), nil
+	return nil, fmt.Errorf("unable to find current away team score from scores: %v", scores)
 }
