@@ -18,7 +18,7 @@ func UpsertSportMonksSeasonBySeasonId(app pbCore.App, season SportMonksApi.Seaso
 		return fmt.Errorf("app.FindCollectionByNameOrId in UpsertSportMonksSeasonBySeasonId (collectionName: %q): %w", SportMonksSeasonsCollectionName, err)
 	}
 
-	record, err := app.FindFirstRecordByData(collection, "season_id", seasonId)
+	record, err := app.FindFirstRecordByData(SportMonksSeasonsCollectionName, "season_id", seasonId)
 	if err != nil {
 		if !errors.Is(err, sql.ErrNoRows) {
 			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksSeasonBySeasonId (seasonId: %q): %w", seasonId, err)

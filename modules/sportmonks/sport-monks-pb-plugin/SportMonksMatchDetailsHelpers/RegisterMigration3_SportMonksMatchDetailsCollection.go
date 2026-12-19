@@ -114,7 +114,7 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 			"id": "` + SportMonksMatchDetailsCollectionId + `",
 			"indexes": [
 				"CREATE UNIQUE INDEX ` + "`" + `idx_7g9x29hfb6` + "`" + ` ON ` + "`" + SportMonksMatchDetailsCollectionName + "`" + ` (` + "`" + `fixture_id` + "`" + `)"
-			]
+			],
 			"listRule": "",
 			"name": "` + SportMonksMatchDetailsCollectionName + `",
 			"system": false,
