@@ -30,6 +30,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByDateRangeRequestsCollectionMigration()
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailPluralResponsesCollectionMigration()
 
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsCollectionMigration()
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsBySeasonIdRequestsCollectionMigration()
