@@ -3,11 +3,6 @@ import { MainLayout } from "@repo/pokkit-components";
 
 const TodaysFixturesPage = () => {
   const todayDate = new Date().toISOString().split("T")[0]!;
-  const todayLabel = new Date(`${todayDate}T00:00:00.000Z`).toLocaleDateString(undefined, {
-    weekday: "long",
-    dateStyle: "long",
-    timeZone: "UTC",
-  });
 
   const {
     sportMonksFixturesStore,
@@ -20,25 +15,15 @@ const TodaysFixturesPage = () => {
   const todaysFixtures =
     fixturesData === undefined || fixturesData === null
       ? fixturesData
-      : fixturesData
-          .filter((fixture) => {
-            if (!fixture.starting_at) return false;
-            return fixture.starting_at.startsWith(todayDate);
-          })
-          .sort((a, b) => {
-            const aStartingAt = a.starting_at ?? "";
-            const bStartingAt = b.starting_at ?? "";
-            if (aStartingAt !== bStartingAt) return aStartingAt.localeCompare(bStartingAt);
-            return a.fixture_name.localeCompare(b.fixture_name);
-          });
+      : fixturesData.filter((fixture) => {
+          if (!fixture.starting_at) return false;
+          return fixture.starting_at.startsWith(todayDate);
+        });
 
   return (
     <MainLayout>
       <div className="flex flex-col gap-4 max-w-3xl">
-        <div>
-          <h1>Today&apos;s fixtures</h1>
-          <p className="text-muted-foreground">{todayLabel}</p>
-        </div>
+        <h1>Today&apos;s fixtures</h1>
 
         {todaysFixtures === undefined ? (
           <p>Loading fixtures…</p>
