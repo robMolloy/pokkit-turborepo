@@ -26,7 +26,8 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdRequestsCollectionMigration()
-	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration()
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsResponsesCollectionMigration()
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsResponsesCollectionRenameMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByDateRangeRequestsCollectionMigration()
@@ -152,8 +153,8 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		}
 		return e.Next()
 	})
-	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(e.Record)
+	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsResponseRecordProxy(e.Record)
 		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
 			return fmt.Errorf("UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)

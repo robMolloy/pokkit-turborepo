@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsByFixtureIdResponsesCollectionId = "pbc_1167727908"
-const SportMonksMatchDetailsByFixtureIdResponsesCollectionName = "sportmonks_match_details_by_fixture_id_responses"
+const SportMonksMatchDetailsResponsesCollectionId = "pbc_1167727908"
+const SportMonksMatchDetailsResponsesCollectionName = "sportmonks_match_details_responses"
 
-func CreateSportMonksMatchDetailsByFixtureIdResponsesCollection(app core.App) error {
+func CreateSportMonksMatchDetailsResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -93,10 +93,10 @@ func CreateSportMonksMatchDetailsByFixtureIdResponsesCollection(app core.App) er
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailsByFixtureIdResponsesCollectionId + `",
+			"id": "` + SportMonksMatchDetailsResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailsByFixtureIdResponsesCollectionName + `",
+			"name": "` + SportMonksMatchDetailsResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +111,8 @@ func CreateSportMonksMatchDetailsByFixtureIdResponsesCollection(app core.App) er
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailsByFixtureIdResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByFixtureIdResponsesCollectionId)
+func DeleteSportMonksMatchDetailsResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -120,6 +120,10 @@ func DeleteSportMonksMatchDetailsByFixtureIdResponsesCollection(app core.App) er
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration() {
-	m.Register(CreateSportMonksMatchDetailsByFixtureIdResponsesCollection, DeleteSportMonksMatchDetailsByFixtureIdResponsesCollection)
+func RegisterSportMonksMatchDetailsResponsesCollectionMigration() {
+	m.Register(
+		CreateSportMonksMatchDetailsResponsesCollection,
+		DeleteSportMonksMatchDetailsResponsesCollection,
+		"RegisterMigration2_SportMonksMatchDetailsByFixtureIdResponsesCollection.go",
+	)
 }
