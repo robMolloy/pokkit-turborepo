@@ -1,31 +1,10 @@
 package SportMonksFixturesHelpers
 
 import (
-	"database/sql"
-	"errors"
 	"fmt"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 )
-
-func GetOrCreateSportMonksFixtureRecordProxyByFixtureId(app core.App, fixtureId string) (*SportMonksFixtureRecordProxy, error) {
-	existingRecord, err := app.FindFirstRecordByData(SportMonksFixturesCollectionName, "fixture_id", fixtureId)
-	if err == nil {
-		proxy := &SportMonksFixtureRecordProxy{}
-		proxy.SetProxyRecord(existingRecord)
-		return proxy, nil
-	}
-	if !errors.Is(err, sql.ErrNoRows) {
-		return nil, fmt.Errorf(
-			"app.FindFirstRecordByData(%q, \"fixture_id\", %q): %w",
-			SportMonksFixturesCollectionName,
-			fixtureId,
-			err,
-		)
-	}
-
-	return CreateSportMonksFixtureRecordProxy(app)
-}
 
 func GetAllSportMonksFixtureRecords(app core.App) ([]*core.Record, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesCollectionName)

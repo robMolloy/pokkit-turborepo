@@ -1,6 +1,8 @@
 package SportMonksFixturesHelpers
 
 import (
+	"database/sql"
+	"errors"
 	"fmt"
 	"strconv"
 
@@ -11,9 +13,26 @@ import (
 
 func UpsertSportMonksFixtureByFixtureId(app pbCore.App, fixture SportMonksApi.Fixture) error {
 	fixtureId := strconv.Itoa(fixture.ID)
-	fixtureRecordProxy, err := GetOrCreateSportMonksFixtureRecordProxyByFixtureId(app, fixtureId)
-	if err != nil {
-		return fmt.Errorf("GetOrCreateSportMonksFixtureRecordProxyByFixtureId: %w", err)
+
+	existingRecord, err := app.FindFirstRecordByData(SportMonksFixturesCollectionName, "fixture_id", fixtureId)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return fmt.Errorf(
+			"app.FindFirstRecordByData(%q, \"fixture_id\", %q): %w",
+			SportMonksFixturesCollectionName,
+			fixtureId,
+			err,
+		)
+	}
+
+	var fixtureRecordProxy *SportMonksFixtureRecordProxy
+	if errors.Is(err, sql.ErrNoRows) {
+		fixtureRecordProxy, err = CreateSportMonksFixtureRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksFixtureRecordProxy: %w", err)
+		}
+	} else {
+		fixtureRecordProxy = &SportMonksFixtureRecordProxy{}
+		fixtureRecordProxy.SetProxyRecord(existingRecord)
 	}
 
 	fixtureRecordProxy.SetFixtureId(fixtureId)
