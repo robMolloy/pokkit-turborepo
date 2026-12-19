@@ -24,6 +24,7 @@ func FetchMatchDetailsByDateRange(apiToken string, startDate string, endDate str
 	params := url.Values{}
 	params.Set("api_token", apiToken)
 	params.Set("include", "scores;lineups")
+	params.Set("per_page", "50")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {
