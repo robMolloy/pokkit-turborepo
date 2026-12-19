@@ -111,21 +111,6 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
-	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByDateRangeRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		matchDetailsByDateRangeRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByDateRangeRequestRecordProxy(e.Record)
-		apiToken, err := getSportMonksApiToken()
-		if err != nil {
-			return fmt.Errorf("getSportMonksApiToken error in OnMatchDetailsByDateRangeRequestsRecordAfterCreateSuccess: %w", err)
-		}
-
-		err = SportMonksMatchDetailsHelpers.FetchMatchDetailsByDateRangeResponseFromRequestRecord(app, &matchDetailsByDateRangeRequestRecordProxy, apiToken)
-		if err != nil {
-			return fmt.Errorf("FetchMatchDetailsByDateRangeResponseFromRequestRecord error in OnMatchDetailsByDateRangeRequestsRecordAfterCreateSuccess: %w", err)
-		}
-
-		return e.Next()
-	})
-
 	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		watcherRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsWatcherRequestByFixtureIdRecordProxy(e.Record)
 		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsWatcherRecordFromWatcherRequestRecord(app, &watcherRequestRecordProxy)
@@ -173,14 +158,6 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
 			return fmt.Errorf("UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
-		}
-		return e.Next()
-	})
-	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByDateRangeResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByDateRangeResponseRecordProxy(e.Record)
-		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordsFromMatchDetailsByDateRangeResponseIfSuccess(app, &responseRecordProxy)
-		if err != nil {
-			return fmt.Errorf("UpsertMatchDetailsRecordsFromMatchDetailsByDateRangeResponseIfSuccess error in OnMatchDetailsByDateRangeResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
 	})
