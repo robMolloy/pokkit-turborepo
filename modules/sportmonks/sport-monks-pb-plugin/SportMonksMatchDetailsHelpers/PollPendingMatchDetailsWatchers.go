@@ -1,8 +1,6 @@
 package SportMonksMatchDetailsHelpers
 
 import (
-	"database/sql"
-	"errors"
 	"fmt"
 
 	"ganigeorgiev.com/pocketbase/dbx"
@@ -89,7 +87,7 @@ func processPendingMatchDetailsWatcher(
 		return setWatcherFailed(app, watcherProxy, fmt.Errorf("match details fetch failed"))
 	}
 
-	if err := CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseProxy); err != nil {
+	if err := UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseProxy); err != nil {
 		return setWatcherFailed(app, watcherProxy, fmt.Errorf("upsert match details: %w", err))
 	}
 
@@ -107,21 +105,4 @@ func setWatcherFailed(app pbCore.App, watcherProxy *SportMonksMatchDetailsWatche
 		return fmt.Errorf("%w (also failed to save watcher failed status: %v)", cause, saveErr)
 	}
 	return cause
-}
-
-// FindMatchDetailsRecordByFixtureId returns the match details row for a fixture, if any.
-func FindMatchDetailsRecordByFixtureId(app pbCore.App, fixtureId string) (*SportMonksMatchDetailsRecordProxy, error) {
-	record, err := app.FindFirstRecordByFilter(
-		SportMonksMatchDetailsCollectionName,
-		"fixture_id={:fixtureId}",
-		dbx.Params{"fixtureId": fixtureId},
-	)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	proxy := ConvertUnproxiedRecordToSportMonksMatchDetailsRecordProxy(record)
-	return &proxy, nil
 }
