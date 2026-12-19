@@ -2,6 +2,7 @@ package sportMonksPbPlugin
 
 import (
 	"fmt"
+	"log"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksFixturesHelpers"
@@ -30,6 +31,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByDateRangeRequestsCollectionMigration()
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailPluralResponsesCollectionMigration()
 
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsCollectionMigration()
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsBySeasonIdRequestsCollectionMigration()
@@ -110,6 +112,21 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
+	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByDateRangeRequestsCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		matchDetailsByDateRangeRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByDateRangeRequestRecordProxy(e.Record)
+		apiToken, err := getSportMonksApiToken()
+		if err != nil {
+			return fmt.Errorf("getSportMonksApiToken error in OnMatchDetailsByDateRangeRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		err = SportMonksMatchDetailsHelpers.FetchMatchDetailsByDateRangeResponseFromRequestRecord(app, &matchDetailsByDateRangeRequestRecordProxy, apiToken)
+		if err != nil {
+			return fmt.Errorf("FetchMatchDetailsByDateRangeResponseFromRequestRecord error in OnMatchDetailsByDateRangeRequestsRecordAfterCreateSuccess: %w", err)
+		}
+
+		return e.Next()
+	})
+
 	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		watcherRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsWatcherRequestByFixtureIdRecordProxy(e.Record)
 		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsWatcherRecordFromWatcherRequestRecord(app, &watcherRequestRecordProxy)
@@ -159,6 +176,21 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
+	})
+	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailPluralResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailPluralResponseRecordProxy(e.Record)
+		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess(app, &responseRecordProxy)
+		if err != nil {
+			return fmt.Errorf("UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess error in OnMatchDetailsPluralResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+		return e.Next()
+	})
+
+	app.Cron().MustAdd("sportmonks_match_details_by_date_range", "* * * * *", func() {
+		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow(app)
+		if err != nil {
+			log.Println(err)
+		}
 	})
 
 }

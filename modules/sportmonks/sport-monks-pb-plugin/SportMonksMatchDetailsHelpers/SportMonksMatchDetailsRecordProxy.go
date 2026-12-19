@@ -36,6 +36,22 @@ func (a *SportMonksMatchDetailsRecordProxy) SetFixtureId(fixtureId string) {
 	a.Set("fixture_id", fixtureId)
 }
 
+func (a *SportMonksMatchDetailsRecordProxy) HomeTeamId() string {
+	return a.GetString("home_team_id")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetHomeTeamId(homeTeamId string) {
+	a.Set("home_team_id", homeTeamId)
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) AwayTeamId() string {
+	return a.GetString("away_team_id")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetAwayTeamId(awayTeamId string) {
+	a.Set("away_team_id", awayTeamId)
+}
+
 func (a *SportMonksMatchDetailsRecordProxy) Score() string {
 	return a.GetString("score")
 }
