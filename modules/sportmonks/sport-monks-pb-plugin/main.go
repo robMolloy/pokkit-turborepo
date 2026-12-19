@@ -160,4 +160,5 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		return e.Next()
 	})
 
+	SportMonksMatchDetailsHelpers.RegisterMatchDetailsWatcherPollCron(app)
 }
