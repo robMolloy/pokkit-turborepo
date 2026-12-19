@@ -16,18 +16,16 @@ const formatUtcDateTimeString = (date: Date) => {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}Z`;
 };
 
-const getTodayUtcDateTimeRange = () => {
-  const now = new Date();
-  const start = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0, 0),
-  );
-  const end = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999),
-  );
+const getTodayDateTimeRange = () => {
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+
+  const endOfToday = new Date(startOfToday);
+  endOfToday.setDate(endOfToday.getDate() + 1);
 
   return {
-    start: formatUtcDateTimeString(start),
-    end: formatUtcDateTimeString(end),
+    start: formatUtcDateTimeString(startOfToday),
+    end: formatUtcDateTimeString(endOfToday),
   };
 };
 
@@ -38,14 +36,11 @@ const formatFixtureKickoffTime = (startingAt: string) => {
 };
 
 const TodaysFixturesPage = () => {
-  const todayUtcRange = useMemo(() => getTodayUtcDateTimeRange(), []);
+  const todayRange = useMemo(() => getTodayDateTimeRange(), []);
   const todayLabel = useMemo(() => {
-    const now = new Date();
-    return now.toLocaleDateString(undefined, {
-      weekday: "long",
-      dateStyle: "long",
-      timeZone: "UTC",
-    });
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    return startOfToday.toLocaleDateString(undefined, { weekday: "long", dateStyle: "long" });
   }, []);
 
   const {
@@ -58,12 +53,12 @@ const TodaysFixturesPage = () => {
   const todaysFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
 
-    const { start, end } = todayUtcRange;
+    const { start, end } = todayRange;
 
     return sportMonksFixturesStore.data
       .filter((fixture) => {
         if (!fixture.starting_at) return false;
-        return fixture.starting_at >= start && fixture.starting_at <= end;
+        return fixture.starting_at >= start && fixture.starting_at < end;
       })
       .sort((a, b) => {
         const aStartingAt = a.starting_at ?? "";
@@ -71,14 +66,14 @@ const TodaysFixturesPage = () => {
         if (aStartingAt !== bStartingAt) return aStartingAt.localeCompare(bStartingAt);
         return a.fixture_name.localeCompare(b.fixture_name);
       });
-  }, [sportMonksFixturesStore.data, todayUtcRange]);
+  }, [sportMonksFixturesStore.data, todayRange]);
 
   return (
     <MainLayout>
       <div className="flex flex-col gap-4 max-w-3xl">
         <div>
           <h1>Today&apos;s fixtures</h1>
-          <p className="text-muted-foreground">{todayLabel} (UTC)</p>
+          <p className="text-muted-foreground">{todayLabel}</p>
         </div>
 
         {todaysFixtures === undefined ? (
