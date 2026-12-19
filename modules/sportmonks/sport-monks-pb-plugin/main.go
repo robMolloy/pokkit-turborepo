@@ -137,9 +137,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksFixturesHelpers.SportMonksFixturesBySeasonIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksFixturesHelpers.ConvertUnproxiedRecordToSportMonksFixturesBySeasonIdResponseRecordProxy(e.Record)
-		err := SportMonksFixturesHelpers.CreateFixtureRecordsFromFixturesResponseIfSuccess(app, &responseRecordProxy)
+		err := SportMonksFixturesHelpers.UpsertFixtureRecordsFromFixturesResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("CreateFixtureRecordsFromFixturesResponseIfSuccess error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("UpsertFixtureRecordsFromFixturesResponseIfSuccess error in OnFixturesResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
 	})

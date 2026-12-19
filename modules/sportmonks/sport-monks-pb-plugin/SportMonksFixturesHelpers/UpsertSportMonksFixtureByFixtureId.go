@@ -14,26 +14,19 @@ import (
 func UpsertSportMonksFixtureByFixtureId(app pbCore.App, fixture SportMonksApi.Fixture) error {
 	fixtureId := strconv.Itoa(fixture.ID)
 
-	existingRecord, err := app.FindFirstRecordByData(SportMonksFixturesCollectionName, "fixture_id", fixtureId)
-	if err != nil && !errors.Is(err, sql.ErrNoRows) {
-		return fmt.Errorf(
-			"app.FindFirstRecordByData(%q, \"fixture_id\", %q): %w",
-			SportMonksFixturesCollectionName,
-			fixtureId,
-			err,
-		)
+	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesCollectionName)
+	if err != nil {
+		return fmt.Errorf("app.FindCollectionByNameOrId in UpsertSportMonksFixtureByFixtureId (collectionName: %q): %w", SportMonksFixturesCollectionName, err)
 	}
 
-	var fixtureRecordProxy *SportMonksFixtureRecordProxy
-	if errors.Is(err, sql.ErrNoRows) {
-		fixtureRecordProxy, err = CreateSportMonksFixtureRecordProxy(app)
-		if err != nil {
-			return fmt.Errorf("CreateSportMonksFixtureRecordProxy: %w", err)
+	record, err := app.FindFirstRecordByData(collection, "fixture_id", fixtureId)
+	if err != nil {
+		if !errors.Is(err, sql.ErrNoRows) {
+			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksFixtureByFixtureId (fixtureId: %q): %w", fixtureId, err)
 		}
-	} else {
-		fixtureRecordProxy = &SportMonksFixtureRecordProxy{}
-		fixtureRecordProxy.SetProxyRecord(existingRecord)
+		record = pbCore.NewRecord(collection)
 	}
+	fixtureRecordProxy := ConvertUnproxiedRecordToSportMonksFixtureRecordProxy(record)
 
 	fixtureRecordProxy.SetFixtureId(fixtureId)
 	fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
@@ -43,7 +36,7 @@ func UpsertSportMonksFixtureByFixtureId(app pbCore.App, fixture SportMonksApi.Fi
 	if fixture.StartingAt != "" {
 		startingAt, err := types.ParseDateTime(fixture.StartingAt)
 		if err != nil {
-			return fmt.Errorf("types.ParseDateTime(%q): %w", fixture.StartingAt, err)
+			return fmt.Errorf("types.ParseDateTime error in UpsertSportMonksFixtureByFixtureId (%q): %w", fixture.StartingAt, err)
 		}
 		fixtureRecordProxy.SetStartingAt(startingAt)
 	}
@@ -51,6 +44,5 @@ func UpsertSportMonksFixtureByFixtureId(app pbCore.App, fixture SportMonksApi.Fi
 	if err := app.Save(fixtureRecordProxy); err != nil {
 		return fmt.Errorf("app.Save: %w", err)
 	}
-
 	return nil
 }

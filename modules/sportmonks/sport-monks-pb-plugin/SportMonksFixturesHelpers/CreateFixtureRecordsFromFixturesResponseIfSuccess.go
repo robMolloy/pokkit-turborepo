@@ -7,7 +7,7 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
-func CreateFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesResponseRecordProxy *SportMonksFixturesBySeasonIdResponseRecordProxy) error {
+func UpsertFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesResponseRecordProxy *SportMonksFixturesBySeasonIdResponseRecordProxy) error {
 	if fixturesResponseRecordProxy.Status() != "success" {
 		return nil
 	}
