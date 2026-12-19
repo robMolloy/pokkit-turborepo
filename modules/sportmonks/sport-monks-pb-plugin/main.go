@@ -121,9 +121,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 
 	app.OnRecordAfterUpdateSuccess(SportMonksLeaguesHelpers.SportMonksLeaguesResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeaguesResponseRecordProxy(e.Record)
-		err := SportMonksLeaguesHelpers.CreateLeagueRecordsFromLeaguesResponseIfSuccess(app, &responseRecordProxy)
+		err := SportMonksLeaguesHelpers.UpsertLeagueRecordsFromLeaguesResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("CreateLeagueRecordsFromLeaguesResponseIfSuccess error in OnLeaguesResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("UpsertLeagueRecordsFromLeaguesResponseIfSuccess error in OnLeaguesResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
 	})
@@ -145,17 +145,17 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksTeamsHelpers.SportMonksTeamsBySeasonIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksTeamsHelpers.ConvertUnproxiedRecordToSportMonksTeamsBySeasonIdResponseRecordProxy(e.Record)
-		err := SportMonksTeamsHelpers.CreateTeamRecordsFromTeamsResponseIfSuccess(app, &responseRecordProxy)
+		err := SportMonksTeamsHelpers.UpsertTeamRecordsFromTeamsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("CreateTeamRecordsFromTeamsResponseIfSuccess error in OnTeamsResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("UpsertTeamRecordsFromTeamsResponseIfSuccess error in OnTeamsResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsByFixtureIdResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(e.Record)
-		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseRecordProxy)
+		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("CreateMatchDetailsRecordFromMatchDetailsResponseIfSuccess error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess error in OnMatchDetailsResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
 	})
