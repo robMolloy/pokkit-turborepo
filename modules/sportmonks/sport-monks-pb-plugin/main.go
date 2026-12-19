@@ -176,5 +176,13 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		}
 		return e.Next()
 	})
+	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailPluralResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailPluralResponseRecordProxy(e.Record)
+		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess(app, &responseRecordProxy)
+		if err != nil {
+			return fmt.Errorf("UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess error in OnMatchDetailsPluralResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+		return e.Next()
+	})
 
 }
