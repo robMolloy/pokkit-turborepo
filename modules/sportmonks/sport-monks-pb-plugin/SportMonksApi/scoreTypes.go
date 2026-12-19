@@ -2,6 +2,7 @@ package SportMonksApi
 
 import (
 	"fmt"
+	"strconv"
 )
 
 type Score struct {
@@ -43,4 +44,25 @@ func GetFinalScoreFromScores(scores []Score) (string, error) {
 	}
 
 	return fmt.Sprintf("%d - %d", current.Home.Score.Goals, current.Away.Score.Goals), nil
+}
+
+func GetHomeAndAwayTeamIdsFromScores(scores []Score) (homeTeamId string, awayTeamId string, err error) {
+	for i := range scores {
+		score := &scores[i]
+		if score.Description != "CURRENT" {
+			continue
+		}
+		switch score.Score.Participant {
+		case "home":
+			homeTeamId = strconv.FormatInt(score.ParticipantID, 10)
+		case "away":
+			awayTeamId = strconv.FormatInt(score.ParticipantID, 10)
+		}
+	}
+
+	if homeTeamId == "" || awayTeamId == "" {
+		return "", "", fmt.Errorf("unable to resolve home and away team ids from scores: %v", scores)
+	}
+
+	return homeTeamId, awayTeamId, nil
 }

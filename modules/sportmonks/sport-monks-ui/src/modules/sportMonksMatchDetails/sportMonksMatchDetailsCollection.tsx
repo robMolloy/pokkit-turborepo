@@ -8,6 +8,8 @@ export const sportMonksMatchDetailsSchema = z.object({
   league_id: z.string(),
   season_id: z.string(),
   fixture_id: z.string(),
+  home_team_id: z.string(),
+  away_team_id: z.string(),
   score: z.string(),
   created: z.string(),
   updated: z.string(),

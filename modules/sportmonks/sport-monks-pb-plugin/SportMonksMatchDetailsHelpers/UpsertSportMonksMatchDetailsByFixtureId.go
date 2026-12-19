@@ -27,9 +27,16 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	}
 	matchDetailsRecordProxy := ConvertUnproxiedRecordToSportMonksMatchDetailsRecordProxy(record)
 
+	homeTeamId, awayTeamId, err := SportMonksApi.GetHomeAndAwayTeamIdsFromScores(detail.Scores)
+	if err != nil {
+		return fmt.Errorf("GetHomeAndAwayTeamIdsFromScores in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %q): %w", fixtureId, err)
+	}
+
 	matchDetailsRecordProxy.SetLeagueId(strconv.Itoa(detail.LeagueID))
 	matchDetailsRecordProxy.SetSeasonId(strconv.Itoa(detail.SeasonID))
 	matchDetailsRecordProxy.SetFixtureId(fixtureId)
+	matchDetailsRecordProxy.SetHomeTeamId(homeTeamId)
+	matchDetailsRecordProxy.SetAwayTeamId(awayTeamId)
 	matchDetailsRecordProxy.SetScore(scoreString)
 
 	if err := app.Save(&matchDetailsRecordProxy); err != nil {
