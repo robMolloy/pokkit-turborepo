@@ -31,11 +31,7 @@ func UpsertSportMonksLeagueByLeagueId(app pbCore.App, league SportMonksApi.Leagu
 	leagueRecordProxy.SetLeagueName(league.Name)
 	leagueRecordProxy.SetLeagueImageUrl(league.ImagePath)
 
-<<<<<<< HEAD
-	if err := app.Save(leagueRecordProxy); err != nil {
-=======
 	if err := app.Save(&leagueRecordProxy); err != nil {
->>>>>>> origin/main
 		return fmt.Errorf("app.Save: %w", err)
 	}
 	return nil
