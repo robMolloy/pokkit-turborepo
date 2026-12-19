@@ -2,19 +2,9 @@ import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { MainLayout } from "@repo/pokkit-components";
 import { useMemo } from "react";
 
-const formatDateTimeString = (date: Date) => date.toISOString().replace("T", " ");
-
-const getTodayDateTimeRange = () => {
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
-
-  const endOfToday = new Date(startOfToday);
-  endOfToday.setDate(endOfToday.getDate() + 1);
-
-  return {
-    start: formatDateTimeString(startOfToday),
-    end: formatDateTimeString(endOfToday),
-  };
+const getTodayDateString = () => {
+  const date = new Date();
+  return date.toISOString().split("T")[0]!;
 };
 
 const formatFixtureKickoffTime = (startingAt: string) => {
@@ -24,12 +14,16 @@ const formatFixtureKickoffTime = (startingAt: string) => {
 };
 
 const TodaysFixturesPage = () => {
-  const todayRange = useMemo(() => getTodayDateTimeRange(), []);
-  const todayLabel = useMemo(() => {
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-    return startOfToday.toLocaleDateString(undefined, { weekday: "long", dateStyle: "long" });
-  }, []);
+  const todayDate = useMemo(() => getTodayDateString(), []);
+  const todayLabel = useMemo(
+    () =>
+      new Date(`${todayDate}T00:00:00.000Z`).toLocaleDateString(undefined, {
+        weekday: "long",
+        dateStyle: "long",
+        timeZone: "UTC",
+      }),
+    [todayDate],
+  );
 
   const {
     sportMonksFixturesStore,
@@ -41,12 +35,10 @@ const TodaysFixturesPage = () => {
   const todaysFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
 
-    const { start, end } = todayRange;
-
     return sportMonksFixturesStore.data
       .filter((fixture) => {
         if (!fixture.starting_at) return false;
-        return fixture.starting_at >= start && fixture.starting_at < end;
+        return fixture.starting_at.startsWith(todayDate);
       })
       .sort((a, b) => {
         const aStartingAt = a.starting_at ?? "";
@@ -54,7 +46,7 @@ const TodaysFixturesPage = () => {
         if (aStartingAt !== bStartingAt) return aStartingAt.localeCompare(bStartingAt);
         return a.fixture_name.localeCompare(b.fixture_name);
       });
-  }, [sportMonksFixturesStore.data, todayRange]);
+  }, [sportMonksFixturesStore.data, todayDate]);
 
   return (
     <MainLayout>
