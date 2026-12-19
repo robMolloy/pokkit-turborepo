@@ -1,10 +1,35 @@
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
-import {
-  filterFixturesForLocalCalendarDay,
-  sortFixturesByStartingAt,
-} from "@/modules/sportMonksFixtures/sportMonksFixturesStore";
 import { MainLayout } from "@repo/pokkit-components";
 import { useMemo } from "react";
+
+const padUtcDateTimePart = (value: number, length = 2) => String(value).padStart(length, "0");
+
+const formatUtcDateTimeString = (date: Date) => {
+  const year = date.getUTCFullYear();
+  const month = padUtcDateTimePart(date.getUTCMonth() + 1);
+  const day = padUtcDateTimePart(date.getUTCDate());
+  const hours = padUtcDateTimePart(date.getUTCHours());
+  const minutes = padUtcDateTimePart(date.getUTCMinutes());
+  const seconds = padUtcDateTimePart(date.getUTCSeconds());
+  const milliseconds = padUtcDateTimePart(date.getUTCMilliseconds(), 3);
+
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}Z`;
+};
+
+const getTodayUtcDateTimeRange = () => {
+  const now = new Date();
+  const start = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0, 0),
+  );
+  const end = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999),
+  );
+
+  return {
+    start: formatUtcDateTimeString(start),
+    end: formatUtcDateTimeString(end),
+  };
+};
 
 const formatFixtureKickoffTime = (startingAt: string) => {
   const date = new Date(startingAt);
@@ -13,11 +38,15 @@ const formatFixtureKickoffTime = (startingAt: string) => {
 };
 
 const TodaysFixturesPage = () => {
-  const today = useMemo(() => new Date(), []);
-  const todayLabel = useMemo(
-    () => today.toLocaleDateString(undefined, { weekday: "long", dateStyle: "long" }),
-    [today],
-  );
+  const todayUtcRange = useMemo(() => getTodayUtcDateTimeRange(), []);
+  const todayLabel = useMemo(() => {
+    const now = new Date();
+    return now.toLocaleDateString(undefined, {
+      weekday: "long",
+      dateStyle: "long",
+      timeZone: "UTC",
+    });
+  }, []);
 
   const {
     sportMonksFixturesStore,
@@ -28,17 +57,28 @@ const TodaysFixturesPage = () => {
 
   const todaysFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
-    return sortFixturesByStartingAt(
-      filterFixturesForLocalCalendarDay(sportMonksFixturesStore.data, today),
-    );
-  }, [sportMonksFixturesStore.data, today]);
+
+    const { start, end } = todayUtcRange;
+
+    return sportMonksFixturesStore.data
+      .filter((fixture) => {
+        if (!fixture.starting_at) return false;
+        return fixture.starting_at >= start && fixture.starting_at <= end;
+      })
+      .sort((a, b) => {
+        const aStartingAt = a.starting_at ?? "";
+        const bStartingAt = b.starting_at ?? "";
+        if (aStartingAt !== bStartingAt) return aStartingAt.localeCompare(bStartingAt);
+        return a.fixture_name.localeCompare(b.fixture_name);
+      });
+  }, [sportMonksFixturesStore.data, todayUtcRange]);
 
   return (
     <MainLayout>
       <div className="flex flex-col gap-4 max-w-3xl">
         <div>
           <h1>Today&apos;s fixtures</h1>
-          <p className="text-muted-foreground">{todayLabel}</p>
+          <p className="text-muted-foreground">{todayLabel} (UTC)</p>
         </div>
 
         {todaysFixtures === undefined ? (
