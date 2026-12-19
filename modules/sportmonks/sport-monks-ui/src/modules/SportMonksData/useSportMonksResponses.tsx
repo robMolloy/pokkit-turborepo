@@ -2,7 +2,7 @@ import { useSportMonksFixturesBySeasonIdResponsesStore } from "@/modules/sportMo
 import { useSportMonksLeaguesResponsesStore } from "@/modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { useMemo } from "react";
-import { useSportMonksMatchDetailSingularResponsesStore } from "../sportMonksMatchDetailsByFixtureIdResponses/sportMonksMatchDetailsByFixtureIdResponsesStore";
+import { useSportMonksMatchDetailSingularResponsesStore } from "../sportMonksMatchDetailSingularResponses/sportMonksMatchDetailSingularResponsesStore";
 import { useSportMonksTeamsBySeasonIdResponsesStore } from "../sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
 
 export const useSportMonksResponses = () => {
