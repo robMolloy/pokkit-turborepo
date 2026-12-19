@@ -1,5 +1,6 @@
 import { useSportMonksTeamsStore } from "@/modules/sportMonksTeams/sportMonksTeamsStore";
-import { DisplayAnything, MainLayout } from "@repo/pokkit-components";
+import { MainLayout } from "@repo/pokkit-components";
+import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
 
 const TeamsPage = () => {
   const sportMonksTeamsStore = useSportMonksTeamsStore();
@@ -18,7 +19,26 @@ const TeamsPage = () => {
         ) : (
           <>
             <p className="text-muted-foreground">{teams.length} team(s)</p>
-            <DisplayAnything title="" data={teams} hideFunctions={true} expandLevel={1} />
+            <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+              {teams.map((team) => (
+                <Card key={team.id}>
+                  <CardHeader>
+                    <CardTitle className="text-base">{team.name}</CardTitle>
+                    <p className="text-muted-foreground text-sm">ID: {team.team_id}</p>
+                  </CardHeader>
+                  <CardContent className="flex flex-col gap-2">
+                    {team.teamImageUrl ? (
+                      <div className="bg-white rounded-sm p-2">
+                        <img src={team.teamImageUrl} alt={team.name} />
+                      </div>
+                    ) : null}
+                    <p className="text-muted-foreground text-xs break-all">
+                      {team.teamImageUrl || "No team image URL"}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </>
         )}
       </div>
