@@ -61,6 +61,18 @@ func CreateSportMonksTeamsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"exceptDomains": [],
+					"help": "",
+					"hidden": false,
+					"id": "url3840526950",
+					"name": "teamImageUrl",
+					"onlyDomains": [],
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "url"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
