@@ -52,12 +52,20 @@ func (a *SportMonksMatchDetailsRecordProxy) SetAwayTeamId(awayTeamId string) {
 	a.Set("away_team_id", awayTeamId)
 }
 
-func (a *SportMonksMatchDetailsRecordProxy) Score() string {
-	return a.GetString("score")
+func (a *SportMonksMatchDetailsRecordProxy) HomeTeamScore() int {
+	return a.GetInt("home_team_score")
 }
 
-func (a *SportMonksMatchDetailsRecordProxy) SetScore(score string) {
-	a.Set("score", score)
+func (a *SportMonksMatchDetailsRecordProxy) SetHomeTeamScore(homeTeamScore int) {
+	a.Set("home_team_score", homeTeamScore)
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) AwayTeamScore() int {
+	return a.GetInt("away_team_score")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetAwayTeamScore(awayTeamScore int) {
+	a.Set("away_team_score", awayTeamScore)
 }
 
 func CreateSportMonksMatchDetailsRecordProxy(app pbCore.App) (*SportMonksMatchDetailsRecordProxy, error) {

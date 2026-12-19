@@ -13,19 +13,27 @@ import (
 func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksApi.MatchDetail) error {
 	fixtureId := strconv.Itoa(detail.ID)
 
-	homeScore, err := SportMonksApi.GetCurrentHomeTeamScoreFromScores(detail.Scores)
-	if err != nil {
-		return fmt.Errorf("GetCurrentHomeTeamScoreFromScores in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %q): %w", fixtureId, err)
+	homeTeamId := ""
+	awayTeamId := ""
+	for _, participant := range detail.Participants {
+		if participant.Type == "home" {
+			homeTeamId = strconv.Itoa(participant.ID)
+		}
+		if participant.Type == "away" {
+			awayTeamId = strconv.Itoa(participant.ID)
+		}
 	}
 
-	awayScore, err := SportMonksApi.GetCurrentAwayTeamScoreFromScores(detail.Scores)
-	if err != nil {
-		return fmt.Errorf("GetCurrentAwayTeamScoreFromScores in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %q): %w", fixtureId, err)
+	homeScore := 0
+	awayScore := 0
+	for _, score := range detail.Scores {
+		if score.Description == "CURRENT" && score.Score.Participant == "home" {
+			homeScore = score.Score.Goals
+		}
+		if score.Description == "CURRENT" && score.Score.Participant == "away" {
+			awayScore = score.Score.Goals
+		}
 	}
-
-	scoreString := fmt.Sprintf("%d - %d", homeScore.Score.Goals, awayScore.Score.Goals)
-	homeTeamId := strconv.FormatInt(homeScore.ParticipantID, 10)
-	awayTeamId := strconv.FormatInt(awayScore.ParticipantID, 10)
 
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsCollectionName)
 	if err != nil {
@@ -46,7 +54,8 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	matchDetailsRecordProxy.SetFixtureId(fixtureId)
 	matchDetailsRecordProxy.SetHomeTeamId(homeTeamId)
 	matchDetailsRecordProxy.SetAwayTeamId(awayTeamId)
-	matchDetailsRecordProxy.SetScore(scoreString)
+	matchDetailsRecordProxy.SetHomeTeamScore(homeScore)
+	matchDetailsRecordProxy.SetAwayTeamScore(awayScore)
 
 	if err := app.Save(&matchDetailsRecordProxy); err != nil {
 		return fmt.Errorf("app.Save: %w", err)

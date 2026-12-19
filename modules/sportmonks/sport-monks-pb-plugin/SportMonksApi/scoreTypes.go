@@ -1,9 +1,5 @@
 package SportMonksApi
 
-import (
-	"fmt"
-)
-
 type Score struct {
 	ID            int64       `json:"id"`
 	FixtureID     int64       `json:"fixture_id"`
@@ -16,32 +12,4 @@ type Score struct {
 type ScoreDetail struct {
 	Goals       int    `json:"goals"`
 	Participant string `json:"participant"` // "home" or "away"
-}
-
-func GetCurrentHomeTeamScoreFromScores(scores []Score) (*Score, error) {
-	for i := range scores {
-		score := &scores[i]
-		if score.Description != "CURRENT" {
-			continue
-		}
-		if score.Score.Participant == "home" {
-			return score, nil
-		}
-	}
-
-	return nil, fmt.Errorf("unable to find current home team score from scores: %v", scores)
-}
-
-func GetCurrentAwayTeamScoreFromScores(scores []Score) (*Score, error) {
-	for i := range scores {
-		score := &scores[i]
-		if score.Description != "CURRENT" {
-			continue
-		}
-		if score.Score.Participant == "away" {
-			return score, nil
-		}
-	}
-
-	return nil, fmt.Errorf("unable to find current away team score from scores: %v", scores)
 }
