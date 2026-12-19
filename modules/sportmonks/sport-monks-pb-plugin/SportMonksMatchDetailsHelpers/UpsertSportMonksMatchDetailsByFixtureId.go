@@ -32,7 +32,11 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	matchDetailsRecordProxy.SetFixtureId(fixtureId)
 	matchDetailsRecordProxy.SetScore(scoreString)
 
+<<<<<<< HEAD
 	if err := app.Save(matchDetailsRecordProxy); err != nil {
+=======
+	if err := app.Save(&matchDetailsRecordProxy); err != nil {
+>>>>>>> origin/main
 		return fmt.Errorf("app.Save: %w", err)
 	}
 	return nil
