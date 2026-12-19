@@ -8,16 +8,16 @@ import (
 )
 
 func FetchMatchDetailsResponseFromRequestRecord(app pbCore.App, matchDetailsByFixtureIdRequestRecordProxy *SportMonksMatchDetailsByFixtureIdRequestRecordProxy, apiToken string) error {
-	matchDetailsResponseRecordProxy, err := CreateSportMonksMatchDetailsByFixtureIdResponseRecordProxy(app)
+	matchDetailsResponseRecordProxy, err := CreateSportMonksMatchDetailSingularResponseRecordProxy(app)
 	if err != nil {
-		return fmt.Errorf("CreateSportMonksMatchDetailsByFixtureIdResponseRecordProxy error in createAndSaveMatchDetailsByFixtureIdResponseRecord: %w", err)
+		return fmt.Errorf("CreateSportMonksMatchDetailSingularResponseRecordProxy error in createAndSaveMatchDetailSingularResponseRecord: %w", err)
 	}
 
 	matchDetailsResponseRecordProxy.SetStatus("pending")
 	matchDetailsResponseRecordProxy.SetRequestRelationId(matchDetailsByFixtureIdRequestRecordProxy.Id)
 	err = app.Save(matchDetailsResponseRecordProxy)
 	if err != nil {
-		return fmt.Errorf("save error in createAndSaveMatchDetailsByFixtureIdResponseRecord: %w", err)
+		return fmt.Errorf("save error in createAndSaveMatchDetailSingularResponseRecord: %w", err)
 	}
 
 	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, matchDetailsByFixtureIdRequestRecordProxy.SportmonksFixtureId())
@@ -31,7 +31,7 @@ func FetchMatchDetailsResponseFromRequestRecord(app pbCore.App, matchDetailsByFi
 
 	err = app.Save(matchDetailsResponseRecordProxy)
 	if err != nil {
-		return fmt.Errorf("save error in createAndSaveMatchDetailsByFixtureIdResponseRecord: %w", err)
+		return fmt.Errorf("save error in createAndSaveMatchDetailSingularResponseRecord: %w", err)
 	}
 
 	return nil
