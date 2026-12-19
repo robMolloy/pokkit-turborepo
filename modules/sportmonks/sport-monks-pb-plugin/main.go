@@ -129,9 +129,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	})
 	app.OnRecordAfterUpdateSuccess(SportMonksSeasonsHelpers.SportMonksSeasonsResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksSeasonsHelpers.ConvertUnproxiedRecordToSportMonksSeasonsResponseRecordProxy(e.Record)
-		err := SportMonksSeasonsHelpers.CreateSeasonRecordsFromSeasonsResponseIfSuccess(app, &responseRecordProxy)
+		err := SportMonksSeasonsHelpers.UpsertSeasonRecordsFromSeasonsResponseIfSuccess(app, &responseRecordProxy)
 		if err != nil {
-			return fmt.Errorf("CreateSeasonRecordsFromSeasonsResponseIfSuccess error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
+			return fmt.Errorf("UpsertSeasonRecordsFromSeasonsResponseIfSuccess error in OnSeasonsResponsesRecordAfterUpdateSuccess: %w", err)
 		}
 		return e.Next()
 	})
