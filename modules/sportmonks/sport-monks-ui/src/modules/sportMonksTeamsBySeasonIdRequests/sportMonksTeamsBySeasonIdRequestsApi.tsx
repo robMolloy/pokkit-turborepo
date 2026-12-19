@@ -7,12 +7,12 @@ import {
 
 export const createSportMonksTeamsBySeasonIdRequest = async (p: {
   pb: PocketBase;
-  data: Pick<TSportMonksTeamsBySeasonIdRequest, "team_id">;
+  data: Pick<TSportMonksTeamsBySeasonIdRequest, "sportmonks_seasonId">;
 }) => {
   try {
     const response = await p.pb
       .collection(sportMonksTeamsBySeasonIdRequestsCollectionName)
-      .create({ team_id: p.data.team_id });
+      .create({ sportmonks_seasonId: p.data.sportmonks_seasonId });
     const parsedResponse = sportMonksTeamsBySeasonIdRequestSchema.safeParse(response);
     if (!parsedResponse.success)
       return {
