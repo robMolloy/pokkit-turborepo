@@ -18,12 +18,7 @@ func UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess(app pbCore.
 	}
 
 	for _, detail := range matchDetailsByDateRangeResponse.Data {
-		scoreString, err := SportMonksApi.GetFinalScoreFromScores(detail.Scores)
-		if err != nil {
-			return fmt.Errorf("GetFinalScoreFromScores error in UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess (fixtureId %d): %w", detail.ID, err)
-		}
-
-		if err := UpsertSportMonksMatchDetailsByFixtureId(app, detail, scoreString); err != nil {
+		if err := UpsertSportMonksMatchDetailsByFixtureId(app, detail); err != nil {
 			return fmt.Errorf("UpsertSportMonksMatchDetailsByFixtureId error in UpsertMatchDetailsRecordsFromMatchDetailPluralResponseIfSuccess (fixtureId %d): %w", detail.ID, err)
 		}
 	}
