@@ -9,6 +9,10 @@ type MatchDetailsResponse struct {
 	Data MatchDetail `json:"data"`
 }
 
+type MatchDetailsByDateRangeResponse struct {
+	Data []MatchDetail `json:"data"`
+}
+
 type MatchDetail struct {
 	ID                  int      `json:"id"`
 	Lineups             []Lineup `json:"lineups"`
@@ -39,6 +43,15 @@ func ConvertJsonToMatchDetailsResponse(jsonStr string) (*MatchDetailsResponse, e
 	err := json.Unmarshal([]byte(jsonStr), &result)
 	if err != nil {
 		return nil, fmt.Errorf("error json.Unmarshal in ConvertJsonToMatchDetailsResponse: %w", err)
+	}
+	return result, nil
+}
+
+func ConvertJsonToMatchDetailsByDateRangeResponse(jsonStr string) (*MatchDetailsByDateRangeResponse, error) {
+	var result *MatchDetailsByDateRangeResponse
+	err := json.Unmarshal([]byte(jsonStr), &result)
+	if err != nil {
+		return nil, fmt.Errorf("error json.Unmarshal in ConvertJsonToMatchDetailsByDateRangeResponse: %w", err)
 	}
 	return result, nil
 }
