@@ -82,6 +82,13 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
             Fixtures
           </SidebarButton>
           <SidebarButton
+            href="/todays-fixtures"
+            isHighlighted={location.pathname === "/todays-fixtures"}
+            iconName="Home"
+          >
+            Today's fixtures
+          </SidebarButton>
+          <SidebarButton
             href="/teams"
             isHighlighted={location.pathname === "/teams"}
             iconName="Home"

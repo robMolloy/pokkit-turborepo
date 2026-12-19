@@ -6,57 +6,57 @@ import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
-var _ pbCore.RecordProxy = (*SportMonksMatchDetailsByFixtureIdResponseRecordProxy)(nil)
+var _ pbCore.RecordProxy = (*SportMonksMatchDetailSingularResponseRecordProxy)(nil)
 
-type SportMonksMatchDetailsByFixtureIdResponseRecordProxy struct {
+type SportMonksMatchDetailSingularResponseRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
-func (a *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) Status() string {
+func (a *SportMonksMatchDetailSingularResponseRecordProxy) Status() string {
 	return a.GetString("status")
 }
 
-func (a *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) SetStatus(status string) {
+func (a *SportMonksMatchDetailSingularResponseRecordProxy) SetStatus(status string) {
 	a.Set("status", status)
 }
 
-func (a *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) RequestRelationId() string {
+func (a *SportMonksMatchDetailSingularResponseRecordProxy) RequestRelationId() string {
 	return a.GetString("requestRelationId")
 }
 
-func (a *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) SetRequestRelationId(requestRelationId string) {
+func (a *SportMonksMatchDetailSingularResponseRecordProxy) SetRequestRelationId(requestRelationId string) {
 	a.Set("requestRelationId", requestRelationId)
 }
 
-func (a *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) RawData() string {
+func (a *SportMonksMatchDetailSingularResponseRecordProxy) RawData() string {
 	return a.GetString("raw_data")
 }
 
-func (a *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) SetRawData(rawData any) {
+func (a *SportMonksMatchDetailSingularResponseRecordProxy) SetRawData(rawData any) {
 	a.Set("raw_data", rawData)
 }
 
-func CreateSportMonksMatchDetailsByFixtureIdResponseRecordProxy(app pbCore.App) (*SportMonksMatchDetailsByFixtureIdResponseRecordProxy, error) {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByFixtureIdResponsesCollectionName)
+func CreateSportMonksMatchDetailSingularResponseRecordProxy(app pbCore.App) (*SportMonksMatchDetailSingularResponseRecordProxy, error) {
+	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailSingularResponsesCollectionName)
 	if err != nil {
-		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", SportMonksMatchDetailsByFixtureIdResponsesCollectionName, err)
+		return nil, fmt.Errorf("app.FindCollectionByNameOrId(%q): %w", SportMonksMatchDetailSingularResponsesCollectionName, err)
 	}
 	record := pbCore.NewRecord(collection)
-	proxy := &SportMonksMatchDetailsByFixtureIdResponseRecordProxy{}
+	proxy := &SportMonksMatchDetailSingularResponseRecordProxy{}
 	proxy.SetProxyRecord(record)
 	return proxy, nil
 }
 
-func ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(unproxiedRecord *pbCore.Record) SportMonksMatchDetailsByFixtureIdResponseRecordProxy {
-	proxy := &SportMonksMatchDetailsByFixtureIdResponseRecordProxy{}
+func ConvertUnproxiedRecordToSportMonksMatchDetailSingularResponseRecordProxy(unproxiedRecord *pbCore.Record) SportMonksMatchDetailSingularResponseRecordProxy {
+	proxy := &SportMonksMatchDetailSingularResponseRecordProxy{}
 	proxy.SetProxyRecord(unproxiedRecord)
 	return *proxy
 }
 
-func ConvertUnproxiedRecordsToSportMonksMatchDetailsByFixtureIdResponseRecordProxies(unproxiedRecords []*pbCore.Record) []SportMonksMatchDetailsByFixtureIdResponseRecordProxy {
-	proxies := []SportMonksMatchDetailsByFixtureIdResponseRecordProxy{}
+func ConvertUnproxiedRecordsToSportMonksMatchDetailSingularResponseRecordProxies(unproxiedRecords []*pbCore.Record) []SportMonksMatchDetailSingularResponseRecordProxy {
+	proxies := []SportMonksMatchDetailSingularResponseRecordProxy{}
 	for _, unproxiedRecord := range unproxiedRecords {
-		proxies = append(proxies, ConvertUnproxiedRecordToSportMonksMatchDetailsByFixtureIdResponseRecordProxy(unproxiedRecord))
+		proxies = append(proxies, ConvertUnproxiedRecordToSportMonksMatchDetailSingularResponseRecordProxy(unproxiedRecord))
 	}
 	return proxies
 }
