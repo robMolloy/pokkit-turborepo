@@ -15,10 +15,7 @@ const TodaysFixturesPage = () => {
   const todaysFixtures =
     fixturesData === undefined || fixturesData === null
       ? fixturesData
-      : fixturesData.filter((fixture) => {
-          if (!fixture.starting_at) return false;
-          return fixture.starting_at.startsWith(todayDate);
-        });
+      : fixturesData.filter((fixture) => fixture.starting_at.startsWith(todayDate));
 
   return (
     <MainLayout>
@@ -50,7 +47,7 @@ const TodaysFixturesPage = () => {
                 return (
                   <li key={fixture.id} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:gap-4">
                     <div className="shrink-0 text-muted-foreground text-sm tabular-nums sm:w-48">
-                      {fixture.starting_at ?? "—"}
+                      {fixture.starting_at}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="font-medium">{fixture.fixture_name}</div>
