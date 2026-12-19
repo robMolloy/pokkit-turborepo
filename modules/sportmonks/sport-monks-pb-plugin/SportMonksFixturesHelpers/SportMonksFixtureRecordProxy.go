@@ -61,6 +61,18 @@ func (a *SportMonksFixtureRecordProxy) SetStartingAt(startingAt types.DateTime) 
 	a.Set("starting_at", startingAt)
 }
 
+func (a *SportMonksFixtureRecordProxy) SetStartingAtByTimestamp(timestamp string) error {
+	if timestamp == "" {
+		return nil
+	}
+	startingAt, err := types.ParseDateTime(timestamp)
+	if err != nil {
+		return fmt.Errorf("types.ParseDateTime starting_at (%q): %w", timestamp, err)
+	}
+	a.SetStartingAt(startingAt)
+	return nil
+}
+
 func CreateSportMonksFixtureRecordProxy(app pbCore.App) (*SportMonksFixtureRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesCollectionName)
 	if err != nil {
