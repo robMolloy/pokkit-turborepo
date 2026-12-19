@@ -1,3 +1,4 @@
+import { FixtureTeamMatchupRow } from "@/modules/sportMonksFixtures/resolveFixtureTeams";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { MainLayout } from "@repo/pokkit-components";
 
@@ -9,6 +10,8 @@ const TodaysFixturesPage = () => {
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
+    indexedSportMonksTeams,
+    indexedSportMonksTeamsByName,
   } = useSportMonksData();
 
   const fixturesData = sportMonksFixturesStore.data;
@@ -50,7 +53,11 @@ const TodaysFixturesPage = () => {
                       {fixture.starting_at}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-medium">{fixture.fixture_name}</div>
+                      <FixtureTeamMatchupRow
+                        fixture={fixture}
+                        indexedSportMonksTeams={indexedSportMonksTeams ?? undefined}
+                        indexedSportMonksTeamsByName={indexedSportMonksTeamsByName ?? undefined}
+                      />
                       <div className="text-muted-foreground text-sm">{leagueLabel}</div>
                     </div>
                     <div className="shrink-0 text-sm sm:text-right">
