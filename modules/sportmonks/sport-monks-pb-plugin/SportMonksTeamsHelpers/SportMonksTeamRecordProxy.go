@@ -12,6 +12,14 @@ type SportMonksTeamRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
+func (a *SportMonksTeamRecordProxy) Name() string {
+	return a.GetString("name")
+}
+
+func (a *SportMonksTeamRecordProxy) SetName(name string) {
+	a.Set("name", name)
+}
+
 func (a *SportMonksTeamRecordProxy) TeamId() string {
 	return a.GetString("team_id")
 }
@@ -20,12 +28,12 @@ func (a *SportMonksTeamRecordProxy) SetTeamId(teamId string) {
 	a.Set("team_id", teamId)
 }
 
-func (a *SportMonksTeamRecordProxy) Name() string {
-	return a.GetString("name")
+func (a *SportMonksTeamRecordProxy) TeamImageUrl() string {
+	return a.GetString("teamImageUrl")
 }
 
-func (a *SportMonksTeamRecordProxy) SetName(name string) {
-	a.Set("name", name)
+func (a *SportMonksTeamRecordProxy) SetTeamImageUrl(teamImageUrl string) {
+	a.Set("teamImageUrl", teamImageUrl)
 }
 
 func CreateSportMonksTeamRecordProxy(app pbCore.App) (*SportMonksTeamRecordProxy, error) {
@@ -43,4 +51,12 @@ func ConvertUnproxiedRecordToSportMonksTeamRecordProxy(unproxiedRecord *pbCore.R
 	proxy := &SportMonksTeamRecordProxy{}
 	proxy.SetProxyRecord(unproxiedRecord)
 	return *proxy
+}
+
+func ConvertUnproxiedRecordsToSportMonksTeamRecordProxies(unproxiedRecords []*pbCore.Record) []SportMonksTeamRecordProxy {
+	proxies := []SportMonksTeamRecordProxy{}
+	for _, unproxiedRecord := range unproxiedRecords {
+		proxies = append(proxies, ConvertUnproxiedRecordToSportMonksTeamRecordProxy(unproxiedRecord))
+	}
+	return proxies
 }

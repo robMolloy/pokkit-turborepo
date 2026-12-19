@@ -3,6 +3,7 @@ import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
+import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
@@ -112,6 +113,27 @@ const IndexPage = () => {
                   }}
                 >
                   Create fixtures for {selectedSeasonsCount} season
+                  {selectedSeasonsCount === 1 ? "" : "s"}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={async () => {
+                    const promises = Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
+                      const resp = await createSportMonksTeamsBySeasonIdRequest({
+                        pb,
+                        data: { sportmonks_seasonId: selectedSeasonId },
+                      });
+
+                      const toastFn = resp.success ? toast.success : toast.error;
+                      toastFn(...createToastProps(resp.messages));
+
+                      return resp;
+                    });
+
+                    await Promise.all(promises);
+                    setSelectedSeasonIds(new Set());
+                  }}
+                >
+                  Get teams for {selectedSeasonsCount} season
                   {selectedSeasonsCount === 1 ? "" : "s"}
                 </DropdownMenuItem>
               </DropdownMenuContent>
