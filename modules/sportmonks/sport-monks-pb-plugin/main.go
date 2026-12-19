@@ -29,8 +29,11 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration()
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsFixtureIdUniqueIndexMigration()
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherSuccessStatusMigration()
 
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsCollectionMigration()
+	SportMonksTeamsHelpers.RegisterSportMonksTeamsTeamIdFieldMigration()
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsBySeasonIdRequestsCollectionMigration()
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsBySeasonIdResponsesCollectionMigration()
 
@@ -106,6 +109,11 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 			return fmt.Errorf("FetchMatchDetailsResponseFromRequestRecord error in OnMatchDetailsByFixtureIdRequestsRecordAfterCreateSuccess: %w", err)
 		}
 
+		return e.Next()
+	})
+
+	app.OnServe().BindFunc(func(e *pbCore.ServeEvent) error {
+		SportMonksMatchDetailsHelpers.RegisterMatchDetailsWatcherCronJobs(e.App, getSportMonksApiToken)
 		return e.Next()
 	})
 

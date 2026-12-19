@@ -43,6 +43,7 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 					"values": [
 						"pending",
 						"running",
+						"success",
 						"failed"
 					]
 				},
