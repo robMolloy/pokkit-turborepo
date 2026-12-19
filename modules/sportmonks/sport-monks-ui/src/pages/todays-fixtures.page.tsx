@@ -2,19 +2,7 @@ import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { MainLayout } from "@repo/pokkit-components";
 import { useMemo } from "react";
 
-const padUtcDateTimePart = (value: number, length = 2) => String(value).padStart(length, "0");
-
-const formatUtcDateTimeString = (date: Date) => {
-  const year = date.getUTCFullYear();
-  const month = padUtcDateTimePart(date.getUTCMonth() + 1);
-  const day = padUtcDateTimePart(date.getUTCDate());
-  const hours = padUtcDateTimePart(date.getUTCHours());
-  const minutes = padUtcDateTimePart(date.getUTCMinutes());
-  const seconds = padUtcDateTimePart(date.getUTCSeconds());
-  const milliseconds = padUtcDateTimePart(date.getUTCMilliseconds(), 3);
-
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}Z`;
-};
+const formatDateTimeString = (date: Date) => date.toISOString().replace("T", " ");
 
 const getTodayDateTimeRange = () => {
   const startOfToday = new Date();
@@ -24,8 +12,8 @@ const getTodayDateTimeRange = () => {
   endOfToday.setDate(endOfToday.getDate() + 1);
 
   return {
-    start: formatUtcDateTimeString(startOfToday),
-    end: formatUtcDateTimeString(endOfToday),
+    start: formatDateTimeString(startOfToday),
+    end: formatDateTimeString(endOfToday),
   };
 };
 
