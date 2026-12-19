@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 var _ pbCore.RecordProxy = (*SportMonksSeasonRecordProxy)(nil)
@@ -34,6 +35,22 @@ func (a *SportMonksSeasonRecordProxy) LeagueId() string {
 
 func (a *SportMonksSeasonRecordProxy) SetLeagueId(leagueId string) {
 	a.Set("league_id", leagueId)
+}
+
+func (a *SportMonksSeasonRecordProxy) StartingAt() types.DateTime {
+	return a.GetDateTime("starting_at")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetStartingAt(startingAt types.DateTime) {
+	a.Set("starting_at", startingAt)
+}
+
+func (a *SportMonksSeasonRecordProxy) EndingAt() types.DateTime {
+	return a.GetDateTime("ending_at")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetEndingAt(endingAt types.DateTime) {
+	a.Set("ending_at", endingAt)
 }
 
 func CreateSportMonksSeasonRecordProxy(app pbCore.App) (*SportMonksSeasonRecordProxy, error) {
