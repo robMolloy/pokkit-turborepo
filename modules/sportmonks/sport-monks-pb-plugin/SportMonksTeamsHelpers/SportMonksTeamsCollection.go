@@ -46,6 +46,21 @@ func CreateSportMonksTeamsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text694999214",
+					"max": 0,
+					"min": 0,
+					"name": "team_id",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
@@ -67,7 +82,9 @@ func CreateSportMonksTeamsCollection(app core.App) error {
 				}
 			],
 			"id": "` + SportMonksTeamsCollectionId + `",
-			"indexes": [],
+			"indexes": [
+				"CREATE UNIQUE INDEX ` + "`" + `idx_pn7s8uccb3` + "`" + ` ON ` + "`" + SportMonksTeamsCollectionName + "`" + ` (` + "`" + `team_id` + "`" + `)"
+			],
 			"listRule": "",
 			"name": "` + SportMonksTeamsCollectionName + `",
 			"system": false,
