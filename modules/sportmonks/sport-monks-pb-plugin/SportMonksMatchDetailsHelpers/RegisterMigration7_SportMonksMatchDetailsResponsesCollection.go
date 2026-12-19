@@ -7,6 +7,9 @@ import (
 
 const sportMonksMatchDetailsByFixtureIdResponsesCollectionNameLegacy = "sportmonks_match_details_by_fixture_id_responses"
 
+// Intermediate name from an earlier rename on main before this PR's final collection name.
+const sportMonksMatchDetailSingularResponsesCollectionNameLegacy = "sportmonks_match_detail_singular_responses"
+
 func renameSportMonksMatchDetailsResponsesCollection(app core.App) error {
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsResponsesCollectionId)
 	if err != nil {
@@ -27,11 +30,11 @@ func revertSportMonksMatchDetailsResponsesCollectionName(app core.App) error {
 		return err
 	}
 
-	if collection.Name == sportMonksMatchDetailsByFixtureIdResponsesCollectionNameLegacy {
+	if collection.Name == sportMonksMatchDetailSingularResponsesCollectionNameLegacy {
 		return nil
 	}
 
-	collection.Name = sportMonksMatchDetailsByFixtureIdResponsesCollectionNameLegacy
+	collection.Name = sportMonksMatchDetailSingularResponsesCollectionNameLegacy
 	return app.Save(collection)
 }
 
