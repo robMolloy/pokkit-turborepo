@@ -45,17 +45,3 @@ func GetCurrentAwayTeamScoreFromScores(scores []Score) (*Score, error) {
 
 	return nil, fmt.Errorf("unable to find current away team score from scores: %v", scores)
 }
-
-func GetFinalScoreFromScores(scores []Score) (string, error) {
-	homeScore, err := GetCurrentHomeTeamScoreFromScores(scores)
-	if err != nil {
-		return "", err
-	}
-
-	awayScore, err := GetCurrentAwayTeamScoreFromScores(scores)
-	if err != nil {
-		return "", err
-	}
-
-	return fmt.Sprintf("%d - %d", homeScore.Score.Goals, awayScore.Score.Goals), nil
-}
