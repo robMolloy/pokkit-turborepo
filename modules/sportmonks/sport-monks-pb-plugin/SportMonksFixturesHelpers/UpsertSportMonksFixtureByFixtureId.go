@@ -41,7 +41,7 @@ func UpsertSportMonksFixtureByFixtureId(app pbCore.App, fixture SportMonksApi.Fi
 		fixtureRecordProxy.SetStartingAt(startingAt)
 	}
 
-	if err := app.Save(fixtureRecordProxy); err != nil {
+	if err := app.Save(&fixtureRecordProxy); err != nil {
 		return fmt.Errorf("app.Save: %w", err)
 	}
 	return nil

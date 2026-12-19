@@ -25,12 +25,10 @@ func UpsertSportMonksTeamByTeamId(app pbCore.App, team SportMonksApi.Team) error
 		}
 		record = pbCore.NewRecord(collection)
 	}
-	teamRecordProxy := ConvertUnproxiedRecordToSportMonksTeamRecordProxy(record)
+	record.Set("team_id", teamId)
+	record.Set("name", team.Name)
 
-	teamRecordProxy.SetTeamId(teamId)
-	teamRecordProxy.SetName(team.Name)
-
-	if err := app.Save(teamRecordProxy); err != nil {
+	if err := app.Save(record); err != nil {
 		return fmt.Errorf("app.Save: %w", err)
 	}
 	return nil
