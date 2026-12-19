@@ -14,12 +14,12 @@ func UpsertFixtureRecordsFromFixturesResponseIfSuccess(app pbCore.App, fixturesR
 	rawData := fixturesResponseRecordProxy.RawData()
 	fixturesResponse, err := SportMonksApi.ConvertJsonToFixturesResponse(rawData)
 	if err != nil {
-		return fmt.Errorf("convertJsonToFixturesResponse error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+		return fmt.Errorf("convertJsonToFixturesResponse error in UpsertFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
 	}
 
 	for _, fixture := range fixturesResponse.Data {
 		if err := UpsertSportMonksFixtureByFixtureId(app, fixture); err != nil {
-			return fmt.Errorf("UpsertSportMonksFixtureByFixtureId error in CreateFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
+			return fmt.Errorf("UpsertSportMonksFixtureByFixtureId error in UpsertFixtureRecordsFromFixturesResponseIfSuccess: %w", err)
 		}
 	}
 
