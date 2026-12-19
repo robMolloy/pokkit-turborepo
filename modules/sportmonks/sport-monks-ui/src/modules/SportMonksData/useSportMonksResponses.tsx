@@ -2,7 +2,7 @@ import { useSportMonksFixturesBySeasonIdResponsesStore } from "@/modules/sportMo
 import { useSportMonksLeaguesResponsesStore } from "@/modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { useMemo } from "react";
-import { useSportMonksMatchDetailsByFixtureIdResponsesStore } from "../sportMonksMatchDetailsByFixtureIdResponses/sportMonksMatchDetailsByFixtureIdResponsesStore";
+import { useSportMonksMatchDetailSingularResponsesStore } from "../sportMonksMatchDetailSingularResponses/sportMonksMatchDetailSingularResponsesStore";
 import { useSportMonksTeamsBySeasonIdResponsesStore } from "../sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
 
 export const useSportMonksResponses = () => {
@@ -10,8 +10,8 @@ export const useSportMonksResponses = () => {
     useSportMonksFixturesBySeasonIdResponsesStore();
   const sportMonksLeaguesResponsesStore = useSportMonksLeaguesResponsesStore();
   const sportMonksSeasonsResponsesStore = useSportMonksSeasonsResponsesStore();
-  const sportMonksMatchDetailsByFixtureIdResponsesStore =
-    useSportMonksMatchDetailsByFixtureIdResponsesStore();
+  const sportMonksMatchDetailSingularResponsesStore =
+    useSportMonksMatchDetailSingularResponsesStore();
   const sportMonksTeamsBySeasonIdResponsesStore = useSportMonksTeamsBySeasonIdResponsesStore();
 
   const isLoading = useMemo(() => {
@@ -19,14 +19,14 @@ export const useSportMonksResponses = () => {
       ...(sportMonksFixturesBySeasonIdResponsesStore.data ?? []),
       ...(sportMonksLeaguesResponsesStore.data ?? []),
       ...(sportMonksSeasonsResponsesStore.data ?? []),
-      ...(sportMonksMatchDetailsByFixtureIdResponsesStore.data ?? []),
+      ...(sportMonksMatchDetailSingularResponsesStore.data ?? []),
       ...(sportMonksTeamsBySeasonIdResponsesStore.data ?? []),
     ].some((response) => response.status === "pending");
   }, [
     sportMonksFixturesBySeasonIdResponsesStore.data,
     sportMonksLeaguesResponsesStore.data,
     sportMonksSeasonsResponsesStore.data,
-    sportMonksMatchDetailsByFixtureIdResponsesStore.data,
+    sportMonksMatchDetailSingularResponsesStore.data,
     sportMonksTeamsBySeasonIdResponsesStore.data,
   ]);
 

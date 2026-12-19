@@ -7,7 +7,7 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
-func UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app pbCore.App, matchDetailsResponseRecordProxy *SportMonksMatchDetailsByFixtureIdResponseRecordProxy) error {
+func UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app pbCore.App, matchDetailsResponseRecordProxy *SportMonksMatchDetailSingularResponseRecordProxy) error {
 	if matchDetailsResponseRecordProxy.Status() != "success" {
 		return nil
 	}

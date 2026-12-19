@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsByDateRangeResponsesCollectionId = "pbc_1167727916"
-const SportMonksMatchDetailsByDateRangeResponsesCollectionName = "sportmonks_match_details_by_date_range_responses"
+const SportMonksMatchDetailPluralResponsesCollectionId = "pbc_1167727916"
+const SportMonksMatchDetailPluralResponsesCollectionName = "sportmonks_match_detail_plural_responses"
 
-func CreateSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) error {
+func CreateSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -33,7 +33,7 @@ func CreateSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) er
 				{
 					"help": "",
 					"hidden": false,
-					"id": "select2063623453",
+					"id": "select2063623454",
 					"maxSelect": 0,
 					"name": "status",
 					"presentable": false,
@@ -64,7 +64,7 @@ func CreateSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) er
 				{
 					"help": "",
 					"hidden": false,
-					"id": "json2252687306",
+					"id": "json2252687307",
 					"maxSize": 0,
 					"name": "raw_data",
 					"presentable": false,
@@ -93,10 +93,10 @@ func CreateSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) er
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailsByDateRangeResponsesCollectionId + `",
+			"id": "` + SportMonksMatchDetailPluralResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailsByDateRangeResponsesCollectionName + `",
+			"name": "` + SportMonksMatchDetailPluralResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +111,8 @@ func CreateSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) er
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByDateRangeResponsesCollectionId)
+func DeleteSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailPluralResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -120,6 +120,6 @@ func DeleteSportMonksMatchDetailsByDateRangeResponsesCollection(app core.App) er
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksMatchDetailsByDateRangeResponsesCollectionMigration() {
-	m.Register(CreateSportMonksMatchDetailsByDateRangeResponsesCollection, DeleteSportMonksMatchDetailsByDateRangeResponsesCollection)
+func RegisterSportMonksMatchDetailPluralResponsesCollectionMigration() {
+	m.Register(CreateSportMonksMatchDetailPluralResponsesCollection, DeleteSportMonksMatchDetailPluralResponsesCollection)
 }
