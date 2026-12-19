@@ -6,7 +6,7 @@ import (
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
-const SportMonksMatchDetailsByDateRangeRequestCronJobId = "sportmonks_match_details_by_date_range_request"
+const SportMonksMatchDetailsByDateRangeRequestCronJobId = "sportmonks_match_details_by_date_range"
 
 // BindSportMonksMatchDetailsByDateRangeRequestCronJob registers a cron job that creates a
 // sportmonks_match_details_by_date_range_requests record once per minute.
