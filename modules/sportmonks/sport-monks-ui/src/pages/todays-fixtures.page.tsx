@@ -1,23 +1,13 @@
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { MainLayout } from "@repo/pokkit-components";
-import { useMemo } from "react";
-
-const getTodayDateString = () => {
-  const date = new Date();
-  return date.toISOString().split("T")[0]!;
-};
 
 const TodaysFixturesPage = () => {
-  const todayDate = useMemo(() => getTodayDateString(), []);
-  const todayLabel = useMemo(
-    () =>
-      new Date(`${todayDate}T00:00:00.000Z`).toLocaleDateString(undefined, {
-        weekday: "long",
-        dateStyle: "long",
-        timeZone: "UTC",
-      }),
-    [todayDate],
-  );
+  const todayDate = new Date().toISOString().split("T")[0]!;
+  const todayLabel = new Date(`${todayDate}T00:00:00.000Z`).toLocaleDateString(undefined, {
+    weekday: "long",
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
 
   const {
     sportMonksFixturesStore,
@@ -26,21 +16,21 @@ const TodaysFixturesPage = () => {
     indexedSportMonksMatchDetailsByFixtureId,
   } = useSportMonksData();
 
-  const todaysFixtures = useMemo(() => {
-    if (!sportMonksFixturesStore.data) return sportMonksFixturesStore.data;
-
-    return sportMonksFixturesStore.data
-      .filter((fixture) => {
-        if (!fixture.starting_at) return false;
-        return fixture.starting_at.startsWith(todayDate);
-      })
-      .sort((a, b) => {
-        const aStartingAt = a.starting_at ?? "";
-        const bStartingAt = b.starting_at ?? "";
-        if (aStartingAt !== bStartingAt) return aStartingAt.localeCompare(bStartingAt);
-        return a.fixture_name.localeCompare(b.fixture_name);
-      });
-  }, [sportMonksFixturesStore.data, todayDate]);
+  const fixturesData = sportMonksFixturesStore.data;
+  const todaysFixtures =
+    fixturesData === undefined || fixturesData === null
+      ? fixturesData
+      : fixturesData
+          .filter((fixture) => {
+            if (!fixture.starting_at) return false;
+            return fixture.starting_at.startsWith(todayDate);
+          })
+          .sort((a, b) => {
+            const aStartingAt = a.starting_at ?? "";
+            const bStartingAt = b.starting_at ?? "";
+            if (aStartingAt !== bStartingAt) return aStartingAt.localeCompare(bStartingAt);
+            return a.fixture_name.localeCompare(b.fixture_name);
+          });
 
   return (
     <MainLayout>
