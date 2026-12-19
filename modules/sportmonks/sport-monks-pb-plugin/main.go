@@ -29,11 +29,8 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsByFixtureIdResponsesCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionMigration()
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherByFixtureIdCollectionMigration()
-<<<<<<< HEAD
-	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherSuccessStatusMigration()
-=======
 	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsFixtureIdUniqueIndexMigration()
->>>>>>> origin/main
+	SportMonksMatchDetailsHelpers.RegisterSportMonksMatchDetailsWatcherSuccessStatusMigration()
 
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsCollectionMigration()
 	SportMonksTeamsHelpers.RegisterSportMonksTeamsTeamIdFieldMigration()

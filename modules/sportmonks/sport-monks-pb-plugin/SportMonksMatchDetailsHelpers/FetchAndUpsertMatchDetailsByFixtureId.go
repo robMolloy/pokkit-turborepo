@@ -13,14 +13,13 @@ func FetchAndUpsertMatchDetailsByFixtureId(app pbCore.App, fixtureId string, api
 		return fmt.Errorf("FetchMatchDetailsByFixtureId error in FetchAndUpsertMatchDetailsByFixtureId: %w", err)
 	}
 
-	rawJSON, err := sportMonksApiRawToString(matchDetailsResp.Raw)
+	scoreString, err := SportMonksApi.GetFinalScoreFromScores(matchDetailsResp.Typed.Data.Scores)
 	if err != nil {
-		return fmt.Errorf("sportMonksApiRawToString error in FetchAndUpsertMatchDetailsByFixtureId: %w", err)
+		return fmt.Errorf("GetFinalScoreFromScores error in FetchAndUpsertMatchDetailsByFixtureId: %w", err)
 	}
 
-	err = UpsertMatchDetailsRecordFromRawData(app, rawJSON)
-	if err != nil {
-		return fmt.Errorf("UpsertMatchDetailsRecordFromRawData error in FetchAndUpsertMatchDetailsByFixtureId: %w", err)
+	if err := UpsertSportMonksMatchDetailsByFixtureId(app, matchDetailsResp.Typed.Data, scoreString); err != nil {
+		return fmt.Errorf("UpsertSportMonksMatchDetailsByFixtureId error in FetchAndUpsertMatchDetailsByFixtureId: %w", err)
 	}
 
 	return nil
