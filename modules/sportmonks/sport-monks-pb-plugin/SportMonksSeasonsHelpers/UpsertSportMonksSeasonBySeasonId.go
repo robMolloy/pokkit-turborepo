@@ -31,6 +31,13 @@ func UpsertSportMonksSeasonBySeasonId(app pbCore.App, season SportMonksApi.Seaso
 	seasonRecordProxy.SetSeasonName(season.Name)
 	seasonRecordProxy.SetLeagueId(strconv.Itoa(season.LeagueID))
 
+	if err := seasonRecordProxy.SetStartingAtByTimestamp(season.StartingAt); err != nil {
+		return fmt.Errorf("SetStartingAtByTimestamp in UpsertSportMonksSeasonBySeasonId: %w", err)
+	}
+	if err := seasonRecordProxy.SetEndingAtByTimestamp(season.EndingAt); err != nil {
+		return fmt.Errorf("SetEndingAtByTimestamp in UpsertSportMonksSeasonBySeasonId: %w", err)
+	}
+
 	if err := app.Save(&seasonRecordProxy); err != nil {
 		return fmt.Errorf("app.Save: %w", err)
 	}

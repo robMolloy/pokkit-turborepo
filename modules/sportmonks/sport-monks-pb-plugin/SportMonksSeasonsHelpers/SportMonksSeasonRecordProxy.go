@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 var _ pbCore.RecordProxy = (*SportMonksSeasonRecordProxy)(nil)
@@ -34,6 +35,46 @@ func (a *SportMonksSeasonRecordProxy) LeagueId() string {
 
 func (a *SportMonksSeasonRecordProxy) SetLeagueId(leagueId string) {
 	a.Set("league_id", leagueId)
+}
+
+func (a *SportMonksSeasonRecordProxy) StartingAt() types.DateTime {
+	return a.GetDateTime("starting_at")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetStartingAt(startingAt types.DateTime) {
+	a.Set("starting_at", startingAt)
+}
+
+func (a *SportMonksSeasonRecordProxy) SetStartingAtByTimestamp(timestamp string) error {
+	if timestamp == "" {
+		return nil
+	}
+	startingAt, err := types.ParseDateTime(timestamp)
+	if err != nil {
+		return fmt.Errorf("types.ParseDateTime starting_at (%q): %w", timestamp, err)
+	}
+	a.SetStartingAt(startingAt)
+	return nil
+}
+
+func (a *SportMonksSeasonRecordProxy) EndingAt() types.DateTime {
+	return a.GetDateTime("ending_at")
+}
+
+func (a *SportMonksSeasonRecordProxy) SetEndingAt(endingAt types.DateTime) {
+	a.Set("ending_at", endingAt)
+}
+
+func (a *SportMonksSeasonRecordProxy) SetEndingAtByTimestamp(timestamp string) error {
+	if timestamp == "" {
+		return nil
+	}
+	endingAt, err := types.ParseDateTime(timestamp)
+	if err != nil {
+		return fmt.Errorf("types.ParseDateTime ending_at (%q): %w", timestamp, err)
+	}
+	a.SetEndingAt(endingAt)
+	return nil
 }
 
 func CreateSportMonksSeasonRecordProxy(app pbCore.App) (*SportMonksSeasonRecordProxy, error) {
