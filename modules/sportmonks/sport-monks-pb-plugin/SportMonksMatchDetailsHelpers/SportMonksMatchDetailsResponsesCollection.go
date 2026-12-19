@@ -11,6 +11,10 @@ const SportMonksMatchDetailsResponsesCollectionId = "pbc_1167727908"
 const SportMonksMatchDetailsResponsesCollectionName = "sportmonks_match_details_responses"
 
 func CreateSportMonksMatchDetailsResponsesCollection(app core.App) error {
+	if _, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsResponsesCollectionId); err == nil {
+		return nil
+	}
+
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -125,5 +129,10 @@ func RegisterSportMonksMatchDetailsResponsesCollectionMigration() {
 		CreateSportMonksMatchDetailsResponsesCollection,
 		DeleteSportMonksMatchDetailsResponsesCollection,
 		"RegisterMigration2_SportMonksMatchDetailsByFixtureIdResponsesCollection.go",
+	)
+	m.Register(
+		CreateSportMonksMatchDetailsResponsesCollection,
+		DeleteSportMonksMatchDetailsResponsesCollection,
+		"RegisterMigration2_SportMonksMatchDetailSingularResponsesCollection.go",
 	)
 }
