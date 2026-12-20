@@ -16,12 +16,19 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@repo/pokkit-shadcn";
 import { Card } from "@repo/pokkit-components";
 import { ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
+
+const allLeaguesSelectValue = "__all__";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
@@ -56,19 +63,35 @@ const IndexPage = () => {
               Clear all filters
             </Button>
           </div>
-          <div className="flex flex-wrap gap-4">
-            {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId]) => {
-              const league = indexedSportMonksLeagues?.[leagueId];
-              return (
-                <Button
-                  key={leagueId}
-                  onClick={() => setSearchParams(leagueId === selectedLeagueId ? {} : { leagueId })}
-                  variant={selectedLeagueId === leagueId ? "default" : "secondary"}
-                >
-                  {league?.leagueName ?? `Unknown League => ${leagueId}`} ({leagueId})
-                </Button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2">
+            <span>League:</span>
+            <Select
+              value={selectedLeagueId ?? allLeaguesSelectValue}
+              onValueChange={(value) => {
+                if (value === allLeaguesSelectValue) setSearchParams({});
+                else setSearchParams({ leagueId: value });
+              }}
+            >
+              <SelectTrigger className="w-[min(100%,28rem)]">
+                <SelectValue placeholder="All leagues" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
+                {Object.entries(groupedSeasonsByLeagueId ?? {})
+                  .sort(([leagueIdA], [leagueIdB]) =>
+                    parseInt(leagueIdA) < parseInt(leagueIdB) ? -1 : 1,
+                  )
+                  .map(([leagueId]) => {
+                    const league = indexedSportMonksLeagues?.[leagueId];
+                    const label = `${league?.leagueName ?? `Unknown League => ${leagueId}`} (${leagueId})`;
+                    return (
+                      <SelectItem key={leagueId} value={leagueId}>
+                        {label}
+                      </SelectItem>
+                    );
+                  })}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="flex  gap-1 items-center justify-end">
