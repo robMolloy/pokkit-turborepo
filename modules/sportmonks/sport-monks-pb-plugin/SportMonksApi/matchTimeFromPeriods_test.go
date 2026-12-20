@@ -14,30 +14,40 @@ func TestMatchTimeFromPeriods(t *testing.T) {
 			want:    "",
 		},
 		{
-			name:    "minutes only",
+			name:    "minutes within period length",
+			periods: []Period{{Minutes: 30, PeriodLength: 45}},
+			want:    "30",
+		},
+		{
+			name:    "minutes at period length",
+			periods: []Period{{Minutes: 45, PeriodLength: 45}},
+			want:    "45",
+		},
+		{
+			name:    "minutes beyond period length",
+			periods: []Period{{Minutes: 48, PeriodLength: 45}},
+			want:    "45+3",
+		},
+		{
+			name:    "no period length shows minutes only",
 			periods: []Period{{Minutes: 67}},
 			want:    "67",
 		},
 		{
-			name:    "minutes with stoppage time",
-			periods: []Period{{Minutes: 45, TimeAdded: 3}},
-			want:    "45+3",
-		},
-		{
 			name: "uses last period",
 			periods: []Period{
-				{Minutes: 45, TimeAdded: 2},
-				{Minutes: 78, TimeAdded: 0},
+				{Minutes: 48, PeriodLength: 45},
+				{Minutes: 33, PeriodLength: 45},
 			},
-			want: "78",
+			want: "33",
 		},
 		{
-			name: "uses last period with added time",
+			name: "uses last period with stoppage-style minutes",
 			periods: []Period{
-				{Minutes: 45},
-				{Minutes: 90, TimeAdded: 5},
+				{Minutes: 45, PeriodLength: 45},
+				{Minutes: 48, PeriodLength: 45},
 			},
-			want: "90+5",
+			want: "45+3",
 		},
 	}
 
