@@ -24,9 +24,6 @@ func FetchMatchDetailsByDateRangeResponseFromRequestRecord(app pbCore.App, match
 	endDate := matchDetailsByDateRangeRequestRecordProxy.EndingAt().Time().Format("2006-01-02")
 
 	leagueID := matchDetailsByDateRangeRequestRecordProxy.LeagueId()
-	if leagueID == "" {
-		return fmt.Errorf("missing league_id in FetchMatchDetailsByDateRangeResponseFromRequestRecord (requestId: %q)", matchDetailsByDateRangeRequestRecordProxy.Id)
-	}
 
 	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, leagueID)
 	if err != nil {
