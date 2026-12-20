@@ -76,9 +76,7 @@ const TodaysFixturesPage = () => {
                         <TeamCrest team={homeTeam} />
                       </div>
                       <div className="min-w-8 text-center">
-                        {hasStarted &&
-                        matchDetails?.home_team_score &&
-                        matchDetails?.away_team_score
+                        {hasStarted
                           ? `${matchDetails?.home_team_score} - ${matchDetails?.away_team_score}`
                           : (() => {
                               const dt = new Date(fixture.starting_at);
