@@ -16,6 +16,8 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 )
 
+// getSportMonksApiToken is one way to supply the API token. This reference app reads
+// sportmonks_api_token from pb-config-runtime-secrets; you can use env vars or any other source instead.
 func getSportMonksApiToken(app pbCore.App) (string, error) {
 	secret, err := pbConfigRuntimeSecretsPbPluginHelpers.GetSecretByKey(app, "sportmonks_api_token")
 	if err != nil {
@@ -27,13 +29,18 @@ func getSportMonksApiToken(app pbCore.App) (string, error) {
 func main() {
 	app := pocketbase.New()
 
+	// Optional: seed a default PocketBase superuser migration (handy for local dev).
 	addDefaultSuperuserPbPlugin.BindMigration()
+
+	// Optional: runtime secrets store; required here only because getSportMonksApiToken uses it.
 	pbConfigRuntimeSecretsPbPlugin.Bind(app)
 
+	// Required for Sport Monks: registers migrations and API fetch hooks.
 	sportMonksPbPlugin.Bind(app, func() (string, error) {
 		return getSportMonksApiToken(app)
 	})
 
+	// Optional: exposes `migrate` on the PocketBase CLI and auto-migrates during `go run`.
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
 	})

@@ -4,4 +4,43 @@ sidebar_position: 1
 
 # Getting Started
 
-Use `sport-monks-pb-plugin` in a PocketBase app (see `sport-monks-pb-app`). Provide a Sport Monks API token via runtime secrets; the plugin will pull Sport Monks data and persist it in the database.
+Import **`sport-monks-pb-plugin`** into your PocketBase app and call **`Bind(app, getSportMonksApiToken)`** after `pocketbase.New()` and before `app.Start()`. Pass a callback that returns your Sport Monks API token; the plugin registers collection migrations and hooks that fetch from Sport Monks when request records are created.
+
+## Wire the plugin
+
+```go
+package main
+
+import (
+	"log"
+
+	"ganigeorgiev.com/pocketbase/pocketbase"
+	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
+)
+
+func getSportMonksApiToken() (string, error) {
+	return "", nil
+}
+
+func main() {
+	app := pocketbase.New()
+
+	sportMonksPbPlugin.Bind(app, getSportMonksApiToken)
+
+	if err := app.Start(); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+Implement `getSportMonksApiToken` to return your Sport Monks API token (environment variable, secrets store, and so on). The plugin only invokes it when a hook needs to call the Sport Monks API.
+
+See `sport-monks-pb-app/src/main.go` for optional extras used in the reference app (default superuser migration, runtime secrets for the token).
+
+## What `Bind` does
+
+`Bind` registers PocketBase collection migrations for Sport Monks data domains (leagues, fixtures, seasons, match details, teams) and their request/response collections. It also binds `OnRecordAfterCreateSuccess` handlers on the **request** collections so creating a request record triggers the corresponding Sport Monks fetch and persists normalized data.
+
+Collection migration files follow `RegisterMigration{Entity}{N}_*.go`: entity letters match the order in `Bind` (C = leagues, D = fixtures, E = seasons, F = match details, G = teams), with `N` starting at 1 within each group.
+
+The package also exports collection name/id constants and typed record proxies (`SportMonksLeagueRecordProxy`, request/response proxies, and convert helpers) for use in your Go code.
