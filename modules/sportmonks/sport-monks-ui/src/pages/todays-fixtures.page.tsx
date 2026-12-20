@@ -34,7 +34,7 @@ const TodaysFixturesPage = () => {
 
   return (
     <MainLayout>
-      <div className="flex flex-col gap-4 max-w-3xl">
+      <div className="flex flex-col gap-4 max-w-3xl mx-auto">
         <h1>Today&apos;s fixtures</h1>
 
         {todaysFixtures === undefined ? (
@@ -71,8 +71,8 @@ const TodaysFixturesPage = () => {
                       {league?.leagueName ?? fixture.league_id}
                     </div>
                     <div className="flex gap-8 items-center">
-                      <div className="flex flex-1 justify-end gap-3 items-center">
-                        <div>{homeTeam?.name ?? homeTeam?.team_id}</div>
+                      <div className="flex flex-col-reverse md:flex-row flex-1 justify-end gap-3 items-center">
+                        <div className="text-center">{homeTeam?.name ?? homeTeam?.team_id}</div>
                         <TeamCrest team={homeTeam} />
                       </div>
                       <div className="min-w-8 text-center">
@@ -87,9 +87,9 @@ const TodaysFixturesPage = () => {
                               return `${hours}:${minutes}`;
                             })()}
                       </div>
-                      <div className="flex flex-1 justify-start gap-3 text-left items-center">
+                      <div className="flex flex-col md:flex-row flex-1 justify-start gap-3 text-left items-center">
                         <TeamCrest team={awayTeam} />
-                        <div>{awayTeam?.name ?? awayTeam?.team_id}</div>
+                        <div className="text-center">{awayTeam?.name ?? awayTeam?.team_id}</div>
                       </div>
                     </div>
                   </li>

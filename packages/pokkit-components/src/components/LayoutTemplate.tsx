@@ -15,7 +15,7 @@ export const Scroll = (p: {
 export const MainLayout = (p: {
   children: React.ReactNode;
   className?: HTMLDivElement["className"];
-}) => <div className={cn("p-6", p.className)}>{p.children}</div>;
+}) => <div className={cn("p-1 md:p-6", p.className)}>{p.children}</div>;
 
 export const MainFixedLayout = (p: { children: React.ReactNode }) => (
   <PreserveScrollAbility>{p.children}</PreserveScrollAbility>
@@ -56,8 +56,7 @@ export const LayoutTemplate = (p: {
             isOpen === true && "max-lg:translate-x-0 lg:w-64",
             isOpen === false &&
               "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-0 lg:min-w-0 lg:overflow-hidden lg:border-r-0 lg:pointer-events-none",
-            isOpen === undefined &&
-              "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-64",
+            isOpen === undefined && "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-64",
           )}
         >
           {p.LeftSidebar}
