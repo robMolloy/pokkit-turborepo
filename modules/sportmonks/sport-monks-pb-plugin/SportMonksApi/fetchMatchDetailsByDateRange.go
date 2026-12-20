@@ -12,7 +12,7 @@ import (
 type FetchMatchDetailsByDateRangeResp TypedRawGeneric[MatchDetailsByDateRangeResponse]
 
 // FetchMatchDetailsByDateRange loads fixtures (with scores and lineups) for an inclusive date range
-// (GET /v3/football/fixtures/between/{start_date}/{end_date}?include=scores;lineups).
+// (GET /v3/football/fixtures/between/{start_date}/{end_date}?include=scores;lineups;participants).
 // Dates must be YYYY-MM-DD per Sport Monks.
 func FetchMatchDetailsByDateRange(apiToken string, startDate string, endDate string) (*FetchMatchDetailsByDateRangeResp, error) {
 	base := fmt.Sprintf(
