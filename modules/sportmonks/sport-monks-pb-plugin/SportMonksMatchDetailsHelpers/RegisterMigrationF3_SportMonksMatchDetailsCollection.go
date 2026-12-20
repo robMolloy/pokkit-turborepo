@@ -143,7 +143,9 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"type": "select",
 					"values": [
 						"in play",
-						"not in play"
+						"not in play",
+						"HT",
+						"FT"
 					]
 				},
 				{
