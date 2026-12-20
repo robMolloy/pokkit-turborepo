@@ -10,6 +10,8 @@ import (
 	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
 	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginHelpers"
 	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
+	userPermissionsGlobalPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
+	userPermissionsOrganisationPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
@@ -31,6 +33,10 @@ func main() {
 
 	// Optional: seed a default PocketBase superuser migration (handy for local dev).
 	addDefaultSuperuserPbPlugin.BindMigration()
+
+	userPermissionsGlobalPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsOrganisationPbPlugin.RegisterCreateCollectionMigrations()
+	userPermissionsGlobalPbPlugin.BindElevateFirstUserToGlobalSuperAdmin(app)
 
 	// Optional: runtime secrets store; required here only because getSportMonksApiToken uses it.
 	pbConfigRuntimeSecretsPbPlugin.Bind(app)
