@@ -57,4 +57,4 @@ func ConvertJsonToMatchDetailsByDateRangeResponse(jsonStr string) (*MatchDetails
 	return result, nil
 }
 
-const MatchDetailsIncludes = "scores;lineups;participants;events"
+const MatchDetailsIncludes = "scores;lineups;participants;events;currentPeriod;periods"
