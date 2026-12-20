@@ -6,43 +6,29 @@ sidebar_position: 1
 
 Import **`sport-monks-pb-plugin`** into your PocketBase app and call **`Bind(app, getSportMonksApiToken)`** after `pocketbase.New()` and before `migratecmd.MustRegister` / `app.Start()`. Pass a callback that returns your Sport Monks API token; the plugin registers collection migrations and hooks that fetch from Sport Monks when request records are created.
 
-The reference app in this module (`sport-monks-pb-app`) stores the token with **pb-config-runtime-secrets** under the key `sportmonks_api_token`.
-
 ## Wire the plugin
 
 ```go
 package main
 
 import (
-	"fmt"
 	"log"
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
-	pbConfigRuntimeSecretsPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin"
-	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginHelpers"
 	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
 
-	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 )
 
-func getSportMonksApiToken(app pbCore.App) (string, error) {
-	secret, err := pbConfigRuntimeSecretsPbPluginHelpers.GetSecretByKey(app, "sportmonks_api_token")
-	if err != nil {
-		return "", fmt.Errorf("GetSecretByKey error in getSportMonksApiToken: %w", err)
-	}
-	return secret.GetString("value"), nil
+func getSportMonksApiToken() (string, error) {
+	return "", nil
 }
 
 func main() {
 	app := pocketbase.New()
 
-	pbConfigRuntimeSecretsPbPlugin.Bind(app)
-
-	sportMonksPbPlugin.Bind(app, func() (string, error) {
-		return getSportMonksApiToken(app)
-	})
+	sportMonksPbPlugin.Bind(app, getSportMonksApiToken)
 
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Automigrate: osutils.IsProbablyGoRun(),
@@ -54,9 +40,9 @@ func main() {
 }
 ```
 
-See `sport-monks-pb-app/src/main.go` in the repo for the full binary (including other plugins your app may need).
+Implement `getSportMonksApiToken` to return your Sport Monks API token (environment variable, secrets store, and so on). The plugin only invokes it when a hook needs to call the Sport Monks API.
 
-Your `getSportMonksApiToken` callback can read the token from any source your app uses (environment, secrets store, and so on). The plugin only invokes it when a hook needs to call the Sport Monks API.
+See `sport-monks-pb-app/src/main.go` in the repo for a fuller reference app setup.
 
 ## What `Bind` does
 
