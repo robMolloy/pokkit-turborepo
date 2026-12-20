@@ -6,6 +6,20 @@ sidebar_position: 1
 
 Import **`sport-monks-pb-plugin`** into your PocketBase app and call **`Bind(app, getSportMonksApiToken)`** after `pocketbase.New()` and before `app.Start()`. Pass a callback that returns your Sport Monks API token; the plugin registers collection migrations and hooks that fetch from Sport Monks when request records are created.
 
+## User permissions (required for full functionality)
+
+The Sport Monks PocketBase plugin only registers Sport Monks data collections and fetch hooks. **Full functionality** — including the reference UI, role-based API access on Sport Monks collections, and the same permission model used across Pokkit apps — depends on two companion plugins in this monorepo:
+
+1. **[user-permissions-global-pb-plugin](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-global/user-permissions-global-pb-plugin)** — creates `globalUserPermissions` and app-wide approval/role rules.
+2. **[user-permissions-organisation-pb-plugin](https://github.com/robMolloy/pokkit-turborepo/tree/main/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin)** — creates `organisations` and `organisationUserPermissions`; its API rules reference `globalUserPermissions`, so the global plugin must be registered first.
+
+Register migrations from **both** permission plugins **before** `sport-monks-pb-plugin.Bind`. Without them, Sport Monks fetch hooks may still run, but authenticated clients and the Sport Monks UI will not get the intended access control.
+
+Install and behaviour details:
+
+- [user-permissions-global — Getting started](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/user-permissions-global/user-permissions-global-docs/docs/plugin/getting-started.mdx)
+- [user-permissions-organisation — Getting started](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/user-permissions-organisation/user-permissions-organisation-docs/docs/plugin/getting-started.mdx)
+
 ## Wire the plugin
 
 ```go
@@ -16,6 +30,8 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
 	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
+	userPermissionsGlobalPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-global/user-permissions-global-pb-plugin"
+	userPermissionsOrganisationPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/user-permissions-organisation/user-permissions-organisation-pb-plugin"
 )
 
 func getSportMonksApiToken() (string, error) {
@@ -24,6 +40,11 @@ func getSportMonksApiToken() (string, error) {
 
 func main() {
 	app := pocketbase.New()
+
+	userPermissionsGlobalPbPlugin.Bind(app, &userPermissionsGlobalPbPlugin.BindOptions{
+		ElevateFirstUserToGlobalSuperAdmin: true,
+	})
+	userPermissionsOrganisationPbPlugin.Bind()
 
 	sportMonksPbPlugin.Bind(app, getSportMonksApiToken)
 
@@ -35,7 +56,7 @@ func main() {
 
 Implement `getSportMonksApiToken` to return your Sport Monks API token (environment variable, secrets store, and so on). The plugin only invokes it when a hook needs to call the Sport Monks API.
 
-See `sport-monks-pb-app/src/main.go` for optional extras used in the reference app (default superuser migration, runtime secrets for the token).
+See [`sport-monks-pb-app/src/main.go`](https://github.com/robMolloy/pokkit-turborepo/blob/main/modules/sportmonks/sport-monks-pb-app/src/main.go) for optional extras used in the reference app (default superuser migration, global user permissions, runtime secrets for the token). For production-style setups that use the Sport Monks UI, wire **user-permissions-organisation** as well, as shown above.
 
 ## What `Bind` does
 
