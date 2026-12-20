@@ -68,6 +68,22 @@ func (a *SportMonksMatchDetailsRecordProxy) SetAwayTeamScore(awayTeamScore int) 
 	a.Set("away_team_score", awayTeamScore)
 }
 
+func (a *SportMonksMatchDetailsRecordProxy) PlayStatus() string {
+	return a.GetString("play_status")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetPlayStatus(playStatus string) {
+	a.Set("play_status", playStatus)
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) MatchTime() string {
+	return a.GetString("match_time")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetMatchTime(matchTime string) {
+	a.Set("match_time", matchTime)
+}
+
 func CreateSportMonksMatchDetailsRecordProxy(app pbCore.App) (*SportMonksMatchDetailsRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsCollectionName)
 	if err != nil {
