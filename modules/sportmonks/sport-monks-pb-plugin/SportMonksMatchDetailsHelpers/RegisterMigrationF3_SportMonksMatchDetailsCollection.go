@@ -132,6 +132,36 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"type": "number"
 				},
 				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text4729183650",
+					"max": 0,
+					"min": 0,
+					"name": "home_team_goals",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text5830294761",
+					"max": 0,
+					"min": 0,
+					"name": "away_team_goals",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
 					"help": "",
 					"hidden": false,
 					"id": "select5184729031",
