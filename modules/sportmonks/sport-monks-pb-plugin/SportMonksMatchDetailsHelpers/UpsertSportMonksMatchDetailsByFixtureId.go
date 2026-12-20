@@ -56,6 +56,8 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	matchDetailsRecordProxy.SetAwayTeamId(awayTeamId)
 	matchDetailsRecordProxy.SetHomeTeamScore(homeScore)
 	matchDetailsRecordProxy.SetAwayTeamScore(awayScore)
+	matchDetailsRecordProxy.SetHomeTeamGoals(SportMonksApi.TeamGoalsFromEvents(detail.Events, homeTeamId))
+	matchDetailsRecordProxy.SetAwayTeamGoals(SportMonksApi.TeamGoalsFromEvents(detail.Events, awayTeamId))
 	matchDetailsRecordProxy.SetPlayStatus(SportMonksApi.PlayStatusFromStateID(detail.StateID))
 	matchDetailsRecordProxy.SetMatchTime(SportMonksApi.MatchTimeFromPeriods(detail.Periods))
 
