@@ -55,6 +55,21 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 					"type": "date"
 				},
 				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text1487914206",
+					"max": 0,
+					"min": 0,
+					"name": "league_id",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
