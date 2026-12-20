@@ -12,6 +12,10 @@ func RegisterCreateCollectionMigrations() {
 	userPermissionsOrganisationPbPluginMigrations.RegisterUpdateOrganisationsUserPermissionsCollectionRulesMigration()
 }
 
+func Bind() {
+	RegisterCreateCollectionMigrations()
+}
+
 var OrganisationUserPermissionsCollectionName = userPermissionsOrganisationPbPluginHelpers.OrganisationUserPermissionsCollectionName
 
 type OrganisationUserPermissionRecordProxy = userPermissionsOrganisationPbPluginHelpers.OrganisationUserPermissionRecordProxy
