@@ -132,6 +132,21 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"type": "number"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "select5184729031",
+					"maxSelect": 0,
+					"name": "play_status",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "select",
+					"values": [
+						"in play",
+						"not in play"
+					]
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",
