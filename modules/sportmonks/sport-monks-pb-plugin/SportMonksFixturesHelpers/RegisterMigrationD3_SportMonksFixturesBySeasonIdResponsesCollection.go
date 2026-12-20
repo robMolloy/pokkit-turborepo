@@ -1,4 +1,4 @@
-package SportMonksMatchDetailsHelpers
+package SportMonksFixturesHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsByDateRangeRequestsCollectionId = "pbc_1167727915"
-const SportMonksMatchDetailsByDateRangeRequestsCollectionName = "sportmonks_match_details_by_date_range_requests"
+const SportMonksFixturesBySeasonIdResponsesCollectionId = "pbc_1167727901"
+const SportMonksFixturesBySeasonIdResponsesCollectionName = "sportmonks_fixtures_by_season_id_responses"
 
-func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
+func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -33,41 +33,44 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 				{
 					"help": "",
 					"hidden": false,
-					"id": "date4892015634",
-					"max": "",
-					"min": "",
-					"name": "starting_at",
+					"id": "select2063623452",
+					"maxSelect": 0,
+					"name": "status",
 					"presentable": false,
-					"required": true,
-					"system": false,
-					"type": "date"
-				},
-				{
-					"help": "",
-					"hidden": false,
-					"id": "date4892015635",
-					"max": "",
-					"min": "",
-					"name": "ending_at",
-					"presentable": false,
-					"required": true,
-					"system": false,
-					"type": "date"
-				},
-				{
-					"autogeneratePattern": "",
-					"help": "",
-					"hidden": false,
-					"id": "text1487914206",
-					"max": 0,
-					"min": 0,
-					"name": "league_id",
-					"pattern": "",
-					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "select",
+					"values": [
+						"pending",
+						"running",
+						"success",
+						"failed"
+					]
+				},
+				{
+					"cascadeDelete": false,
+					"collectionId": "` + SportMonksFixturesBySeasonIdRequestsCollectionId + `",
+					"help": "",
+					"hidden": false,
+					"id": "relation2861453934",
+					"maxSelect": 0,
+					"minSelect": 0,
+					"name": "requestRelationId",
+					"presentable": false,
+					"required": true,
+					"system": false,
+					"type": "relation"
+				},
+				{
+					"help": "",
+					"hidden": false,
+					"id": "json2252687305",
+					"maxSize": 0,
+					"name": "raw_data",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "json"
 				},
 				{
 					"hidden": false,
@@ -90,10 +93,10 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionId + `",
+			"id": "` + SportMonksFixturesBySeasonIdResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionName + `",
+			"name": "` + SportMonksFixturesBySeasonIdResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -108,8 +111,8 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByDateRangeRequestsCollectionId)
+func DeleteSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesBySeasonIdResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -117,6 +120,6 @@ func DeleteSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 	return app.Delete(collection)
 }
 
-func RegisterMigrationD6_SportMonksMatchDetailsByDateRangeRequestsCollection() {
-	m.Register(CreateSportMonksMatchDetailsByDateRangeRequestsCollection, DeleteSportMonksMatchDetailsByDateRangeRequestsCollection)
+func RegisterMigrationD3_SportMonksFixturesBySeasonIdResponsesCollection() {
+	m.Register(CreateSportMonksFixturesBySeasonIdResponsesCollection, DeleteSportMonksFixturesBySeasonIdResponsesCollection)
 }

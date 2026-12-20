@@ -1,4 +1,4 @@
-package SportMonksMatchDetailsHelpers
+package SportMonksSeasonsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsCollectionId = "pbc_1167727909"
-const SportMonksMatchDetailsCollectionName = "sportmonks_match_details"
+const SportMonksSeasonsCollectionId = "pbc_4107461592"
+const SportMonksSeasonsCollectionName = "sportmonks_seasons"
 
-func CreateSportMonksMatchDetailsCollection(app core.App) error {
+func CreateSportMonksSeasonsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -37,21 +37,6 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"id": "text1487914206",
 					"max": 0,
 					"min": 0,
-					"name": "league_id",
-					"pattern": "",
-					"presentable": false,
-					"primaryKey": false,
-					"required": false,
-					"system": false,
-					"type": "text"
-				},
-				{
-					"autogeneratePattern": "",
-					"help": "",
-					"hidden": false,
-					"id": "text1321206225",
-					"max": 0,
-					"min": 0,
 					"name": "season_id",
 					"pattern": "",
 					"presentable": false,
@@ -64,10 +49,10 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text3844366701",
+					"id": "text1579384326",
 					"max": 0,
 					"min": 0,
-					"name": "fixture_id",
+					"name": "season_name",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -79,25 +64,10 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text8271043962",
+					"id": "text14879142062",
 					"max": 0,
 					"min": 0,
-					"name": "home_team_id",
-					"pattern": "",
-					"presentable": false,
-					"primaryKey": false,
-					"required": false,
-					"system": false,
-					"type": "text"
-				},
-				{
-					"autogeneratePattern": "",
-					"help": "",
-					"hidden": false,
-					"id": "text9382154073",
-					"max": 0,
-					"min": 0,
-					"name": "away_team_id",
+					"name": "league_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -108,28 +78,26 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number2219847649",
-					"max": null,
-					"min": null,
-					"name": "home_team_score",
-					"onlyInt": false,
+					"id": "date4892015634",
+					"max": "",
+					"min": "",
+					"name": "starting_at",
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "number"
+					"type": "date"
 				},
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number878773074",
-					"max": null,
-					"min": null,
-					"name": "away_team_score",
-					"onlyInt": false,
+					"id": "date4892015635",
+					"max": "",
+					"min": "",
+					"name": "ending_at",
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "number"
+					"type": "date"
 				},
 				{
 					"hidden": false,
@@ -152,12 +120,12 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailsCollectionId + `",
+			"id": "pbc_4107461592",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_7g9x29hfb6` + "`" + ` ON ` + "`" + SportMonksMatchDetailsCollectionName + "`" + ` (` + "`" + `fixture_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_awawdwm982` + "`" + ` ON ` + "`" + SportMonksSeasonsCollectionName + "`" + ` (` + "`" + `season_id` + "`" + `)"
 			],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailsCollectionName + `",
+			"name": "sportmonks_seasons",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -172,8 +140,8 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsCollectionId)
+func DeleteSportMonksSeasonsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("pbc_4107461592")
 	if err != nil {
 		return err
 	}
@@ -181,6 +149,6 @@ func DeleteSportMonksMatchDetailsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationD3_SportMonksMatchDetailsCollection() {
-	m.Register(CreateSportMonksMatchDetailsCollection, DeleteSportMonksMatchDetailsCollection)
+func RegisterMigrationE1_SportMonksSeasonsCollection() {
+	m.Register(CreateSportMonksSeasonsCollection, DeleteSportMonksSeasonsCollection)
 }

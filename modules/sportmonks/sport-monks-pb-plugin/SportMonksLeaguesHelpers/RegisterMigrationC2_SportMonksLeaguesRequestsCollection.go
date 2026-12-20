@@ -78,6 +78,6 @@ func DeleteSportMonksLeaguesRequestsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationA2_SportMonksLeaguesRequestsCollection() {
+func RegisterMigrationC2_SportMonksLeaguesRequestsCollection() {
 	m.Register(CreateSportMonksLeaguesRequestsCollection, DeleteSportMonksLeaguesRequestsCollection)
 }
