@@ -2,7 +2,6 @@ package SportMonksMatchDetailsHelpers
 
 import (
 	"fmt"
-	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -24,13 +23,9 @@ func FetchMatchDetailsByDateRangeResponseFromRequestRecord(app pbCore.App, match
 	startDate := matchDetailsByDateRangeRequestRecordProxy.StartingAt().Time().Format("2006-01-02")
 	endDate := matchDetailsByDateRangeRequestRecordProxy.EndingAt().Time().Format("2006-01-02")
 
-	leagueIdStr := matchDetailsByDateRangeRequestRecordProxy.LeagueId()
-	if leagueIdStr == "" {
+	leagueID := matchDetailsByDateRangeRequestRecordProxy.LeagueId()
+	if leagueID == "" {
 		return fmt.Errorf("missing league_id in FetchMatchDetailsByDateRangeResponseFromRequestRecord (requestId: %q)", matchDetailsByDateRangeRequestRecordProxy.Id)
-	}
-	leagueID, err := strconv.Atoi(leagueIdStr)
-	if err != nil {
-		return fmt.Errorf("strconv.Atoi league_id in FetchMatchDetailsByDateRangeResponseFromRequestRecord (leagueId: %q): %w", leagueIdStr, err)
 	}
 
 	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, leagueID)
