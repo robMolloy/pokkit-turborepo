@@ -1,4 +1,4 @@
-package SportMonksLeaguesHelpers
+package SportMonksTeamsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,14 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksLeaguesCollectionId = "pbc_1215967322"
-const SportMonksLeaguesCollectionName = "sportmonks_leagues"
+const SportMonksTeamsBySeasonIdResponsesCollectionId = "pbc_1167727911"
+const SportMonksTeamsBySeasonIdResponsesCollectionName = "sportmonks_teams_by_season_id_responses"
 
-func GetSportMonksLeaguesCollection(app core.App) (*core.Collection, error) {
-	return app.FindCollectionByNameOrId(SportMonksLeaguesCollectionId)
-}
-
-func CreateSportMonksLeaguesCollection(app core.App) error {
+func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -35,46 +31,46 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text3114135622",
-					"max": 0,
-					"min": 0,
-					"name": "leagueName",
-					"pattern": "",
+					"id": "select2063623452",
+					"maxSelect": 0,
+					"name": "status",
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "select",
+					"values": [
+						"pending",
+						"running",
+						"success",
+						"failed"
+					]
 				},
 				{
-					"autogeneratePattern": "",
+					"cascadeDelete": false,
+					"collectionId": "` + SportMonksTeamsBySeasonIdRequestsCollectionId + `",
 					"help": "",
 					"hidden": false,
-					"id": "text2865460757",
-					"max": 0,
-					"min": 0,
-					"name": "leagueId",
-					"pattern": "",
+					"id": "relation2861453934",
+					"maxSelect": 0,
+					"minSelect": 0,
+					"name": "requestRelationId",
 					"presentable": false,
-					"primaryKey": false,
-					"required": false,
+					"required": true,
 					"system": false,
-					"type": "text"
+					"type": "relation"
 				},
 				{
-					"exceptDomains": [],
 					"help": "",
 					"hidden": false,
-					"id": "url2739435849",
-					"name": "leagueImageUrl",
-					"onlyDomains": [],
+					"id": "json2252687305",
+					"maxSize": 0,
+					"name": "raw_data",
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "url"
+					"type": "json"
 				},
 				{
 					"hidden": false,
@@ -97,12 +93,10 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksLeaguesCollectionId + `",
-			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + SportMonksLeaguesCollectionName + "`" + ` (` + "`" + `leagueId` + "`" + `)"
-			],
+			"id": "` + SportMonksTeamsBySeasonIdResponsesCollectionId + `",
+			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksLeaguesCollectionName + `",
+			"name": "` + SportMonksTeamsBySeasonIdResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -117,8 +111,8 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksLeaguesCollection(app core.App) error {
-	collection, err := GetSportMonksLeaguesCollection(app)
+func DeleteSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksTeamsBySeasonIdResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -126,6 +120,6 @@ func DeleteSportMonksLeaguesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationA1_SportMonksLeaguesCollection() {
-	m.Register(CreateSportMonksLeaguesCollection, DeleteSportMonksLeaguesCollection)
+func RegisterMigrationG3_SportMonksTeamsBySeasonIdResponsesCollection() {
+	m.Register(CreateSportMonksTeamsBySeasonIdResponsesCollection, DeleteSportMonksTeamsBySeasonIdResponsesCollection)
 }
