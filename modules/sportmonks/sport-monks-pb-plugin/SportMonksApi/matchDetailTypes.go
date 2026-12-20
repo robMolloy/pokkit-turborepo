@@ -18,6 +18,9 @@ type MatchDetail struct {
 	Lineups             []Lineup      `json:"lineups"`
 	Scores              []Score       `json:"scores"`
 	Participants        []Participant `json:"participants"`
+	Periods             []Period      `json:"periods"`
+	CurrentPeriod       Period        `json:"current_period"`
+	Events              []Event       `json:"events"`
 	SportID             int           `json:"sport_id"`
 	LeagueID            int           `json:"league_id"`
 	SeasonID            int           `json:"season_id"`
