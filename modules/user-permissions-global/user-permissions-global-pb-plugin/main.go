@@ -15,6 +15,19 @@ func BindElevateFirstUserToGlobalSuperAdmin(app pbCore.App) {
 	userPermissionsGlobalPbPluginHelpers.BindElevateFirstUserToGlobalSuperAdminOnCreateUserHook(app)
 }
 
+type BindOptions struct {
+	ElevateFirstUserToGlobalSuperAdmin bool
+}
+
+func Bind(app pbCore.App, options *BindOptions) {
+	RegisterCreateCollectionMigrations()
+
+	if options != nil && options.ElevateFirstUserToGlobalSuperAdmin {
+		BindElevateFirstUserToGlobalSuperAdmin(app)
+	}
+
+}
+
 var GlobalUserPermissionsCollectionName = userPermissionsGlobalPbPluginHelpers.GlobalUserPermissionsCollectionName
 var GlobalUserPermissionsCollectionId = userPermissionsGlobalPbPluginHelpers.GlobalUserPermissionsCollectionId
 
