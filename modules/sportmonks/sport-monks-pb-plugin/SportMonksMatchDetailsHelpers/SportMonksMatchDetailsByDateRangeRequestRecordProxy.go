@@ -29,6 +29,14 @@ func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetEndingAt(ending
 	a.Set("ending_at", endingAt)
 }
 
+func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) LeagueId() string {
+	return a.GetString("league_id")
+}
+
+func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetLeagueId(leagueId string) {
+	a.Set("league_id", leagueId)
+}
+
 func CreateSportMonksMatchDetailsByDateRangeRequestRecordProxy(app pbCore.App) (*SportMonksMatchDetailsByDateRangeRequestRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByDateRangeRequestsCollectionName)
 	if err != nil {
