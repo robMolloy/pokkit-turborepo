@@ -56,6 +56,7 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	matchDetailsRecordProxy.SetAwayTeamId(awayTeamId)
 	matchDetailsRecordProxy.SetHomeTeamScore(homeScore)
 	matchDetailsRecordProxy.SetAwayTeamScore(awayScore)
+	matchDetailsRecordProxy.SetPlayStatus(SportMonksApi.PlayStatusFromStateID(detail.StateID))
 
 	if err := app.Save(&matchDetailsRecordProxy); err != nil {
 		return fmt.Errorf("app.Save: %w", err)
