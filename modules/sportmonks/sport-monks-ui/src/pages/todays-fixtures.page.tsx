@@ -75,7 +75,14 @@ const TodaysFixturesPage = () => {
                         <div className="text-center">{homeTeam?.name ?? homeTeam?.team_id}</div>
                         <TeamCrest team={homeTeam} />
                       </div>
-                      <div className="min-w-8 text-center">
+                      <div className="flex flex-col min-w-8 text-center">
+                        {matchDetails?.play_status !== "not in play" && (
+                          <div className="text-muted-foreground text-xs">
+                            {matchDetails?.play_status === "in play"
+                              ? matchDetails?.match_time
+                              : matchDetails?.play_status}
+                          </div>
+                        )}
                         {hasStarted
                           ? `${matchDetails?.home_team_score} - ${matchDetails?.away_team_score}`
                           : (() => {
