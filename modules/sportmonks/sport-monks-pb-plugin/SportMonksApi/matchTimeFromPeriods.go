@@ -14,7 +14,7 @@ func MatchTimeFromPeriods(periods []Period) string {
 			last = p
 		}
 	}
-	if last.PeriodLength <= 0 || last.Minutes <= last.PeriodLength {
+	if last.Minutes <= last.PeriodLength {
 		return strconv.Itoa(last.Minutes)
 	}
 	extra := last.Minutes - last.PeriodLength
