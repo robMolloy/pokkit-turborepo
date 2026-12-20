@@ -24,17 +24,16 @@ func FetchMatchDetailsByDateRangeResponseFromRequestRecord(app pbCore.App, match
 	startDate := matchDetailsByDateRangeRequestRecordProxy.StartingAt().Time().Format("2006-01-02")
 	endDate := matchDetailsByDateRangeRequestRecordProxy.EndingAt().Time().Format("2006-01-02")
 
-	var matchDetailsResp *SportMonksApi.FetchMatchDetailsByDateRangeResp
 	leagueIdStr := matchDetailsByDateRangeRequestRecordProxy.LeagueId()
-	if leagueIdStr != "" {
-		leagueID, parseErr := strconv.Atoi(leagueIdStr)
-		if parseErr != nil {
-			return fmt.Errorf("strconv.Atoi league_id in FetchMatchDetailsByDateRangeResponseFromRequestRecord (leagueId: %q): %w", leagueIdStr, parseErr)
-		}
-		matchDetailsResp, err = SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, leagueID)
-	} else {
-		matchDetailsResp, err = SportMonksApi.FetchMatchDetailsByDateRange(apiToken, startDate, endDate)
+	if leagueIdStr == "" {
+		return fmt.Errorf("missing league_id in FetchMatchDetailsByDateRangeResponseFromRequestRecord (requestId: %q)", matchDetailsByDateRangeRequestRecordProxy.Id)
 	}
+	leagueID, err := strconv.Atoi(leagueIdStr)
+	if err != nil {
+		return fmt.Errorf("strconv.Atoi league_id in FetchMatchDetailsByDateRangeResponseFromRequestRecord (leagueId: %q): %w", leagueIdStr, err)
+	}
+
+	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, leagueID)
 	if err != nil {
 		matchDetailsResponseRecordProxy.SetRawData(err.Error())
 		matchDetailsResponseRecordProxy.SetStatus("failed")
