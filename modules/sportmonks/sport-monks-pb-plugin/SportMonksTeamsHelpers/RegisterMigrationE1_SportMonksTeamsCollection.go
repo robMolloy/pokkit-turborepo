@@ -122,6 +122,6 @@ func DeleteSportMonksTeamsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksTeamsCollectionMigration() {
+func RegisterMigrationE1_SportMonksTeamsCollection() {
 	m.Register(CreateSportMonksTeamsCollection, DeleteSportMonksTeamsCollection)
 }
