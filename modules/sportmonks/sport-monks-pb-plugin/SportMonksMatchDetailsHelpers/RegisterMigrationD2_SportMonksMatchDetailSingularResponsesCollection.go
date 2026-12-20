@@ -120,6 +120,6 @@ func DeleteSportMonksMatchDetailSingularResponsesCollection(app core.App) error 
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksMatchDetailSingularResponsesCollectionMigration() {
+func RegisterMigrationD2_SportMonksMatchDetailSingularResponsesCollection() {
 	m.Register(CreateSportMonksMatchDetailSingularResponsesCollection, DeleteSportMonksMatchDetailSingularResponsesCollection)
 }

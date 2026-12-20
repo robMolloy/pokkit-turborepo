@@ -117,6 +117,6 @@ func DeleteSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksMatchDetailsByDateRangeRequestsCollectionMigration() {
+func RegisterMigrationD6_SportMonksMatchDetailsByDateRangeRequestsCollection() {
 	m.Register(CreateSportMonksMatchDetailsByDateRangeRequestsCollection, DeleteSportMonksMatchDetailsByDateRangeRequestsCollection)
 }

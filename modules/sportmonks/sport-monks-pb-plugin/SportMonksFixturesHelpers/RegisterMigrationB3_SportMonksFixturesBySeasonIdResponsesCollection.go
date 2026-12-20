@@ -120,6 +120,6 @@ func DeleteSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksFixturesBySeasonIdResponsesCollectionMigration() {
+func RegisterMigrationB3_SportMonksFixturesBySeasonIdResponsesCollection() {
 	m.Register(CreateSportMonksFixturesBySeasonIdResponsesCollection, DeleteSportMonksFixturesBySeasonIdResponsesCollection)
 }

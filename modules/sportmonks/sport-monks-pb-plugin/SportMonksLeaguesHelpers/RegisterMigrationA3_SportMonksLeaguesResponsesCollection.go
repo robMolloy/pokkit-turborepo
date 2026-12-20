@@ -120,6 +120,6 @@ func DeleteSportMonksLeaguesResponsesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterSportMonksLeaguesResponsesCollectionMigration() {
+func RegisterMigrationA3_SportMonksLeaguesResponsesCollection() {
 	m.Register(CreateSportMonksLeaguesResponsesCollection, DeleteSportMonksLeaguesResponsesCollection)
 }
