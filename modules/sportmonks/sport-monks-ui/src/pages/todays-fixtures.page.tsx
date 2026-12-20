@@ -75,15 +75,26 @@ const TodaysFixturesPage = () => {
                         <div className="text-center">{homeTeam?.name ?? homeTeam?.team_id}</div>
                         <TeamCrest team={homeTeam} />
                       </div>
-                      <div className="min-w-8 text-center">
-                        {hasStarted
-                          ? `${matchDetails?.home_team_score} - ${matchDetails?.away_team_score}`
-                          : (() => {
-                              const dt = new Date(fixture.starting_at);
-                              const hours = dt.getHours().toString().padStart(2, "0");
-                              const minutes = dt.getMinutes().toString().padStart(2, "0");
-                              return `${hours}:${minutes}`;
-                            })()}
+                      <div className="flex min-w-8 flex-col items-center justify-center text-center">
+                        {hasStarted ? (
+                          <>
+                            <span>
+                              {matchDetails?.home_team_score} - {matchDetails?.away_team_score}
+                            </span>
+                            {matchDetails?.match_time ? (
+                              <span className="text-muted-foreground text-sm">
+                                {matchDetails.match_time}
+                              </span>
+                            ) : null}
+                          </>
+                        ) : (
+                          (() => {
+                            const dt = new Date(fixture.starting_at);
+                            const hours = dt.getHours().toString().padStart(2, "0");
+                            const minutes = dt.getMinutes().toString().padStart(2, "0");
+                            return <span>{`${hours}:${minutes}`}</span>;
+                          })()
+                        )}
                       </div>
                       <div className="flex flex-col md:flex-row flex-1 justify-start gap-3 text-left items-center">
                         <TeamCrest team={awayTeam} />
