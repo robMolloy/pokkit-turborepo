@@ -23,7 +23,9 @@ func FetchMatchDetailsByDateRangeResponseFromRequestRecord(app pbCore.App, match
 	startDate := matchDetailsByDateRangeRequestRecordProxy.StartingAt().Time().Format("2006-01-02")
 	endDate := matchDetailsByDateRangeRequestRecordProxy.EndingAt().Time().Format("2006-01-02")
 
-	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRange(apiToken, startDate, endDate)
+	leagueID := matchDetailsByDateRangeRequestRecordProxy.LeagueId()
+
+	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, leagueID)
 	if err != nil {
 		matchDetailsResponseRecordProxy.SetRawData(err.Error())
 		matchDetailsResponseRecordProxy.SetStatus("failed")

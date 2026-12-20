@@ -6,12 +6,13 @@ import (
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksLeaguesHelpers"
 )
 
 func CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow(app pbCore.App) error {
-	requestRecordProxy, err := CreateSportMonksMatchDetailsByDateRangeRequestRecordProxy(app)
+	leagueRecords, err := SportMonksLeaguesHelpers.GetAllSportMonksLeagueRecords(app)
 	if err != nil {
-		return fmt.Errorf("CreateSportMonksMatchDetailsByDateRangeRequestRecordProxy error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow: %w", err)
+		return fmt.Errorf("GetAllSportMonksLeagueRecords error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow: %w", err)
 	}
 
 	now := time.Now().UTC()
@@ -29,11 +30,21 @@ func CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow(app p
 		return fmt.Errorf("types.ParseDateTime ending_at in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow: %w", err)
 	}
 
-	requestRecordProxy.SetStartingAt(startingAt)
-	requestRecordProxy.SetEndingAt(endingAt)
+	for _, leagueRecord := range leagueRecords {
+		leagueProxy := SportMonksLeaguesHelpers.ConvertUnproxiedRecordToSportMonksLeagueRecordProxy(leagueRecord)
 
-	if err := app.Save(requestRecordProxy); err != nil {
-		return fmt.Errorf("save error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow: %w", err)
+		requestRecordProxy, err := CreateSportMonksMatchDetailsByDateRangeRequestRecordProxy(app)
+		if err != nil {
+			return fmt.Errorf("CreateSportMonksMatchDetailsByDateRangeRequestRecordProxy error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow: %w", err)
+		}
+
+		requestRecordProxy.SetStartingAt(startingAt)
+		requestRecordProxy.SetEndingAt(endingAt)
+		requestRecordProxy.SetLeagueId(leagueProxy.LeagueId())
+
+		if err := app.Save(requestRecordProxy); err != nil {
+			return fmt.Errorf("save error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow (leagueId: %q): %w", leagueProxy.LeagueId(), err)
+		}
 	}
 
 	return nil
