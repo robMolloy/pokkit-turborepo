@@ -16,10 +16,10 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 	homeTeamId := ""
 	awayTeamId := ""
 	for _, participant := range detail.Participants {
-		if participant.Type == "home" {
+		if participant.Meta.Location == "home" {
 			homeTeamId = strconv.Itoa(participant.ID)
 		}
-		if participant.Type == "away" {
+		if participant.Meta.Location == "away" {
 			awayTeamId = strconv.Itoa(participant.ID)
 		}
 	}
