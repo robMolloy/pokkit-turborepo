@@ -4,4 +4,6 @@ PocketBase plugin for the sport-monks module: fetch data from the Sport Monks AP
 
 `Bind()` registers collection migrations and hooks that call Sport Monks when request records are created.
 
+Collection migrations live in `RegisterMigration{Entity}{N}_*.go` files: entity letter groups match `Bind()` order (A = leagues, B = fixtures, C = seasons, D = match details, E = teams), with `N` starting at 1 within each group.
+
 Also exports collection name/id constants and typed record proxies (`SportMonksLeagueRecordProxy`, request/response proxies, and convert helpers) from `main.go`, mirroring the user-permissions PB plugins.
