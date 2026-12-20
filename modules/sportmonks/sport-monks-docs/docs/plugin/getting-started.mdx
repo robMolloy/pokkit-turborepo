@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Getting Started
 
-Import **`sport-monks-pb-plugin`** into your PocketBase app and call **`Bind(app, getSportMonksApiToken)`** after `pocketbase.New()` and before `migratecmd.MustRegister` / `app.Start()`. Pass a callback that returns your Sport Monks API token; the plugin registers collection migrations and hooks that fetch from Sport Monks when request records are created.
+Import **`sport-monks-pb-plugin`** into your PocketBase app and call **`Bind(app, getSportMonksApiToken)`** after `pocketbase.New()` and before `app.Start()`. Pass a callback that returns your Sport Monks API token; the plugin registers collection migrations and hooks that fetch from Sport Monks when request records are created.
 
 ## Wire the plugin
 
@@ -16,9 +16,6 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase"
 	sportMonksPbPlugin "github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin"
-
-	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
-	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
 )
 
 func getSportMonksApiToken() (string, error) {
@@ -30,10 +27,6 @@ func main() {
 
 	sportMonksPbPlugin.Bind(app, getSportMonksApiToken)
 
-	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
-		Automigrate: osutils.IsProbablyGoRun(),
-	})
-
 	if err := app.Start(); err != nil {
 		log.Fatal(err)
 	}
@@ -42,7 +35,7 @@ func main() {
 
 Implement `getSportMonksApiToken` to return your Sport Monks API token (environment variable, secrets store, and so on). The plugin only invokes it when a hook needs to call the Sport Monks API.
 
-See `sport-monks-pb-app/src/main.go` in the repo for a fuller reference app setup.
+See `sport-monks-pb-app/src/main.go` for optional extras used in the reference app (default superuser migration, runtime secrets for the token, migrate CLI for local `go run`).
 
 ## What `Bind` does
 
