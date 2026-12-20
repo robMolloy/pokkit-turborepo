@@ -19,12 +19,13 @@ type BindOptions struct {
 	ElevateFirstUserToGlobalSuperAdmin bool
 }
 
-func Bind(app pbCore.App, options BindOptions) {
+func Bind(app pbCore.App, options *BindOptions) {
 	RegisterCreateCollectionMigrations()
 
-	if options.ElevateFirstUserToGlobalSuperAdmin {
+	if options != nil && options.ElevateFirstUserToGlobalSuperAdmin {
 		BindElevateFirstUserToGlobalSuperAdmin(app)
 	}
+
 }
 
 var GlobalUserPermissionsCollectionName = userPermissionsGlobalPbPluginHelpers.GlobalUserPermissionsCollectionName
