@@ -68,6 +68,22 @@ func (a *SportMonksMatchDetailsRecordProxy) SetAwayTeamScore(awayTeamScore int) 
 	a.Set("away_team_score", awayTeamScore)
 }
 
+func (a *SportMonksMatchDetailsRecordProxy) HomeTeamGoals() string {
+	return a.GetString("home_team_goals")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetHomeTeamGoals(homeTeamGoals string) {
+	a.Set("home_team_goals", homeTeamGoals)
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) AwayTeamGoals() string {
+	return a.GetString("away_team_goals")
+}
+
+func (a *SportMonksMatchDetailsRecordProxy) SetAwayTeamGoals(awayTeamGoals string) {
+	a.Set("away_team_goals", awayTeamGoals)
+}
+
 func (a *SportMonksMatchDetailsRecordProxy) PlayStatus() string {
 	return a.GetString("play_status")
 }
