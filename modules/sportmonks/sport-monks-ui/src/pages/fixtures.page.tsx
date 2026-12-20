@@ -167,8 +167,9 @@ const FixturesPage = () => {
               </h2>
               <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
                 {fixtures.map((fixture) => {
-                  const matchDetailsScore =
-                    indexedSportMonksMatchDetailsByFixtureId?.[fixture.fixture_id]?.score;
+                  const matchDetail =
+                    indexedSportMonksMatchDetailsByFixtureId?.[fixture.fixture_id];
+                  const matchDetailsScore = `${matchDetail?.home_team_score} - ${matchDetail?.away_team_score}`;
                   const startingAtLabel = formatFixtureStartingAt(fixture.starting_at);
 
                   return (
