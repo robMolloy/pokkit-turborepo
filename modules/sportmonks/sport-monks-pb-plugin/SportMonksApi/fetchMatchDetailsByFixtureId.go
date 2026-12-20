@@ -16,7 +16,7 @@ func FetchMatchDetailsByFixtureId(apiToken string, fixtureId string) (*FetchMatc
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	params.Set("include", "scores;lineups")
+	params.Set("include", MatchDetailsIncludes)
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {

@@ -21,7 +21,7 @@ func FetchMatchDetailsByDateRangeAndLeague(apiToken string, startDate string, en
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
-	params.Set("include", "scores;lineups;participants")
+	params.Set("include", MatchDetailsIncludes)
 	params.Set("filters", fmt.Sprintf("fixtureLeagues:%s", leagueID))
 	params.Set("per_page", "50")
 
