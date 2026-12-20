@@ -8,15 +8,15 @@ func MatchTimeFromPeriods(periods []Period) string {
 	if len(periods) == 0 {
 		return ""
 	}
-	best := periods[0]
+	last := periods[0]
 	for _, p := range periods[1:] {
-		if p.Minutes > best.Minutes {
-			best = p
+		if p.Minutes > last.Minutes {
+			last = p
 		}
 	}
-	if best.PeriodLength <= 0 || best.Minutes <= best.PeriodLength {
-		return strconv.Itoa(best.Minutes)
+	if last.PeriodLength <= 0 || last.Minutes <= last.PeriodLength {
+		return strconv.Itoa(last.Minutes)
 	}
-	extra := best.Minutes - best.PeriodLength
-	return strconv.Itoa(best.PeriodLength) + "+" + strconv.Itoa(extra)
+	extra := last.Minutes - last.PeriodLength
+	return strconv.Itoa(last.PeriodLength) + "+" + strconv.Itoa(extra)
 }
