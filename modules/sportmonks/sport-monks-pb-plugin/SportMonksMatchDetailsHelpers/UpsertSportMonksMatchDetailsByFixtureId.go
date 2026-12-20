@@ -13,27 +13,7 @@ import (
 func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksApi.MatchDetail) error {
 	fixtureId := strconv.Itoa(detail.ID)
 
-	homeTeamId := ""
-	awayTeamId := ""
-	for _, participant := range detail.Participants {
-		if participant.Meta.Location == "home" {
-			homeTeamId = strconv.Itoa(participant.ID)
-		}
-		if participant.Meta.Location == "away" {
-			awayTeamId = strconv.Itoa(participant.ID)
-		}
-	}
-
-	homeScore := 0
-	awayScore := 0
-	for _, score := range detail.Scores {
-		if score.Description == "CURRENT" && score.Score.Participant == "home" {
-			homeScore = score.Score.Goals
-		}
-		if score.Description == "CURRENT" && score.Score.Participant == "away" {
-			awayScore = score.Score.Goals
-		}
-	}
+	homeTeamId, awayTeamId, homeScore, awayScore := extractMatchDetailFields(detail)
 
 	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsCollectionName)
 	if err != nil {
