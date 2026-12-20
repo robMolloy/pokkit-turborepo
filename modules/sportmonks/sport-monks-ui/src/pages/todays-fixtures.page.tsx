@@ -81,7 +81,13 @@ const TodaysFixturesPage = () => {
                             <span>
                               {matchDetails?.home_team_score} - {matchDetails?.away_team_score}
                             </span>
-                            {matchDetails?.match_time ? (
+                            {matchDetails?.play_status !== "not in play" ? (
+                              <span className="text-muted-foreground text-xs">
+                                {matchDetails?.play_status === "in play"
+                                  ? matchDetails?.match_time
+                                  : matchDetails?.play_status}
+                              </span>
+                            ) : matchDetails?.match_time ? (
                               <span className="text-muted-foreground text-sm">
                                 {matchDetails.match_time}
                               </span>
