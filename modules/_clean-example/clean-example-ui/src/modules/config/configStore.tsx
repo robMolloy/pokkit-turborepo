@@ -2,11 +2,11 @@ import { create } from "zustand";
 import z from "zod";
 import { envConfig } from "@/config/envConfig";
 
-export const cleanExampleConfigDataSchema = z.object({
+export const configDataSchema = z.object({
   isDev: z.boolean(),
 });
 
-export type TConfigData = z.infer<typeof cleanExampleConfigDataSchema>;
+export type TConfigData = z.infer<typeof configDataSchema>;
 
 const useInitConfigStore = create<{
   data: TConfigData;
@@ -19,13 +19,13 @@ const useInitConfigStore = create<{
 }));
 
 export const useConfigStore = () => {
-  const initCleanExampleConfigStore = useInitConfigStore();
+  const initConfigStore = useInitConfigStore();
   return {
-    ...initCleanExampleConfigStore,
+    ...initConfigStore,
     toggleIsDev: () =>
-      initCleanExampleConfigStore.setData({
-        ...initCleanExampleConfigStore.data,
-        isDev: !initCleanExampleConfigStore.data?.isDev,
+      initConfigStore.setData({
+        ...initConfigStore.data,
+        isDev: !initConfigStore.data?.isDev,
       }),
   };
 };
