@@ -12,6 +12,8 @@ export const sportMonksMatchDetailsSchema = z.object({
   away_team_id: z.string(),
   home_team_score: z.number(),
   away_team_score: z.number(),
+  home_team_goals: z.string().optional(),
+  away_team_goals: z.string().optional(),
   play_status: z.enum(["in play", "not in play", "HT", "FT"]).optional(),
   match_time: z.string().optional(),
   created: z.string(),
