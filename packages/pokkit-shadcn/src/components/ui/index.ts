@@ -9,6 +9,7 @@ export * from "./dropdown-menu";
 export * from "./input";
 export * from "./input-otp";
 export * from "./field";
+export * from "./hover-card";
 export * from "./label";
 export * from "./select";
 export * from "./separator";
