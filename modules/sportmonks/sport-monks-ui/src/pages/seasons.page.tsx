@@ -191,7 +191,6 @@ const IndexPage = () => {
                           <Checkbox
                             className={cn(
                               "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
-                              "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
                             )}
                             checked={selectedSeasonIds.has(season.season_id)}
                             onCheckedChange={() => {

@@ -3,7 +3,7 @@ import z from "zod";
 // const sportMonksMatchDetailsCollectionId = "pbc_1167727909";
 export const sportMonksMatchDetailsCollectionName = "sportmonks_match_details";
 
-export const sportMonksMatchDetailsSchema = z.object({
+export const sportMonksMatchDetailSchema = z.object({
   id: z.string(),
   league_id: z.string(),
   season_id: z.string(),
@@ -20,4 +20,4 @@ export const sportMonksMatchDetailsSchema = z.object({
   updated: z.string(),
 });
 
-export type TSportMonksMatchDetails = z.infer<typeof sportMonksMatchDetailsSchema>;
+export type TSportMonksMatchDetail = z.infer<typeof sportMonksMatchDetailSchema>;
