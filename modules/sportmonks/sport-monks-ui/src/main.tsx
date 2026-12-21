@@ -53,7 +53,7 @@ const App = () => {
       <Toaster />
       <Modal />
 
-      <SidebarLayout>
+      <SidebarLayout pb={pb}>
         <LayoutTemplate Header={<Header pb={pb} />} LeftSidebar={<LeftSidebar pb={pb} />}>
           <Routes />
         </LayoutTemplate>
