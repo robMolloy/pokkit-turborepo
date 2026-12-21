@@ -14,7 +14,6 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,
-  SidebarTrigger,
 } from "@repo/pokkit-shadcn";
 import {
   CalendarCheck,
@@ -156,10 +155,7 @@ export const SidebarLayout = ({ children, pb }: { children: React.ReactNode; pb:
   return (
     <SidebarProvider>
       <AppSidebar pb={pb} />
-      <SidebarInset>
-        <SidebarTrigger className="absolute left-2 top-2 z-50 md:hidden" />
-        {children}
-      </SidebarInset>
+      <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );
 };

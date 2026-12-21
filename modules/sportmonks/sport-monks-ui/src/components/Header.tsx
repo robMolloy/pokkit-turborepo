@@ -1,13 +1,8 @@
 import { envConfig } from "@/config/envConfig";
 import { PocketBase } from "@/config/pocketbaseConfig";
 import { useReactiveAuthStore } from "@repo/pokkit-auth";
-import {
-  CustomIcon,
-  Header as HeaderTemplate,
-  SidebarToggle,
-  ThemeToggle,
-} from "@repo/pokkit-components";
-import { Button } from "@repo/pokkit-shadcn";
+import { CustomIcon, Header as HeaderTemplate, ThemeToggle } from "@repo/pokkit-components";
+import { Button, SidebarTrigger } from "@repo/pokkit-shadcn";
 import { useNavigate } from "react-router-dom";
 import { ProfileDropdown } from "./ProfileDropdown";
 import { useSportMonksResponses } from "@/modules/SportMonksData/useSportMonksResponses";
@@ -23,7 +18,7 @@ export const Header = (p: { pb: PocketBase }) => {
     <HeaderTemplate
       Left={
         <span className="flex items-center gap-2">
-          <SidebarToggle />
+          <SidebarTrigger />
           <div>{envConfig.VITE_APP_DISPLAY_NAME}</div>
         </span>
       }
