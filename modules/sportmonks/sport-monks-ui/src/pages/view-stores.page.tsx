@@ -13,7 +13,8 @@ import {
   useUserRecordsStore,
   useUserStore,
 } from "@repo/pokkit-auth";
-import { DisplayAnything } from "@repo/pokkit-components";
+import { Button, DisplayAnything } from "@repo/pokkit-components";
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 
 const useStores = (indexedUseStores: Record<string, () => any>) => {
   const rtn: { [key: string]: any } = {};
@@ -27,7 +28,10 @@ const useStores = (indexedUseStores: Record<string, () => any>) => {
 };
 
 const Page = () => {
+  const sportMonksConfigStore = useConfigStore();
+
   const stores = useStores({
+    useSportMonksConfigStore: useConfigStore,
     useUserStore,
     useUserRecordsStore,
     useGlobalUserPermissionStore,
@@ -46,6 +50,8 @@ const Page = () => {
   return (
     <div>
       <h1>Stores</h1>
+
+      <Button onClick={sportMonksConfigStore.toggleIsDev}>Toggle Is Dev</Button>
 
       <DisplayAnything title="" data={stores} hideFunctions={true} expandLevel={1} />
     </div>

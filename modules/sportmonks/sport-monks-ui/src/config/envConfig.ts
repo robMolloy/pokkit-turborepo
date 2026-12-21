@@ -14,6 +14,7 @@ const envSchema = z.object({
     .string()
     .optional()
     .transform((val) => val || "Sport Monks"),
+  VITE_APP_INIT_IS_DEV: z.boolean().optional(),
 });
 
 export const envConfig = (() => {
