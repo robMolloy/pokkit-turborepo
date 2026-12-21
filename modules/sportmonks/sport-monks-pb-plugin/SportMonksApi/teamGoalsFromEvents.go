@@ -35,18 +35,11 @@ func TeamGoalsFromEvents(events []Event, participantID string) string {
 	})
 	parts := make([]string, 0, len(goals))
 	for _, event := range goals {
-		parts = append(parts, formatGoalScorer(event.PlayerName, event.Minute, event.ExtraMinute))
+		minuteStr := strconv.Itoa(event.Minute)
+		if event.ExtraMinute > 0 {
+			minuteStr += "+" + strconv.Itoa(event.ExtraMinute)
+		}
+		parts = append(parts, event.PlayerName+" "+minuteStr)
 	}
-	return strings.Join(parts, ", ")
-}
-
-func formatGoalScorer(playerName string, minute, extraMinute int) string {
-	minuteStr := strconv.Itoa(minute)
-	if extraMinute > 0 {
-		minuteStr += "+" + strconv.Itoa(extraMinute)
-	}
-	if playerName == "" {
-		return minuteStr
-	}
-	return playerName + " " + minuteStr
+	return strings.Join(parts, ",")
 }
