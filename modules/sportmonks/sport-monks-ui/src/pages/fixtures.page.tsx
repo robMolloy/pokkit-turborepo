@@ -1,12 +1,19 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
 import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsCollection";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
-import { Button, Card, MainLayout } from "@repo/pokkit-components";
+import {
+  Button,
+  Card,
+  DisplayAnything,
+  MainLayout,
+  SimpleHoverCard,
+} from "@repo/pokkit-components";
 import {
   buttonVariants,
   CardContent,
@@ -38,11 +45,12 @@ const DisplayFixtureCard = (p: {
   league?: TSportMonksLeague;
   matchDetail?: TSportMonksMatchDetail;
   topRight?: React.ReactNode;
+  bottomLeft?: React.ReactNode;
 }) => {
   const matchDetailsScore = `${p.matchDetail?.home_team_score} - ${p.matchDetail?.away_team_score}`;
   const startingAtLabel = formatFixtureStartingAt(p.fixture.starting_at);
   return (
-    <Card topRight={p.topRight}>
+    <Card topRight={p.topRight} bottomLeft={p.bottomLeft}>
       <CardHeader>
         <CardTitle>
           <div className="text-center">{p.fixture.fixture_name}</div>
@@ -70,11 +78,7 @@ const DisplayFixtureCard = (p: {
   );
 };
 
-const countRef = { value: 0 };
 const FixturesPage = () => {
-  countRef.value += 1;
-  console.log(`FixturesPage:${countRef.value}`);
-
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
 
@@ -86,6 +90,8 @@ const FixturesPage = () => {
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
   } = useSportMonksData();
+
+  const configStore = useConfigStore();
 
   const indexedSportMonksFixtures = useMemo(() => {
     if (!sportMonksFixturesStore.data) return undefined;
@@ -236,6 +242,18 @@ const FixturesPage = () => {
                           aria-label={`Select ${fixture.fixture_name}`}
                           onClick={(event) => event.stopPropagation()}
                         />
+                      }
+                      bottomLeft={
+                        configStore.data.isDev && (
+                          <SimpleHoverCard trigger="Check Data">
+                            <DisplayAnything
+                              data={{ league, season, fixture }}
+                              title={""}
+                              hideFunctions
+                              expandLevel={1}
+                            />
+                          </SimpleHoverCard>
+                        )
                       }
                     />
                   );

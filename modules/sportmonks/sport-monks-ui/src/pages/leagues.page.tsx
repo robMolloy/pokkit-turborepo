@@ -1,20 +1,32 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
-import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
-import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
-import { Button, MainLayout } from "@repo/pokkit-components";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
+import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
 import { TSportMonksSeason } from "@/modules/sportMonksSeasons/sportMonksSeasonsCollection";
+import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
+import {
+  Button,
+  Card,
+  DisplayAnything,
+  MainLayout,
+  SimpleHoverCard,
+} from "@repo/pokkit-components";
+import { CardContent, CardFooter, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
 
 const DisplayLeagueCard = (p: {
   league: TSportMonksLeague;
   seasons?: TSportMonksSeason[];
   onClick: () => void;
+  bottomLeft?: React.ReactNode;
 }) => {
   return (
-    <Card className="hover:bg-secondary cursor-pointer" onClick={p.onClick}>
+    <Card
+      className="hover:bg-secondary cursor-pointer"
+      onClick={p.onClick}
+      bottomLeft={p.bottomLeft}
+    >
       <CardHeader>
         <CardTitle>{p.league.leagueName}</CardTitle>
       </CardHeader>
@@ -35,6 +47,8 @@ const IndexPage = () => {
 
   const { groupedSeasonsByLeagueId, sportMonksLeaguesStore } = useSportMonksData();
 
+  const configStore = useConfigStore();
+
   return (
     <MainLayout>
       <div className="flex flex-col gap-4">
@@ -54,6 +68,13 @@ const IndexPage = () => {
               league={league}
               seasons={groupedSeasonsByLeagueId?.[league.leagueId]}
               onClick={() => appNavigation.navigateToSeasons({ leagueId: league.leagueId })}
+              bottomLeft={
+                configStore.data.isDev && (
+                  <SimpleHoverCard trigger="Check Data">
+                    <DisplayAnything data={{ league }} title={""} hideFunctions expandLevel={1} />
+                  </SimpleHoverCard>
+                )
+              }
             />
           ))}
         </div>

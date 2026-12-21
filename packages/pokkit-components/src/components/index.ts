@@ -11,6 +11,7 @@ export * from "./Modal";
 export * from "./Separator";
 export * from "./Card";
 export * from "./SimpleCard";
+export * from "./SimpleHoverCard";
 export * from "./StatusIndicator";
 export * from "./ThemeToggle";
 export * from "./SidebarToggle";

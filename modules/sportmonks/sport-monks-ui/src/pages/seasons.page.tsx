@@ -1,12 +1,13 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
-import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
+import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
-import { Button, DisplayAnything, MainLayout } from "@repo/pokkit-components";
+import { Button, DisplayAnything, MainLayout, SimpleHoverCard } from "@repo/pokkit-components";
 import {
   buttonVariants,
   Checkbox,
@@ -15,9 +16,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
   Select,
   SelectContent,
   SelectItem,
@@ -45,6 +43,8 @@ const IndexPage = () => {
 
   const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
   const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
+
+  const configStore = useConfigStore();
 
   return (
     <MainLayout>
@@ -207,24 +207,16 @@ const IndexPage = () => {
                           />
                         }
                         bottomLeft={
-                          <HoverCard openDelay={10}>
-                            <HoverCardTrigger>Check Data</HoverCardTrigger>
-                            <HoverCardContent
-                              side="bottom"
-                              avoidCollisions={false}
-                              onClick={(event) => event.stopPropagation()}
-                              className="w-96"
-                            >
-                              <div className="max-h-96 overflow-y-scroll ">
-                                <DisplayAnything
-                                  data={{ league, season, seasonFixtures }}
-                                  title={""}
-                                  hideFunctions
-                                  expandLevel={1}
-                                />
-                              </div>
-                            </HoverCardContent>
-                          </HoverCard>
+                          configStore.data.isDev && (
+                            <SimpleHoverCard trigger="Check Data">
+                              <DisplayAnything
+                                data={{ league, season, seasonFixtures }}
+                                title={""}
+                                hideFunctions
+                                expandLevel={1}
+                              />
+                            </SimpleHoverCard>
+                          )
                         }
                       />
                     );
