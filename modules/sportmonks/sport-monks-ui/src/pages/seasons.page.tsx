@@ -6,7 +6,7 @@ import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
-import { Button, MainLayout } from "@repo/pokkit-components";
+import { Button, DisplayAnything, MainLayout } from "@repo/pokkit-components";
 import {
   buttonVariants,
   Checkbox,
@@ -15,6 +15,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
   Select,
   SelectContent,
   SelectItem,
@@ -168,11 +171,13 @@ const IndexPage = () => {
             if (!isSelected && selectedLeagueId) return <React.Fragment key={leagueId} />;
 
             const league = indexedSportMonksLeagues?.[leagueId];
+
             return (
               <div key={leagueId}>
                 <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
                 <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                   {seasons.map((season) => {
+                    const seasonFixtures = groupedFixturesBySeasonId?.[season.season_id];
                     return (
                       <DisplaySeasonCard
                         key={season.id}
@@ -201,6 +206,26 @@ const IndexPage = () => {
                             aria-label={`Select ${season.season_name}`}
                             onClick={(event) => event.stopPropagation()}
                           />
+                        }
+                        bottomLeft={
+                          <HoverCard openDelay={10}>
+                            <HoverCardTrigger>Check Data</HoverCardTrigger>
+                            <HoverCardContent
+                              side="bottom"
+                              avoidCollisions={false}
+                              onClick={(event) => event.stopPropagation()}
+                              className="w-96"
+                            >
+                              <div className="max-h-96 overflow-y-scroll ">
+                                <DisplayAnything
+                                  data={{ league, season, seasonFixtures }}
+                                  title={""}
+                                  hideFunctions
+                                  expandLevel={1}
+                                />
+                              </div>
+                            </HoverCardContent>
+                          </HoverCard>
                         }
                       />
                     );

@@ -11,9 +11,10 @@ export const DisplaySeasonCard = (p: {
   fixtures?: TSportMonksFixture[];
   onClick?: () => void;
   topRight?: React.ReactNode;
+  bottomLeft?: React.ReactNode;
 }) => {
   return (
-    <Card onClick={p.onClick} topRight={p.topRight}>
+    <Card onClick={p.onClick} topRight={p.topRight} bottomLeft={p.bottomLeft}>
       <CardHeader>
         <CardTitle>
           {p.league ? (
