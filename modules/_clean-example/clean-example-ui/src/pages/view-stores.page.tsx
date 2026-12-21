@@ -5,7 +5,8 @@ import {
   useUserRecordsStore,
   useUserStore,
 } from "@repo/pokkit-auth";
-import { DisplayAnything } from "@repo/pokkit-components";
+import { Button, DisplayAnything } from "@repo/pokkit-components";
+import { useConfigStore } from "@/modules/cleanExampleConfig/cleanExampleConfigStore";
 
 const useStores = (indexedUseStores: Record<string, () => any>) => {
   const rtn: { [key: string]: any } = {};
@@ -19,7 +20,10 @@ const useStores = (indexedUseStores: Record<string, () => any>) => {
 };
 
 const Page = () => {
+  const cleanExampleConfigStore = useConfigStore();
+
   const stores = useStores({
+    useCleanExampleConfigStore: useConfigStore,
     useUserStore,
     useUserRecordsStore,
     useGlobalUserPermissionStore,
@@ -30,6 +34,8 @@ const Page = () => {
   return (
     <div>
       <h1>Stores</h1>
+
+      <Button onClick={cleanExampleConfigStore.toggleIsDev}>Toggle Is Dev</Button>
 
       <DisplayAnything title="" data={stores} hideFunctions={true} expandLevel={1} />
     </div>
