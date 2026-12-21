@@ -19,38 +19,6 @@ import {
 import { Home, LogIn, LogOut, UserPlus, type LucideIcon } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-type NavLinkItem = {
-  href: string;
-  label: string;
-  isActive: (pathname: string) => boolean;
-};
-
-const mainNavItems: NavLinkItem[] = [
-  { href: "/page1", label: "Page 1", isActive: (p) => p === "/page1" },
-  { href: "/page2", label: "Page 2", isActive: (p) => p === "/page2" },
-  {
-    href: "/page3",
-    label: "Page 3 hhhhhhhhhhhhhhhhhhhhhhhhhhh",
-    isActive: (p) => p === "/page3",
-  },
-  { href: "/view-env", label: "View Env", isActive: (p) => p === "/view-env" },
-  { href: "/view-stores", label: "View Stores", isActive: (p) => p === "/view-stores" },
-  {
-    href: "/manage-user-global-permissions",
-    label: "Manage User Global Permissions",
-    isActive: (p) => p === "/manage-user-global-permissions",
-  },
-  { href: "/leagues", label: "Leagues", isActive: (p) => p === "/leagues" },
-  { href: "/seasons", label: "Seasons", isActive: (p) => p === "/seasons" },
-  { href: "/fixtures", label: "Fixtures", isActive: (p) => p === "/fixtures" },
-  {
-    href: "/todays-fixtures",
-    label: "Today's fixtures",
-    isActive: (p) => p === "/todays-fixtures",
-  },
-  { href: "/teams", label: "Teams", isActive: (p) => p === "/teams" },
-];
-
 const SidebarNavLink = (p: {
   href: string;
   label: string;
@@ -83,44 +51,60 @@ const AppSidebar = (p: { pb: PocketBase }) => {
         <SidebarGroup className="p-0">
           <SidebarGroupContent>
             <SidebarMenu>
+              <SidebarNavLink href="/" label="Home" isActive={pathname === "/"} icon={Home} />
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarHeader>
+      <SidebarSeparator className="mx-0" />
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarNavLink href="/" label="Home" isActive={pathname === "/"} icon={Home} />
               <SidebarNavLink
-                href="/"
-                label="Home"
-                isActive={pathname === "/"}
+                href="/leagues"
+                label="Leagues"
+                isActive={pathname === "/leagues"}
+                icon={Home}
+              />
+              <SidebarNavLink
+                href="/seasons"
+                label="Seasons"
+                isActive={pathname === "/seasons"}
+                icon={Home}
+              />
+              <SidebarNavLink
+                href="/fixtures"
+                label="Fixtures"
+                isActive={pathname === "/fixtures"}
+                icon={Home}
+              />
+              <SidebarNavLink
+                href="/todays-fixtures"
+                label="Today's fixtures"
+                isActive={pathname === "/todays-fixtures"}
+                icon={Home}
+              />
+              <SidebarNavLink
+                href="/teams"
+                label="Teams"
+                isActive={pathname === "/teams"}
                 icon={Home}
               />
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {mainNavItems.map((item) => (
-                <SidebarNavLink
-                  key={item.href}
-                  href={item.href}
-                  label={item.label}
-                  isActive={item.isActive(pathname)}
-                  icon={Home}
-                />
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
       </SidebarContent>
+      <SidebarSeparator className="mx-0" />
       <SidebarFooter>
-        <SidebarSeparator />
         <SidebarGroup className="p-0">
           <SidebarGroupContent>
             <SidebarMenu>
               <SignedInRouteProtector>
                 <SidebarMenuItem>
-                  <SidebarMenuButton
-                    tooltip="Sign Out"
-                    onClick={() => signOut({ pb: p.pb })}
-                  >
+                  <SidebarMenuButton tooltip="Sign Out" onClick={() => signOut({ pb: p.pb })}>
                     <LogOut />
                     <span>Sign Out</span>
                   </SidebarMenuButton>
@@ -157,13 +141,7 @@ const AppSidebar = (p: { pb: PocketBase }) => {
   );
 };
 
-export const SidebarLayout = ({
-  children,
-  pb,
-}: {
-  children: React.ReactNode;
-  pb: PocketBase;
-}) => {
+export const SidebarLayout = ({ children, pb }: { children: React.ReactNode; pb: PocketBase }) => {
   return (
     <SidebarProvider>
       <AppSidebar pb={pb} />
