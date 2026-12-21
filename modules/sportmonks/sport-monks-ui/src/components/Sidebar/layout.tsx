@@ -1,4 +1,5 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { SignedInRouteProtector, SignedOutRouteProtector, signOut } from "@repo/pokkit-auth";
 import {
   Sidebar,
@@ -52,6 +53,7 @@ const SidebarNavLink = (p: {
 const AppSidebar = (p: { pb: PocketBase }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const configStore = useConfigStore();
   const pathname = location.pathname;
 
   return (
@@ -101,6 +103,22 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                 isActive={pathname === "/teams"}
                 icon={Users}
               />
+              {configStore.data.isDev && (
+                <>
+                  <SidebarNavLink
+                    href="/view-stores"
+                    label="view-stores"
+                    isActive={pathname === "/view-stores"}
+                    icon={Home}
+                  />
+                  <SidebarNavLink
+                    href="/view-env"
+                    label="view-env"
+                    isActive={pathname === "/view-env"}
+                    icon={Home}
+                  />
+                </>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

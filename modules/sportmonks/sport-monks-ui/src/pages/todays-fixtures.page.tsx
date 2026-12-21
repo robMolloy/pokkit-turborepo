@@ -1,10 +1,14 @@
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
 import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsCollection";
 import { TSportMonksTeam } from "@/modules/sportMonksTeams/sportMonksTeamsCollection";
-import { MainLayout } from "@repo/pokkit-components";
+import { Button, DisplayAnything, MainLayout } from "@repo/pokkit-components";
 import { Football } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+
+const dateToYmd = (dt: Date) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
 
 const MatchSummary = (p: {
   fixture: TSportMonksFixture;
@@ -12,6 +16,7 @@ const MatchSummary = (p: {
   league?: TSportMonksLeague;
   homeTeam?: TSportMonksTeam;
   awayTeam?: TSportMonksTeam;
+  BottomRow?: React.ReactNode;
 }) => {
   return (
     <div className="flex flex-col gap-2 p-2 ">
@@ -68,6 +73,7 @@ const MatchSummary = (p: {
           </div>
         </div>
       )}
+      {p.BottomRow && <div>{p.BottomRow}</div>}
     </div>
   );
 };
@@ -85,9 +91,19 @@ const TeamCrest = (p: { team: TSportMonksTeam | undefined }) => {
   return <div className="size-12 shrink-0 rounded-sm bg-muted" aria-hidden />;
 };
 
+const isSameDay = (p: { dt1: Date; dt2: Date }) =>
+  p.dt1.getFullYear() === p.dt2.getFullYear() &&
+  p.dt1.getMonth() === p.dt2.getMonth() &&
+  p.dt1.getDate() === p.dt2.getDate();
+
 const TodaysFixturesPage = () => {
-  const dt = new Date();
-  dt.setDate(dt.getDate() - 1);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedDate = searchParams.get("date");
+
+  const todayDt = new Date();
+  const parsedDate = new Date(selectedDate ?? "");
+
+  const dt = isNaN(parsedDate.valueOf()) ? todayDt : parsedDate;
   const dtString = dt.toISOString().split("T")[0]!;
 
   const {
@@ -98,6 +114,8 @@ const TodaysFixturesPage = () => {
     indexedSportMonksTeamsByTeamId,
   } = useSportMonksData();
 
+  const configStore = useConfigStore();
+
   const fixturesData = sportMonksFixturesStore.data;
   const fixturesOnDate = !fixturesData
     ? fixturesData
@@ -106,8 +124,49 @@ const TodaysFixturesPage = () => {
   return (
     <MainLayout>
       <div className="flex flex-col gap-4 max-w-3xl mx-auto">
-        <h1>Today&apos;s fixtures</h1>
-
+        <h1>fixtures for {selectedDate}</h1>
+        <div className="flex gap-2">
+          {(() => {
+            const dtCopy = new Date(dt);
+            const previousDt = new Date(dtCopy.setDate(dtCopy.getDate() - 1));
+            const isPreviousDaySameAsToday = isSameDay({ dt1: previousDt, dt2: todayDt });
+            return (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setSearchParams({
+                    date: isPreviousDaySameAsToday ? "today" : dateToYmd(previousDt),
+                  });
+                }}
+              >
+                Previous day
+              </Button>
+            );
+          })()}
+          <Button
+            variant="outline"
+            onClick={() => {
+              setSearchParams({ date: dateToYmd(new Date()) });
+            }}
+          >
+            Today
+          </Button>
+          {(() => {
+            const dtCopy = new Date(dt);
+            const nextDt = new Date(dtCopy.setDate(dtCopy.getDate() + 1));
+            const isNextDaySameAsToday = isSameDay({ dt1: nextDt, dt2: todayDt });
+            return (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setSearchParams({ date: isNextDaySameAsToday ? "today" : dateToYmd(nextDt) });
+                }}
+              >
+                Next day
+              </Button>
+            );
+          })()}
+        </div>
         {fixturesOnDate === undefined ? (
           <p>Loading fixtures…</p>
         ) : fixturesOnDate === null ? (
@@ -136,11 +195,24 @@ const TodaysFixturesPage = () => {
 
                 return (
                   <MatchSummary
+                    key={fixture.fixture_id}
                     fixture={fixture}
                     matchDetails={matchDetails}
                     league={league}
                     homeTeam={homeTeam}
                     awayTeam={awayTeam}
+                    BottomRow={
+                      configStore.data.isDev && (
+                        <div>
+                          <DisplayAnything
+                            data={{ matchDetails, fixture, season, league, homeTeam, awayTeam }}
+                            title={""}
+                            hideFunctions={false}
+                            expandLevel={0}
+                          />
+                        </div>
+                      )
+                    }
                   />
                 );
               })}
