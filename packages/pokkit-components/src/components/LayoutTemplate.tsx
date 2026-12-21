@@ -53,11 +53,12 @@ export const LayoutTemplate = (p: {
           className={cn(
             "sticky top-14 h-[calc(100dvh-3.5rem)] w-64 shrink-0 overflow-x-clip overflow-y-hidden border-r bg-background",
             "max-lg:fixed max-lg:left-0 max-lg:z-40 max-lg:shadow-xl max-lg:transition-transform max-lg:duration-300 max-lg:ease-in-out",
-            "lg:transition-[width] lg:duration-300 lg:ease-in-out",
-            isOpen === true && "max-lg:translate-x-0 lg:w-64",
+            "lg:transition-[width,transform] lg:duration-300 lg:ease-in-out",
+            isOpen === true && "max-lg:translate-x-0 lg:w-64 lg:translate-x-0",
             isOpen === false &&
-              "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-0 lg:min-w-0 lg:max-w-0 lg:overflow-x-clip lg:border-r-0 lg:pointer-events-none",
-            isOpen === undefined && "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-64",
+              "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-0 lg:min-w-0 lg:max-w-0 lg:-translate-x-full lg:overflow-x-clip lg:border-r-0 lg:pointer-events-none",
+            isOpen === undefined &&
+              "max-lg:pointer-events-none max-lg:-translate-x-full lg:w-64 lg:translate-x-0",
           )}
         >
           {/* Fixed width so the aside can animate to w-0 on desktop without nav content painting outside. */}
