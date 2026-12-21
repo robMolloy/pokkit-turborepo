@@ -63,8 +63,6 @@ const TodaysFixturesPage = () => {
                   ? indexedSportMonksTeamsByTeamId?.[matchDetails.away_team_id]
                   : undefined;
 
-                const hasStarted = fixture.starting_at < new Date().toISOString();
-
                 return (
                   <li key={fixture.id} className="flex flex-col gap-2 p-2 ">
                     <div className="flex justify-center text-muted-foreground text-sm">
@@ -83,7 +81,7 @@ const TodaysFixturesPage = () => {
                               : matchDetails?.play_status}
                           </div>
                         )}
-                        {hasStarted
+                        {matchDetails?.play_status !== "not in play"
                           ? `${matchDetails?.home_team_score} - ${matchDetails?.away_team_score}`
                           : (() => {
                               const dt = new Date(fixture.starting_at);
