@@ -31,6 +31,23 @@ func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "select2063623452",
+					"maxSelect": 0,
+					"name": "status",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "select",
+					"values": [
+						"pending",
+						"running",
+						"success",
+						"failed"
+					]
+				},
+				{
 					"cascadeDelete": false,
 					"collectionId": "` + SportMonksStandingsRequestsCollectionId + `",
 					"help": "",
