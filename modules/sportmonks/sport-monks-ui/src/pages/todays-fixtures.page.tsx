@@ -1,7 +1,76 @@
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
+import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
+import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsCollection";
 import { TSportMonksTeam } from "@/modules/sportMonksTeams/sportMonksTeamsCollection";
-import { DisplayAnything, MainLayout } from "@repo/pokkit-components";
+import { MainLayout } from "@repo/pokkit-components";
 import { Football } from "lucide-react";
+
+const MatchSummary = (p: {
+  fixture: TSportMonksFixture;
+  matchDetails?: TSportMonksMatchDetail;
+  league?: TSportMonksLeague;
+  homeTeam?: TSportMonksTeam;
+  awayTeam?: TSportMonksTeam;
+}) => {
+  return (
+    <div className="flex flex-col gap-2 p-2 ">
+      <div className="flex justify-center text-muted-foreground text-sm">
+        {p.league?.leagueName ?? p.fixture.league_id}
+      </div>
+      <div className="flex gap-8 items-center">
+        <div className="flex flex-col-reverse md:flex-row flex-1 justify-end gap-3 items-center">
+          <div className="text-center">{p.homeTeam?.name ?? p.homeTeam?.team_id}</div>
+          <TeamCrest team={p.homeTeam} />
+        </div>
+        <div className="flex flex-col min-w-8 text-center">
+          {p.matchDetails?.play_status !== "not in play" && (
+            <div className="text-muted-foreground text-xs">
+              {p.matchDetails?.play_status === "in play"
+                ? p.matchDetails?.match_time
+                : p.matchDetails?.play_status}
+            </div>
+          )}
+          {p.matchDetails?.play_status !== "not in play"
+            ? `${p.matchDetails?.home_team_score} - ${p.matchDetails?.away_team_score}`
+            : (() => {
+                const dt = new Date(p.fixture.starting_at);
+                const hours = dt.getHours().toString().padStart(2, "0");
+                const minutes = dt.getMinutes().toString().padStart(2, "0");
+                return `${hours}:${minutes}`;
+              })()}
+        </div>
+        <div className="flex flex-col md:flex-row flex-1 justify-start gap-3 text-left items-center">
+          <TeamCrest team={p.awayTeam} />
+          <div className="text-center">{p.awayTeam?.name ?? p.awayTeam?.team_id}</div>
+        </div>
+      </div>
+      {(p.matchDetails?.home_team_goals || p.matchDetails?.away_team_goals) && (
+        <div className="flex gap-8">
+          <div className="flex flex-1 flex-col items-end">
+            {p.matchDetails.home_team_goals &&
+              p.matchDetails.home_team_goals.split(",").map((score) => (
+                <div key={score} className="flex gap-1 items-center">
+                  <span>{score}'</span>
+                  <Football size={12} />
+                </div>
+              ))}
+          </div>
+          <div className="min-w-10"></div>
+          <div className="flex-1">
+            {p.matchDetails?.away_team_goals &&
+              p.matchDetails.away_team_goals.split(",").map((score) => (
+                <div key={score} className="flex gap-1 items-center">
+                  <Football size={12} className="items-center" />
+                  <span>{score}'</span>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const TeamCrest = (p: { team: TSportMonksTeam | undefined }) => {
   if (p.team?.teamImageUrl) {
@@ -17,7 +86,9 @@ const TeamCrest = (p: { team: TSportMonksTeam | undefined }) => {
 };
 
 const TodaysFixturesPage = () => {
-  const todayDate = new Date().toISOString().split("T")[0]!;
+  const dt = new Date();
+  dt.setDate(dt.getDate() - 1);
+  const dtString = dt.toISOString().split("T")[0]!;
 
   const {
     sportMonksFixturesStore,
@@ -28,29 +99,28 @@ const TodaysFixturesPage = () => {
   } = useSportMonksData();
 
   const fixturesData = sportMonksFixturesStore.data;
-  const todaysFixtures =
-    fixturesData === undefined || fixturesData === null
-      ? fixturesData
-      : fixturesData.filter((fixture) => fixture.starting_at.startsWith(todayDate));
+  const fixturesOnDate = !fixturesData
+    ? fixturesData
+    : fixturesData.filter((fixture) => fixture.starting_at.startsWith(dtString));
 
   return (
     <MainLayout>
       <div className="flex flex-col gap-4 max-w-3xl mx-auto">
         <h1>Today&apos;s fixtures</h1>
 
-        {todaysFixtures === undefined ? (
+        {fixturesOnDate === undefined ? (
           <p>Loading fixtures…</p>
-        ) : todaysFixtures === null ? (
+        ) : fixturesOnDate === null ? (
           <p>Fixtures could not be loaded.</p>
-        ) : todaysFixtures.length === 0 ? (
+        ) : fixturesOnDate.length === 0 ? (
           <p>No fixtures in the store scheduled for today.</p>
         ) : (
           <>
             <p className="text-muted-foreground">
-              {todaysFixtures.length} fixture{todaysFixtures.length === 1 ? "" : "s"}
+              {fixturesOnDate.length} fixture{fixturesOnDate.length === 1 ? "" : "s"}
             </p>
-            <ul className="divide-y rounded-md border">
-              {todaysFixtures.map((fixture) => {
+            <div className="divide-y rounded-md border">
+              {fixturesOnDate.map((fixture) => {
                 const season = indexedSportMonksSeasons?.[fixture.season_id];
                 const league =
                   season?.league_id !== undefined
@@ -65,74 +135,16 @@ const TodaysFixturesPage = () => {
                   : undefined;
 
                 return (
-                  <li key={fixture.id} className="flex flex-col gap-2 p-2 ">
-                    <div className="flex justify-center text-muted-foreground text-sm">
-                      {league?.leagueName ?? fixture.league_id}
-                    </div>
-                    <div className="flex gap-8 items-center">
-                      <div className="flex flex-col-reverse md:flex-row flex-1 justify-end gap-3 items-center">
-                        <div className="text-center">{homeTeam?.name ?? homeTeam?.team_id}</div>
-                        <TeamCrest team={homeTeam} />
-                      </div>
-                      <div className="flex flex-col min-w-8 text-center">
-                        {matchDetails?.play_status !== "not in play" && (
-                          <div className="text-muted-foreground text-xs">
-                            {matchDetails?.play_status === "in play"
-                              ? matchDetails?.match_time
-                              : matchDetails?.play_status}
-                          </div>
-                        )}
-                        {matchDetails?.play_status !== "not in play"
-                          ? `${matchDetails?.home_team_score} - ${matchDetails?.away_team_score}`
-                          : (() => {
-                              const dt = new Date(fixture.starting_at);
-                              const hours = dt.getHours().toString().padStart(2, "0");
-                              const minutes = dt.getMinutes().toString().padStart(2, "0");
-                              return `${hours}:${minutes}`;
-                            })()}
-                      </div>
-                      <div className="flex flex-col md:flex-row flex-1 justify-start gap-3 text-left items-center">
-                        <TeamCrest team={awayTeam} />
-                        <div className="text-center">{awayTeam?.name ?? awayTeam?.team_id}</div>
-                      </div>
-                    </div>
-                    {(matchDetails?.home_team_goals || matchDetails?.away_team_goals) && (
-                      <div className="flex gap-8">
-                        <div className="flex flex-1 flex-col items-end">
-                          {matchDetails.home_team_goals &&
-                            matchDetails.home_team_goals.split(",").map((score) => (
-                              <div key={score} className="flex gap-1 items-center">
-                                <span>{score}'</span>
-                                <Football size={12} />
-                              </div>
-                            ))}
-                        </div>
-                        <div className="min-w-10"></div>
-                        <div className="flex-1">
-                          {matchDetails.away_team_goals &&
-                            matchDetails.away_team_goals.split(",").map((score) => (
-                              <div key={score} className="flex gap-1 items-center">
-                                <Football size={12} className="items-center" />
-                                <span>{score}'</span>
-                              </div>
-                            ))}
-                        </div>
-                      </div>
-                    )}
-                    {false && (
-                      <div>
-                        <DisplayAnything
-                          data={{ matchDetails }}
-                          title={""}
-                          hideFunctions={false}
-                          expandLevel={0}
-                        />
-                      </div>
-                    )}
-                  </li>
+                  <MatchSummary
+                    fixture={fixture}
+                    matchDetails={matchDetails}
+                    league={league}
+                    homeTeam={homeTeam}
+                    awayTeam={awayTeam}
+                  />
                 );
               })}
-            </ul>
+            </div>
           </>
         )}
       </div>
