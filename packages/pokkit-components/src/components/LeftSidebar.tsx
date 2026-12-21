@@ -90,7 +90,7 @@ export const LeftSidebar = (p: {
   bottom?: React.ReactNode;
 }) => {
   return (
-    <div className="flex h-full min-h-0 w-full flex-col">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
       {p.top ? <div className="shrink-0 border-b p-2">{p.top}</div> : null}
       <Scroll className="flex flex-col gap-1 p-2">{p.middle}</Scroll>
       {p.bottom ? <div className="shrink-0 border-t p-2">{p.bottom}</div> : null}
