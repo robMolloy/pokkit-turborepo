@@ -1,6 +1,7 @@
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksTeam } from "@/modules/sportMonksTeams/sportMonksTeamsCollection";
-import { MainLayout } from "@repo/pokkit-components";
+import { DisplayAnything, MainLayout } from "@repo/pokkit-components";
+import { Football } from "lucide-react";
 
 const TeamCrest = (p: { team: TSportMonksTeam | undefined }) => {
   if (p.team?.teamImageUrl) {
@@ -95,6 +96,39 @@ const TodaysFixturesPage = () => {
                         <div className="text-center">{awayTeam?.name ?? awayTeam?.team_id}</div>
                       </div>
                     </div>
+                    {(matchDetails?.home_team_goals || matchDetails?.away_team_goals) && (
+                      <div className="flex gap-8">
+                        <div className="flex flex-1 flex-col items-end">
+                          {matchDetails.home_team_goals &&
+                            matchDetails.home_team_goals.split(",").map((score) => (
+                              <div key={score} className="flex gap-1 items-center">
+                                <span>{score}'</span>
+                                <Football size={12} />
+                              </div>
+                            ))}
+                        </div>
+                        <div className="min-w-10"></div>
+                        <div className="flex-1">
+                          {matchDetails.away_team_goals &&
+                            matchDetails.away_team_goals.split(",").map((score) => (
+                              <div key={score} className="flex gap-1 items-center">
+                                <Football size={12} className="items-center" />
+                                <span>{score}'</span>
+                              </div>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+                    {false && (
+                      <div>
+                        <DisplayAnything
+                          data={{ matchDetails }}
+                          title={""}
+                          hideFunctions={false}
+                          expandLevel={0}
+                        />
+                      </div>
+                    )}
                   </li>
                 );
               })}
