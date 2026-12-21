@@ -15,6 +15,7 @@ import {
   indexSportMonksSeasons,
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
+import { useSportMonksConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import {
   indexSportMonksTeamsByTeamId,
   useSportMonksTeamsStore,
@@ -27,6 +28,7 @@ export const useSportMonksData = () => {
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
   const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
   const sportMonksTeamsStore = useSportMonksTeamsStore();
+  const sportMonksConfigStore = useSportMonksConfigStore();
 
   const indexedSportMonksLeagues = useMemo(() => {
     if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
@@ -64,6 +66,7 @@ export const useSportMonksData = () => {
     sportMonksLeaguesStore,
     sportMonksMatchDetailsStore,
     sportMonksTeamsStore,
+    sportMonksConfigStore,
 
     groupedFixturesBySeasonId,
     groupedSeasonsByLeagueId,
