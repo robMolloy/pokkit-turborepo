@@ -1,7 +1,9 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
+import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import { Button, Card, MainLayout } from "@repo/pokkit-components";
 import {
@@ -28,6 +30,43 @@ const formatFixtureStartingAt = (startingAt: string | undefined) => {
   const date = new Date(startingAt);
   if (Number.isNaN(date.getTime())) return startingAt;
   return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+};
+
+const DisplayFixtureCard = (p: {
+  fixture: TSportMonksFixture;
+  league?: TSportMonksLeague;
+  matchDetailsScore?: string;
+  topRight?: React.ReactNode;
+}) => {
+  const startingAtLabel = formatFixtureStartingAt(p.fixture.starting_at);
+
+  return (
+    <Card topRight={p.topRight}>
+      <CardHeader>
+        <CardTitle>
+          <div className="text-center">{p.fixture.fixture_name}</div>
+          {startingAtLabel ? (
+            <div className="text-center text-sm font-normal text-muted-foreground mt-1">
+              {startingAtLabel}
+            </div>
+          ) : null}
+          {p.matchDetailsScore ? (
+            <div className="text-center text-lg font-semibold mt-1">{p.matchDetailsScore}</div>
+          ) : null}
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <CardDescription>
+          <div className="rounded-md p-2 bg-white">
+            {p.league?.leagueImageUrl ? <img src={p.league.leagueImageUrl} /> : null}
+          </div>
+        </CardDescription>
+      </CardContent>
+      <CardFooter>
+        <div className="text-center">{p.fixture.result_info}</div>
+      </CardFooter>
+    </Card>
+  );
 };
 
 const countRef = { value: 0 };
@@ -170,12 +209,16 @@ const FixturesPage = () => {
                 {fixtures.map((fixture) => {
                   const matchDetail =
                     indexedSportMonksMatchDetailsByFixtureId?.[fixture.fixture_id];
-                  const matchDetailsScore = `${matchDetail?.home_team_score} - ${matchDetail?.away_team_score}`;
-                  const startingAtLabel = formatFixtureStartingAt(fixture.starting_at);
+                  const matchDetailsScore = matchDetail
+                    ? `${matchDetail.home_team_score} - ${matchDetail.away_team_score}`
+                    : undefined;
 
                   return (
-                    <Card
+                    <DisplayFixtureCard
                       key={fixture.id}
+                      fixture={fixture}
+                      league={league}
+                      matchDetailsScore={matchDetailsScore}
                       topRight={
                         <Checkbox
                           className={cn(
@@ -196,33 +239,7 @@ const FixturesPage = () => {
                           onClick={(event) => event.stopPropagation()}
                         />
                       }
-                    >
-                      <CardHeader>
-                        <CardTitle>
-                          <div className="text-center">{fixture.fixture_name}</div>
-                          {startingAtLabel ? (
-                            <div className="text-center text-sm font-normal text-muted-foreground mt-1">
-                              {startingAtLabel}
-                            </div>
-                          ) : null}
-                          {matchDetailsScore ? (
-                            <div className="text-center text-lg font-semibold mt-1">
-                              {matchDetailsScore}
-                            </div>
-                          ) : null}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <CardDescription>
-                          <div className="rounded-md p-2 bg-white">
-                            {league?.leagueImageUrl ? <img src={league.leagueImageUrl} /> : null}
-                          </div>
-                        </CardDescription>
-                      </CardContent>
-                      <CardFooter>
-                        <div className="text-center">{fixture.result_info}</div>
-                      </CardFooter>
-                    </Card>
+                    />
                   );
                 })}
               </div>
