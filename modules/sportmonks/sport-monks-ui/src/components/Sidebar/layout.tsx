@@ -66,13 +66,11 @@ const AppSidebar = (p: { pb: PocketBase }) => {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarHeader>
-      <SidebarSeparator className="mx-0" />
 
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarNavLink href="/" label="Home" isActive={pathname === "/"} icon={Home} />
               <SidebarNavLink
                 href="/leagues"
                 label="Leagues"

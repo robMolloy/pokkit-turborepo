@@ -15,7 +15,7 @@ export const Scroll = (p: {
 export const MainLayout = (p: {
   children: React.ReactNode;
   className?: HTMLDivElement["className"];
-}) => <div className={cn("p-1 md:p-6", p.className)}>{p.children}</div>;
+}) => <div className={cn("p-3", p.className)}>{p.children}</div>;
 
 export const MainFixedLayout = (p: { children: React.ReactNode }) => (
   <PreserveScrollAbility>{p.children}</PreserveScrollAbility>
