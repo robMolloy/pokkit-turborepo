@@ -8,8 +8,8 @@ import (
 
 const EventTypeGoal = 14
 
-// TeamGoalsFromEvents returns a comma-separated list of goal scorers for one side:
-// each entry is "player_name minute" (minute includes stoppage as e.g. 45+2).
+// TeamGoalsFromEvents returns a comma-separated list of goal scorers for one side.
+// Each entry is "{player_name} {minute}`" (backtick marks minutes; stoppage as e.g. 45+2).
 func TeamGoalsFromEvents(events []Event, participantID string) string {
 	if participantID == "" {
 		return ""
@@ -28,6 +28,9 @@ func TeamGoalsFromEvents(events []Event, participantID string) string {
 		goals = append(goals, event)
 	}
 	sort.Slice(goals, func(i, j int) bool {
+		if goals[i].SortOrder != goals[j].SortOrder {
+			return goals[i].SortOrder < goals[j].SortOrder
+		}
 		if goals[i].Minute != goals[j].Minute {
 			return goals[i].Minute < goals[j].Minute
 		}
@@ -39,7 +42,7 @@ func TeamGoalsFromEvents(events []Event, participantID string) string {
 		if event.ExtraMinute > 0 {
 			minuteStr += "+" + strconv.Itoa(event.ExtraMinute)
 		}
-		parts = append(parts, event.PlayerName+" "+minuteStr)
+		parts = append(parts, event.PlayerName+" "+minuteStr+"`")
 	}
-	return strings.Join(parts, ",")
+	return strings.Join(parts, ", ")
 }
