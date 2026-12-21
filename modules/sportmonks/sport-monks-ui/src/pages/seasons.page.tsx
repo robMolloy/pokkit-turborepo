@@ -41,7 +41,10 @@ const IndexPage = () => {
     indexedSportMonksLeagues,
     groupedFixturesBySeasonId,
     sportMonksSeasonsStore,
+    sportMonksConfigStore,
   } = useSportMonksData();
+
+  const showDevData = sportMonksConfigStore.data.isDev;
 
   const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
   const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
@@ -207,24 +210,26 @@ const IndexPage = () => {
                           />
                         }
                         bottomLeft={
-                          <HoverCard openDelay={10}>
-                            <HoverCardTrigger>Check Data</HoverCardTrigger>
-                            <HoverCardContent
-                              side="bottom"
-                              avoidCollisions={false}
-                              onClick={(event) => event.stopPropagation()}
-                              className="w-96"
-                            >
-                              <div className="max-h-96 overflow-y-scroll ">
-                                <DisplayAnything
-                                  data={{ league, season, seasonFixtures }}
-                                  title={""}
-                                  hideFunctions
-                                  expandLevel={1}
-                                />
-                              </div>
-                            </HoverCardContent>
-                          </HoverCard>
+                          showDevData ? (
+                            <HoverCard openDelay={10}>
+                              <HoverCardTrigger>Check Data</HoverCardTrigger>
+                              <HoverCardContent
+                                side="bottom"
+                                avoidCollisions={false}
+                                onClick={(event) => event.stopPropagation()}
+                                className="w-96"
+                              >
+                                <div className="max-h-96 overflow-y-scroll ">
+                                  <DisplayAnything
+                                    data={{ league, season, seasonFixtures }}
+                                    title={""}
+                                    hideFunctions
+                                    expandLevel={1}
+                                  />
+                                </div>
+                              </HoverCardContent>
+                            </HoverCard>
+                          ) : undefined
                         }
                       />
                     );
