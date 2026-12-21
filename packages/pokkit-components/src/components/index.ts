@@ -7,6 +7,8 @@ export * from "./input";
 export * from "./label";
 export * from "./LayoutTemplate";
 export * from "./LeftSidebar";
+export * from "./ShadcnLeftSidebar";
+export * from "./ShadcnLayoutTemplate";
 export * from "./Modal";
 export * from "./Separator";
 export * from "./Card";

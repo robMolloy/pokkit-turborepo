@@ -1,37 +1,24 @@
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarHeader,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-} from "@repo/pokkit-shadcn";
+import { ShadcnLayoutTemplate } from "@repo/pokkit-components";
+import { SidebarRail } from "@repo/pokkit-shadcn";
+import { ShadcnAppSidebar } from "../LeftSidebar";
+import { PocketBase } from "@/config/pocketbaseConfig";
 
-const AppSidebar = () => {
+export const SidebarLayout = (p: {
+  pb: PocketBase;
+  header: React.ReactNode;
+  children: React.ReactNode;
+}) => {
   return (
-    <Sidebar>
-      <SidebarRail />
-      <SidebarHeader>asd</SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup />
-
-        <SidebarGroup />
-      </SidebarContent>
-      <SidebarFooter>bottom</SidebarFooter>
-    </Sidebar>
-  );
-};
-
-export const SidebarLayout = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <SidebarProvider>
-      <AppSidebar />
-      <main>
-        <SidebarTrigger />
-        {children}
-      </main>
-    </SidebarProvider>
+    <ShadcnLayoutTemplate
+      Header={p.header}
+      Sidebar={
+        <>
+          <SidebarRail />
+          <ShadcnAppSidebar pb={p.pb} />
+        </>
+      }
+    >
+      {p.children}
+    </ShadcnLayoutTemplate>
   );
 };
