@@ -14,3 +14,4 @@ export * from "./SimpleCard";
 export * from "./StatusIndicator";
 export * from "./ThemeToggle";
 export * from "./SidebarToggle";
+export * from "./ui/hover-card";
