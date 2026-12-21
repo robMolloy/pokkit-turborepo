@@ -26,6 +26,7 @@ import { useSportMonksMatchDetailSingularResponsesStoreSync } from "./modules/sp
 import { useSportMonksMatchDetailsStoreSync } from "./modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
 import { useSportMonksTeamsBySeasonIdResponsesStoreSync } from "./modules/sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
 import { useSportMonksTeamsStoreSync } from "./modules/sportMonksTeams/sportMonksTeamsStore";
+import { SidebarLayout } from "./components/Sidebar/layout";
 
 const Routes = () => {
   return useRoutes(routes);
@@ -52,9 +53,11 @@ const App = () => {
       <Toaster />
       <Modal />
 
-      <LayoutTemplate Header={<Header pb={pb} />} LeftSidebar={<LeftSidebar pb={pb} />}>
-        <Routes />
-      </LayoutTemplate>
+      <SidebarLayout>
+        <LayoutTemplate Header={<Header pb={pb} />} LeftSidebar={<LeftSidebar pb={pb} />}>
+          <Routes />
+        </LayoutTemplate>
+      </SidebarLayout>
     </>
   );
 };
