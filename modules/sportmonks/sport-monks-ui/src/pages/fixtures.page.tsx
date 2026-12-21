@@ -11,6 +11,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Checkbox,
   cn,
   DropdownMenu,
   DropdownMenuContent,
@@ -175,20 +176,26 @@ const FixturesPage = () => {
                   return (
                     <Card
                       key={fixture.id}
-                      checkbox
-                      checkboxProps={{
-                        checked: selectedFixtureIds.has(fixture.id),
-                        onCheckedChange: () => {
-                          setSelectedFixtureIds((previous) => {
-                            const next = new Set(previous);
-                            if (next.has(fixture.id)) next.delete(fixture.id);
-                            else next.add(fixture.id);
+                      topRight={
+                        <Checkbox
+                          className={cn(
+                            "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
+                            "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+                          )}
+                          checked={selectedFixtureIds.has(fixture.id)}
+                          onCheckedChange={() => {
+                            setSelectedFixtureIds((previous) => {
+                              const next = new Set(previous);
+                              if (next.has(fixture.id)) next.delete(fixture.id);
+                              else next.add(fixture.id);
 
-                            return next;
-                          });
-                        },
-                        "aria-label": `Select ${fixture.fixture_name}`,
-                      }}
+                              return next;
+                            });
+                          }}
+                          aria-label={`Select ${fixture.fixture_name}`}
+                          onClick={(event) => event.stopPropagation()}
+                        />
+                      }
                     >
                       <CardHeader>
                         <CardTitle>
