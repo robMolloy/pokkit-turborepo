@@ -27,7 +27,7 @@ function encodeWav(buffers: Float32Array[], sampleRate: number) {
 
   let offset = 44;
   for (let i = 0; i < pcm.length; i++, offset += 2) {
-    view.setInt16(offset, pcm[i], true);
+    view.setInt16(offset, pcm[i] ?? 0, true);
   }
 
   return new Blob([view], { type: "audio/wav" });
@@ -50,7 +50,7 @@ function floatTo16BitPCM(float32: Float32Array) {
   const output = new Int16Array(float32.length);
 
   for (let i = 0; i < float32.length; i++) {
-    const s = Math.max(-1, Math.min(1, float32[i]));
+    const s = Math.max(-1, Math.min(1, float32[i] ?? 0));
     output[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
   }
 

@@ -66,8 +66,16 @@ const IndexPage = () => {
 
             setAudioBlobsAndIds((prev) => {
               const index = prev.findIndex((item) => item.tempId === tempId);
-              if (index !== -1) prev[index] = { ...prev[index], audioRecordId: createResp.data.id };
-              return [...prev];
+              if (index === -1) {
+                return prev;
+              }
+              const existing = prev[index];
+              if (!existing) {
+                return prev;
+              }
+              const next = [...prev];
+              next[index] = { ...existing, audioRecordId: createResp.data.id };
+              return next;
             });
           }}
         />
