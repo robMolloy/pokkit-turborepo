@@ -11,6 +11,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  Checkbox,
   cn,
   DropdownMenu,
   DropdownMenuContent,
@@ -177,24 +178,29 @@ const IndexPage = () => {
                   {seasons.map((season) => (
                     <Card
                       key={season.id}
-                      className="relative overflow-visible hover:bg-secondary cursor-pointer"
                       onClick={() =>
                         appNavigation.navigateToFixtures({ seasonId: season.season_id })
                       }
-                      checkbox
-                      checkboxProps={{
-                        checked: selectedSeasonIds.has(season.season_id),
-                        onCheckedChange: () => {
-                          setSelectedSeasonIds((previous) => {
-                            const next = new Set(previous);
-                            if (next.has(season.season_id)) next.delete(season.season_id);
-                            else next.add(season.season_id);
+                      topRight={
+                        <Checkbox
+                          className={cn(
+                            "size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
+                            "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+                          )}
+                          checked={selectedSeasonIds.has(season.season_id)}
+                          onCheckedChange={() => {
+                            setSelectedSeasonIds((previous) => {
+                              const next = new Set(previous);
+                              if (next.has(season.season_id)) next.delete(season.season_id);
+                              else next.add(season.season_id);
 
-                            return next;
-                          });
-                        },
-                        "aria-label": `Select ${season.season_name}`,
-                      }}
+                              return next;
+                            });
+                          }}
+                          aria-label={`Select ${season.season_name}`}
+                          onClick={(event) => event.stopPropagation()}
+                        />
+                      }
                     >
                       <CardHeader>
                         <CardTitle>
