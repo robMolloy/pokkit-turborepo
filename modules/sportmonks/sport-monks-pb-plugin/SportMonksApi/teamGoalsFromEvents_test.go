@@ -11,13 +11,13 @@ func TestTeamGoalsFromEvents(t *testing.T) {
 		{TypeID: 14, ParticipantID: 1, PlayerName: "Dan", Minute: 30, SortOrder: 1},
 	}
 
-	got := TeamGoalsFromEvents(events, 1)
+	got := TeamGoalsFromEvents(events, "1")
 	want := "Dan 30`, Alice 10`"
 	if got != want {
 		t.Fatalf("home goals: got %q, want %q", got, want)
 	}
 
-	gotAway := TeamGoalsFromEvents(events, 2)
+	gotAway := TeamGoalsFromEvents(events, "2")
 	wantAway := "Bob 55+2`"
 	if gotAway != wantAway {
 		t.Fatalf("away goals: got %q, want %q", gotAway, wantAway)

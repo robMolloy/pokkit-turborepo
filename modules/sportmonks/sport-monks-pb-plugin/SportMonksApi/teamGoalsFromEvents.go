@@ -1,48 +1,48 @@
 package SportMonksApi
 
 import (
-	"slices"
+	"sort"
 	"strconv"
 	"strings"
 )
 
-const EventTypeIDGoal = 14
+const EventTypeGoal = 14
 
-// TeamGoalsFromEvents builds a comma-separated list of goal scorers for one team from fixture events.
-// Each entry is "{player_name} {minute}`" (backtick marks minutes).
-func TeamGoalsFromEvents(events []Event, teamParticipantID int) string {
-	if teamParticipantID == 0 || len(events) == 0 {
+// TeamGoalsFromEvents returns a comma-separated list of goal scorers for one side.
+// Each entry is "{player_name} {minute}`" (backtick marks minutes; stoppage as e.g. 45+2).
+func TeamGoalsFromEvents(events []Event, participantID string) string {
+	if participantID == "" {
 		return ""
 	}
-
-	goalEvents := make([]Event, 0)
+	var goals []Event
 	for _, event := range events {
-		if event.TypeID != EventTypeIDGoal || event.Rescinded || event.ParticipantID != teamParticipantID {
+		if event.TypeID != EventTypeGoal {
 			continue
 		}
-		goalEvents = append(goalEvents, event)
-	}
-	if len(goalEvents) == 0 {
-		return ""
-	}
-
-	slices.SortFunc(goalEvents, func(a, b Event) int {
-		if a.SortOrder != b.SortOrder {
-			return a.SortOrder - b.SortOrder
+		if event.Rescinded {
+			continue
 		}
-		if a.Minute != b.Minute {
-			return a.Minute - b.Minute
+		if strconv.Itoa(event.ParticipantID) != participantID {
+			continue
 		}
-		return a.ExtraMinute - b.ExtraMinute
+		goals = append(goals, event)
+	}
+	sort.Slice(goals, func(i, j int) bool {
+		if goals[i].SortOrder != goals[j].SortOrder {
+			return goals[i].SortOrder < goals[j].SortOrder
+		}
+		if goals[i].Minute != goals[j].Minute {
+			return goals[i].Minute < goals[j].Minute
+		}
+		return goals[i].ExtraMinute < goals[j].ExtraMinute
 	})
-
-	entries := make([]string, 0, len(goalEvents))
-	for _, event := range goalEvents {
+	parts := make([]string, 0, len(goals))
+	for _, event := range goals {
 		minuteStr := strconv.Itoa(event.Minute)
 		if event.ExtraMinute > 0 {
-			minuteStr = minuteStr + "+" + strconv.Itoa(event.ExtraMinute)
+			minuteStr += "+" + strconv.Itoa(event.ExtraMinute)
 		}
-		entries = append(entries, event.PlayerName+" "+minuteStr+"`")
+		parts = append(parts, event.PlayerName+" "+minuteStr+"`")
 	}
-	return strings.Join(entries, ", ")
+	return strings.Join(parts, ", ")
 }
