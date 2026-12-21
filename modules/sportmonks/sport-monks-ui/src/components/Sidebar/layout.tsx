@@ -16,7 +16,18 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from "@repo/pokkit-shadcn";
-import { Home, LogIn, LogOut, UserPlus, type LucideIcon } from "lucide-react";
+import {
+  CalendarCheck,
+  CalendarClock,
+  CalendarRange,
+  Home,
+  LogIn,
+  LogOut,
+  Trophy,
+  UserPlus,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const SidebarNavLink = (p: {
@@ -67,31 +78,31 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                 href="/leagues"
                 label="Leagues"
                 isActive={pathname === "/leagues"}
-                icon={Home}
+                icon={Trophy}
               />
               <SidebarNavLink
                 href="/seasons"
                 label="Seasons"
                 isActive={pathname === "/seasons"}
-                icon={Home}
+                icon={CalendarRange}
               />
               <SidebarNavLink
                 href="/fixtures"
                 label="Fixtures"
                 isActive={pathname === "/fixtures"}
-                icon={Home}
+                icon={CalendarCheck}
               />
               <SidebarNavLink
                 href="/todays-fixtures"
                 label="Today's fixtures"
                 isActive={pathname === "/todays-fixtures"}
-                icon={Home}
+                icon={CalendarClock}
               />
               <SidebarNavLink
                 href="/teams"
                 label="Teams"
                 isActive={pathname === "/teams"}
-                icon={Home}
+                icon={Users}
               />
             </SidebarMenu>
           </SidebarGroupContent>
