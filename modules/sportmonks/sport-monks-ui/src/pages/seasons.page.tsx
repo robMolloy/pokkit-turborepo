@@ -2,15 +2,13 @@ import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
+import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
+import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import {
   buttonVariants,
-  CardContent,
-  CardHeader,
-  CardTitle,
   Checkbox,
   cn,
   DropdownMenu,
@@ -23,7 +21,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@repo/pokkit-shadcn";
-import { Card } from "@repo/pokkit-components";
 import { ChevronDown } from "lucide-react";
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -175,52 +172,39 @@ const IndexPage = () => {
               <div key={leagueId}>
                 <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
                 <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
-                  {seasons.map((season) => (
-                    <Card
-                      key={season.id}
-                      onClick={() =>
-                        appNavigation.navigateToFixtures({ seasonId: season.season_id })
-                      }
-                      topRight={
-                        <Checkbox
-                          className={cn(
-                            "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
-                            "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
-                          )}
-                          checked={selectedSeasonIds.has(season.season_id)}
-                          onCheckedChange={() => {
-                            setSelectedSeasonIds((previous) => {
-                              const next = new Set(previous);
-                              if (next.has(season.season_id)) next.delete(season.season_id);
-                              else next.add(season.season_id);
+                  {seasons.map((season) => {
+                    return (
+                      <DisplaySeasonCard
+                        key={season.id}
+                        league={league}
+                        season={season}
+                        fixtures={groupedFixturesBySeasonId?.[season.season_id]}
+                        onClick={() =>
+                          appNavigation.navigateToFixtures({ seasonId: season.season_id })
+                        }
+                        topRight={
+                          <Checkbox
+                            className={cn(
+                              "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
+                              "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+                            )}
+                            checked={selectedSeasonIds.has(season.season_id)}
+                            onCheckedChange={() => {
+                              setSelectedSeasonIds((previous) => {
+                                const next = new Set(previous);
+                                if (next.has(season.season_id)) next.delete(season.season_id);
+                                else next.add(season.season_id);
 
-                              return next;
-                            });
-                          }}
-                          aria-label={`Select ${season.season_name}`}
-                          onClick={(event) => event.stopPropagation()}
-                        />
-                      }
-                    >
-                      <CardHeader>
-                        <CardTitle>
-                          {league ? (
-                            <div className="bg-white rounded-sm p-2">
-                              <img src={league.leagueImageUrl} />
-                            </div>
-                          ) : (
-                            <div>Unknown League ({leagueId})</div>
-                          )}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-center">{season.season_name}</p>
-                        <p className="text-center">
-                          {groupedFixturesBySeasonId?.[season.season_id]?.length ?? 0} fixtures
-                        </p>
-                      </CardContent>
-                    </Card>
-                  ))}
+                                return next;
+                              });
+                            }}
+                            aria-label={`Select ${season.season_name}`}
+                            onClick={(event) => event.stopPropagation()}
+                          />
+                        }
+                      />
+                    );
+                  })}
                 </div>
               </div>
             );
