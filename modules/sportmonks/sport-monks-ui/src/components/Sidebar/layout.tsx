@@ -21,6 +21,7 @@ import {
   CalendarClock,
   CalendarRange,
   Home,
+  ListOrdered,
   LogIn,
   LogOut,
   Trophy,
@@ -102,6 +103,12 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                 label="Teams"
                 isActive={pathname === "/teams"}
                 icon={Users}
+              />
+              <SidebarNavLink
+                href="/standings"
+                label="Standings"
+                isActive={pathname === "/standings"}
+                icon={ListOrdered}
               />
               {configStore.data.isDev && (
                 <>
