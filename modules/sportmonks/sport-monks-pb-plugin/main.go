@@ -38,6 +38,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksTeamsHelpers.RegisterMigrationG2_SportMonksTeamsBySeasonIdRequestsCollection()
 	SportMonksTeamsHelpers.RegisterMigrationG3_SportMonksTeamsBySeasonIdResponsesCollection()
 
+	SportMonksStandingsHelpers.RegisterMigrationH1_SportMonksStandingsCollection()
 	SportMonksStandingsHelpers.RegisterMigrationH2_SportMonksStandingsRequestsCollection()
 	SportMonksStandingsHelpers.RegisterMigrationH3_SportMonksStandingsResponsesCollection()
 
