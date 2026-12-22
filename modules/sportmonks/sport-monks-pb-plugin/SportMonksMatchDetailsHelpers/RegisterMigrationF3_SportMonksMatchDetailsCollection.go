@@ -37,7 +37,7 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"id": "text1487914206",
 					"max": 0,
 					"min": 0,
-					"name": "league_id",
+					"name": "sportmonks_league_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -52,7 +52,7 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"id": "text1321206225",
 					"max": 0,
 					"min": 0,
-					"name": "season_id",
+					"name": "sportmonks_season_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -67,7 +67,7 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"id": "text3844366701",
 					"max": 0,
 					"min": 0,
-					"name": "fixture_id",
+					"name": "sportmonks_fixture_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -216,7 +216,7 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 			],
 			"id": "` + SportMonksMatchDetailsCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_7g9x29hfb6` + "`" + ` ON ` + "`" + SportMonksMatchDetailsCollectionName + "`" + ` (` + "`" + `fixture_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_7g9x29hfb6` + "`" + ` ON ` + "`" + SportMonksMatchDetailsCollectionName + "`" + ` (` + "`" + `sportmonks_fixture_id` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "` + SportMonksMatchDetailsCollectionName + `",

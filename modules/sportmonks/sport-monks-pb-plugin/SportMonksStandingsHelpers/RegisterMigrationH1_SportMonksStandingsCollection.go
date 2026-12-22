@@ -41,7 +41,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 					"id": "text2865460757",
 					"max": 0,
 					"min": 0,
-					"name": "league_id",
+					"name": "sportmonks_league_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -56,7 +56,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 					"id": "text1487914206",
 					"max": 0,
 					"min": 0,
-					"name": "season_id",
+					"name": "sportmonks_season_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -71,7 +71,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 					"id": "text5214838042",
 					"max": 0,
 					"min": 0,
-					"name": "participant_id",
+					"name": "sportmonks_participant_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -128,7 +128,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 			],
 			"id": "` + SportMonksStandingsCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_standings_season_participant` + "`" + ` ON ` + "`" + SportMonksStandingsCollectionName + "`" + ` (` + "`" + `season_id` + "`" + `, ` + "`" + `participant_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_standings_season_participant` + "`" + ` ON ` + "`" + SportMonksStandingsCollectionName + "`" + ` (` + "`" + `sportmonks_season_id` + "`" + `, ` + "`" + `sportmonks_participant_id` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "` + SportMonksStandingsCollectionName + `",

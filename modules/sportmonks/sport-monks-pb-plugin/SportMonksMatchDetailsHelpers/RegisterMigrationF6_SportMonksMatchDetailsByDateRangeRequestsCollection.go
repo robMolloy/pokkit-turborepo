@@ -61,7 +61,7 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 					"id": "text1487914206",
 					"max": 0,
 					"min": 0,
-					"name": "league_id",
+					"name": "sportmonks_league_id",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
