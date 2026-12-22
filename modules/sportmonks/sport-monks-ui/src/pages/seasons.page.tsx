@@ -81,15 +81,17 @@ const IndexPage = () => {
               <SelectContent>
                 <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
                 {Object.entries(groupedSeasonsByLeagueId ?? {})
-                  .sort(([leagueIdA], [leagueIdB]) =>
-                    Number(leagueIdA) < Number(leagueIdB) ? -1 : 1,
-                  )
-                  .map(([leagueId]) => {
-                    const leagueIdNum = Number(leagueId);
-                    const league = indexedSportMonksLeagues?.[leagueIdNum];
-                    const label = `${league?.leagueName ?? `Unknown League => ${leagueIdNum}`} (${leagueIdNum})`;
+                  .sort(([leagueIdAString], [leagueIdBString]) => {
+                    const leagueIdA = Number(leagueIdAString);
+                    const leagueIdB = Number(leagueIdBString);
+                    return leagueIdA < leagueIdB ? -1 : 1;
+                  })
+                  .map(([leagueIdString]) => {
+                    const leagueId = Number(leagueIdString);
+                    const league = indexedSportMonksLeagues?.[leagueId];
+                    const label = `${league?.leagueName ?? `Unknown League => ${leagueId}`} (${leagueId})`;
                     return (
-                      <SelectItem key={leagueId} value={leagueId}>
+                      <SelectItem key={leagueIdString} value={leagueIdString}>
                         {label}
                       </SelectItem>
                     );
@@ -172,17 +174,17 @@ const IndexPage = () => {
         </div>
 
         <div className="flex flex-col gap-8">
-          {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
-            const leagueIdNum = Number(leagueId);
-            const isSelected = selectedLeagueId === leagueIdNum;
+          {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueIdString, seasons]) => {
+            const leagueId = Number(leagueIdString);
+            const isSelected = selectedLeagueId === leagueId;
             if (!isSelected && selectedLeagueId !== undefined) {
-              return <React.Fragment key={leagueId} />;
+              return <React.Fragment key={leagueIdString} />;
             }
 
-            const league = indexedSportMonksLeagues?.[leagueIdNum];
+            const league = indexedSportMonksLeagues?.[leagueId];
 
             return (
-              <div key={leagueId}>
+              <div key={leagueIdString}>
                 <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
                 <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                   {seasons.map((season) => {

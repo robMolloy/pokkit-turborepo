@@ -204,20 +204,20 @@ const FixturesPage = () => {
           </div>
         </div>
 
-        {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
-          const seasonIdNum = Number(seasonId);
-          const isSeasonSelected = selectedSeasonId === seasonIdNum;
+        {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonIdString, fixtures]) => {
+          const seasonId = Number(seasonIdString);
+          const isSeasonSelected = selectedSeasonId === seasonId;
           if (!isSeasonSelected && selectedSeasonId !== undefined) {
-            return <React.Fragment key={seasonId} />;
+            return <React.Fragment key={seasonIdString} />;
           }
 
-          const season = indexedSportMonksSeasons?.[seasonIdNum];
+          const season = indexedSportMonksSeasons?.[seasonId];
           const league = season?.sportmonks_league_id !== undefined
             ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
             : undefined;
 
           return (
-            <div key={seasonId}>
+            <div key={seasonIdString}>
               <h2>
                 {league?.leagueName}: {season?.season_name}
               </h2>
