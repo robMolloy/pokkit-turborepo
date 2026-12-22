@@ -189,6 +189,14 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		}
 		return e.Next()
 	})
+	app.OnRecordAfterUpdateSuccess(SportMonksStandingsHelpers.SportMonksStandingsResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
+		responseRecordProxy := SportMonksStandingsHelpers.ConvertUnproxiedRecordToSportMonksStandingsResponseRecordProxy(e.Record)
+		err := SportMonksStandingsHelpers.UpsertStandingRecordsFromStandingsResponseIfSuccess(app, &responseRecordProxy)
+		if err != nil {
+			return fmt.Errorf("UpsertStandingRecordsFromStandingsResponseIfSuccess error in OnStandingsResponsesRecordAfterUpdateSuccess: %w", err)
+		}
+		return e.Next()
+	})
 	app.OnRecordAfterUpdateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailSingularResponsesCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
 		responseRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailSingularResponseRecordProxy(e.Record)
 		err := SportMonksMatchDetailsHelpers.UpsertMatchDetailsRecordFromMatchDetailsResponseIfSuccess(app, &responseRecordProxy)
