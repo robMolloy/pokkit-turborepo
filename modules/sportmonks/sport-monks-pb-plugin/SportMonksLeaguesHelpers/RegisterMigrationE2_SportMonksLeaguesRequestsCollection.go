@@ -5,7 +5,6 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
-	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSharedHelpers"
 )
 
 const SportMonksLeaguesRequestsCollectionId = "pbc_1167727902"
@@ -13,7 +12,7 @@ const SportMonksLeaguesRequestsCollectionName = "sportmonks_leagues_requests"
 
 func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "` + SportMonksSharedHelpers.ApprovedGlobalSuperadminCreateRule + `",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
 			"deleteRule": "",
 			"fields": [
 				{
