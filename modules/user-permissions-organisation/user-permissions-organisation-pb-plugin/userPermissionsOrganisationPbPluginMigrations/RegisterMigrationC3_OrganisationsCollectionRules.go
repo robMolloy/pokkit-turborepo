@@ -45,6 +45,6 @@ func RevertOrganisationsCollectionRules(app core.App) error {
 	return app.Save(collection)
 }
 
-func RegisterMigrationB3_OrganisationsCollectionRules() {
+func RegisterMigrationC3_OrganisationsCollectionRules() {
 	m.Register(UpdateOrganisationsCollectionRules, RevertOrganisationsCollectionRules)
 }

@@ -44,6 +44,6 @@ func RevertGlobalUserPermissionsCollectionRules(app core.App) error {
 	return app.Save(collection)
 }
 
-func RegisterMigrationA2_GlobalUserPermissionsCollectionRules() {
+func RegisterMigrationB2_GlobalUserPermissionsCollectionRules() {
 	m.Register(UpdateGlobalUserPermissionsCollectionRules, RevertGlobalUserPermissionsCollectionRules)
 }

@@ -7,7 +7,7 @@ import (
 )
 
 func RegisterCreateCollectionMigrations() {
-	pbConfigRuntimeSecretsPbPluginMigrations.RegisterMigrationC1_PbConfigRuntimeSecretsCollection()
+	pbConfigRuntimeSecretsPbPluginMigrations.RegisterMigrationD1_PbConfigRuntimeSecretsCollection()
 }
 
 func Bind(app core.App) {

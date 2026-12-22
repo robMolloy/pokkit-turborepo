@@ -113,6 +113,6 @@ func DeleteGlobalUserPermissionsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationA1_GlobalUserPermissionsCollection() {
+func RegisterMigrationB1_GlobalUserPermissionsCollection() {
 	m.Register(CreateGlobalUserPermissionsCollection, DeleteGlobalUserPermissionsCollection)
 }

@@ -45,6 +45,6 @@ func RevertOrganisationUserPermissionsCollectionRules(app core.App) error {
 	return app.Save(collection)
 }
 
-func RegisterMigrationB4_OrganisationUserPermissionsCollectionRules() {
+func RegisterMigrationC4_OrganisationUserPermissionsCollectionRules() {
 	m.Register(UpdateOrganisationUserPermissionsCollectionRules, RevertOrganisationUserPermissionsCollectionRules)
 }

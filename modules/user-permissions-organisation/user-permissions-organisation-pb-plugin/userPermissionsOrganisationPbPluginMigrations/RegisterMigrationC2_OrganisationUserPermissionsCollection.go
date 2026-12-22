@@ -129,6 +129,6 @@ func DeleteOrganisationUserPermissionsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationB2_OrganisationUserPermissionsCollection() {
+func RegisterMigrationC2_OrganisationUserPermissionsCollection() {
 	m.Register(CreateOrganisationUserPermissionsCollection, DeleteOrganisationUserPermissionsCollection)
 }
