@@ -66,7 +66,7 @@ const IndexPage = () => {
             <DisplayLeagueCard
               key={league.id}
               league={league}
-              seasons={groupedSeasonsByLeagueId?.[String(league.sportmonks_leagueId)]}
+              seasons={groupedSeasonsByLeagueId?.[league.sportmonks_leagueId]}
               onClick={() =>
                 appNavigation.navigateToSeasons({
                   leagueId: String(league.sportmonks_leagueId),

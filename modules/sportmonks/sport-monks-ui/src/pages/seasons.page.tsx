@@ -41,7 +41,7 @@ const IndexPage = () => {
     sportMonksSeasonsStore,
   } = useSportMonksData();
 
-  const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
+  const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<number>>(() => new Set());
   const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
 
   const configStore = useConfigStore();
@@ -80,11 +80,12 @@ const IndexPage = () => {
                 <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
                 {Object.entries(groupedSeasonsByLeagueId ?? {})
                   .sort(([leagueIdA], [leagueIdB]) =>
-                    parseInt(leagueIdA) < parseInt(leagueIdB) ? -1 : 1,
+                    Number(leagueIdA) < Number(leagueIdB) ? -1 : 1,
                   )
                   .map(([leagueId]) => {
-                    const league = indexedSportMonksLeagues?.[leagueId];
-                    const label = `${league?.leagueName ?? `Unknown League => ${leagueId}`} (${leagueId})`;
+                    const leagueIdNum = Number(leagueId);
+                    const league = indexedSportMonksLeagues?.[leagueIdNum];
+                    const label = `${league?.leagueName ?? `Unknown League => ${leagueIdNum}`} (${leagueIdNum})`;
                     return (
                       <SelectItem key={leagueId} value={leagueId}>
                         {label}
@@ -101,9 +102,8 @@ const IndexPage = () => {
               onClick={() =>
                 setSelectedSeasonIds(
                   new Set(
-                    sportMonksSeasonsStore.data?.map((season) =>
-                      String(season.sportmonks_season_id),
-                    ) ?? [],
+                    sportMonksSeasonsStore.data?.map((season) => season.sportmonks_season_id) ??
+                      [],
                   ),
                 )
               }
@@ -127,7 +127,7 @@ const IndexPage = () => {
                     const promises = Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
                       const resp = await createSportMonksFixturesBySeasonIdRequest({
                         pb,
-                        data: { sportmonks_seasonId: Number(selectedSeasonId) },
+                        data: { sportmonks_seasonId: selectedSeasonId },
                       });
 
                       const toastFn = resp.success ? toast.success : toast.error;
@@ -148,7 +148,7 @@ const IndexPage = () => {
                     const promises = Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
                       const resp = await createSportMonksTeamsBySeasonIdRequest({
                         pb,
-                        data: { sportmonks_seasonId: Number(selectedSeasonId) },
+                        data: { sportmonks_seasonId: selectedSeasonId },
                       });
 
                       const toastFn = resp.success ? toast.success : toast.error;
@@ -171,38 +171,40 @@ const IndexPage = () => {
 
         <div className="flex flex-col gap-8">
           {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
-            const isSelected = selectedLeagueId === leagueId;
+            const leagueIdNum = Number(leagueId);
+            const isSelected =
+              selectedLeagueId !== undefined && Number(selectedLeagueId) === leagueIdNum;
             if (!isSelected && selectedLeagueId) return <React.Fragment key={leagueId} />;
 
-            const league = indexedSportMonksLeagues?.[leagueId];
+            const league = indexedSportMonksLeagues?.[leagueIdNum];
 
             return (
               <div key={leagueId}>
                 <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
                 <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                   {seasons.map((season) => {
-                    const seasonIdKey = String(season.sportmonks_season_id);
-                    const seasonFixtures = groupedFixturesBySeasonId?.[seasonIdKey];
+                    const seasonId = season.sportmonks_season_id;
+                    const seasonFixtures = groupedFixturesBySeasonId?.[seasonId];
                     return (
                       <DisplaySeasonCard
                         key={season.id}
                         league={league}
                         season={season}
-                        fixtures={groupedFixturesBySeasonId?.[seasonIdKey]}
+                        fixtures={groupedFixturesBySeasonId?.[seasonId]}
                         onClick={() =>
-                          appNavigation.navigateToFixtures({ seasonId: seasonIdKey })
+                          appNavigation.navigateToFixtures({ seasonId: String(seasonId) })
                         }
                         topRight={
                           <Checkbox
                             className={cn(
                               "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
                             )}
-                            checked={selectedSeasonIds.has(seasonIdKey)}
+                            checked={selectedSeasonIds.has(seasonId)}
                             onCheckedChange={() => {
                               setSelectedSeasonIds((previous) => {
                                 const next = new Set(previous);
-                                if (next.has(seasonIdKey)) next.delete(seasonIdKey);
-                                else next.add(seasonIdKey);
+                                if (next.has(seasonId)) next.delete(seasonId);
+                                else next.add(seasonId);
 
                                 return next;
                               });

@@ -38,10 +38,10 @@ export const useSportMonksFixturesStoreSync = (p: { pb: PocketBase }) => {
 };
 
 export const groupFixturesBySeasonId = (fixtures: TSportMonksFixture[]) => {
-  const result: Record<string, TSportMonksFixture[]> = {};
+  const result: Record<number, TSportMonksFixture[]> = {};
 
-  fixtures.forEach((fixture) => (result[String(fixture.sportmonks_season_id)] = []));
-  fixtures.forEach((fixture) => result[String(fixture.sportmonks_season_id)]!.push(fixture));
+  fixtures.forEach((fixture) => (result[fixture.sportmonks_season_id] = []));
+  fixtures.forEach((fixture) => result[fixture.sportmonks_season_id]!.push(fixture));
 
   return result;
 };

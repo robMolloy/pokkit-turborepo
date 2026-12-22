@@ -180,14 +180,13 @@ const TodaysFixturesPage = () => {
             </p>
             <div className="divide-y rounded-md border">
               {fixturesOnDate.map((fixture) => {
-                const season = indexedSportMonksSeasons?.[String(fixture.sportmonks_season_id)];
+                const season = indexedSportMonksSeasons?.[fixture.sportmonks_season_id];
                 const league =
                   season?.sportmonks_league_id !== undefined
-                    ? indexedSportMonksLeagues?.[String(season.sportmonks_league_id)]
+                    ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
                     : undefined;
-                const matchDetails = indexedSportMonksMatchDetailsByFixtureId?.[
-                  String(fixture.sportmonks_fixture_id)
-                ];
+                const matchDetails =
+                  indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
                 const homeTeam = matchDetails?.home_team_id
                   ? indexedSportMonksTeamsByTeamId?.[matchDetails.home_team_id]
                   : undefined;

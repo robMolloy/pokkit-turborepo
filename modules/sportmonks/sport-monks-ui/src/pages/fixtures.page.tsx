@@ -138,19 +138,20 @@ const FixturesPage = () => {
                 a.sportmonks_league_id < b.sportmonks_league_id ? -1 : 1,
               )
               .map((season) => {
-                const seasonIdKey = String(season.sportmonks_season_id);
-                const seasonFixtures = groupedFixturesBySeasonId?.[seasonIdKey];
+                const seasonId = season.sportmonks_season_id;
+                const seasonIdParam = String(seasonId);
+                const seasonFixtures = groupedFixturesBySeasonId?.[seasonId];
                 return (
                   <Button
                     key={season.id}
                     onClick={() =>
                       setSearchParams(
-                        selectedSeasonId === seasonIdKey ? {} : { seasonId: seasonIdKey },
+                        selectedSeasonId === seasonIdParam ? {} : { seasonId: seasonIdParam },
                       )
                     }
-                    variant={selectedSeasonId === seasonIdKey ? "default" : "secondary"}
+                    variant={selectedSeasonId === seasonIdParam ? "default" : "secondary"}
                   >
-                    {indexedSportMonksLeagues?.[String(season.sportmonks_league_id)]?.leagueName}:{" "}
+                    {indexedSportMonksLeagues?.[season.sportmonks_league_id]?.leagueName}:{" "}
                     {season.season_name}{" "}
                     {seasonFixtures?.length ? `(${seasonFixtures.length})` : ""}
                   </Button>
@@ -203,12 +204,14 @@ const FixturesPage = () => {
         </div>
 
         {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
-          const isSeasonSelected = selectedSeasonId === seasonId;
+          const seasonIdNum = Number(seasonId);
+          const isSeasonSelected =
+            selectedSeasonId !== undefined && Number(selectedSeasonId) === seasonIdNum;
           if (!isSeasonSelected && selectedSeasonId) return <React.Fragment key={seasonId} />;
 
-          const season = indexedSportMonksSeasons?.[seasonId];
+          const season = indexedSportMonksSeasons?.[seasonIdNum];
           const league = season?.sportmonks_league_id !== undefined
-            ? indexedSportMonksLeagues?.[String(season.sportmonks_league_id)]
+            ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
             : undefined;
 
           return (
@@ -220,9 +223,7 @@ const FixturesPage = () => {
               <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
                 {fixtures.map((fixture) => {
                   const matchDetail =
-                    indexedSportMonksMatchDetailsByFixtureId?.[
-                      String(fixture.sportmonks_fixture_id)
-                    ];
+                    indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
 
                   return (
                     <DisplayFixtureCard
