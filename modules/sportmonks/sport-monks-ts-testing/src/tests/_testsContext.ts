@@ -7,4 +7,8 @@ export const testsContext = {
     portNumber: 11901,
     name: "collectionTests",
   },
+  collectionCreateRulesTests: {
+    portNumber: 11902,
+    name: "collectionCreateRulesTests",
+  },
 };
