@@ -22,7 +22,7 @@ export const DisplaySeasonCard = (p: {
               <img src={p.league.leagueImageUrl} />
             </div>
           ) : (
-            <div>Unknown League ({p.season.league_id})</div>
+            <div>Unknown League ({p.season.sportmonks_league_id})</div>
           )}
         </CardTitle>
       </CardHeader>

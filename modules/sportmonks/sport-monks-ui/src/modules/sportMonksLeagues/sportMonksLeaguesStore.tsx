@@ -39,6 +39,6 @@ export const useSportMonksLeaguesStoreSync = (p: { pb: PocketBase }) => {
 
 export const indexSportMonksLeagues = (leagues: TSportMonksLeague[]) => {
   const result: Record<string, TSportMonksLeague> = {};
-  leagues.forEach((league) => (result[league.leagueId] = league));
+  leagues.forEach((league) => (result[String(league.sportmonks_leagueId)] = league));
   return result;
 };

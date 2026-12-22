@@ -39,6 +39,6 @@ export const useSportMonksMatchDetailsStoreSync = (p: { pb: PocketBase }) => {
 
 export const indexSportMonksMatchDetailsByFixtureId = (matchDetails: TSportMonksMatchDetail[]) => {
   const result: Record<string, TSportMonksMatchDetail> = {};
-  matchDetails.forEach((detail) => (result[detail.fixture_id] = detail));
+  matchDetails.forEach((detail) => (result[String(detail.sportmonks_fixture_id)] = detail));
   return result;
 };

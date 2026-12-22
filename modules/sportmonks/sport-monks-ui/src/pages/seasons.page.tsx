@@ -100,7 +100,11 @@ const IndexPage = () => {
               variant="link"
               onClick={() =>
                 setSelectedSeasonIds(
-                  new Set(sportMonksSeasonsStore.data?.map((season) => season.season_id) ?? []),
+                  new Set(
+                    sportMonksSeasonsStore.data?.map((season) =>
+                      String(season.sportmonks_season_id),
+                    ) ?? [],
+                  ),
                 )
               }
             >
@@ -123,7 +127,7 @@ const IndexPage = () => {
                     const promises = Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
                       const resp = await createSportMonksFixturesBySeasonIdRequest({
                         pb,
-                        data: { sportmonks_seasonId: selectedSeasonId },
+                        data: { sportmonks_seasonId: Number(selectedSeasonId) },
                       });
 
                       const toastFn = resp.success ? toast.success : toast.error;
@@ -144,7 +148,7 @@ const IndexPage = () => {
                     const promises = Array.from(selectedSeasonIds).map(async (selectedSeasonId) => {
                       const resp = await createSportMonksTeamsBySeasonIdRequest({
                         pb,
-                        data: { sportmonks_seasonId: selectedSeasonId },
+                        data: { sportmonks_seasonId: Number(selectedSeasonId) },
                       });
 
                       const toastFn = resp.success ? toast.success : toast.error;
@@ -177,27 +181,28 @@ const IndexPage = () => {
                 <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
                 <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                   {seasons.map((season) => {
-                    const seasonFixtures = groupedFixturesBySeasonId?.[season.season_id];
+                    const seasonIdKey = String(season.sportmonks_season_id);
+                    const seasonFixtures = groupedFixturesBySeasonId?.[seasonIdKey];
                     return (
                       <DisplaySeasonCard
                         key={season.id}
                         league={league}
                         season={season}
-                        fixtures={groupedFixturesBySeasonId?.[season.season_id]}
+                        fixtures={groupedFixturesBySeasonId?.[seasonIdKey]}
                         onClick={() =>
-                          appNavigation.navigateToFixtures({ seasonId: season.season_id })
+                          appNavigation.navigateToFixtures({ seasonId: seasonIdKey })
                         }
                         topRight={
                           <Checkbox
                             className={cn(
                               "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
                             )}
-                            checked={selectedSeasonIds.has(season.season_id)}
+                            checked={selectedSeasonIds.has(seasonIdKey)}
                             onCheckedChange={() => {
                               setSelectedSeasonIds((previous) => {
                                 const next = new Set(previous);
-                                if (next.has(season.season_id)) next.delete(season.season_id);
-                                else next.add(season.season_id);
+                                if (next.has(seasonIdKey)) next.delete(seasonIdKey);
+                                else next.add(seasonIdKey);
 
                                 return next;
                               });
