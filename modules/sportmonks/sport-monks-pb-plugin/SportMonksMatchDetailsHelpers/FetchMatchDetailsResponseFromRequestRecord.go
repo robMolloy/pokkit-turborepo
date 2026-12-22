@@ -2,6 +2,7 @@ package SportMonksMatchDetailsHelpers
 
 import (
 	"fmt"
+	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -20,7 +21,7 @@ func FetchMatchDetailsResponseFromRequestRecord(app pbCore.App, matchDetailsByFi
 		return fmt.Errorf("save error in createAndSaveMatchDetailSingularResponseRecord: %w", err)
 	}
 
-	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, matchDetailsByFixtureIdRequestRecordProxy.SportmonksFixtureId())
+	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByFixtureId(apiToken, strconv.Itoa(matchDetailsByFixtureIdRequestRecordProxy.SportmonksFixtureId()))
 	if err != nil {
 		matchDetailsResponseRecordProxy.SetRawData(err.Error())
 		matchDetailsResponseRecordProxy.SetStatus("failed")

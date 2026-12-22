@@ -20,11 +20,11 @@ func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SetStatus(status s
 	a.Set("status", status)
 }
 
-func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SportmonksFixtureId() string {
-	return a.GetString("sportmonks_fixtureId")
+func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SportmonksFixtureId() int {
+	return a.GetInt("sportmonks_fixtureId")
 }
 
-func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SetSportmonksFixtureId(fixtureId string) {
+func (a *SportMonksMatchDetailsWatcherByFixtureIdRecordProxy) SetSportmonksFixtureId(fixtureId int) {
 	a.Set("sportmonks_fixtureId", fixtureId)
 }
 

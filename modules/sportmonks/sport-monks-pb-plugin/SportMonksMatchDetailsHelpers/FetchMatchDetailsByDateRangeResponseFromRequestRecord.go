@@ -2,6 +2,7 @@ package SportMonksMatchDetailsHelpers
 
 import (
 	"fmt"
+	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -25,7 +26,7 @@ func FetchMatchDetailsByDateRangeResponseFromRequestRecord(app pbCore.App, match
 
 	leagueID := matchDetailsByDateRangeRequestRecordProxy.LeagueId()
 
-	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, leagueID)
+	matchDetailsResp, err := SportMonksApi.FetchMatchDetailsByDateRangeAndLeague(apiToken, startDate, endDate, strconv.Itoa(leagueID))
 	if err != nil {
 		matchDetailsResponseRecordProxy.SetRawData(err.Error())
 		matchDetailsResponseRecordProxy.SetStatus("failed")

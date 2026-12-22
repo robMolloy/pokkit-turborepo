@@ -29,11 +29,11 @@ func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetEndingAt(ending
 	a.Set("ending_at", endingAt)
 }
 
-func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) LeagueId() string {
-	return a.GetString("sportmonks_league_id")
+func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) LeagueId() int {
+	return a.GetInt("sportmonks_league_id")
 }
 
-func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetLeagueId(leagueId string) {
+func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetLeagueId(leagueId int) {
 	a.Set("sportmonks_league_id", leagueId)
 }
 

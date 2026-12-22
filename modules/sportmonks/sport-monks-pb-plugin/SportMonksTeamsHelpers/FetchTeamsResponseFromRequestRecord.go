@@ -2,6 +2,7 @@ package SportMonksTeamsHelpers
 
 import (
 	"fmt"
+	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -20,7 +21,7 @@ func FetchTeamsResponseFromRequestRecord(app pbCore.App, teamsBySeasonIdRequestR
 		return fmt.Errorf("save error in FetchTeamsResponseFromRequestRecord: %w", err)
 	}
 
-	teams, err := SportMonksApi.FetchTeamsBySeasonId(apiToken, teamsBySeasonIdRequestRecordProxy.SportmonksSeasonId())
+	teams, err := SportMonksApi.FetchTeamsBySeasonId(apiToken, strconv.Itoa(teamsBySeasonIdRequestRecordProxy.SportmonksSeasonId()))
 	if err != nil {
 		teamsResponseRecordProxy.SetRawData(err.Error())
 		teamsResponseRecordProxy.SetStatus("failed")

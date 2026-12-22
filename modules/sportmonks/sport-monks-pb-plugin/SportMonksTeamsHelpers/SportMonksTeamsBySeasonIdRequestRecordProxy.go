@@ -12,11 +12,11 @@ type SportMonksTeamsBySeasonIdRequestRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
-func (a *SportMonksTeamsBySeasonIdRequestRecordProxy) SportmonksSeasonId() string {
-	return a.GetString("sportmonks_seasonId")
+func (a *SportMonksTeamsBySeasonIdRequestRecordProxy) SportmonksSeasonId() int {
+	return a.GetInt("sportmonks_seasonId")
 }
 
-func (a *SportMonksTeamsBySeasonIdRequestRecordProxy) SetSportmonksSeasonId(seasonId string) {
+func (a *SportMonksTeamsBySeasonIdRequestRecordProxy) SetSportmonksSeasonId(seasonId int) {
 	a.Set("sportmonks_seasonId", seasonId)
 }
 

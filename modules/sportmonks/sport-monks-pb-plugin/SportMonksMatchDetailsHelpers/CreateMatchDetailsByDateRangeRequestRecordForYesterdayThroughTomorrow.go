@@ -43,7 +43,7 @@ func CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow(app p
 		requestRecordProxy.SetLeagueId(leagueProxy.LeagueId())
 
 		if err := app.Save(requestRecordProxy); err != nil {
-			return fmt.Errorf("save error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow (leagueId: %q): %w", leagueProxy.LeagueId(), err)
+			return fmt.Errorf("save error in CreateMatchDetailsByDateRangeRequestRecordForYesterdayThroughTomorrow (leagueId: %d): %w", leagueProxy.LeagueId(), err)
 		}
 	}
 

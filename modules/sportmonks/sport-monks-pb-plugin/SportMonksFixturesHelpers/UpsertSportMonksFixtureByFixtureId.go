@@ -4,32 +4,30 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"strconv"
-
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
 func UpsertSportMonksFixtureByFixtureId(app pbCore.App, fixture SportMonksApi.Fixture) error {
-	fixtureId := strconv.Itoa(fixture.ID)
+	fixtureId := fixture.ID
 
 	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesCollectionName)
 	if err != nil {
 		return fmt.Errorf("app.FindCollectionByNameOrId in UpsertSportMonksFixtureByFixtureId (collectionName: %q): %w", SportMonksFixturesCollectionName, err)
 	}
 
-	record, err := app.FindFirstRecordByData(collection, "fixture_id", fixtureId)
+	record, err := app.FindFirstRecordByData(collection, "sportmonks_fixture_id", fixtureId)
 	if err != nil {
 		if !errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksFixtureByFixtureId (fixtureId: %q): %w", fixtureId, err)
+			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksFixtureByFixtureId (fixtureId: %d): %w", fixtureId, err)
 		}
 		record = pbCore.NewRecord(collection)
 	}
 	fixtureRecordProxy := ConvertUnproxiedRecordToSportMonksFixtureRecordProxy(record)
 
 	fixtureRecordProxy.SetFixtureId(fixtureId)
-	fixtureRecordProxy.SetLeagueId(strconv.Itoa(fixture.LeagueID))
-	fixtureRecordProxy.SetSeasonId(strconv.Itoa(fixture.SeasonID))
+	fixtureRecordProxy.SetLeagueId(fixture.LeagueID)
+	fixtureRecordProxy.SetSeasonId(fixture.SeasonID)
 	fixtureRecordProxy.SetFixtureName(fixture.Name)
 	fixtureRecordProxy.SetResultInfo(fixture.ResultInfo)
 	if err := fixtureRecordProxy.SetStartingAtByTimestamp(fixture.StartingAt); err != nil {

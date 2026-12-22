@@ -13,27 +13,27 @@ type SportMonksFixtureRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
-func (a *SportMonksFixtureRecordProxy) LeagueId() string {
-	return a.GetString("sportmonks_league_id")
+func (a *SportMonksFixtureRecordProxy) LeagueId() int {
+	return a.GetInt("sportmonks_league_id")
 }
 
-func (a *SportMonksFixtureRecordProxy) SetLeagueId(leagueId string) {
+func (a *SportMonksFixtureRecordProxy) SetLeagueId(leagueId int) {
 	a.Set("sportmonks_league_id", leagueId)
 }
 
-func (a *SportMonksFixtureRecordProxy) SeasonId() string {
-	return a.GetString("sportmonks_season_id")
+func (a *SportMonksFixtureRecordProxy) SeasonId() int {
+	return a.GetInt("sportmonks_season_id")
 }
 
-func (a *SportMonksFixtureRecordProxy) SetSeasonId(seasonId string) {
+func (a *SportMonksFixtureRecordProxy) SetSeasonId(seasonId int) {
 	a.Set("sportmonks_season_id", seasonId)
 }
 
-func (a *SportMonksFixtureRecordProxy) FixtureId() string {
-	return a.GetString("sportmonks_fixture_id")
+func (a *SportMonksFixtureRecordProxy) FixtureId() int {
+	return a.GetInt("sportmonks_fixture_id")
 }
 
-func (a *SportMonksFixtureRecordProxy) SetFixtureId(fixtureId string) {
+func (a *SportMonksFixtureRecordProxy) SetFixtureId(fixtureId int) {
 	a.Set("sportmonks_fixture_id", fixtureId)
 }
 
