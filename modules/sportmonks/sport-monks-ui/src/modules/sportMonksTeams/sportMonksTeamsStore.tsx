@@ -42,3 +42,14 @@ export const indexSportMonksTeamsByTeamId = (teams: TSportMonksTeam[]) => {
   teams.forEach((team) => (result[team.team_id] = team));
   return result;
 };
+
+export const indexSportMonksTeamsByParticipantId = (teams: TSportMonksTeam[]) => {
+  const result: Record<number, TSportMonksTeam> = {};
+  teams.forEach((team) => {
+    const participantId = Number(team.team_id);
+    if (!Number.isNaN(participantId)) {
+      result[participantId] = team;
+    }
+  });
+  return result;
+};
