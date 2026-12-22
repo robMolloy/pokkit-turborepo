@@ -11,8 +11,8 @@ import (
 
 type FetchMatchDetailsByFixtureIdResp TypedRawGeneric[MatchDetailsResponse]
 
-func FetchMatchDetailsByFixtureId(apiToken string, fixtureId string) (*FetchMatchDetailsByFixtureIdResp, error) {
-	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/fixtures/%s", fixtureId)
+func FetchMatchDetailsByFixtureId(apiToken string, fixtureId int) (*FetchMatchDetailsByFixtureIdResp, error) {
+	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/fixtures/%d", fixtureId)
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)

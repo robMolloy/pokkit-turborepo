@@ -2,7 +2,6 @@ package SportMonksFixturesHelpers
 
 import (
 	"fmt"
-	"strconv"
 
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
@@ -21,7 +20,7 @@ func FetchFixturesResponseFromRequestRecord(app pbCore.App, fixturesBySeasonIdRe
 		return fmt.Errorf("save error in createAndSaveFixturesBySeasonIdResponseRecord: %w", err)
 	}
 
-	fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, strconv.Itoa(fixturesBySeasonIdRequestRecordProxy.SportmonksSeasonId()))
+	fixtures, err := SportMonksApi.FetchFixturesBySeasonId(apiToken, fixturesBySeasonIdRequestRecordProxy.SportmonksSeasonId())
 	if err != nil {
 		fixturesResponseRecordProxy.SetRawData(err.Error())
 		fixturesResponseRecordProxy.SetStatus("failed")
