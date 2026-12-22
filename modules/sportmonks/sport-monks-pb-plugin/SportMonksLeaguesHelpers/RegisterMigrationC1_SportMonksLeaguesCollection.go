@@ -50,19 +50,17 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text2865460757",
-					"max": 0,
-					"min": 0,
+					"id": "number2865460757",
+					"max": null,
+					"min": null,
 					"name": "sportmonks_leagueId",
-					"pattern": "",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
 					"exceptDomains": [],

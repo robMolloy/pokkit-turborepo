@@ -31,19 +31,17 @@ func CreateSportMonksMatchDetailsByFixtureIdRequestsCollection(app core.App) err
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text1011161193",
-					"max": 0,
-					"min": 0,
+					"id": "number1011161193",
+					"max": null,
+					"min": null,
 					"name": "sportmonks_fixtureId",
-					"pattern": "",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": true,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
 					"hidden": false,
