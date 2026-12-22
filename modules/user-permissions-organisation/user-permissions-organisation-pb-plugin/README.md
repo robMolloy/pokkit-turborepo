@@ -4,8 +4,8 @@ PocketBase plugin (`userPermissionsOrganisationPbPlugin`) that adds **`organisat
 
 ## API
 
-- `RegisterCreateCollectionMigrations()` — registers collection migrations **B1**–**B4** (see below).
-- Collection migrations live in `RegisterMigration{B}{N}_*.go` files: **B** = organisation permissions (after global **A**, before Sport Monks **C+**). **B1** / **B2** create `organisations` and `organisationUserPermissions` schema; **B3** / **B4** apply their PocketBase API rules.
+- `RegisterCreateCollectionMigrations()` — registers collection migrations **C1**–**C4** (see below).
+- Collection migrations live in `RegisterMigration{C}{N}_*.go` files: **C** = organisation permissions (after global **B**, before Sport Monks **E+**). **C1** / **C2** create `organisations` and `organisationUserPermissions` schema; **C3** / **C4** apply their PocketBase API rules.
 
 Also exports `OrganisationRecordProxy`, `OrganisationUserPermissionRecordProxy`, and collection name constants (`userPermissionsOrganisationPbPluginHelpers`, `userPermissionsOrganisationPbPluginMigrations`).
 

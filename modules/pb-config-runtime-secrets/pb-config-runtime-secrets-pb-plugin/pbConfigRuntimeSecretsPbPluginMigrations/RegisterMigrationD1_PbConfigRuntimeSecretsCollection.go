@@ -1,21 +1,22 @@
-package userPermissionsOrganisationPbPluginMigrations
+package pbConfigRuntimeSecretsPbPluginMigrations
 
 import (
 	"encoding/json/v2"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
+	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginHelpers"
 )
 
-func CreateOrganisationsCollection(app core.App) error {
+func CreatePbConfigRuntimeSecretsCollection(app core.App) error {
 	jsonData := `{
-    "id": "pbc_1053844701",
+    "id": "` + pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionId + `",
     "listRule": null,
     "viewRule": null,
     "createRule": null,
     "updateRule": null,
     "deleteRule": null,
-    "name": "organisations",
+    "name": "` + pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName + `",
     "type": "base",
     "fields": [
       {
@@ -37,14 +38,14 @@ func CreateOrganisationsCollection(app core.App) error {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,
-        "id": "text1579384326",
+        "id": "text2847193650",
         "max": 0,
         "min": 0,
-        "name": "name",
+        "name": "key",
         "pattern": "",
         "presentable": false,
         "primaryKey": false,
-        "required": false,
+        "required": true,
         "system": false,
         "type": "text"
       },
@@ -52,14 +53,14 @@ func CreateOrganisationsCollection(app core.App) error {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,
-        "id": "text1843675174",
+        "id": "text3918274650",
         "max": 0,
         "min": 0,
-        "name": "description",
+        "name": "value",
         "pattern": "",
         "presentable": false,
         "primaryKey": false,
-        "required": false,
+        "required": true,
         "system": false,
         "type": "text"
       },
@@ -84,7 +85,7 @@ func CreateOrganisationsCollection(app core.App) error {
         "type": "autodate"
       }
     ],
-    "indexes": ["CREATE UNIQUE INDEX ` + "`" + `idx_l5jn9kiytc` + "`" + ` ON ` + "`" + `organisations` + "`" + ` (` + "`" + `name` + "`" + `)"],
+    "indexes": ["CREATE UNIQUE INDEX ` + "`" + `idx_rs9k2m4n8p` + "`" + ` ON ` + "`" + `pb_config_runtime_secrets` + "`" + ` (` + "`" + `key` + "`" + `)"],
     "system": false
   }`
 
@@ -96,8 +97,8 @@ func CreateOrganisationsCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteOrganisationsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId("pbc_1053844701")
+func DeletePbConfigRuntimeSecretsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionId)
 	if err != nil {
 		return err
 	}
@@ -105,6 +106,6 @@ func DeleteOrganisationsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationB1_OrganisationsCollection() {
-	m.Register(CreateOrganisationsCollection, DeleteOrganisationsCollection)
+func RegisterMigrationD1_PbConfigRuntimeSecretsCollection() {
+	m.Register(CreatePbConfigRuntimeSecretsCollection, DeletePbConfigRuntimeSecretsCollection)
 }
