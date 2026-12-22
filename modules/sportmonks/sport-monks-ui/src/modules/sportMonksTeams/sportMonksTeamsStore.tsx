@@ -37,19 +37,17 @@ export const useSportMonksTeamsStoreSync = (p: { pb: PocketBase }) => {
   }, [reactiveAuthStore?.record.id]);
 };
 
-export const indexSportMonksTeamsByTeamId = (teams: TSportMonksTeam[]) => {
+/** Index teams by Sport Monks team id (`team_id`). */
+export const indexSportMonksTeamsById = (teams: TSportMonksTeam[]) => {
   const result: Record<string, TSportMonksTeam> = {};
-  teams.forEach((team) => (result[team.team_id] = team));
-  return result;
-};
-
-export const indexSportMonksTeamsByParticipantId = (teams: TSportMonksTeam[]) => {
-  const result: Record<number, TSportMonksTeam> = {};
   teams.forEach((team) => {
-    const participantId = Number(team.team_id);
-    if (!Number.isNaN(participantId)) {
-      result[participantId] = team;
+    result[team.team_id] = team;
+    const asNumber = Number(team.team_id);
+    if (!Number.isNaN(asNumber)) {
+      result[String(asNumber)] = team;
     }
   });
   return result;
 };
+
+export const indexSportMonksTeamsByTeamId = indexSportMonksTeamsById;

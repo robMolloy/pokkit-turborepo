@@ -16,7 +16,7 @@ const SEASON_ID = 28083;
 
 const StandingsPage = () => {
   const standings = useSportMonksStandingsStore((s) => s.data);
-  const { indexedSportMonksTeamsByParticipantId } = useSportMonksData();
+  const { indexedSportMonksTeamsById } = useSportMonksData();
 
   const filteredStandings = useMemo(() => {
     if (!standings) return standings;
@@ -28,6 +28,9 @@ const StandingsPage = () => {
       .sort((a, b) => a.position - b.position);
   }, [standings]);
 
+  const isLoading =
+    standings === undefined || indexedSportMonksTeamsById === undefined;
+
   return (
     <MainLayout>
       <div className="flex flex-col gap-4">
@@ -36,17 +39,17 @@ const StandingsPage = () => {
           League ID {LEAGUE_ID} · Season ID {SEASON_ID}
         </p>
 
-        {filteredStandings === undefined ? (
+        {isLoading ? (
           <p>Loading standings…</p>
-        ) : filteredStandings === null ? (
+        ) : standings === null ? (
           <p>Standings could not be loaded.</p>
-        ) : filteredStandings.length === 0 ? (
+        ) : filteredStandings!.length === 0 ? (
           <p>
             No standings for league {LEAGUE_ID}, season {SEASON_ID} in the store yet.
           </p>
         ) : (
           <>
-            <p className="text-muted-foreground">{filteredStandings.length} row(s)</p>
+            <p className="text-muted-foreground">{filteredStandings!.length} row(s)</p>
             <Table>
               <TableHeader>
                 <TableRow>
@@ -56,16 +59,14 @@ const StandingsPage = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredStandings.map((row) => {
-                  const participant =
-                    indexedSportMonksTeamsByParticipantId?.[row.sportmonks_participant_id];
-                  const participantName =
-                    participant?.name ?? `Participant ${row.sportmonks_participant_id}`;
+                {filteredStandings!.map((row) => {
+                  const participantIdKey = String(row.sportmonks_participant_id);
+                  const team = indexedSportMonksTeamsById[participantIdKey];
 
                   return (
                     <TableRow key={row.id}>
                       <TableCell>{row.position}</TableCell>
-                      <TableCell>{participantName}</TableCell>
+                      <TableCell>{team?.name ?? "—"}</TableCell>
                       <TableCell className="text-right">{row.points}</TableCell>
                     </TableRow>
                   );

@@ -16,7 +16,7 @@ import {
   useSportMonksSeasonsStore,
 } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import {
-  indexSportMonksTeamsByParticipantId,
+  indexSportMonksTeamsById,
   indexSportMonksTeamsByTeamId,
   useSportMonksTeamsStore,
 } from "@/modules/sportMonksTeams/sportMonksTeamsStore";
@@ -54,14 +54,14 @@ export const useSportMonksData = () => {
     return indexSportMonksMatchDetailsByFixtureId(sportMonksMatchDetailsStore.data);
   }, [sportMonksMatchDetailsStore.data]);
 
+  const indexedSportMonksTeamsById = useMemo(() => {
+    if (!sportMonksTeamsStore.data) return sportMonksTeamsStore.data;
+    return indexSportMonksTeamsById(sportMonksTeamsStore.data);
+  }, [sportMonksTeamsStore.data]);
+
   const indexedSportMonksTeamsByTeamId = useMemo(() => {
     if (!sportMonksTeamsStore.data) return sportMonksTeamsStore.data;
     return indexSportMonksTeamsByTeamId(sportMonksTeamsStore.data);
-  }, [sportMonksTeamsStore.data]);
-
-  const indexedSportMonksTeamsByParticipantId = useMemo(() => {
-    if (!sportMonksTeamsStore.data) return sportMonksTeamsStore.data;
-    return indexSportMonksTeamsByParticipantId(sportMonksTeamsStore.data);
   }, [sportMonksTeamsStore.data]);
 
   return {
@@ -76,7 +76,7 @@ export const useSportMonksData = () => {
     indexedSportMonksSeasons,
     indexedSportMonksLeagues,
     indexedSportMonksMatchDetailsByFixtureId,
+    indexedSportMonksTeamsById,
     indexedSportMonksTeamsByTeamId,
-    indexedSportMonksTeamsByParticipantId,
   };
 };
