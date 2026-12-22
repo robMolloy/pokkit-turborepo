@@ -3,6 +3,8 @@ package SportMonksStandingsHelpers
 import (
 	"encoding/json/v2"
 
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/sportMonksPbPluginHelpers"
+
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
@@ -12,7 +14,7 @@ const SportMonksStandingsResponsesCollectionName = "sportmonks_standings_respons
 
 func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "",
+			"createRule": "` + sportMonksPbPluginHelpers.ApprovedGlobalSuperAdminCreateRuleJSON + `",
 			"deleteRule": "",
 			"fields": [
 				{
