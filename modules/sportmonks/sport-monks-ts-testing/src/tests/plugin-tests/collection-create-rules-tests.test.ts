@@ -7,6 +7,13 @@ import {
   truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
+import { usersCollectionName, userPayloadBuilder } from "@repo/pocketbase-ts-helpers";
+import {
+  globalUserPermissionsCollectionName,
+  globalUserPermissionsPayloadBuilder,
+  type TGlobalUserPermissionsRole,
+  type TGlobalUserPermissionsStatus,
+} from "@repo/user-permissions-global-pb-ts-helpers";
 import fse from "fs-extra";
 import PocketBase from "pocketbase";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -24,9 +31,6 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const superuserEmail = "admin@admin.com";
 const superuserPassword = "admin@admin.com";
-
-const usersCollectionName = "users";
-const globalUserPermissionsCollectionName = "globalUserPermissions";
 
 const sportmonksCollectionNamesInMigrationFileNameOrder = [
   "sportmonks_leagues",
@@ -95,16 +99,12 @@ describe.sequential("collection-create-rules-tests", () => {
   });
 
   it("allows create on each collection as approved global superadmin user", async () => {
-    const password = "testpassword123";
-    const userEmail = `approved-superadmin-${crypto.randomUUID()}@example.com`;
-
+    const userPayload = userPayloadBuilder.forCreateRandomData();
     const userPb = new PocketBase(pbServeUrl);
-    await userPb.collection(usersCollectionName).create({
-      email: userEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await userPb.collection(usersCollectionName).authWithPassword(userEmail, password);
+    await userPb.collection(usersCollectionName).create(userPayload);
+    await userPb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
 
     for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
       if (!sportmonksEntityCollectionNamesAllowingEmptyRecordCreate.has(collectionName)) {
@@ -123,274 +123,91 @@ describe.sequential("collection-create-rules-tests", () => {
   });
 
   it("rejects create on each collection as pending global superadmin user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `pending-superadmin-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "superadmin",
       status: "pending",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as blocked global superadmin user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `blocked-superadmin-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "superadmin",
       status: "blocked",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as pending global admin user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `pending-admin-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "admin",
       status: "pending",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as approved global admin user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `approved-admin-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "admin",
       status: "approved",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as blocked global admin user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `blocked-admin-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "admin",
       status: "blocked",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as pending global standard user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `pending-standard-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "standard",
       status: "pending",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as approved global standard user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `approved-standard-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "standard",
       status: "approved",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 
   it("rejects create on each collection as blocked global standard user", async () => {
-    const password = "testpassword123";
-
-    const approvedSuperadminPb = new PocketBase(pbServeUrl);
-    const approvedSuperadminEmail = `bootstrap-${crypto.randomUUID()}@example.com`;
-    await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: approvedSuperadminEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb
-      .collection(usersCollectionName)
-      .authWithPassword(approvedSuperadminEmail, password);
-
-    const targetEmail = `blocked-standard-${crypto.randomUUID()}@example.com`;
-    const targetUserRecord = await approvedSuperadminPb.collection(usersCollectionName).create({
-      email: targetEmail,
-      password,
-      passwordConfirm: password,
-    });
-    await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create({
-      userId: targetUserRecord.id,
+    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
       role: "standard",
       status: "blocked",
     });
-
-    const targetPb = new PocketBase(pbServeUrl);
-    await targetPb.collection(usersCollectionName).authWithPassword(targetEmail, password);
-
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-    }
   });
 });
+
+async function expectCreateRejectedForEachSportmonksCollectionAsGlobalUser(p: {
+  role: TGlobalUserPermissionsRole;
+  status: TGlobalUserPermissionsStatus;
+}) {
+  const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
+  const approvedSuperadminPb = new PocketBase(pbServeUrl);
+  await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
+  await approvedSuperadminPb
+    .collection(usersCollectionName)
+    .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
+
+  const targetPayload = userPayloadBuilder.forCreateRandomData();
+  const targetUserRecord = await approvedSuperadminPb
+    .collection(usersCollectionName)
+    .create(targetPayload);
+  await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+    globalUserPermissionsPayloadBuilder.forCreateData({
+      userId: targetUserRecord.id,
+      role: p.role,
+      status: p.status,
+    }),
+  );
+
+  const targetPb = new PocketBase(pbServeUrl);
+  await targetPb
+    .collection(usersCollectionName)
+    .authWithPassword(targetPayload.email, targetPayload.password);
+
+  for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
+    await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
+  }
+}
