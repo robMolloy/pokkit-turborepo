@@ -12,7 +12,7 @@ const SportMonksFixturesBySeasonIdResponsesCollectionName = "sportmonks_fixtures
 
 func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
 			"deleteRule": "",
 			"fields": [
 				{
