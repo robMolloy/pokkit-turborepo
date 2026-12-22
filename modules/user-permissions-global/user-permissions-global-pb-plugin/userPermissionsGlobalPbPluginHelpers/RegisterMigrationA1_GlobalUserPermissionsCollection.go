@@ -7,7 +7,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-func createGlobalUserPermissionsCollection(app core.App) error {
+func CreateGlobalUserPermissionsCollection(app core.App) error {
 	jsonData := `{
     "id": "` + GlobalUserPermissionsCollectionId + `",
     "listRule": null,
@@ -104,7 +104,7 @@ func createGlobalUserPermissionsCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func deleteGlobalUserPermissionsCollection(app core.App) error {
+func DeleteGlobalUserPermissionsCollection(app core.App) error {
 	collection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionId)
 	if err != nil {
 		return err
@@ -113,10 +113,6 @@ func deleteGlobalUserPermissionsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterCreateGlobalUserPermissionsCollectionMigration() {
-	m.Register(func(app core.App) error {
-		return createGlobalUserPermissionsCollection(app)
-	}, func(app core.App) error {
-		return deleteGlobalUserPermissionsCollection(app)
-	})
+func RegisterMigrationA1_GlobalUserPermissionsCollection() {
+	m.Register(CreateGlobalUserPermissionsCollection, DeleteGlobalUserPermissionsCollection)
 }

@@ -7,7 +7,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-func updateGlobalUserPermissionsCollectionRules(app core.App) error {
+func UpdateGlobalUserPermissionsCollectionRules(app core.App) error {
 	collection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionId)
 	if err != nil {
 		return err
@@ -25,7 +25,7 @@ func updateGlobalUserPermissionsCollectionRules(app core.App) error {
 
 	return app.Save(collection)
 }
-func deleteGlobalUserPermissionsCollectionRules(app core.App) error {
+func RevertGlobalUserPermissionsCollectionRules(app core.App) error {
 	collection, err := app.FindCollectionByNameOrId(GlobalUserPermissionsCollectionId)
 	if err != nil {
 		return err
@@ -44,10 +44,6 @@ func deleteGlobalUserPermissionsCollectionRules(app core.App) error {
 	return app.Save(collection)
 }
 
-func RegisterUpdateGlobalUserPermissionsCollectionRulesMigration() {
-	m.Register(func(app core.App) error {
-		return updateGlobalUserPermissionsCollectionRules(app)
-	}, func(app core.App) error {
-		return deleteGlobalUserPermissionsCollectionRules(app)
-	})
+func RegisterMigrationA2_GlobalUserPermissionsCollectionRules() {
+	m.Register(UpdateGlobalUserPermissionsCollectionRules, RevertGlobalUserPermissionsCollectionRules)
 }
