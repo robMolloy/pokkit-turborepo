@@ -136,9 +136,7 @@ const FixturesPage = () => {
 
           <div className="flex gap-4 flex-wrap">
             {sportMonksSeasonsStore.data
-              ?.sort((a, b) =>
-                a.sportmonks_league_id < b.sportmonks_league_id ? -1 : 1,
-              )
+              ?.sort((a, b) => (a.sportmonks_league_id < b.sportmonks_league_id ? -1 : 1))
               .map((season) => {
                 const seasonId = season.sportmonks_season_id;
                 const seasonFixtures = groupedFixturesBySeasonId?.[seasonId];
@@ -212,16 +210,16 @@ const FixturesPage = () => {
           }
 
           const season = indexedSportMonksSeasons?.[seasonId];
-          const league = season?.sportmonks_league_id !== undefined
-            ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
-            : undefined;
+          const league =
+            season?.sportmonks_league_id !== undefined
+              ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
+              : undefined;
 
           return (
             <div key={seasonIdString}>
               <h2>
                 {league?.leagueName}: {season?.season_name}
               </h2>
-              asd
               <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
                 {fixtures.map((fixture) => {
                   const matchDetail =

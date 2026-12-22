@@ -7,7 +7,7 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksStandingsCollectionId = "pbc_1167727916"
+const SportMonksStandingsCollectionId = "pbc_1167727816"
 const SportMonksStandingsCollectionName = "sportmonks_standings"
 
 func GetSportMonksStandingsCollection(app core.App) (*core.Collection, error) {

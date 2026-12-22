@@ -3,6 +3,7 @@ module github.com/robMolloy/pokkit-turborepo
 go 1.27.0
 
 require (
+	ganigeorgiev.com/pocketbase/dbx v1.14.0
 	ganigeorgiev.com/pocketbase/pocketbase v0.43.1
 	github.com/google/go-cmp v0.7.0
 	github.com/pocketbase/dbx v1.12.0
@@ -12,7 +13,6 @@ require (
 
 require (
 	ganigeorgiev.com/fexpr v0.7.0 // indirect
-	ganigeorgiev.com/pocketbase/dbx v1.14.0 // indirect
 	ganigeorgiev.com/pocketbase/ozzo-validation/v4 v4.4.1 // indirect
 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
 	github.com/disintegration/imaging v1.6.2 // indirect

@@ -1,6 +1,6 @@
 import z from "zod";
 
-// const sportMonksStandingsCollectionId = "pbc_1167727916";
+// const sportMonksStandingsCollectionId = "pbc_1167727816";
 export const sportMonksStandingsCollectionName = "sportmonks_standings";
 
 export const sportMonksStandingSchema = z.object({
