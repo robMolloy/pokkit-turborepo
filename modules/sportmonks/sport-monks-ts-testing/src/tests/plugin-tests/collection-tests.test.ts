@@ -28,6 +28,31 @@ const createPbConnection = () => new PocketBase(pbServeUrl);
 const superuserEmail = "admin@admin.com";
 const superuserPassword = "admin@admin.com";
 
+const sportmonksCollectionNamesInMigrationFileNameOrder = [
+  "sportmonks_leagues",
+  "sportmonks_leagues_requests",
+  "sportmonks_leagues_responses",
+  "sportmonks_fixtures",
+  "sportmonks_fixtures_by_season_id_requests",
+  "sportmonks_fixtures_by_season_id_responses",
+  "sportmonks_seasons",
+  "sportmonks_seasons_requests",
+  "sportmonks_seasons_responses",
+  "sportmonks_match_details_by_fixture_id_requests",
+  "sportmonks_match_detail_singular_responses",
+  "sportmonks_match_details",
+  "sportmonks_match_details_watcher_requests_by_fixture_id",
+  "sportmonks_match_details_watcher_by_fixture_id",
+  "sportmonks_match_details_by_date_range_requests",
+  "sportmonks_match_detail_plural_responses",
+  "sportmonks_teams",
+  "sportmonks_teams_by_season_id_requests",
+  "sportmonks_teams_by_season_id_responses",
+  "sportmonks_standings",
+  "sportmonks_standings_requests",
+  "sportmonks_standings_responses",
+];
+
 describe("collection-tests", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
@@ -60,31 +85,6 @@ describe("collection-tests", () => {
   });
 
   it("exposes every sportmonks collection", async () => {
-    const expectedCollectionNames = [
-      "sportmonks_fixtures",
-      "sportmonks_fixtures_by_season_id_requests",
-      "sportmonks_fixtures_by_season_id_responses",
-      "sportmonks_leagues",
-      "sportmonks_leagues_requests",
-      "sportmonks_leagues_responses",
-      "sportmonks_match_detail_plural_responses",
-      "sportmonks_match_detail_singular_responses",
-      "sportmonks_match_details",
-      "sportmonks_match_details_by_date_range_requests",
-      "sportmonks_match_details_by_fixture_id_requests",
-      "sportmonks_match_details_watcher_by_fixture_id",
-      "sportmonks_match_details_watcher_requests_by_fixture_id",
-      "sportmonks_seasons",
-      "sportmonks_seasons_requests",
-      "sportmonks_seasons_responses",
-      "sportmonks_standings",
-      "sportmonks_standings_requests",
-      "sportmonks_standings_responses",
-      "sportmonks_teams",
-      "sportmonks_teams_by_season_id_requests",
-      "sportmonks_teams_by_season_id_responses",
-    ];
-
     const pb = new PocketBase(pbServeUrl);
     await pb
       .collection(superusersCollectionName)
@@ -93,7 +93,7 @@ describe("collection-tests", () => {
     const collections = await pb.collections.getFullList();
     const collectionNames = collections.map((collection) => collection.name);
 
-    for (const expectedCollectionName of expectedCollectionNames) {
+    for (const expectedCollectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
       expect(collectionNames).toContain(expectedCollectionName);
     }
   });
@@ -116,29 +116,8 @@ describe("collection-tests", () => {
     await migrateDownFromCli({ pbFilePath, qty: 1 });
 
     const sportmonksCollectionNamesInReverseMigrationFileNameOrder = [
-      "sportmonks_standings_responses",
-      "sportmonks_standings_requests",
-      "sportmonks_standings",
-      "sportmonks_teams_by_season_id_responses",
-      "sportmonks_teams_by_season_id_requests",
-      "sportmonks_teams",
-      "sportmonks_match_detail_plural_responses",
-      "sportmonks_match_details_by_date_range_requests",
-      "sportmonks_match_details_watcher_by_fixture_id",
-      "sportmonks_match_details_watcher_requests_by_fixture_id",
-      "sportmonks_match_details",
-      "sportmonks_match_detail_singular_responses",
-      "sportmonks_match_details_by_fixture_id_requests",
-      "sportmonks_seasons_responses",
-      "sportmonks_seasons_requests",
-      "sportmonks_seasons",
-      "sportmonks_fixtures_by_season_id_responses",
-      "sportmonks_fixtures_by_season_id_requests",
-      "sportmonks_fixtures",
-      "sportmonks_leagues_responses",
-      "sportmonks_leagues_requests",
-      "sportmonks_leagues",
-    ];
+      ...sportmonksCollectionNamesInMigrationFileNameOrder,
+    ].reverse();
 
     for (const removedCollectionName of sportmonksCollectionNamesInReverseMigrationFileNameOrder) {
       await migrateDownFromCli({ pbFilePath, qty: 1 });
