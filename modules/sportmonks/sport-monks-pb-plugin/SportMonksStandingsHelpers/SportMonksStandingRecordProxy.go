@@ -12,28 +12,28 @@ type SportMonksStandingRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
-func (a *SportMonksStandingRecordProxy) LeagueId() string {
-	return a.GetString("league_id")
+func (a *SportMonksStandingRecordProxy) LeagueId() int {
+	return a.GetInt("sportmonks_league_id")
 }
 
-func (a *SportMonksStandingRecordProxy) SetLeagueId(leagueId string) {
-	a.Set("league_id", leagueId)
+func (a *SportMonksStandingRecordProxy) SetLeagueId(leagueId int) {
+	a.Set("sportmonks_league_id", leagueId)
 }
 
-func (a *SportMonksStandingRecordProxy) SeasonId() string {
-	return a.GetString("season_id")
+func (a *SportMonksStandingRecordProxy) SeasonId() int {
+	return a.GetInt("sportmonks_season_id")
 }
 
-func (a *SportMonksStandingRecordProxy) SetSeasonId(seasonId string) {
-	a.Set("season_id", seasonId)
+func (a *SportMonksStandingRecordProxy) SetSeasonId(seasonId int) {
+	a.Set("sportmonks_season_id", seasonId)
 }
 
-func (a *SportMonksStandingRecordProxy) ParticipantId() string {
-	return a.GetString("participant_id")
+func (a *SportMonksStandingRecordProxy) ParticipantId() int {
+	return a.GetInt("sportmonks_participant_id")
 }
 
-func (a *SportMonksStandingRecordProxy) SetParticipantId(participantId string) {
-	a.Set("participant_id", participantId)
+func (a *SportMonksStandingRecordProxy) SetParticipantId(participantId int) {
+	a.Set("sportmonks_participant_id", participantId)
 }
 
 func (a *SportMonksStandingRecordProxy) Position() int {

@@ -11,8 +11,8 @@ import (
 
 type FetchTeamsBySeasonIdResp TypedRawGeneric[TeamsBySeasonResponse]
 
-func FetchTeamsBySeasonId(apiToken string, seasonId string) (*FetchTeamsBySeasonIdResp, error) {
-	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/teams/seasons/%s", seasonId)
+func FetchTeamsBySeasonId(apiToken string, seasonId int) (*FetchTeamsBySeasonIdResp, error) {
+	base := fmt.Sprintf("https://api.sportmonks.com/v3/football/teams/seasons/%d", seasonId)
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)

@@ -35,49 +35,43 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text2865460757",
-					"max": 0,
-					"min": 0,
-					"name": "league_id",
-					"pattern": "",
+					"id": "number2865460757",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_league_id",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text1487914206",
-					"max": 0,
-					"min": 0,
-					"name": "season_id",
-					"pattern": "",
+					"id": "number1487914206",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_season_id",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text5214838042",
-					"max": 0,
-					"min": 0,
-					"name": "participant_id",
-					"pattern": "",
+					"id": "number5214838042",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_participant_id",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
 					"help": "",
@@ -128,7 +122,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 			],
 			"id": "` + SportMonksStandingsCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_standings_season_participant` + "`" + ` ON ` + "`" + SportMonksStandingsCollectionName + "`" + ` (` + "`" + `season_id` + "`" + `, ` + "`" + `participant_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_standings_season_participant` + "`" + ` ON ` + "`" + SportMonksStandingsCollectionName + "`" + ` (` + "`" + `sportmonks_season_id` + "`" + `, ` + "`" + `sportmonks_participant_id` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "` + SportMonksStandingsCollectionName + `",

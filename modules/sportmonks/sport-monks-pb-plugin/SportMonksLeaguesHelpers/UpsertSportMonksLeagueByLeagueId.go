@@ -4,24 +4,22 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"strconv"
-
 	pbCore "ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksApi"
 )
 
 func UpsertSportMonksLeagueByLeagueId(app pbCore.App, league SportMonksApi.League) error {
-	leagueId := strconv.Itoa(league.ID)
+	leagueId := league.ID
 
 	collection, err := app.FindCollectionByNameOrId(SportMonksLeaguesCollectionName)
 	if err != nil {
 		return fmt.Errorf("app.FindCollectionByNameOrId in UpsertSportMonksLeagueByLeagueId (collectionName: %q): %w", SportMonksLeaguesCollectionName, err)
 	}
 
-	record, err := app.FindFirstRecordByData(collection, "leagueId", leagueId)
+	record, err := app.FindFirstRecordByData(collection, "sportmonks_leagueId", leagueId)
 	if err != nil {
 		if !errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksLeagueByLeagueId (leagueId: %q): %w", leagueId, err)
+			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksLeagueByLeagueId (leagueId: %d): %w", leagueId, err)
 		}
 		record = pbCore.NewRecord(collection)
 	}

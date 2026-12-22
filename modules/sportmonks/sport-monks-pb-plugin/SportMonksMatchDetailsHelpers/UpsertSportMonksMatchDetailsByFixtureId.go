@@ -11,7 +11,7 @@ import (
 )
 
 func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksApi.MatchDetail) error {
-	fixtureId := strconv.Itoa(detail.ID)
+	fixtureId := detail.ID
 
 	homeTeamId := ""
 	awayTeamId := ""
@@ -40,17 +40,17 @@ func UpsertSportMonksMatchDetailsByFixtureId(app pbCore.App, detail SportMonksAp
 		return fmt.Errorf("app.FindCollectionByNameOrId in UpsertSportMonksMatchDetailsByFixtureId (collectionName: %q): %w", SportMonksMatchDetailsCollectionName, err)
 	}
 
-	record, err := app.FindFirstRecordByData(collection, "fixture_id", fixtureId)
+	record, err := app.FindFirstRecordByData(collection, "sportmonks_fixture_id", fixtureId)
 	if err != nil {
 		if !errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %q): %w", fixtureId, err)
+			return fmt.Errorf("app.FindFirstRecordByData error in UpsertSportMonksMatchDetailsByFixtureId (fixtureId: %d): %w", fixtureId, err)
 		}
 		record = pbCore.NewRecord(collection)
 	}
 	matchDetailsRecordProxy := ConvertUnproxiedRecordToSportMonksMatchDetailsRecordProxy(record)
 
-	matchDetailsRecordProxy.SetLeagueId(strconv.Itoa(detail.LeagueID))
-	matchDetailsRecordProxy.SetSeasonId(strconv.Itoa(detail.SeasonID))
+	matchDetailsRecordProxy.SetLeagueId(detail.LeagueID)
+	matchDetailsRecordProxy.SetSeasonId(detail.SeasonID)
 	matchDetailsRecordProxy.SetFixtureId(fixtureId)
 	matchDetailsRecordProxy.SetHomeTeamId(homeTeamId)
 	matchDetailsRecordProxy.SetAwayTeamId(awayTeamId)

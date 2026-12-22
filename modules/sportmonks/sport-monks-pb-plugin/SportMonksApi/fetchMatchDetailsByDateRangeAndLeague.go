@@ -12,7 +12,7 @@ import (
 // FetchMatchDetailsByDateRange loads fixtures (with scores and lineups) for an inclusive date range
 // (GET /v3/football/fixtures/between/{start_date}/{end_date}?include=scores;lineups).
 // Dates must be YYYY-MM-DD per Sport Monks.
-func FetchMatchDetailsByDateRangeAndLeague(apiToken string, startDate string, endDate string, leagueID string) (*FetchMatchDetailsByDateRangeResp, error) {
+func FetchMatchDetailsByDateRangeAndLeague(apiToken string, startDate string, endDate string, leagueID int) (*FetchMatchDetailsByDateRangeResp, error) {
 	base := fmt.Sprintf(
 		"https://api.sportmonks.com/v3/football/fixtures/between/%s/%s",
 		url.PathEscape(startDate),
@@ -22,7 +22,7 @@ func FetchMatchDetailsByDateRangeAndLeague(apiToken string, startDate string, en
 	params := url.Values{}
 	params.Set("api_token", apiToken)
 	params.Set("include", MatchDetailsIncludes)
-	params.Set("filters", fmt.Sprintf("fixtureLeagues:%s", leagueID))
+	params.Set("filters", fmt.Sprintf("fixtureLeagues:%d", leagueID))
 	params.Set("per_page", "50")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)

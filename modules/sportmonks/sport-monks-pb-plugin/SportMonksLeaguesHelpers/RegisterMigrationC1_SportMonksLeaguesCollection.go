@@ -50,19 +50,17 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text2865460757",
-					"max": 0,
-					"min": 0,
-					"name": "leagueId",
-					"pattern": "",
+					"id": "number2865460757",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_leagueId",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
 					"exceptDomains": [],
@@ -99,7 +97,7 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 			],
 			"id": "` + SportMonksLeaguesCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + SportMonksLeaguesCollectionName + "`" + ` (` + "`" + `leagueId` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + SportMonksLeaguesCollectionName + "`" + ` (` + "`" + `sportmonks_leagueId` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "` + SportMonksLeaguesCollectionName + `",

@@ -31,49 +31,43 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text1487914206",
-					"max": 0,
-					"min": 0,
-					"name": "league_id",
-					"pattern": "",
+					"id": "number1487914206",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_league_id",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text1321206225",
-					"max": 0,
-					"min": 0,
-					"name": "season_id",
-					"pattern": "",
+					"id": "number1321206225",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_season_id",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
-					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text3844366701",
-					"max": 0,
-					"min": 0,
-					"name": "fixture_id",
-					"pattern": "",
+					"id": "number3844366701",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_fixture_id",
+					"onlyInt": true,
 					"presentable": false,
-					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "text"
+					"type": "number"
 				},
 				{
 					"autogeneratePattern": "",
@@ -216,7 +210,7 @@ func CreateSportMonksMatchDetailsCollection(app core.App) error {
 			],
 			"id": "` + SportMonksMatchDetailsCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_7g9x29hfb6` + "`" + ` ON ` + "`" + SportMonksMatchDetailsCollectionName + "`" + ` (` + "`" + `fixture_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_7g9x29hfb6` + "`" + ` ON ` + "`" + SportMonksMatchDetailsCollectionName + "`" + ` (` + "`" + `sportmonks_fixture_id` + "`" + `)"
 			],
 			"listRule": "",
 			"name": "` + SportMonksMatchDetailsCollectionName + `",
