@@ -99,33 +99,16 @@ describe("collection-tests", () => {
   });
 
   it("removes each sportmonks collection when migrating down in reverse migration file name order", async () => {
-    const migrateDownHelperSuperuserEmail = "migrate-down-helper@helper.com";
-    const migrateDownHelperSuperuserPassword = "migrate-down-helper@helper.com";
-
-    const pbBeforeMigrateDown = new PocketBase(pbServeUrl);
-    await pbBeforeMigrateDown
-      .collection(superusersCollectionName)
-      .authWithPassword(superuserEmail, superuserPassword);
-    await pbBeforeMigrateDown.collection(superusersCollectionName).create({
-      email: migrateDownHelperSuperuserEmail,
-      password: migrateDownHelperSuperuserPassword,
-      passwordConfirm: migrateDownHelperSuperuserPassword,
-    });
-
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
-    await migrateDownFromCli({ pbFilePath, qty: 1 });
-
     const sportmonksCollectionNamesInReverseMigrationFileNameOrder = [
       ...sportmonksCollectionNamesInMigrationFileNameOrder,
     ].reverse();
 
+    const pb = createPbConnection();
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
     for (const removedCollectionName of sportmonksCollectionNamesInReverseMigrationFileNameOrder) {
       await migrateDownFromCli({ pbFilePath, qty: 1 });
-
-      const pb = new PocketBase(pbServeUrl);
-      await pb
-        .collection(superusersCollectionName)
-        .authWithPassword(migrateDownHelperSuperuserEmail, migrateDownHelperSuperuserPassword);
 
       const collections = await pb.collections.getFullList();
       const collectionNames = collections.map((collection) => collection.name);
