@@ -78,9 +78,18 @@ const DisplayFixtureCard = (p: {
   );
 };
 
+const parseSeasonIdSearchParam = (raw: string | null): number | undefined => {
+  if (raw === null || raw === "") return undefined;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) ? parsed : undefined;
+};
+
 const FixturesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedSeasonId = searchParams.get("seasonId") ?? undefined;
+  const selectedSeasonId = useMemo(
+    () => parseSeasonIdSearchParam(searchParams.get("seasonId")),
+    [searchParams],
+  );
 
   const {
     sportMonksSeasonsStore,
@@ -115,7 +124,7 @@ const FixturesPage = () => {
             onClick={() => {
               createSportMonksFixturesBySeasonIdRequest({
                 pb,
-                data: { sportmonks_seasonId: Number(selectedSeasonId!) }, // disabled if no selectedSeasonId
+                data: { sportmonks_seasonId: selectedSeasonId! }, // disabled if no selectedSeasonId
               });
             }}
           >
@@ -139,17 +148,16 @@ const FixturesPage = () => {
               )
               .map((season) => {
                 const seasonId = season.sportmonks_season_id;
-                const seasonIdParam = String(seasonId);
                 const seasonFixtures = groupedFixturesBySeasonId?.[seasonId];
                 return (
                   <Button
                     key={season.id}
                     onClick={() =>
                       setSearchParams(
-                        selectedSeasonId === seasonIdParam ? {} : { seasonId: seasonIdParam },
+                        selectedSeasonId === seasonId ? {} : { seasonId: String(seasonId) },
                       )
                     }
-                    variant={selectedSeasonId === seasonIdParam ? "default" : "secondary"}
+                    variant={selectedSeasonId === seasonId ? "default" : "secondary"}
                   >
                     {indexedSportMonksLeagues?.[season.sportmonks_league_id]?.leagueName}:{" "}
                     {season.season_name}{" "}
@@ -205,9 +213,10 @@ const FixturesPage = () => {
 
         {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonId, fixtures]) => {
           const seasonIdNum = Number(seasonId);
-          const isSeasonSelected =
-            selectedSeasonId !== undefined && Number(selectedSeasonId) === seasonIdNum;
-          if (!isSeasonSelected && selectedSeasonId) return <React.Fragment key={seasonId} />;
+          const isSeasonSelected = selectedSeasonId === seasonIdNum;
+          if (!isSeasonSelected && selectedSeasonId !== undefined) {
+            return <React.Fragment key={seasonId} />;
+          }
 
           const season = indexedSportMonksSeasons?.[seasonIdNum];
           const league = season?.sportmonks_league_id !== undefined
