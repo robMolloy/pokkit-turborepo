@@ -12,7 +12,7 @@ const SportMonksSeasonsRequestsCollectionName = "sportmonks_seasons_requests"
 
 func CreateSportMonksSeasonsRequestsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"",
 			"deleteRule": "",
 			"fields": [
 				{

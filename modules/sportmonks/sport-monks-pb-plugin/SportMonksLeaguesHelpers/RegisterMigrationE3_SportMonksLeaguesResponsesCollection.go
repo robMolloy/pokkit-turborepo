@@ -12,7 +12,7 @@ const SportMonksLeaguesResponsesCollectionName = "sportmonks_leagues_responses"
 
 func CreateSportMonksLeaguesResponsesCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"",
 			"deleteRule": "",
 			"fields": [
 				{
