@@ -6,7 +6,11 @@ import (
 	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginMigrations"
 )
 
+func RegisterCreateCollectionMigrations() {
+	pbConfigRuntimeSecretsPbPluginMigrations.RegisterMigrationC1_PbConfigRuntimeSecretsCollection()
+}
+
 func Bind(app core.App) {
+	RegisterCreateCollectionMigrations()
 	pbConfigRuntimeSecretsPbPluginHooks.BindWriteSecrets(app)
-	pbConfigRuntimeSecretsPbPluginMigrations.RegisterCreatePbConfigRuntimeSecretsCollectionMigration()
 }

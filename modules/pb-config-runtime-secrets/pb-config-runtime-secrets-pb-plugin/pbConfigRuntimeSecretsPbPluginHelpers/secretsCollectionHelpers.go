@@ -1,3 +1,4 @@
 package pbConfigRuntimeSecretsPbPluginHelpers
 
+const PbConfigRuntimeSecretsCollectionId = "pbc_3847291056"
 const PbConfigRuntimeSecretsCollectionName = "pb_config_runtime_secrets"

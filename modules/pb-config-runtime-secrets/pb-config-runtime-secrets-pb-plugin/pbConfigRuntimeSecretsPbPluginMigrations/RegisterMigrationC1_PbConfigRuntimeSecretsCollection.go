@@ -5,18 +5,18 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
+	"github.com/robMolloy/pokkit-turborepo/modules/pb-config-runtime-secrets/pb-config-runtime-secrets-pb-plugin/pbConfigRuntimeSecretsPbPluginHelpers"
 )
 
-func RegisterCreatePbConfigRuntimeSecretsCollectionMigration() {
-	m.Register(func(app core.App) error {
-		jsonData := `{
-    "id": "pbc_3847291056",
+func CreatePbConfigRuntimeSecretsCollection(app core.App) error {
+	jsonData := `{
+    "id": "` + pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionId + `",
     "listRule": null,
     "viewRule": null,
     "createRule": null,
     "updateRule": null,
     "deleteRule": null,
-    "name": "pb_config_runtime_secrets",
+    "name": "` + pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionName + `",
     "type": "base",
     "fields": [
       {
@@ -89,18 +89,23 @@ func RegisterCreatePbConfigRuntimeSecretsCollectionMigration() {
     "system": false
   }`
 
-		collection := &core.Collection{}
-		if err := json.Unmarshal([]byte(jsonData), &collection); err != nil {
-			return err
-		}
+	collection := &core.Collection{}
+	if err := json.Unmarshal([]byte(jsonData), &collection); err != nil {
+		return err
+	}
 
-		return app.Save(collection)
-	}, func(app core.App) error {
-		collection, err := app.FindCollectionByNameOrId("pbc_3847291056")
-		if err != nil {
-			return err
-		}
+	return app.Save(collection)
+}
 
-		return app.Delete(collection)
-	})
+func DeletePbConfigRuntimeSecretsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(pbConfigRuntimeSecretsPbPluginHelpers.PbConfigRuntimeSecretsCollectionId)
+	if err != nil {
+		return err
+	}
+
+	return app.Delete(collection)
+}
+
+func RegisterMigrationC1_PbConfigRuntimeSecretsCollection() {
+	m.Register(CreatePbConfigRuntimeSecretsCollection, DeletePbConfigRuntimeSecretsCollection)
 }
