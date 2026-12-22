@@ -8,8 +8,8 @@ import {
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import fse from "fs-extra";
+import PocketBase from "pocketbase";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 
@@ -56,5 +56,44 @@ describe("collection-tests", () => {
     const pb = createPbConnection();
     const isHealthy = await pb.health.check();
     expect(isHealthy.code).toBe(200);
+  });
+
+  it("exposes every sportmonks collection", async () => {
+    const expectedCollectionNames = [
+      "sportmonks_fixtures",
+      "sportmonks_fixtures_by_season_id_requests",
+      "sportmonks_fixtures_by_season_id_responses",
+      "sportmonks_leagues",
+      "sportmonks_leagues_requests",
+      "sportmonks_leagues_responses",
+      "sportmonks_match_detail_plural_responses",
+      "sportmonks_match_detail_singular_responses",
+      "sportmonks_match_details",
+      "sportmonks_match_details_by_date_range_requests",
+      "sportmonks_match_details_by_fixture_id_requests",
+      "sportmonks_match_details_watcher_by_fixture_id",
+      "sportmonks_match_details_watcher_requests_by_fixture_id",
+      "sportmonks_seasons",
+      "sportmonks_seasons_requests",
+      "sportmonks_seasons_responses",
+      "sportmonks_standings",
+      "sportmonks_standings_requests",
+      "sportmonks_standings_responses",
+      "sportmonks_teams",
+      "sportmonks_teams_by_season_id_requests",
+      "sportmonks_teams_by_season_id_responses",
+    ];
+
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const collections = await pb.collections.getFullList();
+    const collectionNames = collections.map((collection) => collection.name);
+
+    for (const expectedCollectionName of expectedCollectionNames) {
+      expect(collectionNames).toContain(expectedCollectionName);
+    }
   });
 });
