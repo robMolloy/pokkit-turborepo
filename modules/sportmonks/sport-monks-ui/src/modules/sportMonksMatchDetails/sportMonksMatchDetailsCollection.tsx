@@ -5,9 +5,9 @@ export const sportMonksMatchDetailsCollectionName = "sportmonks_match_details";
 
 export const sportMonksMatchDetailSchema = z.object({
   id: z.string(),
-  league_id: z.string(),
-  season_id: z.string(),
-  fixture_id: z.string(),
+  sportmonks_league_id: z.number(),
+  sportmonks_season_id: z.number(),
+  sportmonks_fixture_id: z.number(),
   home_team_id: z.string(),
   away_team_id: z.string(),
   home_team_score: z.number(),

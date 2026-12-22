@@ -6,7 +6,7 @@ export const sportMonksMatchDetailsByFixtureIdRequestsCollectionName =
 
 export const sportMonksMatchDetailsByFixtureIdRequestSchema = z.object({
   id: z.string(),
-  sportmonks_fixtureId: z.string(),
+  sportmonks_fixtureId: z.number(),
   created: z.string(),
   updated: z.string(),
 });
