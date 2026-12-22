@@ -78,18 +78,11 @@ const DisplayFixtureCard = (p: {
   );
 };
 
-const parseSeasonIdSearchParam = (raw: string | null): number | undefined => {
-  if (raw === null || raw === "") return undefined;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? parsed : undefined;
-};
-
 const FixturesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedSeasonId = useMemo(
-    () => parseSeasonIdSearchParam(searchParams.get("seasonId")),
-    [searchParams],
-  );
+  const seasonIdString = searchParams.get("seasonId");
+  const parsedSeasonId = seasonIdString === null ? Number.NaN : Number(seasonIdString);
+  const selectedSeasonId = Number.isNaN(parsedSeasonId) ? undefined : parsedSeasonId;
 
   const {
     sportMonksSeasonsStore,

@@ -32,7 +32,9 @@ const allLeaguesSelectValue = "__all__";
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedLeagueId = searchParams.get("leagueId") ?? undefined;
+  const leagueIdString = searchParams.get("leagueId");
+  const parsedLeagueId = leagueIdString === null ? Number.NaN : Number(leagueIdString);
+  const selectedLeagueId = Number.isNaN(parsedLeagueId) ? undefined : parsedLeagueId;
 
   const {
     groupedSeasonsByLeagueId,
@@ -60,14 +62,14 @@ const IndexPage = () => {
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span>Filters:</span>
-            <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedLeagueId}>
+            <Button variant="link" onClick={() => setSearchParams({})} disabled={leagueIdString === null}>
               Clear all filters
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span>League:</span>
             <Select
-              value={selectedLeagueId ?? allLeaguesSelectValue}
+              value={leagueIdString ?? allLeaguesSelectValue}
               onValueChange={(value) => {
                 if (value === allLeaguesSelectValue) setSearchParams({});
                 else setSearchParams({ leagueId: value });
@@ -172,9 +174,10 @@ const IndexPage = () => {
         <div className="flex flex-col gap-8">
           {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
             const leagueIdNum = Number(leagueId);
-            const isSelected =
-              selectedLeagueId !== undefined && Number(selectedLeagueId) === leagueIdNum;
-            if (!isSelected && selectedLeagueId) return <React.Fragment key={leagueId} />;
+            const isSelected = selectedLeagueId === leagueIdNum;
+            if (!isSelected && selectedLeagueId !== undefined) {
+              return <React.Fragment key={leagueId} />;
+            }
 
             const league = indexedSportMonksLeagues?.[leagueIdNum];
 
