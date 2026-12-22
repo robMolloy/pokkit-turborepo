@@ -62,6 +62,6 @@ See [`sport-monks-pb-app/src/main.go`](https://github.com/robMolloy/pokkit-turbo
 
 `Bind` registers PocketBase collection migrations for Sport Monks data domains (leagues, fixtures, seasons, match details, teams) and their request/response collections. It also binds `OnRecordAfterCreateSuccess` handlers on the **request** collections so creating a request record triggers the corresponding Sport Monks fetch and persists normalized data.
 
-Collection migration files follow `RegisterMigration{Entity}{N}_*.go`: letters **A** (global user permissions) and **B** (organisation permissions) belong to the user-permissions plugins and must be registered before Sport Monks. Entity letters here match the order in `Bind` (C = leagues, D = fixtures, E = seasons, F = match details, G = teams, H = standings), with `N` starting at 1 within each group.
+Collection migration files follow `RegisterMigration{Entity}{N}_*.go`: letters **A** (global user permissions) and **B** (organisation permissions) belong to the user-permissions plugins and must be registered before Sport Monks. Entity letters here match the order in `Bind` (E = leagues, F = fixtures, G = seasons, H = match details, I = teams, J = standings), with `N` starting at 1 within each group.
 
 The package also exports collection name/id constants and typed record proxies (`SportMonksLeagueRecordProxy`, request/response proxies, and convert helpers) for use in your Go code.

@@ -1,4 +1,4 @@
-package SportMonksStandingsHelpers
+package SportMonksFixturesHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,14 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksStandingsCollectionId = "pbc_1167727816"
-const SportMonksStandingsCollectionName = "sportmonks_standings"
+const SportMonksFixturesCollectionId = "pbc_3237004622"
+const SportMonksFixturesCollectionName = "sportmonks_fixtures"
 
-func GetSportMonksStandingsCollection(app core.App) (*core.Collection, error) {
-	return app.FindCollectionByNameOrId(SportMonksStandingsCollectionId)
-}
-
-func CreateSportMonksStandingsCollection(app core.App) error {
+func CreateSportMonksFixturesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -37,7 +33,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number2865460757",
+					"id": "number1487914206",
 					"max": null,
 					"min": null,
 					"name": "sportmonks_league_id",
@@ -50,7 +46,7 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number1487914206",
+					"id": "number1321206225",
 					"max": null,
 					"min": null,
 					"name": "sportmonks_season_id",
@@ -63,10 +59,10 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number5214838042",
+					"id": "number3844366701",
 					"max": null,
 					"min": null,
-					"name": "sportmonks_participant_id",
+					"name": "sportmonks_fixture_id",
 					"onlyInt": true,
 					"presentable": false,
 					"required": false,
@@ -74,30 +70,46 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 					"type": "number"
 				},
 				{
+					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "number904731987",
-					"max": null,
-					"min": null,
-					"name": "position",
-					"onlyInt": true,
+					"id": "text3718826384",
+					"max": 0,
+					"min": 0,
+					"name": "fixture_name",
+					"pattern": "",
 					"presentable": false,
+					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "number"
+					"type": "text"
+				},
+				{
+					"autogeneratePattern": "",
+					"help": "",
+					"hidden": false,
+					"id": "text1538402841",
+					"max": 0,
+					"min": 0,
+					"name": "result_info",
+					"pattern": "",
+					"presentable": false,
+					"primaryKey": false,
+					"required": false,
+					"system": false,
+					"type": "text"
 				},
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number1829467351",
-					"max": null,
-					"min": null,
-					"name": "points",
-					"onlyInt": true,
+					"id": "date4892015634",
+					"max": "",
+					"min": "",
+					"name": "starting_at",
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "number"
+					"type": "date"
 				},
 				{
 					"hidden": false,
@@ -120,12 +132,12 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksStandingsCollectionId + `",
+			"id": "` + SportMonksFixturesCollectionId + `",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_standings_season_participant` + "`" + ` ON ` + "`" + SportMonksStandingsCollectionName + "`" + ` (` + "`" + `sportmonks_season_id` + "`" + `, ` + "`" + `sportmonks_participant_id` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_a5tibnn82g` + "`" + ` ON ` + "`" + SportMonksFixturesCollectionName + "`" + ` (` + "`" + `sportmonks_fixture_id` + "`" + `)"
 			],
 			"listRule": "",
-			"name": "` + SportMonksStandingsCollectionName + `",
+			"name": "` + SportMonksFixturesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -140,8 +152,8 @@ func CreateSportMonksStandingsCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksStandingsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksStandingsCollectionId)
+func DeleteSportMonksFixturesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -149,6 +161,6 @@ func DeleteSportMonksStandingsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationH1_SportMonksStandingsCollection() {
-	m.Register(CreateSportMonksStandingsCollection, DeleteSportMonksStandingsCollection)
+func RegisterMigrationF1_SportMonksFixturesCollection() {
+	m.Register(CreateSportMonksFixturesCollection, DeleteSportMonksFixturesCollection)
 }
