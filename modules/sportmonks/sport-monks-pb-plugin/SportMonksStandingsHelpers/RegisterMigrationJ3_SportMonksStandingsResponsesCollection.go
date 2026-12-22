@@ -5,6 +5,7 @@ import (
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
+	"github.com/robMolloy/pokkit-turborepo/modules/sportmonks/sport-monks-pb-plugin/SportMonksSharedHelpers"
 )
 
 const SportMonksStandingsResponsesCollectionId = "pbc_1167727918"
@@ -12,7 +13,7 @@ const SportMonksStandingsResponsesCollectionName = "sportmonks_standings_respons
 
 func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "",
+			"createRule": "` + SportMonksSharedHelpers.ApprovedGlobalSuperadminCreateRule + `",
 			"deleteRule": "",
 			"fields": [
 				{
