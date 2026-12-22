@@ -5,7 +5,7 @@ PocketBase plugin (`userPermissionsPbPlugin`) that adds **`globalUserPermissions
 ## API
 
 - `RegisterCreateCollectionMigrations()` — registers collection migrations **B1** then **B2** (see below).
-- Collection migrations live in `RegisterMigration{B}{N}_*.go` files: **B** = global user permissions (in the Pokkit migration letter order, before organisation **C** and Sport Monks **E+**). **B1** creates the `globalUserPermissions` schema; **B2** applies its PocketBase API rules. Further global migrations continue **B3**, **B4**, …
+- Collection migrations live in `RegisterMigration{B}{N}_*.go` files: **B** = global user permissions (after add-default-superuser **A**, before organisation **C** and Sport Monks **E+**). **B1** creates the `globalUserPermissions` schema; **B2** applies its PocketBase API rules. Further global migrations continue **B3**, **B4**, …
 - `BindElevateFirstUserToGlobalSuperAdmin(app)` — optional hook: the **first** auth user becomes an approved global superadmin (server-side; bypasses API rules).
 
 Also exports collection name constants and `GlobalUserPermissionRecordProxy` helpers.
