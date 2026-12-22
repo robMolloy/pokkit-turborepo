@@ -1,4 +1,4 @@
-package SportMonksFixturesHelpers
+package SportMonksSeasonsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksFixturesBySeasonIdResponsesCollectionId = "pbc_1167727901"
-const SportMonksFixturesBySeasonIdResponsesCollectionName = "sportmonks_fixtures_by_season_id_responses"
+const SportMonksSeasonsResponsesCollectionId = "pbc_1167727906"
+const SportMonksSeasonsResponsesCollectionName = "sportmonks_seasons_responses"
 
-func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
+func CreateSportMonksSeasonsResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -49,7 +49,7 @@ func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 				},
 				{
 					"cascadeDelete": false,
-					"collectionId": "` + SportMonksFixturesBySeasonIdRequestsCollectionId + `",
+					"collectionId": "` + SportMonksSeasonsRequestsCollectionId + `",
 					"help": "",
 					"hidden": false,
 					"id": "relation2861453934",
@@ -57,7 +57,7 @@ func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 					"minSelect": 0,
 					"name": "requestRelationId",
 					"presentable": false,
-					"required": true,
+					"required": false,
 					"system": false,
 					"type": "relation"
 				},
@@ -93,10 +93,10 @@ func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksFixturesBySeasonIdResponsesCollectionId + `",
+			"id": "` + SportMonksSeasonsResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksFixturesBySeasonIdResponsesCollectionName + `",
+			"name": "` + SportMonksSeasonsResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +111,8 @@ func CreateSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksFixturesBySeasonIdResponsesCollectionId)
+func DeleteSportMonksSeasonsResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksSeasonsResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -120,6 +120,6 @@ func DeleteSportMonksFixturesBySeasonIdResponsesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationD3_SportMonksFixturesBySeasonIdResponsesCollection() {
-	m.Register(CreateSportMonksFixturesBySeasonIdResponsesCollection, DeleteSportMonksFixturesBySeasonIdResponsesCollection)
+func RegisterMigrationG3_SportMonksSeasonsResponsesCollection() {
+	m.Register(CreateSportMonksSeasonsResponsesCollection, DeleteSportMonksSeasonsResponsesCollection)
 }

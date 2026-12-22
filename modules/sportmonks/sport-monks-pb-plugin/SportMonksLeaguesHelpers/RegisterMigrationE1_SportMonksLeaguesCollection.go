@@ -1,4 +1,4 @@
-package SportMonksMatchDetailsHelpers
+package SportMonksLeaguesHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,14 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailPluralResponsesCollectionId = "pbc_1167727916"
-const SportMonksMatchDetailPluralResponsesCollectionName = "sportmonks_match_detail_plural_responses"
+const SportMonksLeaguesCollectionId = "pbc_1215967322"
+const SportMonksLeaguesCollectionName = "sportmonks_leagues"
 
-func CreateSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
+func GetSportMonksLeaguesCollection(app core.App) (*core.Collection, error) {
+	return app.FindCollectionByNameOrId(SportMonksLeaguesCollectionId)
+}
+
+func CreateSportMonksLeaguesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -31,46 +35,44 @@ func CreateSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "select2063623454",
-					"maxSelect": 0,
-					"name": "status",
+					"id": "text3114135622",
+					"max": 0,
+					"min": 0,
+					"name": "leagueName",
+					"pattern": "",
 					"presentable": false,
+					"primaryKey": false,
 					"required": false,
 					"system": false,
-					"type": "select",
-					"values": [
-						"pending",
-						"running",
-						"success",
-						"failed"
-					]
-				},
-				{
-					"cascadeDelete": false,
-					"collectionId": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionId + `",
-					"help": "",
-					"hidden": false,
-					"id": "relation2861453936",
-					"maxSelect": 0,
-					"minSelect": 0,
-					"name": "requestRelationId",
-					"presentable": false,
-					"required": true,
-					"system": false,
-					"type": "relation"
+					"type": "text"
 				},
 				{
 					"help": "",
 					"hidden": false,
-					"id": "json2252687307",
-					"maxSize": 0,
-					"name": "raw_data",
+					"id": "number2865460757",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_leagueId",
+					"onlyInt": true,
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "json"
+					"type": "number"
+				},
+				{
+					"exceptDomains": [],
+					"help": "",
+					"hidden": false,
+					"id": "url2739435849",
+					"name": "leagueImageUrl",
+					"onlyDomains": [],
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "url"
 				},
 				{
 					"hidden": false,
@@ -93,10 +95,12 @@ func CreateSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailPluralResponsesCollectionId + `",
-			"indexes": [],
+			"id": "` + SportMonksLeaguesCollectionId + `",
+			"indexes": [
+				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + SportMonksLeaguesCollectionName + "`" + ` (` + "`" + `sportmonks_leagueId` + "`" + `)"
+			],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailPluralResponsesCollectionName + `",
+			"name": "` + SportMonksLeaguesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +115,8 @@ func CreateSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailPluralResponsesCollectionId)
+func DeleteSportMonksLeaguesCollection(app core.App) error {
+	collection, err := GetSportMonksLeaguesCollection(app)
 	if err != nil {
 		return err
 	}
@@ -120,6 +124,6 @@ func DeleteSportMonksMatchDetailPluralResponsesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationF7_SportMonksMatchDetailPluralResponsesCollection() {
-	m.Register(CreateSportMonksMatchDetailPluralResponsesCollection, DeleteSportMonksMatchDetailPluralResponsesCollection)
+func RegisterMigrationE1_SportMonksLeaguesCollection() {
+	m.Register(CreateSportMonksLeaguesCollection, DeleteSportMonksLeaguesCollection)
 }

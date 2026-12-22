@@ -1,4 +1,4 @@
-package SportMonksMatchDetailsHelpers
+package SportMonksLeaguesHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsWatcherByFixtureIdCollectionId = "pbc_1167727914"
-const SportMonksMatchDetailsWatcherByFixtureIdCollectionName = "sportmonks_match_details_watcher_by_fixture_id"
+const SportMonksLeaguesResponsesCollectionId = "pbc_1167727904"
+const SportMonksLeaguesResponsesCollectionName = "sportmonks_leagues_responses"
 
-func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) error {
+func CreateSportMonksLeaguesResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -33,7 +33,7 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 				{
 					"help": "",
 					"hidden": false,
-					"id": "select2063623453",
+					"id": "select2063623452",
 					"maxSelect": 0,
 					"name": "status",
 					"presentable": false,
@@ -43,28 +43,16 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 					"values": [
 						"pending",
 						"running",
+						"success",
 						"failed"
 					]
 				},
 				{
-					"help": "",
-					"hidden": false,
-					"id": "number1011161193",
-					"max": null,
-					"min": null,
-					"name": "sportmonks_fixtureId",
-					"onlyInt": true,
-					"presentable": false,
-					"required": true,
-					"system": false,
-					"type": "number"
-				},
-				{
 					"cascadeDelete": false,
-					"collectionId": "` + SportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionId + `",
+					"collectionId": "` + SportMonksLeaguesRequestsCollectionId + `",
 					"help": "",
 					"hidden": false,
-					"id": "relation2861453935",
+					"id": "relation2861453934",
 					"maxSelect": 0,
 					"minSelect": 0,
 					"name": "requestRelationId",
@@ -72,6 +60,17 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 					"required": true,
 					"system": false,
 					"type": "relation"
+				},
+				{
+					"help": "",
+					"hidden": false,
+					"id": "json2252687305",
+					"maxSize": 0,
+					"name": "raw_data",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "json"
 				},
 				{
 					"hidden": false,
@@ -94,10 +93,10 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailsWatcherByFixtureIdCollectionId + `",
+			"id": "` + SportMonksLeaguesResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailsWatcherByFixtureIdCollectionName + `",
+			"name": "` + SportMonksLeaguesResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -112,8 +111,8 @@ func CreateSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsWatcherByFixtureIdCollectionId)
+func DeleteSportMonksLeaguesResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksLeaguesResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -121,6 +120,6 @@ func DeleteSportMonksMatchDetailsWatcherByFixtureIdCollection(app core.App) erro
 	return app.Delete(collection)
 }
 
-func RegisterMigrationF5_SportMonksMatchDetailsWatcherByFixtureIdCollection() {
-	m.Register(CreateSportMonksMatchDetailsWatcherByFixtureIdCollection, DeleteSportMonksMatchDetailsWatcherByFixtureIdCollection)
+func RegisterMigrationE3_SportMonksLeaguesResponsesCollection() {
+	m.Register(CreateSportMonksLeaguesResponsesCollection, DeleteSportMonksLeaguesResponsesCollection)
 }

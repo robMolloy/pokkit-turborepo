@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailSingularResponsesCollectionId = "pbc_1167727908"
-const SportMonksMatchDetailSingularResponsesCollectionName = "sportmonks_match_detail_singular_responses"
+const SportMonksMatchDetailsByDateRangeRequestsCollectionId = "pbc_1167727915"
+const SportMonksMatchDetailsByDateRangeRequestsCollectionName = "sportmonks_match_details_by_date_range_requests"
 
-func CreateSportMonksMatchDetailSingularResponsesCollection(app core.App) error {
+func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -33,44 +33,39 @@ func CreateSportMonksMatchDetailSingularResponsesCollection(app core.App) error 
 				{
 					"help": "",
 					"hidden": false,
-					"id": "select2063623453",
-					"maxSelect": 0,
-					"name": "status",
-					"presentable": false,
-					"required": false,
-					"system": false,
-					"type": "select",
-					"values": [
-						"pending",
-						"running",
-						"success",
-						"failed"
-					]
-				},
-				{
-					"cascadeDelete": false,
-					"collectionId": "` + SportMonksMatchDetailsByFixtureIdRequestsCollectionId + `",
-					"help": "",
-					"hidden": false,
-					"id": "relation2861453935",
-					"maxSelect": 0,
-					"minSelect": 0,
-					"name": "requestRelationId",
+					"id": "date4892015634",
+					"max": "",
+					"min": "",
+					"name": "starting_at",
 					"presentable": false,
 					"required": true,
 					"system": false,
-					"type": "relation"
+					"type": "date"
 				},
 				{
 					"help": "",
 					"hidden": false,
-					"id": "json2252687306",
-					"maxSize": 0,
-					"name": "raw_data",
+					"id": "date4892015635",
+					"max": "",
+					"min": "",
+					"name": "ending_at",
+					"presentable": false,
+					"required": true,
+					"system": false,
+					"type": "date"
+				},
+				{
+					"help": "",
+					"hidden": false,
+					"id": "number1487914206",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_league_id",
+					"onlyInt": true,
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "json"
+					"type": "number"
 				},
 				{
 					"hidden": false,
@@ -93,10 +88,10 @@ func CreateSportMonksMatchDetailSingularResponsesCollection(app core.App) error 
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailSingularResponsesCollectionId + `",
+			"id": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailSingularResponsesCollectionName + `",
+			"name": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +106,8 @@ func CreateSportMonksMatchDetailSingularResponsesCollection(app core.App) error 
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailSingularResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailSingularResponsesCollectionId)
+func DeleteSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByDateRangeRequestsCollectionId)
 	if err != nil {
 		return err
 	}
@@ -120,6 +115,6 @@ func DeleteSportMonksMatchDetailSingularResponsesCollection(app core.App) error 
 	return app.Delete(collection)
 }
 
-func RegisterMigrationF2_SportMonksMatchDetailSingularResponsesCollection() {
-	m.Register(CreateSportMonksMatchDetailSingularResponsesCollection, DeleteSportMonksMatchDetailSingularResponsesCollection)
+func RegisterMigrationH6_SportMonksMatchDetailsByDateRangeRequestsCollection() {
+	m.Register(CreateSportMonksMatchDetailsByDateRangeRequestsCollection, DeleteSportMonksMatchDetailsByDateRangeRequestsCollection)
 }

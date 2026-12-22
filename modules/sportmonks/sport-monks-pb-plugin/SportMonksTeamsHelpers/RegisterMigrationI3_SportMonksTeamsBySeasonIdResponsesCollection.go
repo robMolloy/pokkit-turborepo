@@ -1,4 +1,4 @@
-package SportMonksStandingsHelpers
+package SportMonksTeamsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksStandingsResponsesCollectionId = "pbc_1167727918"
-const SportMonksStandingsResponsesCollectionName = "sportmonks_standings_responses"
+const SportMonksTeamsBySeasonIdResponsesCollectionId = "pbc_1167727911"
+const SportMonksTeamsBySeasonIdResponsesCollectionName = "sportmonks_teams_by_season_id_responses"
 
-func CreateSportMonksStandingsResponsesCollection(app core.App) error {
+func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -49,7 +49,7 @@ func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 				},
 				{
 					"cascadeDelete": false,
-					"collectionId": "` + SportMonksStandingsRequestsCollectionId + `",
+					"collectionId": "` + SportMonksTeamsBySeasonIdRequestsCollectionId + `",
 					"help": "",
 					"hidden": false,
 					"id": "relation2861453934",
@@ -57,7 +57,7 @@ func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 					"minSelect": 0,
 					"name": "requestRelationId",
 					"presentable": false,
-					"required": false,
+					"required": true,
 					"system": false,
 					"type": "relation"
 				},
@@ -93,10 +93,10 @@ func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksStandingsResponsesCollectionId + `",
+			"id": "` + SportMonksTeamsBySeasonIdResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksStandingsResponsesCollectionName + `",
+			"name": "` + SportMonksTeamsBySeasonIdResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +111,8 @@ func CreateSportMonksStandingsResponsesCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksStandingsResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksStandingsResponsesCollectionId)
+func DeleteSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksTeamsBySeasonIdResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -120,6 +120,6 @@ func DeleteSportMonksStandingsResponsesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationH3_SportMonksStandingsResponsesCollection() {
-	m.Register(CreateSportMonksStandingsResponsesCollection, DeleteSportMonksStandingsResponsesCollection)
+func RegisterMigrationI3_SportMonksTeamsBySeasonIdResponsesCollection() {
+	m.Register(CreateSportMonksTeamsBySeasonIdResponsesCollection, DeleteSportMonksTeamsBySeasonIdResponsesCollection)
 }

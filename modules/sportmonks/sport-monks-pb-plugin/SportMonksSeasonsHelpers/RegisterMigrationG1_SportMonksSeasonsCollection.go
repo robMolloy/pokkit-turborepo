@@ -1,4 +1,4 @@
-package SportMonksLeaguesHelpers
+package SportMonksSeasonsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,14 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksLeaguesCollectionId = "pbc_1215967322"
-const SportMonksLeaguesCollectionName = "sportmonks_leagues"
+const SportMonksSeasonsCollectionId = "pbc_4107461592"
+const SportMonksSeasonsCollectionName = "sportmonks_seasons"
 
-func GetSportMonksLeaguesCollection(app core.App) (*core.Collection, error) {
-	return app.FindCollectionByNameOrId(SportMonksLeaguesCollectionId)
-}
-
-func CreateSportMonksLeaguesCollection(app core.App) error {
+func CreateSportMonksSeasonsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -35,13 +31,26 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "number1487914206",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_season_id",
+					"onlyInt": true,
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "number"
+				},
+				{
 					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "text3114135622",
+					"id": "text1579384326",
 					"max": 0,
 					"min": 0,
-					"name": "leagueName",
+					"name": "season_name",
 					"pattern": "",
 					"presentable": false,
 					"primaryKey": false,
@@ -52,10 +61,10 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "number2865460757",
+					"id": "number14879142062",
 					"max": null,
 					"min": null,
-					"name": "sportmonks_leagueId",
+					"name": "sportmonks_league_id",
 					"onlyInt": true,
 					"presentable": false,
 					"required": false,
@@ -63,16 +72,28 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "number"
 				},
 				{
-					"exceptDomains": [],
 					"help": "",
 					"hidden": false,
-					"id": "url2739435849",
-					"name": "leagueImageUrl",
-					"onlyDomains": [],
+					"id": "date4892015634",
+					"max": "",
+					"min": "",
+					"name": "starting_at",
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "url"
+					"type": "date"
+				},
+				{
+					"help": "",
+					"hidden": false,
+					"id": "date4892015635",
+					"max": "",
+					"min": "",
+					"name": "ending_at",
+					"presentable": false,
+					"required": false,
+					"system": false,
+					"type": "date"
 				},
 				{
 					"hidden": false,
@@ -95,12 +116,12 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksLeaguesCollectionId + `",
+			"id": "pbc_4107461592",
 			"indexes": [
-				"CREATE UNIQUE INDEX ` + "`" + `idx_2unkn9gmxf` + "`" + ` ON ` + "`" + SportMonksLeaguesCollectionName + "`" + ` (` + "`" + `sportmonks_leagueId` + "`" + `)"
+				"CREATE UNIQUE INDEX ` + "`" + `idx_awawdwm982` + "`" + ` ON ` + "`" + SportMonksSeasonsCollectionName + "`" + ` (` + "`" + `sportmonks_season_id` + "`" + `)"
 			],
 			"listRule": "",
-			"name": "` + SportMonksLeaguesCollectionName + `",
+			"name": "sportmonks_seasons",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -115,8 +136,8 @@ func CreateSportMonksLeaguesCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksLeaguesCollection(app core.App) error {
-	collection, err := GetSportMonksLeaguesCollection(app)
+func DeleteSportMonksSeasonsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("pbc_4107461592")
 	if err != nil {
 		return err
 	}
@@ -124,6 +145,6 @@ func DeleteSportMonksLeaguesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationC1_SportMonksLeaguesCollection() {
-	m.Register(CreateSportMonksLeaguesCollection, DeleteSportMonksLeaguesCollection)
+func RegisterMigrationG1_SportMonksSeasonsCollection() {
+	m.Register(CreateSportMonksSeasonsCollection, DeleteSportMonksSeasonsCollection)
 }

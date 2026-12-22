@@ -1,4 +1,4 @@
-package SportMonksMatchDetailsHelpers
+package SportMonksTeamsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksMatchDetailsByDateRangeRequestsCollectionId = "pbc_1167727915"
-const SportMonksMatchDetailsByDateRangeRequestsCollectionName = "sportmonks_match_details_by_date_range_requests"
+const SportMonksTeamsCollectionId = "pbc_1167727912"
+const SportMonksTeamsCollectionName = "sportmonks_teams"
 
-func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
+func CreateSportMonksTeamsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -31,41 +31,46 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 					"type": "text"
 				},
 				{
+					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "date4892015634",
-					"max": "",
-					"min": "",
-					"name": "starting_at",
+					"id": "text3114135623",
+					"max": 0,
+					"min": 0,
+					"name": "name",
+					"pattern": "",
 					"presentable": false,
-					"required": true,
+					"primaryKey": false,
+					"required": false,
 					"system": false,
-					"type": "date"
+					"type": "text"
 				},
 				{
+					"autogeneratePattern": "",
 					"help": "",
 					"hidden": false,
-					"id": "date4892015635",
-					"max": "",
-					"min": "",
-					"name": "ending_at",
+					"id": "text694999214",
+					"max": 0,
+					"min": 0,
+					"name": "team_id",
+					"pattern": "",
 					"presentable": false,
-					"required": true,
+					"primaryKey": false,
+					"required": false,
 					"system": false,
-					"type": "date"
+					"type": "text"
 				},
 				{
+					"exceptDomains": [],
 					"help": "",
 					"hidden": false,
-					"id": "number1487914206",
-					"max": null,
-					"min": null,
-					"name": "sportmonks_league_id",
-					"onlyInt": true,
+					"id": "url3840526950",
+					"name": "teamImageUrl",
+					"onlyDomains": [],
 					"presentable": false,
 					"required": false,
 					"system": false,
-					"type": "number"
+					"type": "url"
 				},
 				{
 					"hidden": false,
@@ -88,10 +93,12 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionId + `",
-			"indexes": [],
+			"id": "` + SportMonksTeamsCollectionId + `",
+			"indexes": [
+				"CREATE UNIQUE INDEX ` + "`" + `idx_pn7s8uccb3` + "`" + ` ON ` + "`" + SportMonksTeamsCollectionName + "`" + ` (` + "`" + `team_id` + "`" + `)"
+			],
 			"listRule": "",
-			"name": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionName + `",
+			"name": "` + SportMonksTeamsCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -106,8 +113,8 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 	return app.Save(collection)
 }
 
-func DeleteSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailsByDateRangeRequestsCollectionId)
+func DeleteSportMonksTeamsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksTeamsCollectionId)
 	if err != nil {
 		return err
 	}
@@ -115,6 +122,6 @@ func DeleteSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 	return app.Delete(collection)
 }
 
-func RegisterMigrationF6_SportMonksMatchDetailsByDateRangeRequestsCollection() {
-	m.Register(CreateSportMonksMatchDetailsByDateRangeRequestsCollection, DeleteSportMonksMatchDetailsByDateRangeRequestsCollection)
+func RegisterMigrationI1_SportMonksTeamsCollection() {
+	m.Register(CreateSportMonksTeamsCollection, DeleteSportMonksTeamsCollection)
 }

@@ -1,4 +1,4 @@
-package SportMonksTeamsHelpers
+package SportMonksMatchDetailsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksTeamsBySeasonIdResponsesCollectionId = "pbc_1167727911"
-const SportMonksTeamsBySeasonIdResponsesCollectionName = "sportmonks_teams_by_season_id_responses"
+const SportMonksMatchDetailSingularResponsesCollectionId = "pbc_1167727908"
+const SportMonksMatchDetailSingularResponsesCollectionName = "sportmonks_match_detail_singular_responses"
 
-func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
+func CreateSportMonksMatchDetailSingularResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -33,7 +33,7 @@ func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "select2063623452",
+					"id": "select2063623453",
 					"maxSelect": 0,
 					"name": "status",
 					"presentable": false,
@@ -49,10 +49,10 @@ func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 				},
 				{
 					"cascadeDelete": false,
-					"collectionId": "` + SportMonksTeamsBySeasonIdRequestsCollectionId + `",
+					"collectionId": "` + SportMonksMatchDetailsByFixtureIdRequestsCollectionId + `",
 					"help": "",
 					"hidden": false,
-					"id": "relation2861453934",
+					"id": "relation2861453935",
 					"maxSelect": 0,
 					"minSelect": 0,
 					"name": "requestRelationId",
@@ -64,7 +64,7 @@ func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 				{
 					"help": "",
 					"hidden": false,
-					"id": "json2252687305",
+					"id": "json2252687306",
 					"maxSize": 0,
 					"name": "raw_data",
 					"presentable": false,
@@ -93,10 +93,10 @@ func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksTeamsBySeasonIdResponsesCollectionId + `",
+			"id": "` + SportMonksMatchDetailSingularResponsesCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksTeamsBySeasonIdResponsesCollectionName + `",
+			"name": "` + SportMonksMatchDetailSingularResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -111,8 +111,8 @@ func CreateSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksTeamsBySeasonIdResponsesCollectionId)
+func DeleteSportMonksMatchDetailSingularResponsesCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksMatchDetailSingularResponsesCollectionId)
 	if err != nil {
 		return err
 	}
@@ -120,6 +120,6 @@ func DeleteSportMonksTeamsBySeasonIdResponsesCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationG3_SportMonksTeamsBySeasonIdResponsesCollection() {
-	m.Register(CreateSportMonksTeamsBySeasonIdResponsesCollection, DeleteSportMonksTeamsBySeasonIdResponsesCollection)
+func RegisterMigrationH2_SportMonksMatchDetailSingularResponsesCollection() {
+	m.Register(CreateSportMonksMatchDetailSingularResponsesCollection, DeleteSportMonksMatchDetailSingularResponsesCollection)
 }

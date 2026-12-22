@@ -1,4 +1,4 @@
-package SportMonksLeaguesHelpers
+package SportMonksSeasonsHelpers
 
 import (
 	"encoding/json/v2"
@@ -7,10 +7,10 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-const SportMonksLeaguesRequestsCollectionId = "pbc_1167727902"
-const SportMonksLeaguesRequestsCollectionName = "sportmonks_leagues_requests"
+const SportMonksSeasonsRequestsCollectionId = "pbc_1167727905"
+const SportMonksSeasonsRequestsCollectionName = "sportmonks_seasons_requests"
 
-func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
+func CreateSportMonksSeasonsRequestsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "",
 			"deleteRule": "",
@@ -51,10 +51,10 @@ func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
 					"type": "autodate"
 				}
 			],
-			"id": "` + SportMonksLeaguesRequestsCollectionId + `",
+			"id": "` + SportMonksSeasonsRequestsCollectionId + `",
 			"indexes": [],
 			"listRule": "",
-			"name": "` + SportMonksLeaguesRequestsCollectionName + `",
+			"name": "` + SportMonksSeasonsRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
 			"updateRule": "",
@@ -69,8 +69,8 @@ func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
 	return app.Save(collection)
 }
 
-func DeleteSportMonksLeaguesRequestsCollection(app core.App) error {
-	collection, err := app.FindCollectionByNameOrId(SportMonksLeaguesRequestsCollectionId)
+func DeleteSportMonksSeasonsRequestsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId(SportMonksSeasonsRequestsCollectionId)
 	if err != nil {
 		return err
 	}
@@ -78,6 +78,6 @@ func DeleteSportMonksLeaguesRequestsCollection(app core.App) error {
 	return app.Delete(collection)
 }
 
-func RegisterMigrationC2_SportMonksLeaguesRequestsCollection() {
-	m.Register(CreateSportMonksLeaguesRequestsCollection, DeleteSportMonksLeaguesRequestsCollection)
+func RegisterMigrationG2_SportMonksSeasonsRequestsCollection() {
+	m.Register(CreateSportMonksSeasonsRequestsCollection, DeleteSportMonksSeasonsRequestsCollection)
 }
