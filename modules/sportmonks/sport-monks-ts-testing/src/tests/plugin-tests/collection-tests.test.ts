@@ -97,45 +97,12 @@ describe("collection-tests", () => {
       expect(collectionNames).toContain(expectedCollectionName);
     }
   });
-});
-
-const migrateDownTestContext = testsContext.collectionTestsMigrateDown;
-const migrateDownTestSuiteName = migrateDownTestContext.name;
-const migrateDownPbPortNumber = migrateDownTestContext.portNumber;
-const migrateDownPbDirPath = `./.test-environments/_sandboxes/${migrateDownTestSuiteName}`;
-const migrateDownLogFilePath = `./.test-environments/_logs/${migrateDownTestSuiteName}`;
-const migrateDownPbFilePath = getPbFilePath({ pbDirPath: migrateDownPbDirPath });
-const migrateDownPbServeUrl = getPbServeUrl({ pbPortNumber: migrateDownPbPortNumber });
-
-describe("collection-tests migrate down", () => {
-  beforeAll(async () => {
-    await killPbInstance({ pbPortNumber: migrateDownPbPortNumber });
-
-    fse.removeSync(migrateDownPbDirPath);
-    fse.copySync(sourceTestBuildDirPath, migrateDownPbDirPath);
-
-    await servePb({
-      pbFilePath: migrateDownPbFilePath,
-      pbPortNumber: migrateDownPbPortNumber,
-      logFilePath: migrateDownLogFilePath,
-    });
-    await upsertPbAdminCredentialsFromCli({
-      pbFilePath: migrateDownPbFilePath,
-      superuserEmail,
-      superuserPassword,
-    });
-  });
-
-  afterAll(async () => {
-    killPbInstance({ pbPortNumber: migrateDownPbPortNumber });
-    await fse.remove(migrateDownPbDirPath);
-  });
 
   it("removes each sportmonks collection when migrating down in reverse migration file name order", async () => {
     const migrateDownHelperSuperuserEmail = "migrate-down-helper@helper.com";
     const migrateDownHelperSuperuserPassword = "migrate-down-helper@helper.com";
 
-    const pbBeforeMigrateDown = new PocketBase(migrateDownPbServeUrl);
+    const pbBeforeMigrateDown = new PocketBase(pbServeUrl);
     await pbBeforeMigrateDown
       .collection(superusersCollectionName)
       .authWithPassword(superuserEmail, superuserPassword);
@@ -145,8 +112,8 @@ describe("collection-tests migrate down", () => {
       passwordConfirm: migrateDownHelperSuperuserPassword,
     });
 
-    await migrateDownFromCli({ pbFilePath: migrateDownPbFilePath, qty: 1 });
-    await migrateDownFromCli({ pbFilePath: migrateDownPbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
+    await migrateDownFromCli({ pbFilePath, qty: 1 });
 
     const sportmonksCollectionNamesInReverseMigrationFileNameOrder = [
       "sportmonks_standings_responses",
@@ -174,9 +141,9 @@ describe("collection-tests migrate down", () => {
     ];
 
     for (const removedCollectionName of sportmonksCollectionNamesInReverseMigrationFileNameOrder) {
-      await migrateDownFromCli({ pbFilePath: migrateDownPbFilePath, qty: 1 });
+      await migrateDownFromCli({ pbFilePath, qty: 1 });
 
-      const pb = new PocketBase(migrateDownPbServeUrl);
+      const pb = new PocketBase(pbServeUrl);
       await pb
         .collection(superusersCollectionName)
         .authWithPassword(migrateDownHelperSuperuserEmail, migrateDownHelperSuperuserPassword);

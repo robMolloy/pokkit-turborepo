@@ -7,8 +7,4 @@ export const testsContext = {
     portNumber: 11901,
     name: "collectionTests",
   },
-  collectionTestsMigrateDown: {
-    portNumber: 11902,
-    name: "collectionTestsMigrateDown",
-  },
 };
