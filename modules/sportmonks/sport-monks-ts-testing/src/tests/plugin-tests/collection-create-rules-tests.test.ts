@@ -183,18 +183,19 @@ async function expectCreateRejectedForEachSportmonksCollectionAsGlobalUser(p: {
   role: TGlobalUserPermissionsRole;
   status: TGlobalUserPermissionsStatus;
 }) {
-  const approvedSuperadminPayload = userPayloadBuilder.forCreateRandomData();
-  const approvedSuperadminPb = new PocketBase(pbServeUrl);
-  await approvedSuperadminPb.collection(usersCollectionName).create(approvedSuperadminPayload);
-  await approvedSuperadminPb
-    .collection(usersCollectionName)
-    .authWithPassword(approvedSuperadminPayload.email, approvedSuperadminPayload.password);
+  const superuserPb = new PocketBase(pbServeUrl);
+  await superuserPb
+    .collection(superusersCollectionName)
+    .authWithPassword(superuserEmail, superuserPassword);
+
+  const bootstrapUserPayload = userPayloadBuilder.forCreateRandomData();
+  await superuserPb.collection(usersCollectionName).create(bootstrapUserPayload);
 
   const targetPayload = userPayloadBuilder.forCreateRandomData();
-  const targetUserRecord = await approvedSuperadminPb
+  const targetUserRecord = await superuserPb
     .collection(usersCollectionName)
     .create(targetPayload);
-  await approvedSuperadminPb.collection(globalUserPermissionsCollectionName).create(
+  await superuserPb.collection(globalUserPermissionsCollectionName).create(
     globalUserPermissionsPayloadBuilder.forCreateData({
       userId: targetUserRecord.id,
       role: p.role,
