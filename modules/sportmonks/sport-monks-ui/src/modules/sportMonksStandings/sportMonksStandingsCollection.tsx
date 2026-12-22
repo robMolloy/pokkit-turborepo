@@ -5,9 +5,9 @@ export const sportMonksStandingsCollectionName = "sportmonks_standings";
 
 export const sportMonksStandingSchema = z.object({
   id: z.string(),
-  league_id: z.string(),
-  season_id: z.string(),
-  participant_id: z.string(),
+  sportmonks_league_id: z.number(),
+  sportmonks_season_id: z.number(),
+  sportmonks_participant_id: z.number(),
   position: z.number(),
   points: z.number(),
   created: z.string(),

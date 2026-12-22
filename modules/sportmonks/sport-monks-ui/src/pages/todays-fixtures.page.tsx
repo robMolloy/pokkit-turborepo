@@ -21,7 +21,7 @@ const MatchSummary = (p: {
   return (
     <div className="flex flex-col gap-2 p-2 ">
       <div className="flex justify-center text-muted-foreground text-sm">
-        {p.league?.leagueName ?? p.fixture.league_id}
+        {p.league?.leagueName ?? p.fixture.sportmonks_league_id}
       </div>
       <div className="flex gap-8 items-center">
         <div className="flex flex-col-reverse md:flex-row flex-1 justify-end gap-3 items-center">
@@ -180,12 +180,13 @@ const TodaysFixturesPage = () => {
             </p>
             <div className="divide-y rounded-md border">
               {fixturesOnDate.map((fixture) => {
-                const season = indexedSportMonksSeasons?.[fixture.season_id];
+                const season = indexedSportMonksSeasons?.[fixture.sportmonks_season_id];
                 const league =
-                  season?.league_id !== undefined
-                    ? indexedSportMonksLeagues?.[season.league_id]
+                  season?.sportmonks_league_id !== undefined
+                    ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
                     : undefined;
-                const matchDetails = indexedSportMonksMatchDetailsByFixtureId?.[fixture.fixture_id];
+                const matchDetails =
+                  indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
                 const homeTeam = matchDetails?.home_team_id
                   ? indexedSportMonksTeamsByTeamId?.[matchDetails.home_team_id]
                   : undefined;
@@ -195,7 +196,7 @@ const TodaysFixturesPage = () => {
 
                 return (
                   <MatchSummary
-                    key={fixture.fixture_id}
+                    key={fixture.sportmonks_fixture_id}
                     fixture={fixture}
                     matchDetails={matchDetails}
                     league={league}

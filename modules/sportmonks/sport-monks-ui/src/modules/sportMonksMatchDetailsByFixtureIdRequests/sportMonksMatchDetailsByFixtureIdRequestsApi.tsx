@@ -43,7 +43,7 @@ export const createSportMonksMatchDetailsByFixtureIdRequest = async (p: {
 
 export const bulkCreateSportMonksMatchDetailsByFixtureIdRequest = async (p: {
   pb: PocketBase;
-  fixtureIds: string[];
+  fixtureIds: number[];
 }) => {
   const promises = p.fixtureIds.map(async (fixtureId) => {
     return createSportMonksMatchDetailsByFixtureIdRequest({

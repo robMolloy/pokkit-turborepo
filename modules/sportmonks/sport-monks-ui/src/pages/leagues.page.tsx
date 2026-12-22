@@ -66,8 +66,12 @@ const IndexPage = () => {
             <DisplayLeagueCard
               key={league.id}
               league={league}
-              seasons={groupedSeasonsByLeagueId?.[league.leagueId]}
-              onClick={() => appNavigation.navigateToSeasons({ leagueId: league.leagueId })}
+              seasons={groupedSeasonsByLeagueId?.[league.sportmonks_leagueId]}
+              onClick={() =>
+                appNavigation.navigateToSeasons({
+                  leagueId: String(league.sportmonks_leagueId),
+                })
+              }
               bottomLeft={
                 configStore.data.isDev && (
                   <SimpleHoverCard trigger="Check Data">

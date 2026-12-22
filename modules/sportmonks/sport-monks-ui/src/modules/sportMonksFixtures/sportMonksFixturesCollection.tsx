@@ -5,9 +5,9 @@ export const sportMonksFixturesCollectionName = "sportmonks_fixtures";
 
 export const sportMonksFixtureSchema = z.object({
   id: z.string(),
-  league_id: z.string(),
-  season_id: z.string(),
-  fixture_id: z.string(),
+  sportmonks_league_id: z.number(),
+  sportmonks_season_id: z.number(),
+  sportmonks_fixture_id: z.number(),
   fixture_name: z.string(),
   result_info: z.string(),
   starting_at: z.string(),

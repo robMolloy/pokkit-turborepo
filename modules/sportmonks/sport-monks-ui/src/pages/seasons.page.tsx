@@ -32,7 +32,9 @@ const allLeaguesSelectValue = "__all__";
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedLeagueId = searchParams.get("leagueId") ?? undefined;
+  const leagueIdString = searchParams.get("leagueId");
+  const parsedLeagueId = leagueIdString === null ? Number.NaN : Number(leagueIdString);
+  const selectedLeagueId = Number.isNaN(parsedLeagueId) ? undefined : parsedLeagueId;
 
   const {
     groupedSeasonsByLeagueId,
@@ -41,7 +43,7 @@ const IndexPage = () => {
     sportMonksSeasonsStore,
   } = useSportMonksData();
 
-  const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<string>>(() => new Set());
+  const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<number>>(() => new Set());
   const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
 
   const configStore = useConfigStore();
@@ -60,14 +62,14 @@ const IndexPage = () => {
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span>Filters:</span>
-            <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedLeagueId}>
+            <Button variant="link" onClick={() => setSearchParams({})} disabled={leagueIdString === null}>
               Clear all filters
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span>League:</span>
             <Select
-              value={selectedLeagueId ?? allLeaguesSelectValue}
+              value={leagueIdString ?? allLeaguesSelectValue}
               onValueChange={(value) => {
                 if (value === allLeaguesSelectValue) setSearchParams({});
                 else setSearchParams({ leagueId: value });
@@ -79,14 +81,17 @@ const IndexPage = () => {
               <SelectContent>
                 <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
                 {Object.entries(groupedSeasonsByLeagueId ?? {})
-                  .sort(([leagueIdA], [leagueIdB]) =>
-                    parseInt(leagueIdA) < parseInt(leagueIdB) ? -1 : 1,
-                  )
-                  .map(([leagueId]) => {
+                  .sort(([leagueIdAString], [leagueIdBString]) => {
+                    const leagueIdA = Number(leagueIdAString);
+                    const leagueIdB = Number(leagueIdBString);
+                    return leagueIdA < leagueIdB ? -1 : 1;
+                  })
+                  .map(([leagueIdString]) => {
+                    const leagueId = Number(leagueIdString);
                     const league = indexedSportMonksLeagues?.[leagueId];
                     const label = `${league?.leagueName ?? `Unknown League => ${leagueId}`} (${leagueId})`;
                     return (
-                      <SelectItem key={leagueId} value={leagueId}>
+                      <SelectItem key={leagueIdString} value={leagueIdString}>
                         {label}
                       </SelectItem>
                     );
@@ -100,7 +105,10 @@ const IndexPage = () => {
               variant="link"
               onClick={() =>
                 setSelectedSeasonIds(
-                  new Set(sportMonksSeasonsStore.data?.map((season) => season.season_id) ?? []),
+                  new Set(
+                    sportMonksSeasonsStore.data?.map((season) => season.sportmonks_season_id) ??
+                      [],
+                  ),
                 )
               }
             >
@@ -166,38 +174,42 @@ const IndexPage = () => {
         </div>
 
         <div className="flex flex-col gap-8">
-          {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueId, seasons]) => {
+          {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueIdString, seasons]) => {
+            const leagueId = Number(leagueIdString);
             const isSelected = selectedLeagueId === leagueId;
-            if (!isSelected && selectedLeagueId) return <React.Fragment key={leagueId} />;
+            if (!isSelected && selectedLeagueId !== undefined) {
+              return <React.Fragment key={leagueIdString} />;
+            }
 
             const league = indexedSportMonksLeagues?.[leagueId];
 
             return (
-              <div key={leagueId}>
+              <div key={leagueIdString}>
                 <h2>{league?.leagueName ?? `Unknown League => ${leagueId}`}</h2>
                 <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3">
                   {seasons.map((season) => {
-                    const seasonFixtures = groupedFixturesBySeasonId?.[season.season_id];
+                    const seasonId = season.sportmonks_season_id;
+                    const seasonFixtures = groupedFixturesBySeasonId?.[seasonId];
                     return (
                       <DisplaySeasonCard
                         key={season.id}
                         league={league}
                         season={season}
-                        fixtures={groupedFixturesBySeasonId?.[season.season_id]}
+                        fixtures={groupedFixturesBySeasonId?.[seasonId]}
                         onClick={() =>
-                          appNavigation.navigateToFixtures({ seasonId: season.season_id })
+                          appNavigation.navigateToFixtures({ seasonId: String(seasonId) })
                         }
                         topRight={
                           <Checkbox
                             className={cn(
                               "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-card shadow-md",
                             )}
-                            checked={selectedSeasonIds.has(season.season_id)}
+                            checked={selectedSeasonIds.has(seasonId)}
                             onCheckedChange={() => {
                               setSelectedSeasonIds((previous) => {
                                 const next = new Set(previous);
-                                if (next.has(season.season_id)) next.delete(season.season_id);
-                                else next.add(season.season_id);
+                                if (next.has(seasonId)) next.delete(seasonId);
+                                else next.add(seasonId);
 
                                 return next;
                               });
