@@ -13,27 +13,27 @@ type SportMonksMatchDetailsRecordProxy struct {
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) LeagueId() string {
-	return a.GetString("league_id")
+	return a.GetString("sportmonks_league_id")
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) SetLeagueId(leagueId string) {
-	a.Set("league_id", leagueId)
+	a.Set("sportmonks_league_id", leagueId)
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) SeasonId() string {
-	return a.GetString("season_id")
+	return a.GetString("sportmonks_season_id")
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) SetSeasonId(seasonId string) {
-	a.Set("season_id", seasonId)
+	a.Set("sportmonks_season_id", seasonId)
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) FixtureId() string {
-	return a.GetString("fixture_id")
+	return a.GetString("sportmonks_fixture_id")
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) SetFixtureId(fixtureId string) {
-	a.Set("fixture_id", fixtureId)
+	a.Set("sportmonks_fixture_id", fixtureId)
 }
 
 func (a *SportMonksMatchDetailsRecordProxy) HomeTeamId() string {

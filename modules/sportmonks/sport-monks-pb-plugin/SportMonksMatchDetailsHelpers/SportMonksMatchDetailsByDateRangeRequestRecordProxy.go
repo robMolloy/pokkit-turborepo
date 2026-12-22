@@ -30,11 +30,11 @@ func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetEndingAt(ending
 }
 
 func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) LeagueId() string {
-	return a.GetString("league_id")
+	return a.GetString("sportmonks_league_id")
 }
 
 func (a *SportMonksMatchDetailsByDateRangeRequestRecordProxy) SetLeagueId(leagueId string) {
-	a.Set("league_id", leagueId)
+	a.Set("sportmonks_league_id", leagueId)
 }
 
 func CreateSportMonksMatchDetailsByDateRangeRequestRecordProxy(app pbCore.App) (*SportMonksMatchDetailsByDateRangeRequestRecordProxy, error) {

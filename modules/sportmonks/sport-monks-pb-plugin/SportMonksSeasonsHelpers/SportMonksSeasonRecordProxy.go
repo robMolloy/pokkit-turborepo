@@ -14,11 +14,11 @@ type SportMonksSeasonRecordProxy struct {
 }
 
 func (a *SportMonksSeasonRecordProxy) SeasonId() string {
-	return a.GetString("season_id")
+	return a.GetString("sportmonks_season_id")
 }
 
 func (a *SportMonksSeasonRecordProxy) SetSeasonId(seasonId string) {
-	a.Set("season_id", seasonId)
+	a.Set("sportmonks_season_id", seasonId)
 }
 
 func (a *SportMonksSeasonRecordProxy) SeasonName() string {
@@ -30,11 +30,11 @@ func (a *SportMonksSeasonRecordProxy) SetSeasonName(seasonName string) {
 }
 
 func (a *SportMonksSeasonRecordProxy) LeagueId() string {
-	return a.GetString("league_id")
+	return a.GetString("sportmonks_league_id")
 }
 
 func (a *SportMonksSeasonRecordProxy) SetLeagueId(leagueId string) {
-	a.Set("league_id", leagueId)
+	a.Set("sportmonks_league_id", leagueId)
 }
 
 func (a *SportMonksSeasonRecordProxy) StartingAt() types.DateTime {

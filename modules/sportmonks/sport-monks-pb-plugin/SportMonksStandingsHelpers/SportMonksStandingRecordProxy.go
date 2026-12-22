@@ -13,27 +13,27 @@ type SportMonksStandingRecordProxy struct {
 }
 
 func (a *SportMonksStandingRecordProxy) LeagueId() string {
-	return a.GetString("league_id")
+	return a.GetString("sportmonks_league_id")
 }
 
 func (a *SportMonksStandingRecordProxy) SetLeagueId(leagueId string) {
-	a.Set("league_id", leagueId)
+	a.Set("sportmonks_league_id", leagueId)
 }
 
 func (a *SportMonksStandingRecordProxy) SeasonId() string {
-	return a.GetString("season_id")
+	return a.GetString("sportmonks_season_id")
 }
 
 func (a *SportMonksStandingRecordProxy) SetSeasonId(seasonId string) {
-	a.Set("season_id", seasonId)
+	a.Set("sportmonks_season_id", seasonId)
 }
 
 func (a *SportMonksStandingRecordProxy) ParticipantId() string {
-	return a.GetString("participant_id")
+	return a.GetString("sportmonks_participant_id")
 }
 
 func (a *SportMonksStandingRecordProxy) SetParticipantId(participantId string) {
-	a.Set("participant_id", participantId)
+	a.Set("sportmonks_participant_id", participantId)
 }
 
 func (a *SportMonksStandingRecordProxy) Position() int {

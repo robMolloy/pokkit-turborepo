@@ -21,11 +21,11 @@ func (a *SportMonksLeagueRecordProxy) SetLeagueName(leagueName string) {
 }
 
 func (a *SportMonksLeagueRecordProxy) LeagueId() string {
-	return a.GetString("leagueId")
+	return a.GetString("sportmonks_leagueId")
 }
 
 func (a *SportMonksLeagueRecordProxy) SetLeagueId(leagueId string) {
-	a.Set("leagueId", leagueId)
+	a.Set("sportmonks_leagueId", leagueId)
 }
 
 func (a *SportMonksLeagueRecordProxy) LeagueImageUrl() string {
