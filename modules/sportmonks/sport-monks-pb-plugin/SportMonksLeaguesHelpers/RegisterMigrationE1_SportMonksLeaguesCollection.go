@@ -16,7 +16,7 @@ func GetSportMonksLeaguesCollection(app core.App) (*core.Collection, error) {
 
 func CreateSportMonksLeaguesCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
 			"deleteRule": "",
 			"fields": [
 				{

@@ -12,7 +12,7 @@ const SportMonksStandingsRequestsCollectionName = "sportmonks_standings_requests
 
 func CreateSportMonksStandingsRequestsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
 			"deleteRule": "",
 			"fields": [
 				{
