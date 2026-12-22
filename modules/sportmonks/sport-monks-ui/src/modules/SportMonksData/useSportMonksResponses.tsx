@@ -4,6 +4,7 @@ import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsR
 import { useMemo } from "react";
 import { useSportMonksMatchDetailSingularResponsesStore } from "../sportMonksMatchDetailSingularResponses/sportMonksMatchDetailSingularResponsesStore";
 import { useSportMonksTeamsBySeasonIdResponsesStore } from "../sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
+import { useSportMonksStandingsResponsesStore } from "../sportMonksStandingsResponses/sportMonksStandingsResponsesStore";
 
 export const useSportMonksResponses = () => {
   const sportMonksFixturesBySeasonIdResponsesStore =
@@ -13,6 +14,7 @@ export const useSportMonksResponses = () => {
   const sportMonksMatchDetailSingularResponsesStore =
     useSportMonksMatchDetailSingularResponsesStore();
   const sportMonksTeamsBySeasonIdResponsesStore = useSportMonksTeamsBySeasonIdResponsesStore();
+  const sportMonksStandingsResponsesStore = useSportMonksStandingsResponsesStore();
 
   const isLoading = useMemo(() => {
     return [
@@ -21,6 +23,7 @@ export const useSportMonksResponses = () => {
       ...(sportMonksSeasonsResponsesStore.data ?? []),
       ...(sportMonksMatchDetailSingularResponsesStore.data ?? []),
       ...(sportMonksTeamsBySeasonIdResponsesStore.data ?? []),
+      ...(sportMonksStandingsResponsesStore.data ?? []),
     ].some((response) => response.status === "pending");
   }, [
     sportMonksFixturesBySeasonIdResponsesStore.data,
@@ -28,6 +31,7 @@ export const useSportMonksResponses = () => {
     sportMonksSeasonsResponsesStore.data,
     sportMonksMatchDetailSingularResponsesStore.data,
     sportMonksTeamsBySeasonIdResponsesStore.data,
+    sportMonksStandingsResponsesStore.data,
   ]);
 
   return { isLoading };

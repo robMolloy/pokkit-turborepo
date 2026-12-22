@@ -6,6 +6,8 @@ import { useSportMonksMatchDetailsStore } from "@/modules/sportMonksMatchDetails
 import { useSportMonksSeasonsRequestsStore } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsStore } from "@/modules/sportMonksSeasons/sportMonksSeasonsStore";
 import { useSportMonksTeamsStore } from "@/modules/sportMonksTeams/sportMonksTeamsStore";
+import { useSportMonksStandingsRequestsStore } from "@/modules/sportMonksStandingsRequests/sportMonksStandingsRequestsStore";
+import { useSportMonksStandingsStore } from "@/modules/sportMonksStandings/sportMonksStandingsStore";
 import {
   useAuthMethodsListStore,
   useGlobalUserPermissionsStore,
@@ -45,6 +47,8 @@ const Page = () => {
     useSportMonksSeasonsRequestsStore,
     useSportMonksMatchDetailsStore,
     useSportMonksTeamsStore,
+    useSportMonksStandingsStore,
+    useSportMonksStandingsRequestsStore,
   });
 
   return (

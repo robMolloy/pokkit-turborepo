@@ -19,6 +19,10 @@ import {
   indexSportMonksTeamsByTeamId,
   useSportMonksTeamsStore,
 } from "@/modules/sportMonksTeams/sportMonksTeamsStore";
+import {
+  groupStandingsBySeasonId,
+  useSportMonksStandingsStore,
+} from "@/modules/sportMonksStandings/sportMonksStandingsStore";
 import { useMemo } from "react";
 
 export const useSportMonksData = () => {
@@ -27,6 +31,7 @@ export const useSportMonksData = () => {
   const sportMonksLeaguesStore = useSportMonksLeaguesStore();
   const sportMonksMatchDetailsStore = useSportMonksMatchDetailsStore();
   const sportMonksTeamsStore = useSportMonksTeamsStore();
+  const sportMonksStandingsStore = useSportMonksStandingsStore();
 
   const indexedSportMonksLeagues = useMemo(() => {
     if (!sportMonksLeaguesStore.data) return sportMonksLeaguesStore.data;
@@ -58,14 +63,21 @@ export const useSportMonksData = () => {
     return indexSportMonksTeamsByTeamId(sportMonksTeamsStore.data);
   }, [sportMonksTeamsStore.data]);
 
+  const groupedStandingsBySeasonId = useMemo(() => {
+    if (!sportMonksStandingsStore.data) return sportMonksStandingsStore.data;
+    return groupStandingsBySeasonId(sportMonksStandingsStore.data);
+  }, [sportMonksStandingsStore.data]);
+
   return {
     sportMonksFixturesStore,
     sportMonksSeasonsStore,
     sportMonksLeaguesStore,
     sportMonksMatchDetailsStore,
     sportMonksTeamsStore,
+    sportMonksStandingsStore,
 
     groupedFixturesBySeasonId,
+    groupedStandingsBySeasonId,
     groupedSeasonsByLeagueId,
     indexedSportMonksSeasons,
     indexedSportMonksLeagues,

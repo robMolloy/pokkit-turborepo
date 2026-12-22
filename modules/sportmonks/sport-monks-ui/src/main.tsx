@@ -25,6 +25,9 @@ import { useSportMonksMatchDetailSingularResponsesStoreSync } from "./modules/sp
 import { useSportMonksMatchDetailsStoreSync } from "./modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
 import { useSportMonksTeamsBySeasonIdResponsesStoreSync } from "./modules/sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
 import { useSportMonksTeamsStoreSync } from "./modules/sportMonksTeams/sportMonksTeamsStore";
+import { useSportMonksStandingsRequestsStoreSync } from "./modules/sportMonksStandingsRequests/sportMonksStandingsRequestsStore";
+import { useSportMonksStandingsResponsesStoreSync } from "./modules/sportMonksStandingsResponses/sportMonksStandingsResponsesStore";
+import { useSportMonksStandingsStoreSync } from "./modules/sportMonksStandings/sportMonksStandingsStore";
 import { SidebarLayout } from "./components/Sidebar/layout";
 
 const Routes = () => {
@@ -46,6 +49,9 @@ const App = () => {
   useSportMonksMatchDetailsStoreSync({ pb });
   useSportMonksTeamsBySeasonIdResponsesStoreSync({ pb });
   useSportMonksTeamsStoreSync({ pb });
+  useSportMonksStandingsStoreSync({ pb });
+  useSportMonksStandingsRequestsStoreSync({ pb });
+  useSportMonksStandingsResponsesStoreSync({ pb });
 
   return (
     <>
