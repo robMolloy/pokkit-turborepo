@@ -7,9 +7,8 @@ import (
 	m "ganigeorgiev.com/pocketbase/pocketbase/migrations"
 )
 
-func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
-	m.Register(func(app core.App) error {
-		jsonData := `{
+func CreateOrganisationUserPermissionsCollection(app core.App) error {
+	jsonData := `{
     "id": "pbc_230240349",
     "listRule": null,
     "viewRule": null,
@@ -113,18 +112,23 @@ func RegisterCreateOrganisationsUserPermissionsCollectionMigration() {
     "system": false
   }`
 
-		collection := &core.Collection{}
-		if err := json.Unmarshal([]byte(jsonData), &collection); err != nil {
-			return err
-		}
+	collection := &core.Collection{}
+	if err := json.Unmarshal([]byte(jsonData), &collection); err != nil {
+		return err
+	}
 
-		return app.Save(collection)
-	}, func(app core.App) error {
-		collection, err := app.FindCollectionByNameOrId("pbc_230240349")
-		if err != nil {
-			return err
-		}
+	return app.Save(collection)
+}
 
-		return app.Delete(collection)
-	})
+func DeleteOrganisationUserPermissionsCollection(app core.App) error {
+	collection, err := app.FindCollectionByNameOrId("pbc_230240349")
+	if err != nil {
+		return err
+	}
+
+	return app.Delete(collection)
+}
+
+func RegisterMigrationB2_OrganisationUserPermissionsCollection() {
+	m.Register(CreateOrganisationUserPermissionsCollection, DeleteOrganisationUserPermissionsCollection)
 }

@@ -39,6 +39,8 @@ func main() {
 
 ## Run migrations
 
+Collection migrations use the shared Pokkit `RegisterMigration{Letter}{N}_*.go` naming: letter **B** is reserved for this plugin (**B1**–**B2** = collection schemas, **B3**–**B4** = API rules). Register **user-permissions-global** (**A**) before this plugin so `globalUserPermissions` exists for rule checks.
+
 - **Development (`go run`):** With `Automigrate: osutils.IsProbablyGoRun()`, migrations usually apply when you start the server with `go run`.
 - **Built binary:** Run your app’s migrate command (for example `./your-app migrate up`) against the data directory you serve, then `serve`.
 
