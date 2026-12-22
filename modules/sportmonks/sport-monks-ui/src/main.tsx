@@ -23,6 +23,9 @@ import { useSportMonksSeasonsStoreSync } from "./modules/sportMonksSeasons/sport
 import { useSportMonksLeaguesResponsesStoreSync } from "./modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import { useSportMonksMatchDetailSingularResponsesStoreSync } from "./modules/sportMonksMatchDetailSingularResponses/sportMonksMatchDetailSingularResponsesStore";
 import { useSportMonksMatchDetailsStoreSync } from "./modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
+import { useSportMonksStandingsRequestsStoreSync } from "./modules/sportMonksStandingsRequests/sportMonksStandingsRequestsStore";
+import { useSportMonksStandingsResponsesStoreSync } from "./modules/sportMonksStandingsResponses/sportMonksStandingsResponsesStore";
+import { useSportMonksStandingsStoreSync } from "./modules/sportMonksStandings/sportMonksStandingsStore";
 import { useSportMonksTeamsBySeasonIdResponsesStoreSync } from "./modules/sportMonksTeamsBySeasonIdResponses/sportMonksTeamsBySeasonIdResponsesStore";
 import { useSportMonksTeamsStoreSync } from "./modules/sportMonksTeams/sportMonksTeamsStore";
 import { SidebarLayout } from "./components/Sidebar/layout";
@@ -46,6 +49,9 @@ const App = () => {
   useSportMonksMatchDetailsStoreSync({ pb });
   useSportMonksTeamsBySeasonIdResponsesStoreSync({ pb });
   useSportMonksTeamsStoreSync({ pb });
+  useSportMonksStandingsStoreSync({ pb });
+  useSportMonksStandingsRequestsStoreSync({ pb });
+  useSportMonksStandingsResponsesStoreSync({ pb });
 
   return (
     <>
