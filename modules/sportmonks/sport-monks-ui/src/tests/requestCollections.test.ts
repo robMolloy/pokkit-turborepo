@@ -17,6 +17,8 @@ import { sportMonksMatchDetailsByFixtureIdRequestsCollectionName } from "../modu
 import { sportMonksSeasonsRequestsCollectionName } from "../modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsCollection";
 import { sportMonksStandingsRequestsCollectionName } from "../modules/sportMonksStandingsRequests/sportMonksStandingsRequestsCollection";
 import { sportMonksTeamsBySeasonIdRequestsCollectionName } from "../modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsCollection";
+import { sourceTestBuildDirPath } from "./_testConstants";
+import { testsContext } from "./_testsContext";
 
 /** PocketBase request collections defined in sport-monks-ui `*RequestsCollection` modules. */
 export const sportMonksUiRequestCollectionNames = [
@@ -28,13 +30,12 @@ export const sportMonksUiRequestCollectionNames = [
   sportMonksStandingsRequestsCollectionName,
 ] as const;
 
-const testSuiteName = "sportMonksUiRequestCollections";
+const testContext = testsContext.requestCollections;
+const testSuiteName = testContext.name;
 
-const pbPortNumber = 11902;
+const pbPortNumber = testContext.portNumber;
 const pbDirPath = `./.test-environments/_sandboxes/${testSuiteName}`;
 const logFilePath = `./.test-environments/_logs/${testSuiteName}`;
-const sourceTestBuildDirPath =
-  "../../../sport-monks-ts-testing/.test-environments/source-test-build";
 const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 

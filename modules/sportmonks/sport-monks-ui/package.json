@@ -9,6 +9,14 @@
     "compress-build": "../../node_modules/.bin/zip-a-folder dist dist.zip",
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.ts\"",
+    "build-source-in-staging:any-changed-deps": "cd ../sport-monks-pb-app && go build -o \"$OLDPWD/.test-environments/staging-test-build/app-db\" ./src",
+    "build-source-in-staging": "pnpm run build-source-in-staging:any-changed-deps",
+    "copy-staging-to-source": "cd ./.test-environments && rm -rf ./source-test-build && cp -r ./staging-test-build ./source-test-build",
+    "remove-staging": "rm -rf ./.test-environments/staging-test-build",
+    "build-source": "pnpm run build-source-in-staging && pnpm run copy-staging-to-source && pnpm run remove-staging",
+    "pre-test": "pnpm run build-source",
+    "test": "vitest",
+    "test-once": "vitest run",
     "tsc": "cd ../../.. && modules/sportmonks/sport-monks-ui/node_modules/.bin/tsc --project modules/sportmonks/sport-monks-ui/tsconfig.json --noemit --watch"
   },
   "dependencies": {
@@ -35,14 +43,19 @@
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
+    "@repo/pokkit-testing": "workspace:^",
     "@repo/typescript-config": "workspace:*",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^25.0.10",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.2",
     "@vitejs/plugin-react": "^3.1.0",
     "eslint": "^8.57.0",
+    "fs-extra": "^11.3.3",
     "shadcn": "^3.8.5",
     "tw-animate-css": "^1.4.0",
     "typescript": "5.5.4",
-    "vite": "^5.1.4"
+    "vite": "^7.2.4",
+    "vitest": "^4.0.18"
   }
 }

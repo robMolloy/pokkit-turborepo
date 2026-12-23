@@ -65,5 +65,8 @@ node_modules/
 # dotenv environment variables file
 .env
 
+# Vitest / PocketBase test sandboxes
+.test-environments/
+
 # dataconnect generated files
 .dataconnect
