@@ -32,40 +32,30 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 const superuserEmail = "admin@admin.com";
 const superuserPassword = "admin@admin.com";
 
-const sportmonksCollectionNamesInMigrationFileNameOrder = [
-  "sportmonks_leagues",
+const sportmonksRequestCollectionNames = [
   "sportmonks_leagues_requests",
-  "sportmonks_leagues_responses",
-  "sportmonks_fixtures",
   "sportmonks_fixtures_by_season_id_requests",
-  "sportmonks_fixtures_by_season_id_responses",
-  "sportmonks_seasons",
   "sportmonks_seasons_requests",
-  "sportmonks_seasons_responses",
   "sportmonks_match_details_by_fixture_id_requests",
-  "sportmonks_match_detail_singular_responses",
-  "sportmonks_match_details",
   "sportmonks_match_details_watcher_requests_by_fixture_id",
-  "sportmonks_match_details_watcher_by_fixture_id",
   "sportmonks_match_details_by_date_range_requests",
-  "sportmonks_match_detail_plural_responses",
-  "sportmonks_teams",
   "sportmonks_teams_by_season_id_requests",
-  "sportmonks_teams_by_season_id_responses",
-  "sportmonks_standings",
   "sportmonks_standings_requests",
-  "sportmonks_standings_responses",
 ] as const;
-
-/** Entity collections — create completes without Sport Monks post-create fetch hooks failing the request. */
-const sportmonksEntityCollectionNamesAllowingEmptyRecordCreate = new Set([
-  "sportmonks_leagues",
-  "sportmonks_fixtures",
-  "sportmonks_seasons",
-  "sportmonks_match_details",
-  "sportmonks_teams",
-  "sportmonks_standings",
-]);
+type TSportmonksRequestCollectionName = (typeof sportmonksRequestCollectionNames)[number];
+const sportmonksRequestCollectionPayloadsIndexedOnCollectionNames = {
+  sportmonks_leagues_requests: {},
+  sportmonks_fixtures_by_season_id_requests: {},
+  sportmonks_seasons_requests: {},
+  sportmonks_match_details_by_fixture_id_requests: { fixtureId: "123" },
+  sportmonks_match_details_watcher_requests_by_fixture_id: { fixtureId: "123" },
+  sportmonks_match_details_by_date_range_requests: {
+    startDate: "2026-01-01",
+    endDate: "2026-01-01",
+  },
+  sportmonks_teams_by_season_id_requests: { seasonId: "123" },
+  sportmonks_standings_requests: {},
+} as const satisfies Record<TSportmonksRequestCollectionName, unknown>;
 
 describe.sequential("collection-create-rules-tests", () => {
   beforeAll(async () => {
@@ -88,7 +78,7 @@ describe.sequential("collection-create-rules-tests", () => {
       pbPortNumber,
       superuserEmail,
       superuserPassword,
-      ignoreCollections: [superusersCollectionName],
+      ignoreCollections: [superusersCollectionName, usersCollectionName],
     });
   });
 
@@ -106,109 +96,169 @@ describe.sequential("collection-create-rules-tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(userPayload.email, userPayload.password);
 
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      if (!sportmonksEntityCollectionNamesAllowingEmptyRecordCreate.has(collectionName)) {
-        continue;
-      }
-      const created = await userPb.collection(collectionName).create({});
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      const created = await userPb.collection(collectionName).create(payload);
       expect(created.id, collectionName).toBeTruthy();
     }
   });
 
   it("rejects create on each collection when not logged in", async () => {
     const pb = new PocketBase(pbServeUrl);
-    for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-      await expect(pb.collection(collectionName).create({}), collectionName).rejects.toThrow();
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
     }
   });
 
   it("rejects create on each collection as pending global superadmin user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "superadmin",
       status: "pending",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as blocked global superadmin user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "superadmin",
       status: "blocked",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as pending global admin user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "admin",
       status: "pending",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as approved global admin user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "admin",
       status: "approved",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as blocked global admin user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "admin",
       status: "blocked",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as pending global standard user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "standard",
       status: "pending",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as approved global standard user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "standard",
       status: "approved",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 
   it("rejects create on each collection as blocked global standard user", async () => {
-    await expectCreateRejectedForEachSportmonksCollectionAsGlobalUser({
+    const userPayload = await createUserWithRoleAndStatus({
       role: "standard",
       status: "blocked",
     });
+    const pb = new PocketBase(pbServeUrl);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      const payload = sportmonksRequestCollectionPayloadsIndexedOnCollectionNames[collectionName];
+      await expect(pb.collection(collectionName).create(payload), collectionName).rejects.toThrow();
+    }
   });
 });
 
-async function expectCreateRejectedForEachSportmonksCollectionAsGlobalUser(p: {
+const createUserWithRoleAndStatus = async (p: {
   role: TGlobalUserPermissionsRole;
   status: TGlobalUserPermissionsStatus;
-}) {
+}) => {
   const superuserPb = new PocketBase(pbServeUrl);
   await superuserPb
     .collection(superusersCollectionName)
     .authWithPassword(superuserEmail, superuserPassword);
 
-  const bootstrapUserPayload = userPayloadBuilder.forCreateRandomData();
-  await superuserPb.collection(usersCollectionName).create(bootstrapUserPayload);
-
-  const targetPayload = userPayloadBuilder.forCreateRandomData();
-  const targetUserRecord = await superuserPb
+  const elevatedUserPayload = userPayloadBuilder.forCreateRandomData();
+  const elevatedUserRecord = await superuserPb
     .collection(usersCollectionName)
-    .create(targetPayload);
+    .create(elevatedUserPayload);
   await superuserPb.collection(globalUserPermissionsCollectionName).create(
     globalUserPermissionsPayloadBuilder.forCreateData({
-      userId: targetUserRecord.id,
+      userId: elevatedUserRecord.id,
       role: p.role,
       status: p.status,
     }),
   );
-
-  const targetPb = new PocketBase(pbServeUrl);
-  await targetPb
-    .collection(usersCollectionName)
-    .authWithPassword(targetPayload.email, targetPayload.password);
-
-  for (const collectionName of sportmonksCollectionNamesInMigrationFileNameOrder) {
-    await expect(targetPb.collection(collectionName).create({}), collectionName).rejects.toThrow();
-  }
-}
+  return elevatedUserPayload;
+};
