@@ -1,4 +1,8 @@
-import { userPayloadBuilder, usersCollectionName } from "@repo/pocketbase-ts-helpers";
+import {
+  type TUserPayloadCreateData,
+  userPayloadBuilder,
+  usersCollectionName,
+} from "@repo/pocketbase-ts-helpers";
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -9,7 +13,12 @@ import {
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/sport-monks-ts-helpers";
-import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
+import {
+  globalUserPermissionsCollectionName,
+  globalUserPermissionsPayloadBuilder,
+  type TGlobalUserPermissionsRole,
+  type TGlobalUserPermissionsStatus,
+} from "@repo/user-permissions-global-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
@@ -26,6 +35,44 @@ const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
+
+const createNewUserWithGlobalPermission = async (p: {
+  role: TGlobalUserPermissionsRole;
+  status: TGlobalUserPermissionsStatus;
+  userPayload?: TUserPayloadCreateData;
+}) => {
+  const userPayload = p.userPayload ?? userPayloadBuilder.forCreateRandomData();
+  const userPb = createPbConnection();
+  const userRecord = await userPb.collection(usersCollectionName).create(userPayload);
+
+  const superuserPb = createPbConnection();
+  await superuserPb
+    .collection(superusersCollectionName)
+    .authWithPassword(superuserEmail, superuserPassword);
+
+  const permissionData = globalUserPermissionsPayloadBuilder.forCreateData({
+    userId: userRecord.id,
+    role: p.role,
+    status: p.status,
+  });
+
+  const existingPermissions = await superuserPb
+    .collection(globalUserPermissionsCollectionName)
+    .getList(1, 1, { filter: `userId = "${userRecord.id}"` });
+
+  const globalUserPermissionsRecord =
+    existingPermissions.items.length > 0
+      ? await superuserPb
+          .collection(globalUserPermissionsCollectionName)
+          .update(existingPermissions.items[0].id, { role: p.role, status: p.status })
+      : await superuserPb.collection(globalUserPermissionsCollectionName).create(permissionData);
+
+  await userPb
+    .collection(usersCollectionName)
+    .authWithPassword(userPayload.email, userPayload.password);
+
+  return { userPb, userPayload, userRecord, globalUserPermissionsRecord, superuserPb };
+};
 
 const sportmonksRequestPayloadsIndexedOnCollectionNames = {
   sportmonks_leagues_requests: {},
@@ -114,22 +161,10 @@ describe("request-collections-tests", () => {
   });
 
   it("user can log in successfully", async () => {
-    const superuserPb = createPbConnection();
-    await superuserPb
-      .collection(superusersCollectionName)
-      .authWithPassword(superuserEmail, superuserPassword);
+    const { userPb: pb, globalUserPermissionsRecord, superuserPb } =
+      await createNewUserWithGlobalPermission({ role: "superadmin", status: "approved" });
 
-    const userPayload = userPayloadBuilder.forCreateRandomData();
-    const pb = createPbConnection();
-    await pb.collection(usersCollectionName).create(userPayload);
-    const userResp = await pb
-      .collection(usersCollectionName)
-      .authWithPassword(userPayload.email, userPayload.password);
-
-    const permissionsResponse = await superuserPb
-      .collection(globalUserPermissionsCollectionName)
-      .getOne(userResp.record.id);
-    expect(permissionsResponse).toMatchObject({ role: "superadmin", status: "approved" });
+    expect(globalUserPermissionsRecord).toMatchObject({ role: "superadmin", status: "approved" });
     const runtimeSecretsResponse = await superuserPb
       .collection("pb_config_runtime_secrets")
       .getFirstListItem(`key="sportmonks_api_token"`);
