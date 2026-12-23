@@ -54,7 +54,6 @@ const sportmonksRequestPayloadsIndexedOnCollectionNames = {
   sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
   sportmonks_seasons_requests: {},
   sportmonks_match_details_by_fixture_id_requests: { sportmonks_fixtureId: 1 },
-  sportmonks_match_details_watcher_requests_by_fixture_id: { sportmonks_fixtureId: 1 },
   sportmonks_match_details_by_date_range_requests: {
     starting_at: "2026-01-01",
     ending_at: "2026-01-01",

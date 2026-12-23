@@ -41,8 +41,6 @@ const sportmonksCollectionNamesInMigrationFileNameOrder = [
   "sportmonks_match_details_by_fixture_id_requests",
   "sportmonks_match_detail_singular_responses",
   "sportmonks_match_details",
-  "sportmonks_match_details_watcher_requests_by_fixture_id",
-  "sportmonks_match_details_watcher_by_fixture_id",
   "sportmonks_match_details_by_date_range_requests",
   "sportmonks_match_detail_plural_responses",
   "sportmonks_teams",
@@ -103,12 +101,23 @@ describe("collection-tests", () => {
       ...sportmonksCollectionNamesInMigrationFileNameOrder,
     ].reverse();
 
+    // Migrations that run after a collection is registered but do not create a collection.
+    const extraMigrateDownStepsBeforeRemovingCollection: Partial<
+      Record<(typeof sportmonksCollectionNamesInMigrationFileNameOrder)[number], number>
+    > = {
+      sportmonks_match_detail_plural_responses: 1, // H8 removes legacy watcher collections
+    };
+
     const pb = createPbConnection();
     await pb
       .collection(superusersCollectionName)
       .authWithPassword(superuserEmail, superuserPassword);
     for (const removedCollectionName of sportmonksCollectionNamesInReverseMigrationFileNameOrder) {
-      await migrateDownFromCli({ pbFilePath, qty: 1 });
+      const migrateDownSteps =
+        1 + (extraMigrateDownStepsBeforeRemovingCollection[removedCollectionName] ?? 0);
+      for (let step = 0; step < migrateDownSteps; step++) {
+        await migrateDownFromCli({ pbFilePath, qty: 1 });
+      }
 
       const collections = await pb.collections.getFullList();
       const collectionNames = collections.map((collection) => collection.name);

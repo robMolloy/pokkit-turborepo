@@ -29,10 +29,9 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	SportMonksMatchDetailsHelpers.RegisterMigrationH3_SportMonksMatchDetailsCollection()
 	SportMonksMatchDetailsHelpers.RegisterMigrationH1_SportMonksMatchDetailsByFixtureIdRequestsCollection()
 	SportMonksMatchDetailsHelpers.RegisterMigrationH2_SportMonksMatchDetailSingularResponsesCollection()
-	SportMonksMatchDetailsHelpers.RegisterMigrationH4_SportMonksMatchDetailsWatcherRequestsByFixtureIdCollection()
-	SportMonksMatchDetailsHelpers.RegisterMigrationH5_SportMonksMatchDetailsWatcherByFixtureIdCollection()
 	SportMonksMatchDetailsHelpers.RegisterMigrationH6_SportMonksMatchDetailsByDateRangeRequestsCollection()
 	SportMonksMatchDetailsHelpers.RegisterMigrationH7_SportMonksMatchDetailPluralResponsesCollection()
+	SportMonksMatchDetailsHelpers.RegisterMigrationH8_RemoveSportMonksMatchDetailsWatcherCollections()
 
 	SportMonksTeamsHelpers.RegisterMigrationI1_SportMonksTeamsCollection()
 	SportMonksTeamsHelpers.RegisterMigrationI2_SportMonksTeamsBySeasonIdRequestsCollection()
@@ -142,16 +141,6 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 		err = SportMonksMatchDetailsHelpers.FetchMatchDetailsByDateRangeResponseFromRequestRecord(app, &matchDetailsByDateRangeRequestRecordProxy, apiToken)
 		if err != nil {
 			return fmt.Errorf("FetchMatchDetailsByDateRangeResponseFromRequestRecord error in OnMatchDetailsByDateRangeRequestsRecordAfterCreateSuccess: %w", err)
-		}
-
-		return e.Next()
-	})
-
-	app.OnRecordAfterCreateSuccess(SportMonksMatchDetailsHelpers.SportMonksMatchDetailsWatcherRequestsByFixtureIdCollectionId).BindFunc(func(e *pbCore.RecordEvent) error {
-		watcherRequestRecordProxy := SportMonksMatchDetailsHelpers.ConvertUnproxiedRecordToSportMonksMatchDetailsWatcherRequestByFixtureIdRecordProxy(e.Record)
-		err := SportMonksMatchDetailsHelpers.CreateMatchDetailsWatcherRecordFromWatcherRequestRecord(app, &watcherRequestRecordProxy)
-		if err != nil {
-			return fmt.Errorf("CreateMatchDetailsWatcherRecordFromWatcherRequestRecord error in OnMatchDetailsWatcherRequestsByFixtureIdRecordAfterCreateSuccess: %w", err)
 		}
 
 		return e.Next()
