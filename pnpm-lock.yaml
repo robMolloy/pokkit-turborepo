@@ -2003,6 +2003,9 @@ importers:
       '@repo/sport-monks-ts-helpers':
         specifier: workspace:^
         version: link:../sport-monks-ts-helpers
+      '@repo/user-permissions-global-pb-ts-helpers':
+        specifier: workspace:^
+        version: link:../../user-permissions-global/user-permissions-global-ts-helpers
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
