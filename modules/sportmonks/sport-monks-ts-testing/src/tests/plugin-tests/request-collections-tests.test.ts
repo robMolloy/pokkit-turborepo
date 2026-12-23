@@ -28,61 +28,16 @@ const logFilePath = `./.test-environments/_logs/${testSuiteName}`;
 const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
-const sportmonksRequestCollectionCases = [
-  { collectionName: "sportmonks_leagues_requests", createPayload: {} },
-  { collectionName: "sportmonks_seasons_requests", createPayload: {} },
-  { collectionName: "sportmonks_standings_requests", createPayload: {} },
-  {
-    collectionName: "sportmonks_fixtures_by_season_id_requests",
-    createPayload: { sportmonks_seasonId: 1 },
-  },
-  {
-    collectionName: "sportmonks_teams_by_season_id_requests",
-    createPayload: { sportmonks_seasonId: 1 },
-  },
-  {
-    collectionName: "sportmonks_match_details_by_fixture_id_requests",
-    createPayload: { sportmonks_fixtureId: 1 },
-  },
-  {
-    collectionName: "sportmonks_match_details_watcher_requests_by_fixture_id",
-    createPayload: { sportmonks_fixtureId: 1 },
-  },
-  {
-    collectionName: "sportmonks_match_details_by_date_range_requests",
-    createPayload: { starting_at: "2024-01-01 00:00:00.000Z", ending_at: "2024-01-31 00:00:00.000Z" },
-  },
-] as const;
-
 const pbConfigRuntimeSecretsCollectionName = "pb_config_runtime_secrets";
 const sportmonksApiTokenSecretKey = "sportmonks_api_token";
 
-const sportmonksCollectionNamesInReverseMigrationFileNameOrder = [
-  "sportmonks_standings_responses",
-  "sportmonks_standings_requests",
-  "sportmonks_standings",
-  "sportmonks_teams_by_season_id_responses",
-  "sportmonks_teams_by_season_id_requests",
-  "sportmonks_teams",
-  "sportmonks_match_detail_plural_responses",
-  "sportmonks_match_details_by_date_range_requests",
-  "sportmonks_match_details_watcher_by_fixture_id",
-  "sportmonks_match_details_watcher_requests_by_fixture_id",
-  "sportmonks_match_details",
-  "sportmonks_match_detail_singular_responses",
-  "sportmonks_match_details_by_fixture_id_requests",
-  "sportmonks_seasons_responses",
-  "sportmonks_seasons_requests",
-  "sportmonks_seasons",
-  "sportmonks_fixtures_by_season_id_responses",
-  "sportmonks_fixtures_by_season_id_requests",
-  "sportmonks_fixtures",
-  "sportmonks_leagues_responses",
-  "sportmonks_leagues_requests",
-  "sportmonks_leagues",
-];
+type TSportmonksRequestCreateCase = {
+  collectionName: string;
+  createPayload: Record<string, unknown>;
+};
 
 describe("request-collections-tests", () => {
+  let sportmonksRequestCreateCases: TSportmonksRequestCreateCase[] = [];
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
 
@@ -104,21 +59,53 @@ describe("request-collections-tests", () => {
       .collection(superusersCollectionName)
       .authWithPassword(superuserEmail, superuserPassword);
 
-    for (const collectionName of sportmonksCollectionNamesInReverseMigrationFileNameOrder) {
-      await superuserPb.collections.truncate(collectionName);
+    const allCollections = await superuserPb.collections.getFullList();
+    const sportmonksCollectionNames = allCollections
+      .map((collection) => collection.name)
+      .filter((name) => name.startsWith("sportmonks_"));
+
+    const sportmonksCollectionNamesNewestFirst = [...sportmonksCollectionNames].sort().reverse();
+    for (let pass = 0; pass < sportmonksCollectionNamesNewestFirst.length; pass++) {
+      let truncatedAnyCollection = false;
+      for (const collectionName of sportmonksCollectionNamesNewestFirst) {
+        try {
+          await superuserPb.collections.truncate(collectionName);
+          truncatedAnyCollection = true;
+        } catch {
+          // Cascade relations may require another pass.
+        }
+      }
+      if (!truncatedAnyCollection) break;
     }
 
     await truncatePbCollections({
       pbPortNumber,
       superuserEmail,
       superuserPassword,
-      ignoreCollections: [superusersCollectionName, ...sportmonksCollectionNamesInReverseMigrationFileNameOrder],
+      ignoreCollections: [superusersCollectionName, ...sportmonksCollectionNames],
     });
 
     await superuserPb.collection(pbConfigRuntimeSecretsCollectionName).create({
       key: sportmonksApiTokenSecretKey,
       value: "test-sportmonks-api-token",
     });
+
+    sportmonksRequestCreateCases = allCollections
+      .filter(
+        (collection) =>
+          collection.name.startsWith("sportmonks_") && collection.name.endsWith("_requests"),
+      )
+      .map((collection) => {
+        const createPayload: Record<string, unknown> = {};
+        for (const field of collection.fields ?? []) {
+          if (!field.required || field.system) continue;
+          if (field.type === "number") createPayload[field.name] = 1;
+          else if (field.type === "date") createPayload[field.name] = "2024-01-01 00:00:00.000Z";
+        }
+        return { collectionName: collection.name, createPayload };
+      });
+
+    expect(sportmonksRequestCreateCases.length).toBeGreaterThan(0);
   });
 
   it("API health check returns 200", async () => {
@@ -136,7 +123,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         const created = await userPb.collection(collectionName).create({ ...createPayload });
         expect(created.id).toBeTruthy();
       }
@@ -166,7 +153,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -195,7 +182,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -224,7 +211,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -253,7 +240,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -282,7 +269,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -311,7 +298,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -340,7 +327,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -369,7 +356,7 @@ describe("request-collections-tests", () => {
         .collection(usersCollectionName)
         .authWithPassword(userPayload.email, userPayload.password);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(userPb.collection(collectionName).create({ ...createPayload })).rejects.toThrow();
       }
     });
@@ -388,7 +375,7 @@ describe("request-collections-tests", () => {
       const unauthenticatedPb = new PocketBase(pbServeUrl);
       expect(unauthenticatedPb.authStore.isValid).toBe(false);
 
-      for (const { collectionName, createPayload } of sportmonksRequestCollectionCases) {
+      for (const { collectionName, createPayload } of sportmonksRequestCreateCases) {
         await expect(
           unauthenticatedPb.collection(collectionName).create({ ...createPayload }),
         ).rejects.toThrow();
