@@ -41,8 +41,6 @@ const sportmonksCollectionNamesInMigrationFileNameOrder = [
   "sportmonks_match_details_by_fixture_id_requests",
   "sportmonks_match_detail_singular_responses",
   "sportmonks_match_details",
-  "sportmonks_match_details_watcher_requests_by_fixture_id",
-  "sportmonks_match_details_watcher_by_fixture_id",
   "sportmonks_match_details_by_date_range_requests",
   "sportmonks_match_detail_plural_responses",
   "sportmonks_teams",
