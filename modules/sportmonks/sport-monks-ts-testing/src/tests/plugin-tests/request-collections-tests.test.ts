@@ -9,7 +9,6 @@ import {
   killPbInstance,
   servePb,
   superusersCollectionName,
-  truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/sport-monks-ts-helpers";
@@ -60,18 +59,84 @@ const createNewUserWithGlobalPermission = async (p: {
     .collection(globalUserPermissionsCollectionName)
     .getList(1, 1, { filter: `userId = "${userRecord.id}"` });
 
-  const globalUserPermissionsRecord =
-    existingPermissions.items.length > 0
-      ? await superuserPb
-          .collection(globalUserPermissionsCollectionName)
-          .update(existingPermissions.items[0].id, { role: p.role, status: p.status })
-      : await superuserPb.collection(globalUserPermissionsCollectionName).create(permissionData);
+  const existingPermission = existingPermissions.items[0];
+  const globalUserPermissionsRecord = existingPermission
+    ? await superuserPb
+        .collection(globalUserPermissionsCollectionName)
+        .update(existingPermission.id, { role: p.role, status: p.status })
+    : await superuserPb.collection(globalUserPermissionsCollectionName).create(permissionData);
 
   await userPb
     .collection(usersCollectionName)
     .authWithPassword(userPayload.email, userPayload.password);
 
   return { userPb, userPayload, userRecord, globalUserPermissionsRecord, superuserPb };
+};
+
+/** Truncate child sportmonks collections before parents so relation FKs are cleared. */
+const sportmonksCollectionNamesInReverseMigrationOrder = [
+  "sportmonks_standings_responses",
+  "sportmonks_standings_requests",
+  "sportmonks_standings",
+  "sportmonks_teams_by_season_id_responses",
+  "sportmonks_teams_by_season_id_requests",
+  "sportmonks_teams",
+  "sportmonks_match_detail_plural_responses",
+  "sportmonks_match_details_by_date_range_requests",
+  "sportmonks_match_details_watcher_by_fixture_id",
+  "sportmonks_match_details_watcher_requests_by_fixture_id",
+  "sportmonks_match_details",
+  "sportmonks_match_detail_singular_responses",
+  "sportmonks_match_details_by_fixture_id_requests",
+  "sportmonks_seasons_responses",
+  "sportmonks_seasons_requests",
+  "sportmonks_seasons",
+  "sportmonks_fixtures_by_season_id_responses",
+  "sportmonks_fixtures_by_season_id_requests",
+  "sportmonks_fixtures",
+  "sportmonks_leagues_responses",
+  "sportmonks_leagues_requests",
+  "sportmonks_leagues",
+] as const;
+
+const truncateRequestCollectionsTestData = async () => {
+  const superuserPb = createPbConnection();
+  await superuserPb
+    .collection(superusersCollectionName)
+    .authWithPassword(superuserEmail, superuserPassword);
+
+  const ignoreCollections = new Set([superusersCollectionName, "pb_config_runtime_secrets"]);
+  const collections = await superuserPb.collections.getFullList();
+  const collectionsByName = new Map(collections.map((collection) => [collection.name, collection]));
+
+  const truncateCollection = async (name: string) => {
+    if (ignoreCollections.has(name)) return;
+    const collection = collectionsByName.get(name);
+    if (!collection) return;
+    await superuserPb.collections.truncate(collection.name);
+  };
+
+  for (const name of sportmonksCollectionNamesInReverseMigrationOrder) {
+    await truncateCollection(name);
+  }
+
+  const sportmonksNames = new Set<string>(sportmonksCollectionNamesInReverseMigrationOrder);
+  const remainingNames = collections
+    .map((collection) => collection.name)
+    .filter((name) => !ignoreCollections.has(name) && !sportmonksNames.has(name))
+  remainingNames.sort((a, b) => {
+    if (a === globalUserPermissionsCollectionName) return -1;
+    if (b === globalUserPermissionsCollectionName) return 1;
+    if (a === usersCollectionName) return 1;
+    if (b === usersCollectionName) return -1;
+    return a.localeCompare(b);
+  });
+
+  for (const name of remainingNames) {
+    await truncateCollection(name);
+  }
+
+  superuserPb.authStore.clear();
 };
 
 const sportmonksRequestPayloadsIndexedOnCollectionNames = {
@@ -146,12 +211,7 @@ describe("request-collections-tests", () => {
   });
 
   beforeEach(async () => {
-    await truncatePbCollections({
-      pbPortNumber,
-      superuserEmail,
-      superuserPassword,
-      ignoreCollections: [superusersCollectionName, "pb_config_runtime_secrets"],
-    });
+    await truncateRequestCollectionsTestData();
   });
 
   it("API health check returns 200", async () => {
@@ -174,23 +234,78 @@ describe("request-collections-tests", () => {
     });
 
     const resps = await testFn({ pb });
-    console.log(resps);
     expect(resps.every((resp) => resp.success)).toBe(true);
   });
 
-  it.skip("unapproved superadmin failure", async () => {});
+  it("pending superadmin cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "superadmin",
+      status: "pending",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("blocked superadmin failure", async () => {});
+  it("blocked superadmin cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "superadmin",
+      status: "blocked",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("approved admin failure", async () => {});
+  it("approved admin cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "admin",
+      status: "approved",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("unapproved admin failure", async () => {});
+  it("pending admin cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "admin",
+      status: "pending",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("blocked admin failure", async () => {});
+  it("blocked admin cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "admin",
+      status: "blocked",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("approved standard failure", async () => {});
+  it("approved standard cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "standard",
+      status: "approved",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("unapproved standard failure", async () => {});
+  it("pending standard cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "standard",
+      status: "pending",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("blocked standard failure", async () => {});
+  it("blocked standard cannot create sportmonks request records", async () => {
+    const { userPb: pb } = await createNewUserWithGlobalPermission({
+      role: "standard",
+      status: "blocked",
+    });
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 });
