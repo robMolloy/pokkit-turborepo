@@ -7,4 +7,8 @@ export const testsContext = {
     portNumber: 11901,
     name: "collectionTests",
   },
+  requestCollectionsTests: {
+    portNumber: 11902,
+    name: "requestCollectionsTests",
+  },
 };
