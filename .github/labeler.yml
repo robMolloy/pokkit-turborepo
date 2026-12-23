@@ -64,6 +64,7 @@ sport-monks-ts-testing:
   - changed-files:
       - any-glob-to-any-file:
           - "modules/sportmonks/sport-monks-ts-testing/**"
+          - ".github/workflows/sport-monks-ts-testing-test-on-pull-request.yml"
 
 sport-monks-ui:
   - changed-files:
