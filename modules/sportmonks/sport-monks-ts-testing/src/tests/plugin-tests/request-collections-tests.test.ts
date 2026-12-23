@@ -1,6 +1,7 @@
 import {
   getPbFilePath,
   getPbServeUrl,
+  getPokkitDbSecretsFilePath,
   killPbInstance,
   servePb,
   superusersCollectionName,
@@ -38,6 +39,27 @@ const sportmonksRequestCollectionNames = [
   "sportmonks_standings_requests",
 ] as const;
 
+type SportmonksRequestCollectionName = (typeof sportmonksRequestCollectionNames)[number];
+
+const sportmonksRequestCollectionCreatePayloads: Record<
+  SportmonksRequestCollectionName,
+  Record<string, unknown>
+> = {
+  sportmonks_leagues_requests: {},
+  sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
+  sportmonks_seasons_requests: {},
+  sportmonks_match_details_by_fixture_id_requests: { sportmonks_fixtureId: 1 },
+  sportmonks_match_details_watcher_requests_by_fixture_id: { sportmonks_fixtureId: 1 },
+  sportmonks_match_details_by_date_range_requests: {
+    starting_at: "2025-01-01 00:00:00.000Z",
+    ending_at: "2025-01-02 00:00:00.000Z",
+  },
+  sportmonks_teams_by_season_id_requests: { sportmonks_seasonId: 1 },
+  sportmonks_standings_requests: {},
+};
+
+const secretsFilePath = getPokkitDbSecretsFilePath({ pbDirPath });
+
 /*
 global permissions matrix
 
@@ -60,6 +82,10 @@ describe("request-collections-tests", () => {
 
     fse.removeSync(pbDirPath);
     fse.copySync(sourceTestBuildDirPath, pbDirPath);
+    fse.ensureDirSync(`${pbDirPath}/pb_config`);
+    fse.writeJsonSync(secretsFilePath, {
+      sportmonks_api_token: "sport-monks-ts-testing-dummy-token",
+    });
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
     await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
@@ -75,7 +101,7 @@ describe("request-collections-tests", () => {
       pbPortNumber,
       superuserEmail,
       superuserPassword,
-      ignoreCollections: [superusersCollectionName],
+      ignoreCollections: [superusersCollectionName, "pb_config_runtime_secrets"],
     });
   });
 
@@ -104,8 +130,9 @@ describe("request-collections-tests", () => {
     expect(response).toMatchObject({ role: "superadmin", status: "approved" });
 
     for (const collectionName of sportmonksRequestCollectionNames) {
-      const requestResponse = await pb.collection(collectionName).create({});
-      expect(requestResponse).toMatchObject({ id: requestResponse.id, collectionName });
+      const createPayload = sportmonksRequestCollectionCreatePayloads[collectionName];
+      const requestResponse = await pb.collection(collectionName).create(createPayload);
+      expect(requestResponse).toMatchObject({ id: expect.any(String), collectionName });
     }
   });
 });
