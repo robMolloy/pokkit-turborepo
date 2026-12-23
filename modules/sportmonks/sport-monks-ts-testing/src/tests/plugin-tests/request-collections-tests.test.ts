@@ -42,6 +42,20 @@ const sportmonksRequestPayloadsIndexedOnCollectionNames = {
   sportmonks_standings_requests: {},
 } as const;
 
+const testFn = (p: { pb: PocketBase }) => {
+  const resps = Object.entries(sportmonksRequestPayloadsIndexedOnCollectionNames).map(
+    async ([collectionName, payload]) => {
+      try {
+        const requestResponse = await p.pb.collection(collectionName).create(payload);
+        return { success: true, data: requestResponse } as const;
+      } catch (error) {
+        return { success: false, error } as const;
+      }
+    },
+  );
+  return Promise.all(resps);
+};
+
 /*
 global permissions matrix
 
@@ -124,33 +138,24 @@ describe("request-collections-tests", () => {
       value: "qlIi7jlq55IX60MviOjTw7OuMkHbleCuakmvOz54Ro7rHUNyODvLxLZwMalk",
     });
 
-    const requestResponse = await pb.collection("sportmonks_leagues_requests").create({});
-    expect(requestResponse).toMatchObject({
-      id: requestResponse.id,
-      collectionName: "sportmonks_leagues_requests",
-    });
-    for (const entry of Object.entries(sportmonksRequestPayloadsIndexedOnCollectionNames)) {
-      const [collectionName, payload] = entry;
-      const requestResponse = await pb.collection(collectionName).create(payload);
-      expect(requestResponse).toMatchObject({ id: requestResponse.id, collectionName });
-    }
+    const resps = await testFn({ pb });
+    console.log(resps);
+    expect(resps.every((resp) => resp.success)).toBe(true);
   });
 
-  it("approved superadmin success", async () => {});
+  it.skip("unapproved superadmin failure", async () => {});
 
-  it("unapproved superadmin failure", async () => {});
+  it.skip("blocked superadmin failure", async () => {});
 
-  it("blocked superadmin failure", async () => {});
+  it.skip("approved admin failure", async () => {});
 
-  it("approved admin success", async () => {});
+  it.skip("unapproved admin failure", async () => {});
 
-  it("unapproved admin failure", async () => {});
+  it.skip("blocked admin failure", async () => {});
 
-  it("blocked admin failure", async () => {});
+  it.skip("approved standard failure", async () => {});
 
-  it("approved standard success", async () => {});
+  it.skip("unapproved standard failure", async () => {});
 
-  it("unapproved standard failure", async () => {});
-
-  it("blocked standard failure", async () => {});
+  it.skip("blocked standard failure", async () => {});
 });
