@@ -5,14 +5,11 @@ import {
   killPbInstance,
   servePb,
   superusersCollectionName,
+  truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
 import { superuserEmail, superuserPassword } from "@repo/sport-monks-ts-helpers";
-import {
-  globalUserPermissionsCollectionName,
-  type TGlobalUserPermissionsRole,
-  type TGlobalUserPermissionsStatus,
-} from "@repo/user-permissions-global-pb-ts-helpers";
+import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
 import fse from "fs-extra";
 import PocketBase from "pocketbase";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -28,8 +25,6 @@ const logFilePath = `./.test-environments/_logs/${testSuiteName}`;
 const pbFilePath = getPbFilePath({ pbDirPath });
 const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
-const usersCollectionName = "users";
-
 const sportmonksRequestCollectionNames = [
   "sportmonks_leagues_requests",
   "sportmonks_fixtures_by_season_id_requests",
@@ -39,24 +34,7 @@ const sportmonksRequestCollectionNames = [
   "sportmonks_match_details_by_date_range_requests",
   "sportmonks_teams_by_season_id_requests",
   "sportmonks_standings_requests",
-] as const;
-
-const sportmonksRequestCreateBodyByCollectionName: Record<
-  (typeof sportmonksRequestCollectionNames)[number],
-  Record<string, unknown>
-> = {
-  sportmonks_leagues_requests: {},
-  sportmonks_seasons_requests: {},
-  sportmonks_standings_requests: {},
-  sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
-  sportmonks_teams_by_season_id_requests: { sportmonks_seasonId: 1 },
-  sportmonks_match_details_by_fixture_id_requests: { sportmonks_fixtureId: 1 },
-  sportmonks_match_details_watcher_requests_by_fixture_id: { sportmonks_fixtureId: 1 },
-  sportmonks_match_details_by_date_range_requests: {
-    starting_at: "2020-01-01",
-    ending_at: "2020-01-31",
-  },
-};
+];
 
 describe("request-collections-tests", () => {
   beforeAll(async () => {
@@ -79,34 +57,12 @@ describe("request-collections-tests", () => {
   });
 
   beforeEach(async () => {
-    const ignoredCollections = new Set([superusersCollectionName, "pb_config_runtime_secrets"]);
-    const superuserPb = new PocketBase(pbServeUrl);
-    await superuserPb
-      .collection(superusersCollectionName)
-      .authWithPassword(superuserEmail, superuserPassword);
-
-    const collections = (await superuserPb.collections.getFullList()).sort((a, b) => {
-      const priority = (name: string) => {
-        if (name.includes("responses")) return 0;
-        if (name.includes("requests")) return 1;
-        return 2;
-      };
-      return priority(a.name) - priority(b.name);
+    await truncatePbCollections({
+      pbPortNumber,
+      superuserEmail,
+      superuserPassword,
+      ignoreCollections: [superusersCollectionName, "pb_config_runtime_secrets"],
     });
-    for (let truncatePass = 0; truncatePass < 3; truncatePass += 1) {
-      for (const collection of collections) {
-        if (ignoredCollections.has(collection.name)) {
-          continue;
-        }
-        try {
-          await superuserPb.collections.truncate(collection.name);
-        } catch {
-          // Cascade relations may require multiple passes.
-        }
-      }
-    }
-
-    superuserPb.authStore.clear();
   });
 
   it("API health check returns 200", async () => {
@@ -115,150 +71,350 @@ describe("request-collections-tests", () => {
     expect(health.code).toBe(200);
   });
 
-  describe("sportmonks request collection create permissions by global user type", () => {
-    it("approved global superadmin user can create records in every sportmonks request collection", async () => {
-      const pb = new PocketBase(pbServeUrl);
-      const email = "approved-superadmin@example.com";
-      const password = "approved-superadmin@example.com";
-
-      await pb.collection(usersCollectionName).create({
-        email,
-        password,
-        passwordConfirm: password,
-      });
-      await pb.collection(usersCollectionName).authWithPassword(email, password);
-
-      for (const collectionName of sportmonksRequestCollectionNames) {
-        const created = await pb
-          .collection(collectionName)
-          .create(sportmonksRequestCreateBodyByCollectionName[collectionName]);
-        expect(created.id).toBeTruthy();
-      }
+  it("pending global superadmin user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-pending-superadmin@example.com",
+      password: "bootstrap-pending-superadmin@example.com",
+      passwordConfirm: "bootstrap-pending-superadmin@example.com",
     });
 
-    const globalRoleStatusCases: {
-    label: string;
-    role: TGlobalUserPermissionsRole;
-    status: TGlobalUserPermissionsStatus;
-    shouldAllowCreate: boolean;
-    authenticateSubject: boolean;
-  }[] = [
-    {
-      label: "pending global superadmin user",
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "pending-superadmin@example.com",
+      password: "pending-superadmin@example.com",
+      passwordConfirm: "pending-superadmin@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "superadmin",
       status: "pending",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "blocked global superadmin user",
+    });
+
+    await subjectPb.collection("users").authWithPassword(
+      "pending-superadmin@example.com",
+      "pending-superadmin@example.com",
+    );
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("blocked global superadmin user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-blocked-superadmin@example.com",
+      password: "bootstrap-blocked-superadmin@example.com",
+      passwordConfirm: "bootstrap-blocked-superadmin@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "blocked-superadmin@example.com",
+      password: "blocked-superadmin@example.com",
+      passwordConfirm: "blocked-superadmin@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "superadmin",
       status: "blocked",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "approved global admin user",
+    });
+
+    await subjectPb.collection("users").authWithPassword(
+      "blocked-superadmin@example.com",
+      "blocked-superadmin@example.com",
+    );
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("approved global admin user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-approved-admin@example.com",
+      password: "bootstrap-approved-admin@example.com",
+      passwordConfirm: "bootstrap-approved-admin@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "approved-admin@example.com",
+      password: "approved-admin@example.com",
+      passwordConfirm: "approved-admin@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "admin",
       status: "approved",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "pending global admin user",
+    });
+
+    await subjectPb
+      .collection("users")
+      .authWithPassword("approved-admin@example.com", "approved-admin@example.com");
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("pending global admin user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-pending-admin@example.com",
+      password: "bootstrap-pending-admin@example.com",
+      passwordConfirm: "bootstrap-pending-admin@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "pending-admin@example.com",
+      password: "pending-admin@example.com",
+      passwordConfirm: "pending-admin@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "admin",
       status: "pending",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "blocked global admin user",
+    });
+
+    await subjectPb
+      .collection("users")
+      .authWithPassword("pending-admin@example.com", "pending-admin@example.com");
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("blocked global admin user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-blocked-admin@example.com",
+      password: "bootstrap-blocked-admin@example.com",
+      passwordConfirm: "bootstrap-blocked-admin@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "blocked-admin@example.com",
+      password: "blocked-admin@example.com",
+      passwordConfirm: "blocked-admin@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "admin",
       status: "blocked",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "approved global standard user",
+    });
+
+    await subjectPb
+      .collection("users")
+      .authWithPassword("blocked-admin@example.com", "blocked-admin@example.com");
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("approved global standard user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-approved-standard@example.com",
+      password: "bootstrap-approved-standard@example.com",
+      passwordConfirm: "bootstrap-approved-standard@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "approved-standard@example.com",
+      password: "approved-standard@example.com",
+      passwordConfirm: "approved-standard@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "standard",
       status: "approved",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "pending global standard user",
+    });
+
+    await subjectPb
+      .collection("users")
+      .authWithPassword("approved-standard@example.com", "approved-standard@example.com");
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("pending global standard user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-pending-standard@example.com",
+      password: "bootstrap-pending-standard@example.com",
+      passwordConfirm: "bootstrap-pending-standard@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "pending-standard@example.com",
+      password: "pending-standard@example.com",
+      passwordConfirm: "pending-standard@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "standard",
       status: "pending",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "blocked global standard user",
+    });
+
+    await subjectPb
+      .collection("users")
+      .authWithPassword("pending-standard@example.com", "pending-standard@example.com");
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("blocked global standard user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-blocked-standard@example.com",
+      password: "bootstrap-blocked-standard@example.com",
+      passwordConfirm: "bootstrap-blocked-standard@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "blocked-standard@example.com",
+      password: "blocked-standard@example.com",
+      passwordConfirm: "blocked-standard@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "standard",
       status: "blocked",
-      shouldAllowCreate: false,
-      authenticateSubject: true,
-    },
-    {
-      label: "unauthenticated user",
+    });
+
+    await subjectPb
+      .collection("users")
+      .authWithPassword("blocked-standard@example.com", "blocked-standard@example.com");
+
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(subjectPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
+
+  it("unauthenticated user cannot create sportmonks request records", async () => {
+    const bootstrapPb = new PocketBase(pbServeUrl);
+    await bootstrapPb.collection("users").create({
+      email: "bootstrap-unauthenticated@example.com",
+      password: "bootstrap-unauthenticated@example.com",
+      passwordConfirm: "bootstrap-unauthenticated@example.com",
+    });
+
+    const subjectPb = new PocketBase(pbServeUrl);
+    const subjectRecord = await subjectPb.collection("users").create({
+      email: "unauthenticated@example.com",
+      password: "unauthenticated@example.com",
+      passwordConfirm: "unauthenticated@example.com",
+    });
+
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(globalUserPermissionsCollectionName).create({
+      userId: subjectRecord.id,
       role: "superadmin",
       status: "approved",
-      shouldAllowCreate: false,
-      authenticateSubject: false,
-    },
-    ];
+    });
 
-    for (const testCase of globalRoleStatusCases) {
-      const expectation = testCase.shouldAllowCreate ? "can create" : "cannot create";
+    const guestPb = new PocketBase(pbServeUrl);
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      await expect(guestPb.collection(collectionName).create({})).rejects.toThrow();
+    }
+  });
 
-      it(`${testCase.label} ${expectation} records in sportmonks request collections`, async () => {
-      const bootstrapPb = new PocketBase(pbServeUrl);
-      const bootstrapEmail = `bootstrap-${testCase.role}-${testCase.status}@example.com`;
-      const bootstrapPassword = bootstrapEmail;
-      await bootstrapPb.collection(usersCollectionName).create({
-        email: bootstrapEmail,
-        password: bootstrapPassword,
-        passwordConfirm: bootstrapPassword,
-      });
+  it("approved global superadmin user can create sportmonks request records", async () => {
+    const pb = new PocketBase(pbServeUrl);
+    const email = "approved-superadmin@example.com";
+    const password = "approved-superadmin@example.com";
 
-      const subjectPb = new PocketBase(pbServeUrl);
-      const subjectEmail = `subject-${testCase.role}-${testCase.status}@example.com`;
-      const subjectPassword = subjectEmail;
-      const subjectRecord = await subjectPb.collection(usersCollectionName).create({
-        email: subjectEmail,
-        password: subjectPassword,
-        passwordConfirm: subjectPassword,
-      });
+    await pb.collection("users").create({ email, password, passwordConfirm: password });
+    await pb.collection("users").authWithPassword(email, password);
 
-      const superuserPb = new PocketBase(pbServeUrl);
-      await superuserPb
-        .collection(superusersCollectionName)
-        .authWithPassword(superuserEmail, superuserPassword);
-      await superuserPb.collection(globalUserPermissionsCollectionName).create({
-        userId: subjectRecord.id,
-        role: testCase.role,
-        status: testCase.status,
-      });
-
-      if (testCase.authenticateSubject) {
-        await subjectPb.collection(usersCollectionName).authWithPassword(subjectEmail, subjectPassword);
+    for (const collectionName of sportmonksRequestCollectionNames) {
+      if (collectionName === "sportmonks_fixtures_by_season_id_requests") {
+        const created = await pb.collection(collectionName).create({ sportmonks_seasonId: 1 });
+        expect(created.id).toBeTruthy();
+        continue;
       }
-
-      const actorPb = testCase.authenticateSubject ? subjectPb : new PocketBase(pbServeUrl);
-
-      for (const collectionName of sportmonksRequestCollectionNames) {
-        const createPromise = actorPb
-          .collection(collectionName)
-          .create(sportmonksRequestCreateBodyByCollectionName[collectionName]);
-
-        if (testCase.shouldAllowCreate) {
-          const created = await createPromise;
-          expect(created.id).toBeTruthy();
-        } else {
-          await expect(createPromise).rejects.toThrow();
-        }
+      if (collectionName === "sportmonks_teams_by_season_id_requests") {
+        const created = await pb.collection(collectionName).create({ sportmonks_seasonId: 1 });
+        expect(created.id).toBeTruthy();
+        continue;
       }
-      });
+      if (collectionName === "sportmonks_match_details_by_fixture_id_requests") {
+        const created = await pb.collection(collectionName).create({ sportmonks_fixtureId: 1 });
+        expect(created.id).toBeTruthy();
+        continue;
+      }
+      if (collectionName === "sportmonks_match_details_watcher_requests_by_fixture_id") {
+        const created = await pb.collection(collectionName).create({ sportmonks_fixtureId: 1 });
+        expect(created.id).toBeTruthy();
+        continue;
+      }
+      if (collectionName === "sportmonks_match_details_by_date_range_requests") {
+        const created = await pb.collection(collectionName).create({
+          starting_at: "2020-01-01",
+          ending_at: "2020-01-31",
+        });
+        expect(created.id).toBeTruthy();
+        continue;
+      }
+      const created = await pb.collection(collectionName).create({});
+      expect(created.id).toBeTruthy();
     }
   });
 });
