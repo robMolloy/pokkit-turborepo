@@ -110,7 +110,7 @@ describe("request-collections-tests", () => {
 
     await superuserPb.collection("pb_config_runtime_secrets").create({
       key: "sportmonks_api_token",
-      value: process.env.SPORTMONKS_API_TOKEN,
+      value: process.env.VITE_SPORTMONKS_API_TOKEN,
     });
   });
 
