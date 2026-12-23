@@ -1,14 +1,7 @@
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { useSportMonksStandingsStore } from "@/modules/sportMonksStandings/sportMonksStandingsStore";
 import { MainLayout } from "@repo/pokkit-components";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@repo/pokkit-shadcn";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@repo/pokkit-shadcn";
 import { useMemo } from "react";
 
 const LEAGUE_ID = 8;
@@ -22,14 +15,12 @@ const StandingsPage = () => {
     if (!standings) return standings;
     return [...standings]
       .filter(
-        (row) =>
-          row.sportmonks_league_id === LEAGUE_ID && row.sportmonks_season_id === SEASON_ID,
+        (row) => row.sportmonks_league_id === LEAGUE_ID && row.sportmonks_season_id === SEASON_ID,
       )
       .sort((a, b) => a.position - b.position);
   }, [standings]);
 
-  const isLoading =
-    standings === undefined || indexedSportMonksTeamsById === undefined;
+  const isLoading = standings === undefined || indexedSportMonksTeamsById === undefined;
 
   return (
     <MainLayout>
@@ -61,7 +52,7 @@ const StandingsPage = () => {
               <TableBody>
                 {filteredStandings!.map((row) => {
                   const participantIdKey = String(row.sportmonks_participant_id);
-                  const team = indexedSportMonksTeamsById[participantIdKey];
+                  const team = indexedSportMonksTeamsById?.[participantIdKey];
 
                   return (
                     <TableRow key={row.id}>
