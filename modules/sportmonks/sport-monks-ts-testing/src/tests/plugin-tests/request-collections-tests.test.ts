@@ -135,4 +135,22 @@ describe("request-collections-tests", () => {
       expect(requestResponse).toMatchObject({ id: requestResponse.id, collectionName });
     }
   });
+
+  it("approved superadmin success", async () => {});
+
+  it("unapproved superadmin failure", async () => {});
+
+  it("blocked superadmin failure", async () => {});
+
+  it("approved admin success", async () => {});
+
+  it("unapproved admin failure", async () => {});
+
+  it("blocked admin failure", async () => {});
+
+  it("approved standard success", async () => {});
+
+  it("unapproved standard failure", async () => {});
+
+  it("blocked standard failure", async () => {});
 });
