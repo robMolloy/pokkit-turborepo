@@ -19,7 +19,8 @@ jobs:
       || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-helpers')
     runs-on: ubuntu-latest
     env:
-      VITE_SPORTMONKS_API_TOKEN: ${{ secrets.VITE_SPORTMONKS_API_TOKEN }}
+      # VITE_ env name is required for Vitest; secret matches sport-monks-pb-app Docker (SPORTMONKS_API_TOKEN).
+      VITE_SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
