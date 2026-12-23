@@ -85,14 +85,14 @@ describe("request-collections-tests", () => {
       .collection(superusersCollectionName)
       .authWithPassword(superuserEmail, superuserPassword);
 
-    const collectionTruncatePriority = (name: string) => {
-      if (name.includes("responses")) return 0;
-      if (name.includes("requests")) return 1;
-      return 2;
-    };
-    const collections = (await superuserPb.collections.getFullList()).sort(
-      (a, b) => collectionTruncatePriority(a.name) - collectionTruncatePriority(b.name),
-    );
+    const collections = (await superuserPb.collections.getFullList()).sort((a, b) => {
+      const priority = (name: string) => {
+        if (name.includes("responses")) return 0;
+        if (name.includes("requests")) return 1;
+        return 2;
+      };
+      return priority(a.name) - priority(b.name);
+    });
     for (let truncatePass = 0; truncatePass < 3; truncatePass += 1) {
       for (const collection of collections) {
         if (ignoredCollections.has(collection.name)) {
