@@ -55,4 +55,22 @@ describe("request-collections-tests", () => {
     const health = await pb.health.check();
     expect(health.code).toBe(200);
   });
+
+  it("creates a connection, creates a user, and logs in", async () => {
+    const pb = createPbConnection();
+    const email = "testuser@example.com";
+    const password = "testuser@example.com";
+
+    await pb.collection("users").create({
+      email,
+      password,
+      passwordConfirm: password,
+    });
+
+    const loginPb = createPbConnection();
+    const authData = await loginPb.collection("users").authWithPassword(email, password);
+
+    expect(loginPb.authStore.isValid).toBe(true);
+    expect(authData.record.email).toBe(email);
+  });
 });
