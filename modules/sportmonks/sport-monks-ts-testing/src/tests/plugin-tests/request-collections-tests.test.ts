@@ -1,3 +1,4 @@
+import { userPayloadBuilder, usersCollectionName } from "@repo/pocketbase-ts-helpers";
 import {
   getPbFilePath,
   getPbServeUrl,
@@ -7,9 +8,8 @@ import {
   truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
-import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
-import { usersCollectionName, userPayloadBuilder } from "@repo/pocketbase-ts-helpers";
 import { superuserEmail, superuserPassword } from "@repo/sport-monks-ts-helpers";
+import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PocketBase } from "../../config/pocketbaseConfig";
@@ -27,16 +27,20 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-const sportmonksRequestCollectionNames = [
-  "sportmonks_leagues_requests",
-  "sportmonks_fixtures_by_season_id_requests",
-  "sportmonks_seasons_requests",
-  "sportmonks_match_details_by_fixture_id_requests",
-  "sportmonks_match_details_watcher_requests_by_fixture_id",
-  "sportmonks_match_details_by_date_range_requests",
-  "sportmonks_teams_by_season_id_requests",
-  "sportmonks_standings_requests",
-] as const;
+const sportmonksRequestPayloadsIndexedOnCollectionNames = {
+  sportmonks_leagues_requests: {},
+  sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
+  sportmonks_seasons_requests: {},
+  sportmonks_match_details_by_fixture_id_requests: { sportmonks_fixtureId: 1 },
+  sportmonks_match_details_watcher_requests_by_fixture_id: { sportmonks_fixtureId: 1 },
+  sportmonks_match_details_by_date_range_requests: {
+    starting_at: "2026-01-01",
+    ending_at: "2026-01-01",
+    sportmonks_league_id: 1,
+  },
+  sportmonks_teams_by_season_id_requests: { sportmonks_seasonId: 1 },
+  sportmonks_standings_requests: {},
+} as const;
 
 /*
 global permissions matrix
@@ -63,6 +67,16 @@ describe("request-collections-tests", () => {
 
     await servePb({ pbFilePath, pbPortNumber, logFilePath });
     await upsertPbAdminCredentialsFromCli({ pbFilePath, superuserEmail, superuserPassword });
+
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    await superuserPb.collection("pb_config_runtime_secrets").create({
+      key: "sportmonks_api_token",
+      value: "qlIi7jlq55IX60MviOjTw7OuMkHbleCuakmvOz54Ro7rHUNyODvLxLZwMalk",
+    });
   });
 
   afterAll(async () => {
@@ -75,7 +89,7 @@ describe("request-collections-tests", () => {
       pbPortNumber,
       superuserEmail,
       superuserPassword,
-      ignoreCollections: [superusersCollectionName],
+      ignoreCollections: [superusersCollectionName, "pb_config_runtime_secrets"],
     });
   });
 
@@ -98,13 +112,26 @@ describe("request-collections-tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(userPayload.email, userPayload.password);
 
-    const response = await superuserPb
+    const permissionsResponse = await superuserPb
       .collection(globalUserPermissionsCollectionName)
       .getOne(userResp.record.id);
-    expect(response).toMatchObject({ role: "superadmin", status: "approved" });
+    expect(permissionsResponse).toMatchObject({ role: "superadmin", status: "approved" });
+    const runtimeSecretsResponse = await superuserPb
+      .collection("pb_config_runtime_secrets")
+      .getFirstListItem(`key="sportmonks_api_token"`);
+    expect(runtimeSecretsResponse).toMatchObject({
+      key: "sportmonks_api_token",
+      value: "qlIi7jlq55IX60MviOjTw7OuMkHbleCuakmvOz54Ro7rHUNyODvLxLZwMalk",
+    });
 
-    for (const collectionName of sportmonksRequestCollectionNames) {
-      const requestResponse = await pb.collection(collectionName).create({});
+    const requestResponse = await pb.collection("sportmonks_leagues_requests").create({});
+    expect(requestResponse).toMatchObject({
+      id: requestResponse.id,
+      collectionName: "sportmonks_leagues_requests",
+    });
+    for (const entry of Object.entries(sportmonksRequestPayloadsIndexedOnCollectionNames)) {
+      const [collectionName, payload] = entry;
+      const requestResponse = await pb.collection(collectionName).create(payload);
       expect(requestResponse).toMatchObject({ id: requestResponse.id, collectionName });
     }
   });
