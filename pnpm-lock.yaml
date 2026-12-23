@@ -1988,6 +1988,9 @@ importers:
 
   modules/sportmonks/sport-monks-ts-testing:
     dependencies:
+      '@repo/pocketbase-ts-helpers':
+        specifier: workspace:^
+        version: link:../../pocketbase-helpers/pocketbase-helpers-ts
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers
@@ -2003,6 +2006,9 @@ importers:
       '@repo/sport-monks-ts-helpers':
         specifier: workspace:^
         version: link:../sport-monks-ts-helpers
+      '@repo/user-permissions-global-pb-ts-helpers':
+        specifier: workspace:^
+        version: link:../../user-permissions-global/user-permissions-global-ts-helpers
       pocketbase:
         specifier: ^0.26.6
         version: 0.26.8
