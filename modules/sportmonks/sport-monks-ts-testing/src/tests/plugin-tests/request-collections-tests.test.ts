@@ -11,8 +11,8 @@ import {
 import { superuserEmail, superuserPassword } from "@repo/sport-monks-ts-helpers";
 import { globalUserPermissionsCollectionName } from "@repo/user-permissions-global-pb-ts-helpers";
 import fse from "fs-extra";
+import PocketBase from "pocketbase";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 
@@ -41,6 +41,31 @@ const sportmonksRequestPayloadsIndexedOnCollectionNames = {
   sportmonks_teams_by_season_id_requests: { sportmonks_seasonId: 1 },
   sportmonks_standings_requests: {},
 } as const;
+
+const sportmonksCollectionNamesInReverseMigrationFileNameOrder = [
+  "sportmonks_standings_responses",
+  "sportmonks_standings_requests",
+  "sportmonks_standings",
+  "sportmonks_teams_by_season_id_responses",
+  "sportmonks_teams_by_season_id_requests",
+  "sportmonks_teams",
+  "sportmonks_match_detail_plural_responses",
+  "sportmonks_match_details_by_date_range_requests",
+  "sportmonks_match_details_watcher_by_fixture_id",
+  "sportmonks_match_details_watcher_requests_by_fixture_id",
+  "sportmonks_match_details",
+  "sportmonks_match_detail_singular_responses",
+  "sportmonks_match_details_by_fixture_id_requests",
+  "sportmonks_seasons_responses",
+  "sportmonks_seasons_requests",
+  "sportmonks_seasons",
+  "sportmonks_fixtures_by_season_id_responses",
+  "sportmonks_fixtures_by_season_id_requests",
+  "sportmonks_fixtures",
+  "sportmonks_leagues_responses",
+  "sportmonks_leagues_requests",
+  "sportmonks_leagues",
+] as const;
 
 const testFn = (p: { pb: PocketBase }) => {
   const resps = Object.entries(sportmonksRequestPayloadsIndexedOnCollectionNames).map(
@@ -99,11 +124,24 @@ describe("request-collections-tests", () => {
   });
 
   beforeEach(async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    for (const collectionName of sportmonksCollectionNamesInReverseMigrationFileNameOrder) {
+      await superuserPb.collections.truncate(collectionName);
+    }
+
     await truncatePbCollections({
       pbPortNumber,
       superuserEmail,
       superuserPassword,
-      ignoreCollections: [superusersCollectionName, "pb_config_runtime_secrets"],
+      ignoreCollections: [
+        superusersCollectionName,
+        "pb_config_runtime_secrets",
+        ...sportmonksCollectionNamesInReverseMigrationFileNameOrder,
+      ],
     });
   });
 
@@ -143,19 +181,211 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(true);
   });
 
-  it.skip("unapproved superadmin failure", async () => {});
+  it("unapproved superadmin failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
-  it.skip("blocked superadmin failure", async () => {});
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
 
-  it.skip("approved admin failure", async () => {});
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "superadmin",
+      status: "pending",
+    });
 
-  it.skip("unapproved admin failure", async () => {});
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 
-  it.skip("blocked admin failure", async () => {});
+  it("blocked superadmin failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
 
-  it.skip("approved standard failure", async () => {});
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
 
-  it.skip("unapproved standard failure", async () => {});
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "superadmin",
+      status: "blocked",
+    });
 
-  it.skip("blocked standard failure", async () => {});
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
+
+  it("approved admin failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "admin",
+      status: "approved",
+    });
+
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
+
+  it("unapproved admin failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "admin",
+      status: "pending",
+    });
+
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
+
+  it("blocked admin failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "admin",
+      status: "blocked",
+    });
+
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
+
+  it("approved standard failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "standard",
+      status: "approved",
+    });
+
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
+
+  it("unapproved standard failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "standard",
+      status: "pending",
+    });
+
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
+
+  it("blocked standard failure", async () => {
+    const superuserPb = createPbConnection();
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const pb = createPbConnection();
+    const userRecord = await pb.collection(usersCollectionName).create(userPayload);
+    await pb
+      .collection(usersCollectionName)
+      .authWithPassword(userPayload.email, userPayload.password);
+
+    const globalUserPermission = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${userRecord.id}"`);
+    await superuserPb.collection(globalUserPermissionsCollectionName).update(globalUserPermission.id, {
+      userId: userRecord.id,
+      role: "standard",
+      status: "blocked",
+    });
+
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => !resp.success)).toBe(true);
+  });
 });
