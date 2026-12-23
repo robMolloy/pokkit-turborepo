@@ -1988,6 +1988,9 @@ importers:
 
   modules/sportmonks/sport-monks-ts-testing:
     dependencies:
+      '@repo/pocketbase-ts-helpers':
+        specifier: workspace:^
+        version: link:../../pocketbase-helpers/pocketbase-helpers-ts
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers

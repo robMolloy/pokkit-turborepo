@@ -33,6 +33,7 @@
     "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",
     "@repo/pokkit-db-blog-ts-helpers": "workspace:^",
     "@repo/pokkit-utils": "workspace:^",
+    "@repo/pocketbase-ts-helpers": "workspace:^",
     "pocketbase": "^0.26.6",
     "zod": "^4.3.6"
   }
