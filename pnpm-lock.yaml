@@ -864,6 +864,9 @@ importers:
       '@repo/clean-example-ts-helpers':
         specifier: workspace:^
         version: link:../clean-example-ts-helpers
+      '@repo/pocketbase-ts-helpers':
+        specifier: workspace:^
+        version: link:../../pocketbase-helpers/pocketbase-helpers-ts
       '@repo/pokkit-db-blog-ts-helpers':
         specifier: workspace:^
         version: link:../../../packages/pokkit-db-blog-ts-helpers

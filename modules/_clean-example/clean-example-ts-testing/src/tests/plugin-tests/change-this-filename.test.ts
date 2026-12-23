@@ -3,13 +3,12 @@ import {
   getPbServeUrl,
   killPbInstance,
   servePb,
-  superusersCollectionName,
   truncatePbCollections,
   upsertPbAdminCredentialsFromCli,
 } from "@repo/pokkit-testing";
+import { superusersCollectionName, PocketBase } from "@repo/pocketbase-ts-helpers";
 import fse from "fs-extra";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { PocketBase } from "../../config/pocketbaseConfig";
 import { sourceTestBuildDirPath } from "../_testConstants";
 import { testsContext } from "../_testsContext";
 
