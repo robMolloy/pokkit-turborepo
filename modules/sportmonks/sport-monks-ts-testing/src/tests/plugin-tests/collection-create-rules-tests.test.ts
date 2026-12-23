@@ -32,6 +32,34 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 const superuserEmail = "admin@admin.com";
 const superuserPassword = "admin@admin.com";
 
+const pbConfigRuntimeSecretsCollectionName = "pb_config_runtime_secrets";
+const sportmonksApiTokenSecretKey = "sportmonks_api_token";
+
+const sportmonksCollectionNamesInMigrationFileNameOrder = [
+  "sportmonks_leagues",
+  "sportmonks_leagues_requests",
+  "sportmonks_leagues_responses",
+  "sportmonks_fixtures",
+  "sportmonks_fixtures_by_season_id_requests",
+  "sportmonks_fixtures_by_season_id_responses",
+  "sportmonks_seasons",
+  "sportmonks_seasons_requests",
+  "sportmonks_seasons_responses",
+  "sportmonks_match_details_by_fixture_id_requests",
+  "sportmonks_match_detail_singular_responses",
+  "sportmonks_match_details",
+  "sportmonks_match_details_watcher_requests_by_fixture_id",
+  "sportmonks_match_details_watcher_by_fixture_id",
+  "sportmonks_match_details_by_date_range_requests",
+  "sportmonks_match_detail_plural_responses",
+  "sportmonks_teams",
+  "sportmonks_teams_by_season_id_requests",
+  "sportmonks_teams_by_season_id_responses",
+  "sportmonks_standings",
+  "sportmonks_standings_requests",
+  "sportmonks_standings_responses",
+] as const;
+
 const sportmonksRequestCollectionNames = [
   "sportmonks_leagues_requests",
   "sportmonks_fixtures_by_season_id_requests",
@@ -45,15 +73,15 @@ const sportmonksRequestCollectionNames = [
 type TSportmonksRequestCollectionName = (typeof sportmonksRequestCollectionNames)[number];
 const sportmonksRequestCollectionPayloadsIndexedOnCollectionNames = {
   sportmonks_leagues_requests: {},
-  sportmonks_fixtures_by_season_id_requests: {},
+  sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
   sportmonks_seasons_requests: {},
-  sportmonks_match_details_by_fixture_id_requests: { fixtureId: "123" },
-  sportmonks_match_details_watcher_requests_by_fixture_id: { fixtureId: "123" },
+  sportmonks_match_details_by_fixture_id_requests: { sportmonks_fixtureId: 1 },
+  sportmonks_match_details_watcher_requests_by_fixture_id: { sportmonks_fixtureId: 1 },
   sportmonks_match_details_by_date_range_requests: {
-    startDate: "2026-01-01",
-    endDate: "2026-01-01",
+    starting_at: "2026-01-01",
+    ending_at: "2026-01-02",
   },
-  sportmonks_teams_by_season_id_requests: { seasonId: "123" },
+  sportmonks_teams_by_season_id_requests: { sportmonks_seasonId: 1 },
   sportmonks_standings_requests: {},
 } as const satisfies Record<TSportmonksRequestCollectionName, unknown>;
 
@@ -74,11 +102,33 @@ describe.sequential("collection-create-rules-tests", () => {
   });
 
   beforeEach(async () => {
+    const superuserPb = new PocketBase(pbServeUrl);
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+
+    for (const collectionName of [...sportmonksCollectionNamesInMigrationFileNameOrder].reverse()) {
+      await superuserPb.collections.truncate(collectionName);
+    }
+
     await truncatePbCollections({
       pbPortNumber,
       superuserEmail,
       superuserPassword,
-      ignoreCollections: [superusersCollectionName, usersCollectionName],
+      ignoreCollections: [
+        superusersCollectionName,
+        usersCollectionName,
+        globalUserPermissionsCollectionName,
+        ...sportmonksCollectionNamesInMigrationFileNameOrder,
+      ],
+    });
+
+    await superuserPb
+      .collection(superusersCollectionName)
+      .authWithPassword(superuserEmail, superuserPassword);
+    await superuserPb.collection(pbConfigRuntimeSecretsCollectionName).create({
+      key: sportmonksApiTokenSecretKey,
+      value: "test-token",
     });
   });
 
@@ -89,9 +139,11 @@ describe.sequential("collection-create-rules-tests", () => {
   });
 
   it("allows create on each collection as approved global superadmin user", async () => {
-    const userPayload = userPayloadBuilder.forCreateRandomData();
+    const userPayload = await createUserWithRoleAndStatus({
+      role: "superadmin",
+      status: "approved",
+    });
     const userPb = new PocketBase(pbServeUrl);
-    await userPb.collection(usersCollectionName).create(userPayload);
     await userPb
       .collection(usersCollectionName)
       .authWithPassword(userPayload.email, userPayload.password);
@@ -253,12 +305,25 @@ const createUserWithRoleAndStatus = async (p: {
   const elevatedUserRecord = await superuserPb
     .collection(usersCollectionName)
     .create(elevatedUserPayload);
-  await superuserPb.collection(globalUserPermissionsCollectionName).create(
-    globalUserPermissionsPayloadBuilder.forCreateData({
-      userId: elevatedUserRecord.id,
-      role: p.role,
-      status: p.status,
-    }),
-  );
+  const globalUserPermissionsPayload = globalUserPermissionsPayloadBuilder.forCreateData({
+    userId: elevatedUserRecord.id,
+    role: p.role,
+    status: p.status,
+  });
+  try {
+    await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .create(globalUserPermissionsPayload);
+  } catch {
+    const existingGlobalUserPermissions = await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .getFirstListItem(`userId="${elevatedUserRecord.id}"`);
+    await superuserPb
+      .collection(globalUserPermissionsCollectionName)
+      .update(existingGlobalUserPermissions.id, {
+        role: p.role,
+        status: p.status,
+      });
+  }
   return elevatedUserPayload;
 };
