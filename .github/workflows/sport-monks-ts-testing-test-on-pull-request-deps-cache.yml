@@ -55,8 +55,7 @@ jobs:
         run: |
           docker run --rm \
             -e VITE_SPORTMONKS_API_TOKEN \
-            -e GOFLAGS=-buildvcs=false \
             -v "${{ github.workspace }}:/pr" \
             -w /pr \
             "${{ env.DEPS_IMAGE }}" \
-            bash -c 'cp -a /workspace/node_modules ./node_modules && pnpm install --frozen-lockfile && pnpm run test-once --filter=sport-monks-ts-testing'
+            bash -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git && cp -a /workspace/node_modules ./node_modules && pnpm install --frozen-lockfile && pnpm run test-once --filter=sport-monks-ts-testing'
