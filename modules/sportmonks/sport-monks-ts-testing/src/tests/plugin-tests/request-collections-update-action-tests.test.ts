@@ -117,6 +117,7 @@ const testFn = (p: { pb: PocketBase; recordIdIndexedOnCollectionName: Record<str
 Request collection UPDATE action permissions (updateRule null — auth users cannot update).
 
 first user after login — update actions denied
+approved superadmin — update actions denied
 pending superadmin — update actions denied
 blocked superadmin — update actions denied
 
@@ -178,6 +179,21 @@ describe("request-collections update-action tests", () => {
 
     const recordIdIndexedOnCollectionName = await setupTestFn();
     const resps = await testFn({ pb, recordIdIndexedOnCollectionName });
+    expect(resps.every((resp) => resp.success)).toBe(false);
+  });
+
+  it("approved superadmin — update actions on request collections are denied", async () => {
+    const approvedSuperadminResp = await createUserWithPermissions({
+      status: "approved",
+      role: "superadmin",
+    });
+    const approvedSuperadminPb = createPbConnection();
+    await approvedSuperadminPb
+      .collection(usersCollectionName)
+      .authWithPassword(approvedSuperadminResp.email, approvedSuperadminResp.password);
+
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: approvedSuperadminPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
