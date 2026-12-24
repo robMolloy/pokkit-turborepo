@@ -12,7 +12,7 @@ const SportMonksMatchDetailsByFixtureIdRequestsCollectionName = "sportmonks_matc
 
 func CreateSportMonksMatchDetailsByFixtureIdRequestsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
+			"createRule": null,
 			"deleteRule": null,
 			"fields": [
 				{
