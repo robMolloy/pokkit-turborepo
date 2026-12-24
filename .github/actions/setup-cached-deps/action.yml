@@ -19,14 +19,12 @@ runs:
       uses: actions/setup-node@v4
       with:
         node-version: 22
-        cache: false
 
     - name: Setup Go
       if: inputs.install-go == 'true'
       uses: actions/setup-go@v5
       with:
         go-version-file: go.mod
-        cache: false
 
     - name: Resolve PNPM store path
       shell: bash
