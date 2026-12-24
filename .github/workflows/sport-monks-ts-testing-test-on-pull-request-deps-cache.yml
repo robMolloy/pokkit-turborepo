@@ -1,0 +1,61 @@
+name: Sport Monks TS Testing on Pull Request (Deps Cache)
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  test:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-test-on-pull-request')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-test-on-pull-request-deps-cache')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-app')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-plugin')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-helpers')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lowercase GHCR deps image name
+        run: echo "DEPS_IMAGE=ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]'):main" >> "$GITHUB_ENV"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/checkout@v4
+
+      # VITE_ name is required for Vitest. Only set when a secret exists so we do not
+      # override sport-monks-ts-testing/.env with an empty job env var.
+      - name: Apply Sport Monks API token from secret
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+          VITE_SPORTMONKS_API_TOKEN_SECRET: ${{ secrets.VITE_SPORTMONKS_API_TOKEN }}
+        run: |
+          if [ -n "$SPORTMONKS_API_TOKEN" ]; then
+            echo "VITE_SPORTMONKS_API_TOKEN=$SPORTMONKS_API_TOKEN" >> "$GITHUB_ENV"
+          elif [ -n "$VITE_SPORTMONKS_API_TOKEN_SECRET" ]; then
+            echo "VITE_SPORTMONKS_API_TOKEN=$VITE_SPORTMONKS_API_TOKEN_SECRET" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run tests in cached deps image
+        env:
+          VITE_SPORTMONKS_API_TOKEN: ${{ env.VITE_SPORTMONKS_API_TOKEN }}
+        run: |
+          docker run --rm \
+            -e VITE_SPORTMONKS_API_TOKEN \
+            -v "${{ github.workspace }}:/pr" \
+            -w /pr \
+            "${{ env.DEPS_IMAGE }}" \
+            bash -lc 'cp -a /workspace/node_modules ./node_modules && pnpm install --frozen-lockfile && pnpm run test-once --filter=sport-monks-ts-testing'
