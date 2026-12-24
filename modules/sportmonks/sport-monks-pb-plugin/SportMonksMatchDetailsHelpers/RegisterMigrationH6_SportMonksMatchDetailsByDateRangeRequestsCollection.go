@@ -13,7 +13,7 @@ const SportMonksMatchDetailsByDateRangeRequestsCollectionName = "sportmonks_matc
 func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
-			"deleteRule": "",
+			"deleteRule": null,
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -94,7 +94,7 @@ func CreateSportMonksMatchDetailsByDateRangeRequestsCollection(app core.App) err
 			"name": "` + SportMonksMatchDetailsByDateRangeRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": "",
+			"updateRule": null,
 			"viewRule": ""
 		}`
 

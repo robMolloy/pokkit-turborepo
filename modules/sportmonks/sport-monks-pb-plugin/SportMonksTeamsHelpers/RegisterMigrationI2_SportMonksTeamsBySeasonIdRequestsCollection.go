@@ -13,7 +13,7 @@ const SportMonksTeamsBySeasonIdRequestsCollectionName = "sportmonks_teams_by_sea
 func CreateSportMonksTeamsBySeasonIdRequestsCollection(app core.App) error {
 	jsonData := `{
 			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
-			"deleteRule": "",
+			"deleteRule": null,
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -70,7 +70,7 @@ func CreateSportMonksTeamsBySeasonIdRequestsCollection(app core.App) error {
 			"name": "` + SportMonksTeamsBySeasonIdRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": "",
+			"updateRule": null,
 			"viewRule": ""
 		}`
 
