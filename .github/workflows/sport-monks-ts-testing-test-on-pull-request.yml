@@ -1,0 +1,53 @@
+name: Sport Monks TS Testing on Pull Request
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+jobs:
+  test:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-test-on-pull-request')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-app')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-plugin')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-helpers')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # VITE_ name is required for Vitest. Only set when a secret exists so we do not
+      # override sport-monks-ts-testing/.env with an empty job env var.
+      - name: Apply Sport Monks API token from secret
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+          VITE_SPORTMONKS_API_TOKEN_SECRET: ${{ secrets.VITE_SPORTMONKS_API_TOKEN }}
+        run: |
+          if [ -n "$SPORTMONKS_API_TOKEN" ]; then
+            echo "VITE_SPORTMONKS_API_TOKEN=$SPORTMONKS_API_TOKEN" >> "$GITHUB_ENV"
+          elif [ -n "$VITE_SPORTMONKS_API_TOKEN_SECRET" ]; then
+            echo "VITE_SPORTMONKS_API_TOKEN=$VITE_SPORTMONKS_API_TOKEN_SECRET" >> "$GITHUB_ENV"
+          fi
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.0"
+          cache-dependency-path: go.sum
+
+      - run: pnpm i
+      - run: pnpm run test-once --filter=sport-monks-ts-testing
