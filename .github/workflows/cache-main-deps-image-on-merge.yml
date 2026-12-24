@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
+    env:
+      GOMODCACHE: ${{ github.workspace }}/.gomodcache
     steps:
       - uses: actions/checkout@v4
 
@@ -30,69 +32,33 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: "1.27.0"
           cache-dependency-path: go.sum
 
-      - name: Read Go toolchain version
-        id: go
-        run: echo "version=$(awk '/^go / { print $2 }' go.mod)" >> "$GITHUB_OUTPUT"
+      - run: pnpm i
+      - run: go mod download
 
-      - name: Install dependencies
-        env:
-          GOMODCACHE: ${{ github.workspace }}/.gomodcache
-        run: |
-          pnpm i
-          go mod download
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
+      - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Docker metadata
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=raw,value=main
-            type=sha,prefix=main-
+      - run: sed -i '/node_modules/d' .dockerignore
 
-      - name: Allow installed deps in image build context
-        run: sed -i '/node_modules/d' .dockerignore
-
-      - name: Build and push deps cache image
-        uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            GO_VERSION=${{ steps.go.outputs.version }}
+          tags: |
+            ghcr.io/${{ github.repository }}:main
+            ghcr.io/${{ github.repository }}:main-${{ github.sha }}
           dockerfile-inline: |
             FROM node:22-bookworm
-
-            ARG GO_VERSION
-            RUN apt-get update \
-              && apt-get install -y --no-install-recommends \
-                ca-certificates \
-                curl \
-                git \
-                build-essential \
-                python3 \
-              && rm -rf /var/lib/apt/lists/* \
-              && curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" \
-                | tar -C /usr/local -xzf - \
-              && ln -sf /usr/local/go/bin/go /usr/local/bin/go \
-              && corepack enable
-
-            ENV PATH="/usr/local/go/bin:${PATH}"
-            ENV GOMODCACHE=/agent/repos/pokkit-turborepo/.gomodcache
-
+            RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git \
+              && curl -fsSL https://go.dev/dl/go1.27.0.linux-amd64.tar.gz | tar -C /usr/local -xzf - \
+              && rm -rf /var/lib/apt/lists/* && corepack enable
+            ENV PATH="/usr/local/go/bin:${PATH}" GOMODCACHE=/agent/repos/pokkit-turborepo/.gomodcache
             USER node
             WORKDIR /agent/repos/pokkit-turborepo
-
             COPY --chown=node:node . .
