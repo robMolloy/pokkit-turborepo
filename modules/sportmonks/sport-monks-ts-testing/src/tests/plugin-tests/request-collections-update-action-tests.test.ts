@@ -80,8 +80,8 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
 } as const;
 
 type RequestCollectionUpdateActionTestResult =
-  | { success: true; data: unknown; message: string; shouldError: boolean }
-  | { success: false; error: unknown; message: string; shouldError: boolean };
+  | { success: true; data: unknown; message: ""; shouldError: false }
+  | { success: false; error: unknown; message: ""; shouldError: false };
 
 const sportmonksRequestRecordIdsByCollectionName: Record<
   keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName,
@@ -131,9 +131,9 @@ const testFn = (p: { pb: PocketBase }) => {
             ],
             updatePayload,
           );
-        return { success: true, data: requestResponse, message: "", shouldError: false };
+        return { success: true, data: requestResponse, message: "", shouldError: false } as const;
       } catch (error) {
-        return { success: false, error, message: "", shouldError: false };
+        return { success: false, error, message: "", shouldError: false } as const;
       }
     },
   );
