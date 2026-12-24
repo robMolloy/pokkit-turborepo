@@ -77,22 +77,6 @@ const testFn = (p: { pb: PocketBase }) => {
   return Promise.all(resps);
 };
 
-/*
-Request collection CREATE action permissions (globalUserPermissions × createRule).
-
-approved superadmin — create actions allowed
-unapproved superadmin — create actions denied
-blocked superadmin — create actions denied
-
-approved admin — create actions denied
-unapproved admin — create actions denied
-blocked admin — create actions denied
-
-approved standard — create actions denied
-unapproved standard — create actions denied
-blocked standard — create actions denied
-*/
-
 describe("request-collections create-action tests", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
