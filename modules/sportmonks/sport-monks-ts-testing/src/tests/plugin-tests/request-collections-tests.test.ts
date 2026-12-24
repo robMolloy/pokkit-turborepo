@@ -49,7 +49,8 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-const sportmonksRequestPayloadsIndexedOnCollectionNames = {
+/** Payloads for CREATE record actions on each Sport Monks *requests* collection (createRule), not collection migrations. */
+const sportmonksRequestCreateActionPayloadsByCollectionName = {
   sportmonks_leagues_requests: {},
   sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
   sportmonks_seasons_requests: {},
@@ -64,7 +65,7 @@ const sportmonksRequestPayloadsIndexedOnCollectionNames = {
 } as const;
 
 const testFn = (p: { pb: PocketBase }) => {
-  const resps = Object.entries(sportmonksRequestPayloadsIndexedOnCollectionNames).map(
+  const resps = Object.entries(sportmonksRequestCreateActionPayloadsByCollectionName).map(
     async ([collectionName, payload]) => {
       try {
         const requestResponse = await p.pb.collection(collectionName).create(payload);
@@ -78,22 +79,22 @@ const testFn = (p: { pb: PocketBase }) => {
 };
 
 /*
-global permissions matrix
+Request collection CREATE action permissions (globalUserPermissions × createRule).
 
-approved superadmin success
-unapproved superadmin failure
-blocked superadmin failure
+approved superadmin — create actions allowed
+unapproved superadmin — create actions denied
+blocked superadmin — create actions denied
 
-approved admin success
-unapproved admin failure
-blocked admin failure
+approved admin — create actions denied
+unapproved admin — create actions denied
+blocked admin — create actions denied
 
-approved standard success
-unapproved standard failure
-blocked standard failure
+approved standard — create actions denied
+unapproved standard — create actions denied
+blocked standard — create actions denied
 */
 
-describe("request-collections-tests", () => {
+describe("request-collections create-action tests", () => {
   beforeAll(async () => {
     await killPbInstance({ pbPortNumber });
 
@@ -127,7 +128,7 @@ describe("request-collections-tests", () => {
     expect(health.code).toBe(200);
   });
 
-  it("user can log in successfully", async () => {
+  it("first user after login — create actions on all request collections succeed", async () => {
     const superuserPb = createPbConnection();
     await superuserPb
       .collection(superusersCollectionName)
@@ -144,7 +145,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(true);
   });
 
-  it("pending superadmin failure", async () => {
+  it("pending superadmin — create actions on request collections are denied", async () => {
     const pendingSuperadminResp = await createUserWithPermissions({
       status: "pending",
       role: "superadmin",
@@ -158,7 +159,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("blocked superadmin failure", async () => {
+  it("blocked superadmin — create actions on request collections are denied", async () => {
     const blockedSuperadminResp = await createUserWithPermissions({
       status: "blocked",
       role: "superadmin",
@@ -171,7 +172,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("approved admin failure", async () => {
+  it("approved admin — create actions on request collections are denied", async () => {
     const approvedAdminResp = await createUserWithPermissions({
       status: "approved",
       role: "admin",
@@ -184,7 +185,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("pending admin failure", async () => {
+  it("pending admin — create actions on request collections are denied", async () => {
     const pendingAdminResp = await createUserWithPermissions({
       status: "pending",
       role: "admin",
@@ -197,7 +198,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("blocked admin failure", async () => {
+  it("blocked admin — create actions on request collections are denied", async () => {
     const blockedAdminResp = await createUserWithPermissions({
       status: "blocked",
       role: "admin",
@@ -210,7 +211,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("approved standard failure", async () => {
+  it("approved standard — create actions on request collections are denied", async () => {
     const approvedStandardResp = await createUserWithPermissions({
       status: "approved",
       role: "standard",
@@ -223,7 +224,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("pending standard failure", async () => {
+  it("pending standard — create actions on request collections are denied", async () => {
     const pendingStandardResp = await createUserWithPermissions({
       status: "pending",
       role: "standard",
@@ -236,7 +237,7 @@ describe("request-collections-tests", () => {
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
-  it("blocked standard failure", async () => {
+  it("blocked standard — create actions on request collections are denied", async () => {
     const blockedStandardResp = await createUserWithPermissions({
       status: "blocked",
       role: "standard",
