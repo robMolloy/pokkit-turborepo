@@ -13,7 +13,7 @@ const SportMonksLeaguesResponsesCollectionName = "sportmonks_leagues_responses"
 func CreateSportMonksLeaguesResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": null,
-			"deleteRule": "",
+			"deleteRule": null,
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -99,7 +99,7 @@ func CreateSportMonksLeaguesResponsesCollection(app core.App) error {
 			"name": "` + SportMonksLeaguesResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": "",
+			"updateRule": null,
 			"viewRule": ""
 		}`
 

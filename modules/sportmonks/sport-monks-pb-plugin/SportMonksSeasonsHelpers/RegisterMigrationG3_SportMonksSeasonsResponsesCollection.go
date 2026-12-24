@@ -13,7 +13,7 @@ const SportMonksSeasonsResponsesCollectionName = "sportmonks_seasons_responses"
 func CreateSportMonksSeasonsResponsesCollection(app core.App) error {
 	jsonData := `{
 			"createRule": null,
-			"deleteRule": "",
+			"deleteRule": null,
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -99,7 +99,7 @@ func CreateSportMonksSeasonsResponsesCollection(app core.App) error {
 			"name": "` + SportMonksSeasonsResponsesCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": "",
+			"updateRule": null,
 			"viewRule": ""
 		}`
 
