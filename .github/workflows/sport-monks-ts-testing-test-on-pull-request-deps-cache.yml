@@ -53,8 +53,12 @@ jobs:
         env:
           VITE_SPORTMONKS_API_TOKEN: ${{ env.VITE_SPORTMONKS_API_TOKEN }}
         run: |
+          docker_env=()
+          if [ -n "${VITE_SPORTMONKS_API_TOKEN:-}" ]; then
+            docker_env+=(-e "VITE_SPORTMONKS_API_TOKEN=${VITE_SPORTMONKS_API_TOKEN}")
+          fi
           docker run --rm \
-            -e VITE_SPORTMONKS_API_TOKEN \
+            "${docker_env[@]}" \
             -v "${{ github.workspace }}:/pr" \
             -w /pr \
             "${{ env.DEPS_IMAGE }}" \
