@@ -115,18 +115,18 @@ const testFn = (p: { pb: PocketBase }) => {
 };
 
 /*
-Request collection UPDATE action permissions (globalUserPermissions × updateRule).
+Request collection UPDATE action permissions (updateRule null — auth users cannot update).
 
-approved superadmin — update actions allowed
-unapproved superadmin — update actions denied
+first user after login — update actions denied
+pending superadmin — update actions denied
 blocked superadmin — update actions denied
 
 approved admin — update actions denied
-unapproved admin — update actions denied
+pending admin — update actions denied
 blocked admin — update actions denied
 
 approved standard — update actions denied
-unapproved standard — update actions denied
+pending standard — update actions denied
 blocked standard — update actions denied
 */
 
@@ -173,7 +173,7 @@ describe("request-collections update-action tests", () => {
     expect(health.code).toBe(200);
   });
 
-  it("first user after login — update actions on all request collections succeed", async () => {
+  it("first user after login — update actions on request collections are denied", async () => {
     const superuserPb = createPbConnection();
     await superuserPb
       .collection(superusersCollectionName)
@@ -187,7 +187,7 @@ describe("request-collections update-action tests", () => {
       .authWithPassword(userPayload.email, userPayload.password);
 
     const resps = await testFn({ pb });
-    expect(resps.every((resp) => resp.success)).toBe(true);
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("pending superadmin — update actions on request collections are denied", async () => {

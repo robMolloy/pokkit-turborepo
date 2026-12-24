@@ -57,7 +57,7 @@ func CreateSportMonksLeaguesRequestsCollection(app core.App) error {
 			"name": "` + SportMonksLeaguesRequestsCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
+			"updateRule": null,
 			"viewRule": ""
 		}`
 
