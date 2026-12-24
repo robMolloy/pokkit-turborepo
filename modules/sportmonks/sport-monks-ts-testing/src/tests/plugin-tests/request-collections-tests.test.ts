@@ -64,18 +64,18 @@ const sportmonksRequestCreateActionPayloadsByCollectionName = {
   sportmonks_standings_requests: {},
 } as const;
 
-const runCreateActionsOnAllSportmonksRequestCollections = (p: { pb: PocketBase }) => {
-  const createActionResults = Object.entries(sportmonksRequestCreateActionPayloadsByCollectionName).map(
+const testFn = (p: { pb: PocketBase }) => {
+  const resps = Object.entries(sportmonksRequestCreateActionPayloadsByCollectionName).map(
     async ([collectionName, payload]) => {
       try {
         const requestResponse = await p.pb.collection(collectionName).create(payload);
-        return { createActionSucceeded: true, data: requestResponse } as const;
+        return { success: true, data: requestResponse } as const;
       } catch (error) {
-        return { createActionSucceeded: false, error } as const;
+        return { success: false, error } as const;
       }
     },
   );
-  return Promise.all(createActionResults);
+  return Promise.all(resps);
 };
 
 /*
@@ -141,8 +141,8 @@ describe("request-collections create-action tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(userPayload.email, userPayload.password);
 
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({ pb });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(true);
+    const resps = await testFn({ pb });
+    expect(resps.every((resp) => resp.success)).toBe(true);
   });
 
   it("pending superadmin — create actions on request collections are denied", async () => {
@@ -155,10 +155,8 @@ describe("request-collections create-action tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(pendingSuperadminResp.email, pendingSuperadminResp.password);
 
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: pendingSuperadminPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: pendingSuperadminPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("blocked superadmin — create actions on request collections are denied", async () => {
@@ -170,10 +168,8 @@ describe("request-collections create-action tests", () => {
     await blockedSuperadminPb
       .collection(usersCollectionName)
       .authWithPassword(blockedSuperadminResp.email, blockedSuperadminResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: blockedSuperadminPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: blockedSuperadminPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("approved admin — create actions on request collections are denied", async () => {
@@ -185,10 +181,8 @@ describe("request-collections create-action tests", () => {
     await approvedAdminPb
       .collection(usersCollectionName)
       .authWithPassword(approvedAdminResp.email, approvedAdminResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: approvedAdminPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: approvedAdminPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("pending admin — create actions on request collections are denied", async () => {
@@ -200,10 +194,8 @@ describe("request-collections create-action tests", () => {
     await pendingAdminPb
       .collection(usersCollectionName)
       .authWithPassword(pendingAdminResp.email, pendingAdminResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: pendingAdminPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: pendingAdminPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("blocked admin — create actions on request collections are denied", async () => {
@@ -215,10 +207,8 @@ describe("request-collections create-action tests", () => {
     await blockedAdminPb
       .collection(usersCollectionName)
       .authWithPassword(blockedAdminResp.email, blockedAdminResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: blockedAdminPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: blockedAdminPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("approved standard — create actions on request collections are denied", async () => {
@@ -230,10 +220,8 @@ describe("request-collections create-action tests", () => {
     await approvedStandardPb
       .collection(usersCollectionName)
       .authWithPassword(approvedStandardResp.email, approvedStandardResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: approvedStandardPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: approvedStandardPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("pending standard — create actions on request collections are denied", async () => {
@@ -245,10 +233,8 @@ describe("request-collections create-action tests", () => {
     await pendingStandardPb
       .collection(usersCollectionName)
       .authWithPassword(pendingStandardResp.email, pendingStandardResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: pendingStandardPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: pendingStandardPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
   it("blocked standard — create actions on request collections are denied", async () => {
@@ -260,9 +246,7 @@ describe("request-collections create-action tests", () => {
     await blockedStandardPb
       .collection(usersCollectionName)
       .authWithPassword(blockedStandardResp.email, blockedStandardResp.password);
-    const createActionResults = await runCreateActionsOnAllSportmonksRequestCollections({
-      pb: blockedStandardPb,
-    });
-    expect(createActionResults.every((result) => result.createActionSucceeded)).toBe(false);
+    const resps = await testFn({ pb: blockedStandardPb });
+    expect(resps.every((resp) => resp.success)).toBe(false);
   });
 });
