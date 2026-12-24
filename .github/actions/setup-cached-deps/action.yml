@@ -1,0 +1,59 @@
+name: Setup cached PNPM and Go dependencies
+description: Restore main-branch PNPM and Go caches, then install dependencies.
+
+inputs:
+  install-go:
+    description: Restore the Go module cache and run go mod download
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup PNPM
+      uses: pnpm/action-setup@v4
+      with:
+        version: 12.23.0
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: false
+
+    - name: Setup Go
+      if: inputs.install-go == 'true'
+      uses: actions/setup-go@v5
+      with:
+        go-version-file: go.mod
+        cache: false
+
+    - name: Resolve PNPM store path
+      shell: bash
+      run: echo "PNPM_STORE_PATH=$(pnpm store path)" >> "$GITHUB_ENV"
+
+    - name: Restore PNPM dependency cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ env.PNPM_STORE_PATH }}
+        key: pnpm-main-node22-pnpm12-${{ github.sha }}
+        restore-keys: |
+          pnpm-main-node22-pnpm12-
+
+    - name: Restore Go dependency cache
+      if: inputs.install-go == 'true'
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/go/pkg/mod
+        key: go-main-${{ github.sha }}
+        restore-keys: |
+          go-main-
+
+    - name: Install PNPM dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    - name: Install Go dependencies
+      if: inputs.install-go == 'true'
+      shell: bash
+      run: go mod download

@@ -11,20 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 9
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: "pnpm"
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-
-      - run: pnpm i
+      - uses: ./.github/actions/setup-cached-deps
 
       - name: Build app-db for linux/amd64
         working-directory: deprecated/deprecated-pokkit-starter-db
