@@ -1,0 +1,48 @@
+name: Monorepo dependency cache
+description: Restore or save shared PNPM store and Go module caches (keys match cache-main-dependencies).
+
+inputs:
+  mode:
+    description: restore (before install) or save (after install on main)
+    required: true
+  node-version:
+    description: Must match the Node version used when installing dependencies
+    required: true
+  pnpm-version:
+    description: Must match the PNPM version used when installing dependencies
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Restore PNPM dependency cache
+      if: inputs.mode == 'restore'
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/.local/share/pnpm/store
+        key: pokkit-pnpm-${{ inputs.pnpm-version }}-node-${{ inputs.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          pokkit-pnpm-${{ inputs.pnpm-version }}-node-${{ inputs.node-version }}-
+
+    - name: Restore Go dependency cache
+      if: inputs.mode == 'restore'
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/go/pkg/mod
+        key: pokkit-go-${{ hashFiles('go.sum') }}
+        restore-keys: |
+          pokkit-go-
+
+    - name: Save PNPM dependency cache
+      if: inputs.mode == 'save'
+      uses: actions/cache/save@v4
+      with:
+        path: ~/.local/share/pnpm/store
+        key: pokkit-pnpm-${{ inputs.pnpm-version }}-node-${{ inputs.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+    - name: Save Go dependency cache
+      if: inputs.mode == 'save'
+      uses: actions/cache/save@v4
+      with:
+        path: ~/go/pkg/mod
+        key: pokkit-go-${{ hashFiles('go.sum') }}
