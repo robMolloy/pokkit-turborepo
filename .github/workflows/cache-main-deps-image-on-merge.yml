@@ -19,6 +19,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - name: Read Go toolchain version
+        id: go
+        run: echo "version=$(awk '/^go / { print $2 }' go.mod)" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        env:
+          GOMODCACHE: ${{ github.workspace }}/.gomodcache
+        run: |
+          pnpm i
+          go mod download
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -35,6 +60,9 @@ jobs:
             type=raw,value=main
             type=sha,prefix=main-
 
+      - name: Allow installed deps in image build context
+        run: sed -i '/node_modules/d' .dockerignore
+
       - name: Build and push deps cache image
         uses: docker/build-push-action@v6
         with:
@@ -42,39 +70,29 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            GO_VERSION=${{ steps.go.outputs.version }}
           dockerfile-inline: |
-            FROM ubuntu:24.04
+            FROM node:22-bookworm
 
-            ARG NODE_VERSION=22.24.0
-            ARG GO_VERSION=1.27.0
-            ARG PNPM_VERSION=12.23.0
-
+            ARG GO_VERSION
             RUN apt-get update \
               && apt-get install -y --no-install-recommends \
                 ca-certificates \
                 curl \
                 git \
-                xz-utils \
                 build-essential \
                 python3 \
               && rm -rf /var/lib/apt/lists/* \
-              && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
-                | tar -xJ -C /usr/local --strip-components=1 --no-same-owner \
-              && corepack enable \
               && curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" \
                 | tar -C /usr/local -xzf - \
-              && ln -sf /usr/local/go/bin/go /usr/local/bin/go
+              && ln -sf /usr/local/go/bin/go /usr/local/bin/go \
+              && corepack enable
 
             ENV PATH="/usr/local/go/bin:${PATH}"
-            ENV GOMODCACHE=/home/ubuntu/go/pkg/mod
-            ENV PNPM_HOME=/home/ubuntu/.local/share/pnpm
-            ENV PATH="${PNPM_HOME}:${PATH}"
+            ENV GOMODCACHE=/agent/repos/pokkit-turborepo/.gomodcache
 
-            USER ubuntu
+            USER node
             WORKDIR /agent/repos/pokkit-turborepo
 
-            COPY --chown=ubuntu:ubuntu . .
-
-            RUN corepack prepare "pnpm@${PNPM_VERSION}" --activate \
-              && pnpm install --frozen-lockfile \
-              && go mod download
+            COPY --chown=node:node . .
