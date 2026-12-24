@@ -1,7 +1,7 @@
 {
   "name": "sport-monks-ts-testing",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
     "build-source-in-staging:any-changed-deps": "cd ../sport-monks-pb-app && go build -o \"$OLDPWD/.test-environments/staging-test-build/app-db\" ./src",
