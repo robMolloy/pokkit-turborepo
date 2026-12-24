@@ -58,4 +58,4 @@ jobs:
             -v "${{ github.workspace }}:/pr" \
             -w /pr \
             "${{ env.DEPS_IMAGE }}" \
-            bash -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git && cp -a /workspace/node_modules ./node_modules && pnpm install --frozen-lockfile && pnpm run test-once --filter=sport-monks-ts-testing'
+            bash -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git && git config --global --add safe.directory /pr && cp -a /workspace/node_modules ./node_modules && pnpm install --frozen-lockfile && pnpm run test-once --filter=sport-monks-ts-testing'
