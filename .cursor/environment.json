@@ -1,5 +1,0 @@
-{
-  "image": "ghcr.io/robmolloy/pokkit-turborepo:main",
-  "user": "ubuntu",
-  "install": "corepack enable && corepack prepare pnpm@12.23.0 --activate && pnpm install --frozen-lockfile && go mod download"
-}
