@@ -79,21 +79,29 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
   sportmonks_standings_requests: { createPayload: {}, updatePayload: {} },
 } as const;
 
+type RequestCollectionUpdateActionTestResult =
+  | { success: true; data: unknown; message: string }
+  | { success: false; error: unknown; message: string };
+
 const testFn = (p: { pb: PocketBase }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
-    async ([collectionName, { createPayload, updatePayload }]) => {
+    async ([collectionName, { createPayload, updatePayload }]): Promise<RequestCollectionUpdateActionTestResult> => {
       try {
         const createdRecord = await p.pb.collection(collectionName).create(createPayload);
         try {
           const requestResponse = await p.pb
             .collection(collectionName)
             .update(createdRecord.id, updatePayload);
-          return { success: true, data: requestResponse } as const;
+          return { success: true, data: requestResponse, message: "" };
         } catch (error) {
-          return { success: false, error } as const;
+          return { success: false, error, message: "" };
         }
       } catch (error) {
-        return { success: false, error } as const;
+        return {
+          success: false,
+          error,
+          message: `failed on the create payload for ${collectionName} collection`,
+        };
       }
     },
   );
