@@ -1,0 +1,4 @@
+{
+  "install": "[ ! -d '/agent/repos/pokkit-turborepo' ] || cd '/agent/repos/pokkit-turborepo' || exit $?\nbash .cursor/cloud-agent-install.sh",
+  "start": ""
+}
