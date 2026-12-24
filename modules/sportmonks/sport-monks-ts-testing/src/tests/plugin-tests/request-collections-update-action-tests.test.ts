@@ -49,7 +49,6 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-/** createPayload seeds records; updatePayload is used for UPDATE actions (updateRule), not collection migrations. */
 const sportmonksRequestUpdateActionPayloadsByCollectionName = {
   sportmonks_leagues_requests: { createPayload: {}, updatePayload: {} },
   sportmonks_fixtures_by_season_id_requests: {
@@ -113,22 +112,6 @@ const testFn = (p: { pb: PocketBase }) => {
   );
   return Promise.all(resps);
 };
-
-/*
-Request collection UPDATE action permissions (updateRule null — auth users cannot update).
-
-first user after login — update actions denied
-pending superadmin — update actions denied
-blocked superadmin — update actions denied
-
-approved admin — update actions denied
-pending admin — update actions denied
-blocked admin — update actions denied
-
-approved standard — update actions denied
-pending standard — update actions denied
-blocked standard — update actions denied
-*/
 
 describe("request-collections update-action tests", () => {
   beforeAll(async () => {
