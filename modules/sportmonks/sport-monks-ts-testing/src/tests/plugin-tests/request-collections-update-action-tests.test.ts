@@ -83,25 +83,54 @@ type RequestCollectionUpdateActionTestResult =
   | { success: true; data: unknown; message: string; shouldError: boolean }
   | { success: false; error: unknown; message: string; shouldError: boolean };
 
+const sportmonksRequestRecordIdsByCollectionName: Record<
+  keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName,
+  string
+> = {
+  sportmonks_leagues_requests: "",
+  sportmonks_fixtures_by_season_id_requests: "",
+  sportmonks_seasons_requests: "",
+  sportmonks_match_details_by_fixture_id_requests: "",
+  sportmonks_match_details_by_date_range_requests: "",
+  sportmonks_teams_by_season_id_requests: "",
+  sportmonks_standings_requests: "",
+};
+
+const setupTestFn = async () => {
+  const superuserPb = createPbConnection();
+  await superuserPb
+    .collection(superusersCollectionName)
+    .authWithPassword(superuserEmail, superuserPassword);
+
+  const setupResps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
+    async ([collectionName, { createPayload }]) => {
+      try {
+        const createdRecord = await superuserPb.collection(collectionName).create(createPayload);
+        sportmonksRequestRecordIdsByCollectionName[
+          collectionName as keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName
+        ] = createdRecord.id;
+      } catch (error) {
+        throw new Error(`failed on the create payload for ${collectionName} collection`, {
+          cause: error,
+        });
+      }
+    },
+  );
+  await Promise.all(setupResps);
+};
+
 const testFn = (p: { pb: PocketBase }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
-    async ([collectionName, { createPayload, updatePayload }]): Promise<RequestCollectionUpdateActionTestResult> => {
-      let createdRecord: { id: string };
-      try {
-        createdRecord = await p.pb.collection(collectionName).create(createPayload);
-      } catch (error) {
-        return {
-          success: false,
-          error,
-          message: `failed on the create payload for ${collectionName} collection`,
-          shouldError: true,
-        };
-      }
-
+    async ([collectionName, { updatePayload }]): Promise<RequestCollectionUpdateActionTestResult> => {
       try {
         const requestResponse = await p.pb
           .collection(collectionName)
-          .update(createdRecord.id, updatePayload);
+          .update(
+            sportmonksRequestRecordIdsByCollectionName[
+              collectionName as keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName
+            ],
+            updatePayload,
+          );
         return { success: true, data: requestResponse, message: "", shouldError: false };
       } catch (error) {
         return { success: false, error, message: "", shouldError: false };
@@ -137,7 +166,9 @@ describe("request-collections update-action tests", () => {
     await fse.remove(pbDirPath);
   });
 
-  beforeEach(async () => {});
+  beforeEach(async () => {
+    await setupTestFn();
+  });
 
   it("API health check returns 200", async () => {
     const pb = createPbConnection();
