@@ -15,4 +15,8 @@ export const testsContext = {
     portNumber: 11903,
     name: "requestCollectionsUpdateTests",
   },
+  requestCollectionsDeleteTests: {
+    portNumber: 11904,
+    name: "requestCollectionsDeleteTests",
+  },
 };

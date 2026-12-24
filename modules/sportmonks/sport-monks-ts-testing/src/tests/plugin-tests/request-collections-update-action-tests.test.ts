@@ -99,7 +99,7 @@ const setupTestFn = async () => {
 const testFn = (p: { pb: PocketBase; recordIdIndexedOnCollectionName: Record<string, string> }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
     async ([collectionName, { updatePayload }]) => {
-      const recordId = p.recordIdIndexedOnCollectionName[collectionName];
+      const recordId = p.recordIdIndexedOnCollectionName[collectionName]!;
       try {
         const requestResponse = await p.pb
           .collection(collectionName)
