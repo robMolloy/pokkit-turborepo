@@ -88,9 +88,9 @@ const setupTestFn = async () => {
 };
 
 const testFn = (p: { pb: PocketBase; recordIdIndexedOnCollectionName: Record<string, string> }) => {
-  const resps = Object.keys(sportmonksRequestDeleteActionPayloadsByCollectionName).map(
-    async (collectionName) => {
-      const recordId = p.recordIdIndexedOnCollectionName[collectionName];
+  const resps = Object.entries(sportmonksRequestDeleteActionPayloadsByCollectionName).map(
+    async ([collectionName]) => {
+      const recordId = p.recordIdIndexedOnCollectionName[collectionName]!;
       try {
         await p.pb.collection(collectionName).delete(recordId);
         return { success: true } as const;
