@@ -79,32 +79,19 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
   sportmonks_standings_requests: { createPayload: {}, updatePayload: {} },
 } as const;
 
-const sportmonksRequestRecordIdsByCollectionName: Record<
-  keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName,
-  string
-> = {
-  sportmonks_leagues_requests: "",
-  sportmonks_fixtures_by_season_id_requests: "",
-  sportmonks_seasons_requests: "",
-  sportmonks_match_details_by_fixture_id_requests: "",
-  sportmonks_match_details_by_date_range_requests: "",
-  sportmonks_teams_by_season_id_requests: "",
-  sportmonks_standings_requests: "",
-};
-
 const testFn = (p: { pb: PocketBase }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
-    async ([collectionName, { updatePayload }]) => {
+    async ([collectionName, { createPayload, updatePayload }]) => {
       try {
-        const requestResponse = await p.pb
-          .collection(collectionName)
-          .update(
-            sportmonksRequestRecordIdsByCollectionName[
-              collectionName as keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName
-            ],
-            updatePayload,
-          );
-        return { success: true, data: requestResponse } as const;
+        const createdRecord = await p.pb.collection(collectionName).create(createPayload);
+        try {
+          const requestResponse = await p.pb
+            .collection(collectionName)
+            .update(createdRecord.id, updatePayload);
+          return { success: true, data: requestResponse } as const;
+        } catch (error) {
+          return { success: false, error } as const;
+        }
       } catch (error) {
         return { success: false, error } as const;
       }
@@ -132,15 +119,6 @@ describe("request-collections update-action tests", () => {
       key: "sportmonks_api_token",
       value: process.env.VITE_SPORTMONKS_API_TOKEN,
     });
-
-    for (const [collectionName, { createPayload }] of Object.entries(
-      sportmonksRequestUpdateActionPayloadsByCollectionName,
-    )) {
-      const record = await superuserPb.collection(collectionName).create(createPayload);
-      sportmonksRequestRecordIdsByCollectionName[
-        collectionName as keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName
-      ] = record.id;
-    }
   });
 
   afterAll(async () => {
