@@ -80,26 +80,34 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
   sportmonks_standings_requests: { createPayload: {}, updatePayload: {} },
 };
 
+type TSportmonksRequestUpdateCollectionName =
+  keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName;
+
+type TRecordIdsByCollectionName = Record<TSportmonksRequestUpdateCollectionName, string>;
+
 const setupTestFn = async () => {
   const superuserPb = createPbConnection();
   await superuserPb
     .collection(superusersCollectionName)
     .authWithPassword(superuserEmail, superuserPassword);
 
-  const recordIdsByCollectionName: Record<string, string> = {};
-  for (const [collectionName, { createPayload }] of Object.entries(
+  const recordIdsByCollectionName = {} as TRecordIdsByCollectionName;
+  for (const collectionName of Object.keys(
     sportmonksRequestUpdateActionPayloadsByCollectionName,
-  )) {
+  ) as TSportmonksRequestUpdateCollectionName[]) {
+    const { createPayload } = sportmonksRequestUpdateActionPayloadsByCollectionName[collectionName];
     const record = await superuserPb.collection(collectionName).create(createPayload);
     recordIdsByCollectionName[collectionName] = record.id;
   }
   return recordIdsByCollectionName;
 };
 
-const testFn = (p: { pb: PocketBase; recordIdsByCollectionName: Record<string, string> }) => {
-  const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
-    async ([collectionName, { updatePayload }]) => {
-      const recordId = p.recordIdsByCollectionName[collectionName];
+const testFn = (p: { pb: PocketBase; recordIdsByCollectionName: TRecordIdsByCollectionName }) => {
+  const resps = (
+    Object.keys(sportmonksRequestUpdateActionPayloadsByCollectionName) as TSportmonksRequestUpdateCollectionName[]
+  ).map(async (collectionName) => {
+    const { updatePayload } = sportmonksRequestUpdateActionPayloadsByCollectionName[collectionName];
+    const recordId = p.recordIdsByCollectionName[collectionName];
       try {
         const requestResponse = await p.pb
           .collection(collectionName)
@@ -108,8 +116,7 @@ const testFn = (p: { pb: PocketBase; recordIdsByCollectionName: Record<string, s
       } catch (error) {
         return { success: false, error } as const;
       }
-    },
-  );
+    });
   return Promise.all(resps);
 };
 
