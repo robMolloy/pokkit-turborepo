@@ -49,7 +49,6 @@ const pbServeUrl = getPbServeUrl({ pbPortNumber });
 
 const createPbConnection = () => new PocketBase(pbServeUrl);
 
-/** Payloads for CREATE record actions on each Sport Monks *requests* collection (createRule), not collection migrations. */
 const sportmonksRequestCreateActionPayloadsByCollectionName = {
   sportmonks_leagues_requests: {},
   sportmonks_fixtures_by_season_id_requests: { sportmonks_seasonId: 1 },
