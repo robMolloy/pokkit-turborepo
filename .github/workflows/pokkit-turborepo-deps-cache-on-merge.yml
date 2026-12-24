@@ -1,75 +1,60 @@
-name: Pokkit Turborepo Deps Cache on Merge
+name: Cache main dependencies
 
 on:
   push:
     branches:
       - main
 
+  # Allow manually refreshing the dependency caches.
+  workflow_dispatch:
+
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: pokkit-turborepo-deps-cache-main
   cancel-in-progress: true
 
-env:
-  GO_VERSION: "1.27.0"
-  PNPM_VERSION: "9"
-  NODE_VERSION: "22"
-
 jobs:
-  push_deps_image:
+  cache:
+    name: Cache PNPM and Go dependencies
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout main
+        uses: actions/checkout@v4
 
-      - name: Lowercase GHCR image name
-        run: echo "IMAGE_NAME=ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
-
-      - name: Write ephemeral Dockerfile
-        run: |
-          cat > .deps-cache.Dockerfile <<'DOCKERFILE'
-          FROM node:22-bookworm
-
-          ARG GO_VERSION
-          ARG PNPM_VERSION
-
-          RUN apt-get update \
-            && apt-get install -y --no-install-recommends ca-certificates curl \
-            && rm -rf /var/lib/apt/lists/*
-
-          RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" \
-            | tar -C /usr/local -xz
-          ENV PATH="/usr/local/go/bin:${PATH}"
-
-          RUN corepack enable \
-            && corepack prepare "pnpm@${PNPM_VERSION}" --activate
-
-          WORKDIR /workspace
-          COPY . .
-
-          RUN pnpm install --frozen-lockfile \
-            && go mod download
-          DOCKERFILE
-
-      - uses: docker/login-action@v3
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v4
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          version: 12.23.0
 
-      - uses: docker/build-push-action@v6
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          context: .
-          file: .deps-cache.Dockerfile
-          push: true
-          build-args: |
-            GO_VERSION=${{ env.GO_VERSION }}
-            PNPM_VERSION=${{ env.PNPM_VERSION }}
-          tags: |
-            ${{ env.IMAGE_NAME }}:main
-            ${{ env.IMAGE_NAME }}:main-${{ github.sha }}
-          labels: |
-            org.opencontainers.image.source=${{ github.repositoryUrl }}
-            org.opencontainers.image.revision=${{ github.sha }}
+          node-version: 22
+          cache: false
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Install PNPM dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Go dependencies
+        run: go mod download
+
+      - name: Save PNPM dependency cache
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-main-node22-pnpm12-${{ github.sha }}
+
+      - name: Save Go dependency cache
+        uses: actions/cache/save@v4
+        with:
+          path: ~/go/pkg/mod
+          key: go-main-${{ github.sha }}
