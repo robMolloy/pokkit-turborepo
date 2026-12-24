@@ -15,6 +15,15 @@ runs:
       with:
         version: 12.23.0
 
+    # pnpm/action-setup@v4 can set PNPM_HOME to the shim directory; use a stable home so
+    # global installs and the content store land in predictable paths for caching.
+    - name: Configure PNPM_HOME
+      shell: bash
+      run: |
+        echo "PNPM_HOME=$HOME/setup-pnpm" >> "$GITHUB_ENV"
+        mkdir -p "$HOME/setup-pnpm"
+        echo "$HOME/setup-pnpm" >> "$GITHUB_PATH"
+
     - name: Setup Node
       uses: actions/setup-node@v4
       with:
