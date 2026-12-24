@@ -51,15 +51,17 @@ const createPbConnection = () => new PocketBase(pbServeUrl);
 
 /** createPayload seeds records; updatePayload is used for UPDATE actions (updateRule), not collection migrations. */
 const sportmonksRequestUpdateActionPayloadsByCollectionName = {
-  sportmonks_leagues_requests: { createPayload: {}, updatePayload: {} },
+  sportmonks_leagues_requests: { createPayload: {}, updatePayload: {}, recordId: "" },
   sportmonks_fixtures_by_season_id_requests: {
     createPayload: { sportmonks_seasonId: 1 },
     updatePayload: { sportmonks_seasonId: 2 },
+    recordId: "",
   },
-  sportmonks_seasons_requests: { createPayload: {}, updatePayload: {} },
+  sportmonks_seasons_requests: { createPayload: {}, updatePayload: {}, recordId: "" },
   sportmonks_match_details_by_fixture_id_requests: {
     createPayload: { sportmonks_fixtureId: 1 },
     updatePayload: { sportmonks_fixtureId: 2 },
+    recordId: "",
   },
   sportmonks_match_details_by_date_range_requests: {
     createPayload: {
@@ -72,39 +74,23 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
       ending_at: "2026-01-02",
       sportmonks_league_id: 2,
     },
+    recordId: "",
   },
   sportmonks_teams_by_season_id_requests: {
     createPayload: { sportmonks_seasonId: 1 },
     updatePayload: { sportmonks_seasonId: 2 },
+    recordId: "",
   },
-  sportmonks_standings_requests: { createPayload: {}, updatePayload: {} },
-} as const;
-
-const sportmonksRequestRecordIdsByCollectionName: Record<
-  keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName,
-  string
-> = {
-  sportmonks_leagues_requests: "",
-  sportmonks_fixtures_by_season_id_requests: "",
-  sportmonks_seasons_requests: "",
-  sportmonks_match_details_by_fixture_id_requests: "",
-  sportmonks_match_details_by_date_range_requests: "",
-  sportmonks_teams_by_season_id_requests: "",
-  sportmonks_standings_requests: "",
+  sportmonks_standings_requests: { createPayload: {}, updatePayload: {}, recordId: "" },
 };
 
 const testFn = (p: { pb: PocketBase }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
-    async ([collectionName, { updatePayload }]) => {
+    async ([collectionName, { updatePayload, recordId }]) => {
       try {
         const requestResponse = await p.pb
           .collection(collectionName)
-          .update(
-            sportmonksRequestRecordIdsByCollectionName[
-              collectionName as keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName
-            ],
-            updatePayload,
-          );
+          .update(recordId, updatePayload);
         return { success: true, data: requestResponse } as const;
       } catch (error) {
         return { success: false, error } as const;
@@ -150,13 +136,11 @@ describe("request-collections update-action tests", () => {
       value: process.env.VITE_SPORTMONKS_API_TOKEN,
     });
 
-    for (const [collectionName, { createPayload }] of Object.entries(
+    for (const [collectionName, entry] of Object.entries(
       sportmonksRequestUpdateActionPayloadsByCollectionName,
     )) {
-      const record = await superuserPb.collection(collectionName).create(createPayload);
-      sportmonksRequestRecordIdsByCollectionName[
-        collectionName as keyof typeof sportmonksRequestUpdateActionPayloadsByCollectionName
-      ] = record.id;
+      const record = await superuserPb.collection(collectionName).create(entry.createPayload);
+      entry.recordId = record.id;
     }
   });
 
