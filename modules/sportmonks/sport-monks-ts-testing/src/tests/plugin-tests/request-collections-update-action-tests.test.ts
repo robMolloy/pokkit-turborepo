@@ -86,20 +86,20 @@ const setupTestFn = async () => {
     .collection(superusersCollectionName)
     .authWithPassword(superuserEmail, superuserPassword);
 
-  const recordIdsByCollectionName: Record<string, string> = {};
+  const recordIdIndexedOnCollectionName: Record<string, string> = {};
   for (const [collectionName, { createPayload }] of Object.entries(
     sportmonksRequestUpdateActionPayloadsByCollectionName,
   )) {
     const record = await superuserPb.collection(collectionName).create(createPayload);
-    recordIdsByCollectionName[collectionName] = record.id;
+    recordIdIndexedOnCollectionName[collectionName] = record.id;
   }
-  return recordIdsByCollectionName;
+  return recordIdIndexedOnCollectionName;
 };
 
-const testFn = (p: { pb: PocketBase; recordIdsByCollectionName: Record<string, string> }) => {
+const testFn = (p: { pb: PocketBase; recordIdIndexedOnCollectionName: Record<string, string> }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
     async ([collectionName, { updatePayload }]) => {
-      const recordId = p.recordIdsByCollectionName[collectionName];
+      const recordId = p.recordIdIndexedOnCollectionName[collectionName];
       try {
         const requestResponse = await p.pb
           .collection(collectionName)
@@ -176,8 +176,8 @@ describe("request-collections update-action tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(userPayload.email, userPayload.password);
 
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -191,8 +191,8 @@ describe("request-collections update-action tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(pendingSuperadminResp.email, pendingSuperadminResp.password);
 
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: pendingSuperadminPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: pendingSuperadminPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -205,8 +205,8 @@ describe("request-collections update-action tests", () => {
     await blockedSuperadminPb
       .collection(usersCollectionName)
       .authWithPassword(blockedSuperadminResp.email, blockedSuperadminResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: blockedSuperadminPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: blockedSuperadminPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -219,8 +219,8 @@ describe("request-collections update-action tests", () => {
     await approvedAdminPb
       .collection(usersCollectionName)
       .authWithPassword(approvedAdminResp.email, approvedAdminResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: approvedAdminPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: approvedAdminPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -233,8 +233,8 @@ describe("request-collections update-action tests", () => {
     await pendingAdminPb
       .collection(usersCollectionName)
       .authWithPassword(pendingAdminResp.email, pendingAdminResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: pendingAdminPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: pendingAdminPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -247,8 +247,8 @@ describe("request-collections update-action tests", () => {
     await blockedAdminPb
       .collection(usersCollectionName)
       .authWithPassword(blockedAdminResp.email, blockedAdminResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: blockedAdminPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: blockedAdminPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -261,8 +261,8 @@ describe("request-collections update-action tests", () => {
     await approvedStandardPb
       .collection(usersCollectionName)
       .authWithPassword(approvedStandardResp.email, approvedStandardResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: approvedStandardPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: approvedStandardPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -275,8 +275,8 @@ describe("request-collections update-action tests", () => {
     await pendingStandardPb
       .collection(usersCollectionName)
       .authWithPassword(pendingStandardResp.email, pendingStandardResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: pendingStandardPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: pendingStandardPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -289,8 +289,8 @@ describe("request-collections update-action tests", () => {
     await blockedStandardPb
       .collection(usersCollectionName)
       .authWithPassword(blockedStandardResp.email, blockedStandardResp.password);
-    const recordIdsByCollectionName = await setupTestFn();
-    const resps = await testFn({ pb: blockedStandardPb, recordIdsByCollectionName });
+    const recordIdIndexedOnCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: blockedStandardPb, recordIdIndexedOnCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 });
