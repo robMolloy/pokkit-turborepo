@@ -51,17 +51,15 @@ const createPbConnection = () => new PocketBase(pbServeUrl);
 
 /** createPayload seeds records; updatePayload is used for UPDATE actions (updateRule), not collection migrations. */
 const sportmonksRequestUpdateActionPayloadsByCollectionName = {
-  sportmonks_leagues_requests: { createPayload: {}, updatePayload: {}, recordId: "" },
+  sportmonks_leagues_requests: { createPayload: {}, updatePayload: {} },
   sportmonks_fixtures_by_season_id_requests: {
     createPayload: { sportmonks_seasonId: 1 },
     updatePayload: { sportmonks_seasonId: 2 },
-    recordId: "",
   },
-  sportmonks_seasons_requests: { createPayload: {}, updatePayload: {}, recordId: "" },
+  sportmonks_seasons_requests: { createPayload: {}, updatePayload: {} },
   sportmonks_match_details_by_fixture_id_requests: {
     createPayload: { sportmonks_fixtureId: 1 },
     updatePayload: { sportmonks_fixtureId: 2 },
-    recordId: "",
   },
   sportmonks_match_details_by_date_range_requests: {
     createPayload: {
@@ -74,19 +72,34 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
       ending_at: "2026-01-02",
       sportmonks_league_id: 2,
     },
-    recordId: "",
   },
   sportmonks_teams_by_season_id_requests: {
     createPayload: { sportmonks_seasonId: 1 },
     updatePayload: { sportmonks_seasonId: 2 },
-    recordId: "",
   },
-  sportmonks_standings_requests: { createPayload: {}, updatePayload: {}, recordId: "" },
+  sportmonks_standings_requests: { createPayload: {}, updatePayload: {} },
 };
 
-const testFn = (p: { pb: PocketBase }) => {
+const setupTestFn = async () => {
+  const superuserPb = createPbConnection();
+  await superuserPb
+    .collection(superusersCollectionName)
+    .authWithPassword(superuserEmail, superuserPassword);
+
+  const recordIdsByCollectionName: Record<string, string> = {};
+  for (const [collectionName, { createPayload }] of Object.entries(
+    sportmonksRequestUpdateActionPayloadsByCollectionName,
+  )) {
+    const record = await superuserPb.collection(collectionName).create(createPayload);
+    recordIdsByCollectionName[collectionName] = record.id;
+  }
+  return recordIdsByCollectionName;
+};
+
+const testFn = (p: { pb: PocketBase; recordIdsByCollectionName: Record<string, string> }) => {
   const resps = Object.entries(sportmonksRequestUpdateActionPayloadsByCollectionName).map(
-    async ([collectionName, { updatePayload, recordId }]) => {
+    async ([collectionName, { updatePayload }]) => {
+      const recordId = p.recordIdsByCollectionName[collectionName];
       try {
         const requestResponse = await p.pb
           .collection(collectionName)
@@ -135,13 +148,6 @@ describe("request-collections update-action tests", () => {
       key: "sportmonks_api_token",
       value: process.env.VITE_SPORTMONKS_API_TOKEN,
     });
-
-    for (const [collectionName, entry] of Object.entries(
-      sportmonksRequestUpdateActionPayloadsByCollectionName,
-    )) {
-      const record = await superuserPb.collection(collectionName).create(entry.createPayload);
-      entry.recordId = record.id;
-    }
   });
 
   afterAll(async () => {
@@ -170,7 +176,8 @@ describe("request-collections update-action tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(userPayload.email, userPayload.password);
 
-    const resps = await testFn({ pb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -184,7 +191,8 @@ describe("request-collections update-action tests", () => {
       .collection(usersCollectionName)
       .authWithPassword(pendingSuperadminResp.email, pendingSuperadminResp.password);
 
-    const resps = await testFn({ pb: pendingSuperadminPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: pendingSuperadminPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -197,7 +205,8 @@ describe("request-collections update-action tests", () => {
     await blockedSuperadminPb
       .collection(usersCollectionName)
       .authWithPassword(blockedSuperadminResp.email, blockedSuperadminResp.password);
-    const resps = await testFn({ pb: blockedSuperadminPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: blockedSuperadminPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -210,7 +219,8 @@ describe("request-collections update-action tests", () => {
     await approvedAdminPb
       .collection(usersCollectionName)
       .authWithPassword(approvedAdminResp.email, approvedAdminResp.password);
-    const resps = await testFn({ pb: approvedAdminPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: approvedAdminPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -223,7 +233,8 @@ describe("request-collections update-action tests", () => {
     await pendingAdminPb
       .collection(usersCollectionName)
       .authWithPassword(pendingAdminResp.email, pendingAdminResp.password);
-    const resps = await testFn({ pb: pendingAdminPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: pendingAdminPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -236,7 +247,8 @@ describe("request-collections update-action tests", () => {
     await blockedAdminPb
       .collection(usersCollectionName)
       .authWithPassword(blockedAdminResp.email, blockedAdminResp.password);
-    const resps = await testFn({ pb: blockedAdminPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: blockedAdminPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -249,7 +261,8 @@ describe("request-collections update-action tests", () => {
     await approvedStandardPb
       .collection(usersCollectionName)
       .authWithPassword(approvedStandardResp.email, approvedStandardResp.password);
-    const resps = await testFn({ pb: approvedStandardPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: approvedStandardPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -262,7 +275,8 @@ describe("request-collections update-action tests", () => {
     await pendingStandardPb
       .collection(usersCollectionName)
       .authWithPassword(pendingStandardResp.email, pendingStandardResp.password);
-    const resps = await testFn({ pb: pendingStandardPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: pendingStandardPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 
@@ -275,7 +289,8 @@ describe("request-collections update-action tests", () => {
     await blockedStandardPb
       .collection(usersCollectionName)
       .authWithPassword(blockedStandardResp.email, blockedStandardResp.password);
-    const resps = await testFn({ pb: blockedStandardPb });
+    const recordIdsByCollectionName = await setupTestFn();
+    const resps = await testFn({ pb: blockedStandardPb, recordIdsByCollectionName });
     expect(resps.every((resp) => resp.success)).toBe(false);
   });
 });
