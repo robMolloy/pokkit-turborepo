@@ -1,0 +1,75 @@
+name: Pokkit Turborepo Deps Cache on Merge
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: pokkit-turborepo-deps-cache-main
+  cancel-in-progress: true
+
+env:
+  GO_VERSION: "1.27.0"
+  PNPM_VERSION: "9"
+  NODE_VERSION: "22"
+
+jobs:
+  push_deps_image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lowercase GHCR image name
+        run: echo "IMAGE_NAME=ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - name: Write ephemeral Dockerfile
+        run: |
+          cat > .deps-cache.Dockerfile <<'DOCKERFILE'
+          FROM node:22-bookworm
+
+          ARG GO_VERSION
+          ARG PNPM_VERSION
+
+          RUN apt-get update \
+            && apt-get install -y --no-install-recommends ca-certificates curl \
+            && rm -rf /var/lib/apt/lists/*
+
+          RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" \
+            | tar -C /usr/local -xz
+          ENV PATH="/usr/local/go/bin:${PATH}"
+
+          RUN corepack enable \
+            && corepack prepare "pnpm@${PNPM_VERSION}" --activate
+
+          WORKDIR /workspace
+          COPY . .
+
+          RUN pnpm install --frozen-lockfile \
+            && go mod download
+          DOCKERFILE
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .deps-cache.Dockerfile
+          push: true
+          build-args: |
+            GO_VERSION=${{ env.GO_VERSION }}
+            PNPM_VERSION=${{ env.PNPM_VERSION }}
+          tags: |
+            ${{ env.IMAGE_NAME }}:main
+            ${{ env.IMAGE_NAME }}:main-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.repositoryUrl }}
+            org.opencontainers.image.revision=${{ github.sha }}
