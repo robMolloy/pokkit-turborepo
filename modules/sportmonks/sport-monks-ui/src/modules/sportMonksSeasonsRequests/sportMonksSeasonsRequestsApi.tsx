@@ -1,5 +1,4 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
-import { buildSportMonksApiRequestErrorMessages } from "@/lib/sportMonksApiRequestErrorMessages";
 import {
   sportMonksSeasonsRequestSchema,
   sportMonksSeasonsRequestsCollectionName,
@@ -29,12 +28,9 @@ export const createSportMonksSeasonsRequest = async (p: { pb: PocketBase }) => {
     return {
       success: false,
       error,
-      messages: buildSportMonksApiRequestErrorMessages({
-        error,
-        messages: [
-          "Failed to create sport monks seasons request in createSportMonksSeasonsRequest",
-        ],
-      }),
+      messages: [
+        "Failed to create sport monks seasons request in createSportMonksSeasonsRequest",
+      ] as string[],
     };
   }
 };

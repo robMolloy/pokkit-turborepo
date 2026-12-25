@@ -1,5 +1,4 @@
 import { BatchService, PocketBase } from "@/config/pocketbaseConfig";
-import { buildSportMonksApiRequestErrorMessages } from "@/lib/sportMonksApiRequestErrorMessages";
 import {
   sportMonksMatchDetailsByFixtureIdRequestSchema,
   sportMonksMatchDetailsByFixtureIdRequestsCollectionName,
@@ -35,12 +34,9 @@ export const createSportMonksMatchDetailsByFixtureIdRequest = async (p: {
     return {
       success: false,
       error,
-      messages: buildSportMonksApiRequestErrorMessages({
-        error,
-        messages: [
-          "Failed to create sport monks match details by fixture id request in createSportMonksMatchDetailsByFixtureIdRequest",
-        ],
-      }),
+      messages: [
+        "Failed to create sport monks match details by fixture id request in createSportMonksMatchDetailsByFixtureIdRequest",
+      ] as string[],
     };
   }
 };
@@ -60,11 +56,6 @@ export const bulkCreateSportMonksMatchDetailsByFixtureIdRequest = async (p: {
 
   const successCount = resps.filter((resp) => resp.success).length;
   const failureCount = resps.filter((resp) => !resp.success).length;
-  const failedResponseMessages = [
-    ...new Set(
-      resps.filter((resp) => !resp.success).flatMap((resp) => resp.messages),
-    ),
-  ];
   const status = (() => {
     if (failureCount > 0 && successCount > 0) return "some_failed" as const;
     if (failureCount > 0) return "all_failed" as const;
@@ -88,7 +79,6 @@ export const bulkCreateSportMonksMatchDetailsByFixtureIdRequest = async (p: {
         messages: [
           "Some match details failed to create",
           `${failureCount} match details failed to create, ${successCount} match details created successfully`,
-          ...failedResponseMessages,
         ] as string[],
       } as const;
     return {
@@ -97,7 +87,6 @@ export const bulkCreateSportMonksMatchDetailsByFixtureIdRequest = async (p: {
       messages: [
         "All match details failed to create",
         `${failureCount} match details failed to create`,
-        ...failedResponseMessages,
       ] as string[],
     } as const;
   })();
