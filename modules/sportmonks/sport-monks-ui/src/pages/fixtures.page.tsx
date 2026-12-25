@@ -48,20 +48,21 @@ const DisplayFixtureCard = (p: {
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
-  const hasMatchDetail = p.matchDetail !== undefined;
-  const matchDetailsScore = hasMatchDetail
-    ? `${p.matchDetail.home_team_score} - ${p.matchDetail.away_team_score}`
-    : undefined;
+  const matchDetailsScore =
+    p.matchDetail !== undefined
+      ? `${p.matchDetail.home_team_score} - ${p.matchDetail.away_team_score}`
+      : undefined;
   const startingAtLabel = formatFixtureStartingAt(p.fixture.starting_at);
   return (
     <Card
       topLeft={
         <ErrorIndicator
-          status={hasMatchDetail ? "success" : "error"}
+          status={p.matchDetail !== undefined ? "success" : "error"}
           messages={
-            hasMatchDetail ? ["Match details loaded"] : ["Match details are missing"]
+            p.matchDetail !== undefined
+              ? ["Match details loaded"]
+              : ["Match details are missing"]
           }
-          className="-translate-x-1/2 -translate-y-1/2 size-3 shadow-md ring-2 ring-card"
         />
       }
       topRight={p.topRight}
