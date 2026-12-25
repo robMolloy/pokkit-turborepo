@@ -5,6 +5,7 @@ const innerSchema = outerSchema;
 const messageObjSchema = z.object({ message: z.string() });
 const errorSchema = z.object({
   message: z.string().optional(),
+  status: z.number(),
   response: z.object({
     data: outerSchema.transform((outerObj) => {
       const messages: string[] = [];
@@ -42,6 +43,12 @@ export const extractMessageFromPbError = (p: { error: unknown }) => {
   const initMessages = parsed.data.response.data.messages;
   const messageAsArray = parsed.data.message ? [parsed.data.message] : [];
   const messages = [...messageAsArray, ...initMessages];
+
+  if (parsed.data.status === 400) {
+    messages.push(
+      "something went wrong, you may not have the correct permissions to perform this action",
+    );
+  }
 
   if (messages.length === 0) return;
   return messages;
