@@ -3,6 +3,7 @@ import { cn } from "@repo/pokkit-shadcn";
 const statusClassNameLookup = {
   error: "bg-destructive",
   warning: "bg-warning",
+  pending: "bg-warning",
   success: "bg-success",
 } as const;
 
