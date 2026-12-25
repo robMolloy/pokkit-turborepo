@@ -1,0 +1,60 @@
+name: Restore main dependencies on Pull Request
+
+on:
+  workflow_call:
+    inputs:
+      base_sha:
+        description: Base branch commit SHA for cache keys (from the pull request).
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    name: Restore PNPM and Go dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: false
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Restore PNPM dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-main-node22-pnpm12-${{ inputs.base_sha }}
+          restore-keys: |
+            pnpm-main-node22-pnpm12-
+
+      - name: Restore Go dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/go/pkg/mod
+          key: go-main-${{ inputs.base_sha }}
+          restore-keys: |
+            go-main-
+
+      - name: Install PNPM dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Go dependencies
+        run: go mod download

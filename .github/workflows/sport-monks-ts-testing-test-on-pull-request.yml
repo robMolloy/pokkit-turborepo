@@ -10,9 +10,6 @@ on:
       - labeled
       - unlabeled
 
-permissions:
-  contents: read
-
 jobs:
   test:
     if: >-
@@ -38,43 +35,19 @@ jobs:
             echo "VITE_SPORTMONKS_API_TOKEN=$VITE_SPORTMONKS_API_TOKEN_SECRET" >> "$GITHUB_ENV"
           fi
 
-      - name: Setup PNPM
-        uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v3
         with:
-          version: 12.23.0
+          version: 9
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: false
+          cache: "pnpm"
 
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
-          cache: false
+          go-version: "1.27.0"
+          cache-dependency-path: go.sum
 
-      - name: Restore PNPM dependency cache
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.local/share/pnpm/store
-          key: pnpm-main-node22-pnpm12-${{ github.event.pull_request.base.sha }}
-          restore-keys: |
-            pnpm-main-node22-pnpm12-
-
-      - name: Restore Go dependency cache
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/go/pkg/mod
-          key: go-main-${{ github.event.pull_request.base.sha }}
-          restore-keys: |
-            go-main-
-
-      - name: Install PNPM dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Go dependencies
-        run: go mod download
-
+      - run: pnpm i
       - run: pnpm run test-once --filter=sport-monks-ts-testing

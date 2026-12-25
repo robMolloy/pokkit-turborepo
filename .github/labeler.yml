@@ -70,6 +70,12 @@ sport-monks-ts-testing-test-on-pull-request:
       - any-glob-to-any-file:
           - ".github/workflows/sport-monks-ts-testing-test-on-pull-request.yml"
 
+sport-monks-ts-testing-test-on-pull-request-with-deps-cache:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/sport-monks-ts-testing-test-on-pull-request-with-deps-cache.yml"
+          - ".github/workflows/pokkit-turborepo-deps-cache-on-pull-request.yml"
+
 sport-monks-ui:
   - changed-files:
       - any-glob-to-any-file:
