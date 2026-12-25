@@ -1,4 +1,5 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
+import { buildSportMonksApiRequestErrorMessages } from "@/lib/sportMonksApiRequestErrorMessages";
 import { TSportMonksFixturesBySeasonIdRequest } from "../sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsCollection";
 import {
   sportMonksFixtureSchema,
@@ -30,7 +31,10 @@ export const createSportMonksFixture = async (p: {
     return {
       success: false,
       error,
-      messages: ["Failed to create sport monks fixture in createSportMonksFixture"] as string[],
+      messages: buildSportMonksApiRequestErrorMessages({
+        error,
+        messages: ["Failed to create sport monks fixture in createSportMonksFixture"],
+      }),
     };
   }
 };
