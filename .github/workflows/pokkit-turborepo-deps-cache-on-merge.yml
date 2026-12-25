@@ -33,13 +33,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: false
 
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-          cache: false
 
       - name: Install PNPM dependencies
         run: pnpm install --frozen-lockfile

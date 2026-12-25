@@ -70,7 +70,7 @@ sport-monks-ts-testing-test-on-pull-request:
       - any-glob-to-any-file:
           - ".github/workflows/sport-monks-ts-testing-test-on-pull-request.yml"
 
-sport-monks-ts-testing-test-on-pull-request-with-deps-cache:
+sport-monks-ts-testing-pr-deps-cache:
   - changed-files:
       - any-glob-to-any-file:
           - ".github/workflows/sport-monks-ts-testing-test-on-pull-request-with-deps-cache.yml"

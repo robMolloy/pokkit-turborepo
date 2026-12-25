@@ -18,7 +18,7 @@ jobs:
     if: >-
       contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing')
       || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-test-on-pull-request')
-      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-test-on-pull-request-with-deps-cache')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-pr-deps-cache')
       || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-app')
       || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-plugin')
       || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-helpers')
@@ -48,13 +48,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: false
 
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-          cache: false
 
       - name: Restore PNPM dependency cache
         uses: actions/cache/restore@v4
