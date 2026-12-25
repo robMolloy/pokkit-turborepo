@@ -3,9 +3,15 @@ import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
+import {
+  toastSportMonksRequestResult,
+  useToastOnSportMonksTerminalResponses,
+} from "@/modules/SportMonksData/useToastOnSportMonksTerminalResponses";
 import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
+import { useSportMonksLeaguesResponsesStore } from "@/modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import { TSportMonksSeason } from "@/modules/sportMonksSeasons/sportMonksSeasonsCollection";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
+import { useSportMonksSeasonsResponsesStore } from "@/modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import {
   Button,
   Card,
@@ -47,6 +53,21 @@ const IndexPage = () => {
 
   const { groupedSeasonsByLeagueId, sportMonksLeaguesStore } = useSportMonksData();
 
+  const sportMonksLeaguesResponsesStore = useSportMonksLeaguesResponsesStore();
+  const sportMonksSeasonsResponsesStore = useSportMonksSeasonsResponsesStore();
+
+  useToastOnSportMonksTerminalResponses({
+    responses: sportMonksLeaguesResponsesStore.data,
+    successMessage: "Sport Monks leagues fetch completed successfully",
+    failedMessage: "Sport Monks leagues fetch failed",
+  });
+
+  useToastOnSportMonksTerminalResponses({
+    responses: sportMonksSeasonsResponsesStore.data,
+    successMessage: "Sport Monks seasons fetch completed successfully",
+    failedMessage: "Sport Monks seasons fetch failed",
+  });
+
   const configStore = useConfigStore();
 
   return (
@@ -56,8 +77,22 @@ const IndexPage = () => {
           <h1>Leagues </h1>
 
           <div className="flex gap-2">
-            <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
-            <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
+            <Button
+              onClick={async () => {
+                const resp = await createSportMonksLeaguesRequest({ pb });
+                toastSportMonksRequestResult(resp);
+              }}
+            >
+              Create Leagues
+            </Button>
+            <Button
+              onClick={async () => {
+                const resp = await createSportMonksSeasonsRequest({ pb });
+                toastSportMonksRequestResult(resp);
+              }}
+            >
+              Create Seasons
+            </Button>
           </div>
         </div>
 
