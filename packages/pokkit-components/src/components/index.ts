@@ -13,5 +13,6 @@ export * from "./Card";
 export * from "./SimpleCard";
 export * from "./SimpleHoverCard";
 export * from "./StatusIndicator";
+export * from "./ErrorIndicator";
 export * from "./ThemeToggle";
 export * from "./SidebarToggle";
