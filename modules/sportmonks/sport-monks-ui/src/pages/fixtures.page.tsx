@@ -11,6 +11,7 @@ import {
   Button,
   Card,
   DisplayAnything,
+  ErrorIndicator,
   MainLayout,
   SimpleHoverCard,
 } from "@repo/pokkit-components";
@@ -47,10 +48,25 @@ const DisplayFixtureCard = (p: {
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
-  const matchDetailsScore = `${p.matchDetail?.home_team_score} - ${p.matchDetail?.away_team_score}`;
+  const hasMatchDetail = p.matchDetail !== undefined;
+  const matchDetailsScore = hasMatchDetail
+    ? `${p.matchDetail.home_team_score} - ${p.matchDetail.away_team_score}`
+    : undefined;
   const startingAtLabel = formatFixtureStartingAt(p.fixture.starting_at);
   return (
-    <Card topRight={p.topRight} bottomLeft={p.bottomLeft}>
+    <Card
+      topLeft={
+        <ErrorIndicator
+          status={hasMatchDetail ? "success" : "error"}
+          messages={
+            hasMatchDetail ? ["Match details loaded"] : ["Match details are missing"]
+          }
+          className="-translate-x-1/2 -translate-y-1/2 size-3 shadow-md ring-2 ring-card"
+        />
+      }
+      topRight={p.topRight}
+      bottomLeft={p.bottomLeft}
+    >
       <CardHeader>
         <CardTitle>
           <div className="text-center">{p.fixture.fixture_name}</div>
