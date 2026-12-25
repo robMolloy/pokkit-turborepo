@@ -34,14 +34,28 @@ const errorSchema = z.object({
   }),
 });
 
+const pocketBasePermissionsErrorMessage =
+  "Something went wrong, you may not have the correct permissions to perform this action";
+
+export const getPocketBaseErrorStatus = (error: unknown) => {
+  if (!error || typeof error !== "object") return undefined;
+  const status = (error as { status?: unknown }).status;
+  return typeof status === "number" ? status : undefined;
+};
+
 export const extractMessageFromPbError = (p: { error: unknown }) => {
   const parsed = errorSchema.safeParse(p.error);
 
-  if (!parsed.success) return;
+  const messages: string[] = [];
+  if (parsed.success) {
+    const initMessages = parsed.data.response.data.messages;
+    const messageAsArray = parsed.data.message ? [parsed.data.message] : [];
+    messages.push(...messageAsArray, ...initMessages);
+  }
 
-  const initMessages = parsed.data.response.data.messages;
-  const messageAsArray = parsed.data.message ? [parsed.data.message] : [];
-  const messages = [...messageAsArray, ...initMessages];
+  if (getPocketBaseErrorStatus(p.error) === 400) {
+    messages.push(pocketBasePermissionsErrorMessage);
+  }
 
   if (messages.length === 0) return;
   return messages;
