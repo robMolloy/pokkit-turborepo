@@ -1,0 +1,80 @@
+name: Sport Monks TS Testing on Pull Request (Cached Main Dependencies)
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-testing-test-on-pull-request')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-app')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-pb-plugin')
+      || contains(github.event.pull_request.labels.*.name, 'sport-monks-ts-helpers')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # VITE_ name is required for Vitest. Only set when a secret exists so we do not
+      # override sport-monks-ts-testing/.env with an empty job env var.
+      - name: Apply Sport Monks API token from secret
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+          VITE_SPORTMONKS_API_TOKEN_SECRET: ${{ secrets.VITE_SPORTMONKS_API_TOKEN }}
+        run: |
+          if [ -n "$SPORTMONKS_API_TOKEN" ]; then
+            echo "VITE_SPORTMONKS_API_TOKEN=$SPORTMONKS_API_TOKEN" >> "$GITHUB_ENV"
+          elif [ -n "$VITE_SPORTMONKS_API_TOKEN_SECRET" ]; then
+            echo "VITE_SPORTMONKS_API_TOKEN=$VITE_SPORTMONKS_API_TOKEN_SECRET" >> "$GITHUB_ENV"
+          fi
+
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: false
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Restore PNPM dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-main-node22-pnpm12-${{ github.event.pull_request.base.sha }}
+          restore-keys: |
+            pnpm-main-node22-pnpm12-
+
+      - name: Restore Go dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/go/pkg/mod
+          key: go-main-${{ github.event.pull_request.base.sha }}
+          restore-keys: |
+            go-main-
+
+      - name: Install PNPM dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Go dependencies
+        run: go mod download
+
+      - run: pnpm run test-once --filter=sport-monks-ts-testing
