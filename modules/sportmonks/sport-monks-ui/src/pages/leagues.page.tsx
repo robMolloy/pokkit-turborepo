@@ -1,4 +1,5 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { showSportMonksRequestResultToast } from "@/lib/showSportMonksRequestResultToast";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
@@ -56,8 +57,22 @@ const IndexPage = () => {
           <h1>Leagues </h1>
 
           <div className="flex gap-2">
-            <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
-            <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
+            <Button
+              onClick={async () => {
+                const resp = await createSportMonksLeaguesRequest({ pb });
+                showSportMonksRequestResultToast(resp);
+              }}
+            >
+              Create Leagues
+            </Button>
+            <Button
+              onClick={async () => {
+                const resp = await createSportMonksSeasonsRequest({ pb });
+                showSportMonksRequestResultToast(resp);
+              }}
+            >
+              Create Seasons
+            </Button>
           </div>
         </div>
 
