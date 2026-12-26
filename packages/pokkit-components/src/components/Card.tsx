@@ -5,7 +5,7 @@ import * as React from "react";
 export const CardGrid = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     className={cn(
-      "grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible pt-3 pr-3",
+      "grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center overflow-visible p-3",
       className,
     )}
     {...props}
@@ -33,11 +33,13 @@ export const Card = (props: CardProps) => {
       onClick={onClick}
       {...rest}
     >
-      {topLeft && <div className="absolute top-0 left-0 z-10">{topLeft}</div>}
-      {topRight && <div className="absolute top-0 right-0 z-10">{topRight}</div>}
       {children}
-      {bottomLeft && <div className="absolute bottom-0 left-0 z-10">{bottomLeft}</div>}
-      {bottomRight && <div className="absolute bottom-0 right-0 z-10">{bottomRight}</div>}
+      {topLeft && (
+        <div className="absolute top-0 left-0 z-10">{topLeft}</div>
+      )}
+      {topRight && <div className="absolute top-0 right-0">{topRight}</div>}
+      {bottomLeft && <div className="absolute bottom-0 left-0">{bottomLeft}</div>}
+      {bottomRight && <div className="absolute bottom-0 right-0">{bottomRight}</div>}
     </ShadcnCard>
   );
 };
