@@ -10,6 +10,7 @@ import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sp
 import {
   Button,
   Card,
+  CardGrid,
   DisplayAnything,
   ErrorIndicator,
   MainLayout,
@@ -237,7 +238,7 @@ const FixturesPage = () => {
               <h2>
                 {league?.leagueName}: {season?.season_name}
               </h2>
-              <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+              <CardGrid>
                 {fixtures.map((fixture) => {
                   const matchDetail =
                     indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
@@ -282,7 +283,7 @@ const FixturesPage = () => {
                     />
                   );
                 })}
-              </div>
+              </CardGrid>
             </div>
           );
         })}
