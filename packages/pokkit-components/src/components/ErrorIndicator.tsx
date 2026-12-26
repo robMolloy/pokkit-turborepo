@@ -30,7 +30,7 @@ export const ErrorIndicator = (p: {
           <span
             role="status"
             className={cn(
-              "size-2.5 shrink-0 cursor-default rounded-full",
+              "inline-block size-2.5 shrink-0 cursor-default rounded-full",
               statusClassNameLookup[p.status],
               p.className,
             )}

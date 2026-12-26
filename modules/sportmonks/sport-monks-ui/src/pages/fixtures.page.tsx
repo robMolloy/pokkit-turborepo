@@ -10,7 +10,9 @@ import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sp
 import {
   Button,
   Card,
+  CardGrid,
   DisplayAnything,
+  ErrorIndicator,
   MainLayout,
   SimpleHoverCard,
 } from "@repo/pokkit-components";
@@ -47,10 +49,26 @@ const DisplayFixtureCard = (p: {
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
-  const matchDetailsScore = `${p.matchDetail?.home_team_score} - ${p.matchDetail?.away_team_score}`;
+  const matchDetailsScore =
+    p.matchDetail !== undefined
+      ? `${p.matchDetail.home_team_score} - ${p.matchDetail.away_team_score}`
+      : undefined;
   const startingAtLabel = formatFixtureStartingAt(p.fixture.starting_at);
   return (
-    <Card topRight={p.topRight} bottomLeft={p.bottomLeft}>
+    <Card
+      topLeft={
+        <ErrorIndicator
+          status={p.matchDetail !== undefined ? "success" : "error"}
+          messages={
+            p.matchDetail !== undefined
+              ? ["Match details loaded"]
+              : ["Match details are missing"]
+          }
+        />
+      }
+      topRight={p.topRight}
+      bottomLeft={p.bottomLeft}
+    >
       <CardHeader>
         <CardTitle>
           <div className="text-center">{p.fixture.fixture_name}</div>
@@ -220,7 +238,7 @@ const FixturesPage = () => {
               <h2>
                 {league?.leagueName}: {season?.season_name}
               </h2>
-              <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
+              <CardGrid>
                 {fixtures.map((fixture) => {
                   const matchDetail =
                     indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
@@ -265,7 +283,7 @@ const FixturesPage = () => {
                     />
                   );
                 })}
-              </div>
+              </CardGrid>
             </div>
           );
         })}
