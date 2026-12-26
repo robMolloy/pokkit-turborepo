@@ -37,9 +37,9 @@ export const Card = (props: CardProps) => {
       {topLeft && (
         <div className="absolute top-0 left-0 z-10">{topLeft}</div>
       )}
-      {topRight && <div className="absolute top-0 right-0 z-10">{topRight}</div>}
-      {bottomLeft && <div className="absolute bottom-0 left-0 z-10">{bottomLeft}</div>}
-      {bottomRight && <div className="absolute bottom-0 right-0 z-10">{bottomRight}</div>}
+      {topRight && <div className="absolute top-0 right-0">{topRight}</div>}
+      {bottomLeft && <div className="absolute bottom-0 left-0">{bottomLeft}</div>}
+      {bottomRight && <div className="absolute bottom-0 right-0">{bottomRight}</div>}
     </ShadcnCard>
   );
 };
