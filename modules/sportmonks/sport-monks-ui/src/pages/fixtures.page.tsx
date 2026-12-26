@@ -71,7 +71,7 @@ const DisplayFixtureCard = (p: {
           ) : null}
           {p.matchDetail !== undefined ? (
             <div className="text-center text-lg font-semibold mt-1">
-              {p.matchDetail.home_team_score} - {p.matchDetail.away_team_score}
+              {`${p.matchDetail.home_team_score} - ${p.matchDetail.away_team_score}`}
             </div>
           ) : null}
         </CardTitle>
