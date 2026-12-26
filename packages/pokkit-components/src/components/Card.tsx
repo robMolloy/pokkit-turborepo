@@ -33,11 +33,11 @@ export const Card = (props: CardProps) => {
       onClick={onClick}
       {...rest}
     >
+      {children}
       {topLeft && (
-        <div className="absolute top-0 left-0 z-10 -translate-x-1/2 -translate-y-1/2">{topLeft}</div>
+        <div className="absolute top-0 left-0 z-10">{topLeft}</div>
       )}
       {topRight && <div className="absolute top-0 right-0 z-10">{topRight}</div>}
-      {children}
       {bottomLeft && <div className="absolute bottom-0 left-0 z-10">{bottomLeft}</div>}
       {bottomRight && <div className="absolute bottom-0 right-0 z-10">{bottomRight}</div>}
     </ShadcnCard>
