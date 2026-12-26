@@ -1,5 +1,6 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
+import { formatDateAndTime } from "@/lib/dateUtils";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
@@ -35,13 +36,6 @@ import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
-const formatFixtureStartingAt = (startingAt: string | undefined) => {
-  if (!startingAt) return undefined;
-  const date = new Date(startingAt);
-  if (Number.isNaN(date.getTime())) return startingAt;
-  return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-};
-
 const DisplayFixtureCard = (p: {
   fixture: TSportMonksFixture;
   league?: TSportMonksLeague;
@@ -49,7 +43,7 @@ const DisplayFixtureCard = (p: {
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
-  const startingAtLabel = formatFixtureStartingAt(p.fixture.starting_at);
+  const startingAtLabel = formatDateAndTime(p.fixture.starting_at);
   return (
     <Card
       topLeft={
