@@ -1,7 +1,6 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { formatDateAndTime } from "@/lib/dateUtils";
-import { formatHomeAwayScore } from "@/lib/stringUtils";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
@@ -72,11 +71,7 @@ const DisplayFixtureCard = (p: {
           ) : null}
           {p.matchDetail !== undefined ? (
             <div className="text-center text-lg font-semibold mt-1">
-              {formatHomeAwayScore(
-                p.matchDetail.home_team_score,
-                p.matchDetail.away_team_score,
-                `{home} - {away}`,
-              )}
+              {p.matchDetail.home_team_score} - {p.matchDetail.away_team_score}
             </div>
           ) : null}
         </CardTitle>
