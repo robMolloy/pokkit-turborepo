@@ -57,6 +57,7 @@ const DisplayFixtureCard = (p: {
   return (
     <Card
       topLeft={
+        <div className="p-2">
         <ErrorIndicator
           status={p.matchDetail !== undefined ? "success" : "error"}
           messages={
@@ -65,6 +66,7 @@ const DisplayFixtureCard = (p: {
               : ["Match details are missing"]
           }
         />
+        </div>
       }
       topRight={p.topRight}
       bottomLeft={p.bottomLeft}
