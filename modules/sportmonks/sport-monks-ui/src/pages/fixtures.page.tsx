@@ -40,30 +40,13 @@ const DisplayFixtureCard = (p: {
   fixture: TSportMonksFixture;
   league?: TSportMonksLeague;
   matchDetail?: TSportMonksMatchDetail;
-  isDev: boolean;
+  topLeft?: React.ReactNode;
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
   const startingAtLabel = formatDateAndTime(p.fixture.starting_at);
   return (
-    <Card
-      topLeft={
-        !!p.isDev && (
-          <div className="p-2">
-            <ErrorIndicator
-              status={p.matchDetail !== undefined ? "success" : "error"}
-              messages={
-                p.matchDetail !== undefined
-                  ? ["Match details loaded"]
-                  : ["Match details are missing"]
-              }
-            />
-          </div>
-        )
-      }
-      topRight={p.topRight}
-      bottomLeft={p.bottomLeft}
-    >
+    <Card topLeft={p.topLeft} topRight={p.topRight} bottomLeft={p.bottomLeft}>
       <CardHeader>
         <CardTitle>
           <div className="text-center">{p.fixture.fixture_name}</div>
@@ -246,7 +229,20 @@ const FixturesPage = () => {
                       fixture={fixture}
                       league={league}
                       matchDetail={matchDetail}
-                      isDev={configStore.data.isDev}
+                      topLeft={
+                        configStore.data.isDev ? (
+                          <div className="p-2">
+                            <ErrorIndicator
+                              status={matchDetail !== undefined ? "success" : "error"}
+                              messages={
+                                matchDetail !== undefined
+                                  ? ["Match details loaded"]
+                                  : ["Match details are missing"]
+                              }
+                            />
+                          </div>
+                        ) : undefined
+                      }
                       topRight={
                         <Checkbox
                           className={cn(
