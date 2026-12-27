@@ -40,6 +40,7 @@ const DisplayFixtureCard = (p: {
   fixture: TSportMonksFixture;
   league?: TSportMonksLeague;
   matchDetail?: TSportMonksMatchDetail;
+  isDev: boolean;
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
@@ -47,16 +48,18 @@ const DisplayFixtureCard = (p: {
   return (
     <Card
       topLeft={
-        <div className="p-2">
-          <ErrorIndicator
-            status={p.matchDetail !== undefined ? "success" : "error"}
-            messages={
-              p.matchDetail !== undefined
-                ? ["Match details loaded"]
-                : ["Match details are missing"]
-            }
-          />
-        </div>
+        !!p.isDev && (
+          <div className="p-2">
+            <ErrorIndicator
+              status={p.matchDetail !== undefined ? "success" : "error"}
+              messages={
+                p.matchDetail !== undefined
+                  ? ["Match details loaded"]
+                  : ["Match details are missing"]
+              }
+            />
+          </div>
+        )
       }
       topRight={p.topRight}
       bottomLeft={p.bottomLeft}
@@ -243,6 +246,7 @@ const FixturesPage = () => {
                       fixture={fixture}
                       league={league}
                       matchDetail={matchDetail}
+                      isDev={configStore.data.isDev}
                       topRight={
                         <Checkbox
                           className={cn(
