@@ -43,10 +43,16 @@ const DisplayFixtureCard = (p: {
   topLeft?: React.ReactNode;
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
+  bottomRight?: React.ReactNode;
 }) => {
   const startingAtLabel = formatDateAndTime(p.fixture.starting_at);
   return (
-    <Card topLeft={p.topLeft} topRight={p.topRight} bottomLeft={p.bottomLeft}>
+    <Card
+      topLeft={p.topLeft}
+      topRight={p.topRight}
+      bottomLeft={p.bottomLeft}
+      bottomRight={p.bottomRight}
+    >
       <CardHeader>
         <CardTitle>
           <div className="text-center">{p.fixture.fixture_name}</div>
