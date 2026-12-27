@@ -7,7 +7,13 @@ import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksF
 import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
-import { Button, DisplayAnything, MainLayout, SimpleHoverCard } from "@repo/pokkit-components";
+import {
+  Button,
+  DisplayAnything,
+  ErrorIndicator,
+  MainLayout,
+  SimpleHoverCard,
+} from "@repo/pokkit-components";
 import {
   buttonVariants,
   Checkbox,
@@ -198,6 +204,28 @@ const IndexPage = () => {
                         fixtures={groupedFixturesBySeasonId?.[seasonId]}
                         onClick={() =>
                           appNavigation.navigateToFixtures({ seasonId: String(seasonId) })
+                        }
+                        topLeft={
+                          configStore.data.isDev && (
+                            <div className="p-2">
+                              {(() => {
+                                const messages: string[] = [];
+                                if (!league) messages.push("League is missing");
+                                if (groupedFixturesBySeasonId === undefined)
+                                  messages.push("Fixtures are missing");
+                                const hasMissingData = messages.length > 0;
+                                if (!hasMissingData) {
+                                  messages.push("League and fixtures loaded");
+                                }
+                                return (
+                                  <ErrorIndicator
+                                    status={hasMissingData ? "error" : "success"}
+                                    messages={messages}
+                                  />
+                                );
+                              })()}
+                            </div>
+                          )
                         }
                         topRight={
                           <Checkbox

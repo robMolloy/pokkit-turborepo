@@ -1,9 +1,11 @@
+import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksTeamsStore } from "@/modules/sportMonksTeams/sportMonksTeamsStore";
-import { MainLayout } from "@repo/pokkit-components";
-import { Card, CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
+import { Card, ErrorIndicator, MainLayout } from "@repo/pokkit-components";
+import { CardContent, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
 
 const TeamsPage = () => {
   const sportMonksTeamsStore = useSportMonksTeamsStore();
+  const configStore = useConfigStore();
   const teams = sportMonksTeamsStore.data;
 
   return (
@@ -21,7 +23,29 @@ const TeamsPage = () => {
             <p className="text-muted-foreground">{teams.length} team(s)</p>
             <div className="grid grid-cols-[repeat(auto-fill,200px)] gap-4 justify-center">
               {teams.map((team) => (
-                <Card key={team.id}>
+                <Card
+                  key={team.id}
+                  topLeft={
+                    configStore.data.isDev && (
+                      <div className="p-2">
+                        {(() => {
+                          const messages: string[] = [];
+                          if (!team.teamImageUrl) messages.push("Team image URL is missing");
+                          const hasMissingData = messages.length > 0;
+                          if (!hasMissingData) {
+                            messages.push("Team data loaded");
+                          }
+                          return (
+                            <ErrorIndicator
+                              status={hasMissingData ? "error" : "success"}
+                              messages={messages}
+                            />
+                          );
+                        })()}
+                      </div>
+                    )
+                  }
+                >
                   <CardHeader>
                     <CardTitle className="text-base">{team.name}</CardTitle>
                     <p className="text-muted-foreground text-sm">ID: {team.team_id}</p>

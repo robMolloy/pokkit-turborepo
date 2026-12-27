@@ -10,6 +10,7 @@ import {
   Button,
   Card,
   DisplayAnything,
+  ErrorIndicator,
   MainLayout,
   SimpleHoverCard,
 } from "@repo/pokkit-components";
@@ -19,12 +20,14 @@ const DisplayLeagueCard = (p: {
   league: TSportMonksLeague;
   seasons?: TSportMonksSeason[];
   onClick: () => void;
+  topLeft?: React.ReactNode;
   bottomLeft?: React.ReactNode;
 }) => {
   return (
     <Card
       className="hover:bg-secondary cursor-pointer"
       onClick={p.onClick}
+      topLeft={p.topLeft}
       bottomLeft={p.bottomLeft}
     >
       <CardHeader>
@@ -71,6 +74,27 @@ const IndexPage = () => {
                 appNavigation.navigateToSeasons({
                   leagueId: String(league.sportmonks_leagueId),
                 })
+              }
+              topLeft={
+                configStore.data.isDev && (
+                  <div className="p-2">
+                    {(() => {
+                      const messages: string[] = [];
+                      if (groupedSeasonsByLeagueId === undefined)
+                        messages.push("Seasons are missing");
+                      const hasMissingData = messages.length > 0;
+                      if (!hasMissingData) {
+                        messages.push("League and seasons loaded");
+                      }
+                      return (
+                        <ErrorIndicator
+                          status={hasMissingData ? "error" : "success"}
+                          messages={messages}
+                        />
+                      );
+                    })()}
+                  </div>
+                )
               }
               bottomLeft={
                 configStore.data.isDev && (
