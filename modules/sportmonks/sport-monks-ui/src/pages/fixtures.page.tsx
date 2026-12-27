@@ -236,7 +236,7 @@ const FixturesPage = () => {
                       league={league}
                       matchDetail={matchDetail}
                       topLeft={
-                        configStore.data.isDev ? (
+                        configStore.data.isDev && (
                           <div className="p-2">
                             {(() => {
                               const messages: string[] = [];
@@ -256,7 +256,7 @@ const FixturesPage = () => {
                               );
                             })()}
                           </div>
-                        ) : undefined
+                        )
                       }
                       topRight={
                         <Checkbox
