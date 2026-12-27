@@ -4,7 +4,7 @@ import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixtu
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
 import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsCollection";
 import { TSportMonksTeam } from "@/modules/sportMonksTeams/sportMonksTeamsCollection";
-import { Button, DisplayAnything, MainLayout } from "@repo/pokkit-components";
+import { Button, DisplayAnything, ErrorIndicator, MainLayout } from "@repo/pokkit-components";
 import { Football } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
@@ -16,10 +16,12 @@ const MatchSummary = (p: {
   league?: TSportMonksLeague;
   homeTeam?: TSportMonksTeam;
   awayTeam?: TSportMonksTeam;
+  topLeft?: React.ReactNode;
   BottomRow?: React.ReactNode;
 }) => {
   return (
-    <div className="flex flex-col gap-2 p-2 ">
+    <div className="relative flex flex-col gap-2 p-2 ">
+      {p.topLeft && <div className="absolute top-0 left-0 z-10">{p.topLeft}</div>}
       <div className="flex justify-center text-muted-foreground text-sm">
         {p.league?.leagueName ?? p.fixture.sportmonks_league_id}
       </div>
@@ -202,6 +204,29 @@ const TodaysFixturesPage = () => {
                     league={league}
                     homeTeam={homeTeam}
                     awayTeam={awayTeam}
+                    topLeft={
+                      configStore.data.isDev && (
+                        <div className="p-2">
+                          {(() => {
+                            const messages: string[] = [];
+                            if (!league) messages.push("League is missing");
+                            if (!season) messages.push("Season is missing");
+                            if (matchDetails === undefined)
+                              messages.push("Match details are missing");
+                            const hasMissingData = messages.length > 0;
+                            if (!hasMissingData) {
+                              messages.push("League, season, and match details loaded");
+                            }
+                            return (
+                              <ErrorIndicator
+                                status={hasMissingData ? "error" : "success"}
+                                messages={messages}
+                              />
+                            );
+                          })()}
+                        </div>
+                      )
+                    }
                     BottomRow={
                       configStore.data.isDev && (
                         <div>
