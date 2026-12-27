@@ -6,6 +6,7 @@ import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
+import { TSportMonksSeason } from "@/modules/sportMonksSeasons/sportMonksSeasonsCollection";
 import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsCollection";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import {
@@ -39,6 +40,7 @@ import { toast } from "sonner";
 const DisplayFixtureCard = (p: {
   fixture: TSportMonksFixture;
   league?: TSportMonksLeague;
+  season?: TSportMonksSeason;
   matchDetail?: TSportMonksMatchDetail;
   isDev: boolean;
   topRight?: React.ReactNode;
@@ -50,14 +52,22 @@ const DisplayFixtureCard = (p: {
       topLeft={
         !!p.isDev && (
           <div className="p-2">
-            <ErrorIndicator
-              status={p.matchDetail !== undefined ? "success" : "error"}
-              messages={
-                p.matchDetail !== undefined
-                  ? ["Match details loaded"]
-                  : ["Match details are missing"]
+            {(() => {
+              const messages: string[] = [];
+              if (!p.league) messages.push("League is missing");
+              if (!p.season) messages.push("Season is missing");
+              if (p.matchDetail === undefined) messages.push("Match details are missing");
+              const hasMissingData = messages.length > 0;
+              if (!hasMissingData) {
+                messages.push("League, season, and match details loaded");
               }
-            />
+              return (
+                <ErrorIndicator
+                  status={hasMissingData ? "error" : "success"}
+                  messages={messages}
+                />
+              );
+            })()}
           </div>
         )
       }
@@ -245,6 +255,7 @@ const FixturesPage = () => {
                       key={fixture.id}
                       fixture={fixture}
                       league={league}
+                      season={season}
                       matchDetail={matchDetail}
                       isDev={configStore.data.isDev}
                       topRight={
