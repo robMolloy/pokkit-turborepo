@@ -232,14 +232,23 @@ const FixturesPage = () => {
                       topLeft={
                         configStore.data.isDev ? (
                           <div className="p-2">
-                            <ErrorIndicator
-                              status={matchDetail !== undefined ? "success" : "error"}
-                              messages={
-                                matchDetail !== undefined
-                                  ? ["Match details loaded"]
-                                  : ["Match details are missing"]
+                            {(() => {
+                              const messages: string[] = [];
+                              if (!league) messages.push("League is missing");
+                              if (!season) messages.push("Season is missing");
+                              if (matchDetail === undefined)
+                                messages.push("Match details are missing");
+                              const hasMissingData = messages.length > 0;
+                              if (!hasMissingData) {
+                                messages.push("League, season, and match details loaded");
                               }
-                            />
+                              return (
+                                <ErrorIndicator
+                                  status={hasMissingData ? "error" : "success"}
+                                  messages={messages}
+                                />
+                              );
+                            })()}
                           </div>
                         ) : undefined
                       }
