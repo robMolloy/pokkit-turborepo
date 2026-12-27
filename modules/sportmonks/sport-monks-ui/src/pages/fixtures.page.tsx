@@ -40,29 +40,18 @@ const DisplayFixtureCard = (p: {
   fixture: TSportMonksFixture;
   league?: TSportMonksLeague;
   matchDetail?: TSportMonksMatchDetail;
-  isDev: boolean;
+  topLeft?: React.ReactNode;
   topRight?: React.ReactNode;
   bottomLeft?: React.ReactNode;
+  bottomRight?: React.ReactNode;
 }) => {
   const startingAtLabel = formatDateAndTime(p.fixture.starting_at);
   return (
     <Card
-      topLeft={
-        !!p.isDev && (
-          <div className="p-2">
-            <ErrorIndicator
-              status={p.matchDetail !== undefined ? "success" : "error"}
-              messages={
-                p.matchDetail !== undefined
-                  ? ["Match details loaded"]
-                  : ["Match details are missing"]
-              }
-            />
-          </div>
-        )
-      }
+      topLeft={p.topLeft}
       topRight={p.topRight}
       bottomLeft={p.bottomLeft}
+      bottomRight={p.bottomRight}
     >
       <CardHeader>
         <CardTitle>
@@ -246,7 +235,29 @@ const FixturesPage = () => {
                       fixture={fixture}
                       league={league}
                       matchDetail={matchDetail}
-                      isDev={configStore.data.isDev}
+                      topLeft={
+                        configStore.data.isDev && (
+                          <div className="p-2">
+                            {(() => {
+                              const messages: string[] = [];
+                              if (!league) messages.push("League is missing");
+                              if (!season) messages.push("Season is missing");
+                              if (matchDetail === undefined)
+                                messages.push("Match details are missing");
+                              const hasMissingData = messages.length > 0;
+                              if (!hasMissingData) {
+                                messages.push("League, season, and match details loaded");
+                              }
+                              return (
+                                <ErrorIndicator
+                                  status={hasMissingData ? "error" : "success"}
+                                  messages={messages}
+                                />
+                              );
+                            })()}
+                          </div>
+                        )
+                      }
                       topRight={
                         <Checkbox
                           className={cn(
