@@ -48,7 +48,7 @@ const DisplayFixtureCard = (p: {
   return (
     <Card
       topLeft={
-        p.isDev ? (
+        !!p.isDev && (
           <div className="p-2">
             <ErrorIndicator
               status={p.matchDetail !== undefined ? "success" : "error"}
@@ -59,7 +59,7 @@ const DisplayFixtureCard = (p: {
               }
             />
           </div>
-        ) : undefined
+        )
       }
       topRight={p.topRight}
       bottomLeft={p.bottomLeft}
