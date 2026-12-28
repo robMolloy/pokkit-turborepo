@@ -46,7 +46,7 @@ export const extractMessageFromPbError = (p: { error: unknown }) => {
 
   if (parsed.data.status === 400) {
     messages.push(
-      "something went wrong, you may not have the correct permissions to perform this action",
+      "Something went wrong, you may not have the correct permissions to perform this action",
     );
   }
 

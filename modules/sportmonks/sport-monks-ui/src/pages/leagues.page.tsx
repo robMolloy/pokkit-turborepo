@@ -1,4 +1,5 @@
 import { pb } from "@/config/pocketbaseConfig";
+import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
@@ -14,6 +15,7 @@ import {
   SimpleHoverCard,
 } from "@repo/pokkit-components";
 import { CardContent, CardFooter, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
+import { toast } from "sonner";
 
 const DisplayLeagueCard = (p: {
   league: TSportMonksLeague;
@@ -56,8 +58,25 @@ const IndexPage = () => {
           <h1>Leagues </h1>
 
           <div className="flex gap-2">
-            <Button onClick={() => createSportMonksLeaguesRequest({ pb })}>Create Leagues</Button>
-            <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>Create Seasons</Button>
+            <Button
+              onClick={async () => {
+                const resp = await createSportMonksLeaguesRequest({ pb });
+                console.log("resp", resp);
+                const toastFn = resp.success ? toast.success : toast.error;
+                toastFn(...createToastProps(resp.messages));
+              }}
+            >
+              Create Leagues
+            </Button>
+            <Button
+              onClick={async () => {
+                const resp = await createSportMonksSeasonsRequest({ pb });
+                const toastFn = resp.success ? toast.success : toast.error;
+                toastFn(...createToastProps(resp.messages));
+              }}
+            >
+              Create Seasons
+            </Button>
           </div>
         </div>
 

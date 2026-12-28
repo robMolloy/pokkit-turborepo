@@ -3,6 +3,7 @@ import {
   sportMonksSeasonsRequestSchema,
   sportMonksSeasonsRequestsCollectionName,
 } from "./sportMonksSeasonsRequestsCollection";
+import { extractMessageFromPbError } from "@repo/pokkit-auth";
 
 export const createSportMonksSeasonsRequest = async (p: { pb: PocketBase }) => {
   try {
@@ -25,12 +26,12 @@ export const createSportMonksSeasonsRequest = async (p: { pb: PocketBase }) => {
       ] as string[],
     };
   } catch (error) {
-    return {
-      success: false,
-      error,
-      messages: [
-        "Failed to create sport monks seasons request in createSportMonksSeasonsRequest",
-      ] as string[],
-    };
+    const messagesResp = extractMessageFromPbError({ error });
+    const messages = [
+      "Failed to create sport monks seasons request in createSportMonksSeasonsRequest",
+      ...(messagesResp ?? []),
+    ];
+
+    return { success: false, error, messages } as const;
   }
 };
