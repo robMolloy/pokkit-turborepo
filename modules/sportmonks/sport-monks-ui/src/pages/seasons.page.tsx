@@ -62,7 +62,11 @@ const IndexPage = () => {
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span>Filters:</span>
-            <Button variant="link" onClick={() => setSearchParams({})} disabled={leagueIdString === null}>
+            <Button
+              variant="link"
+              onClick={() => setSearchParams({})}
+              disabled={leagueIdString === null}
+            >
               Clear all filters
             </Button>
           </div>
@@ -106,8 +110,7 @@ const IndexPage = () => {
               onClick={() =>
                 setSelectedSeasonIds(
                   new Set(
-                    sportMonksSeasonsStore.data?.map((season) => season.sportmonks_season_id) ??
-                      [],
+                    sportMonksSeasonsStore.data?.map((season) => season.sportmonks_season_id) ?? [],
                   ),
                 )
               }
