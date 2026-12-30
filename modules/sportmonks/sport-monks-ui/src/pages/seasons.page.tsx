@@ -6,6 +6,7 @@ import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
 import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
+import { SportMonksLeagueSelect } from "@/modules/sportMonksLeagues/SportMonksLeagueSelect";
 import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
 import { Button, DisplayAnything, MainLayout, SimpleHoverCard } from "@repo/pokkit-components";
 import {
@@ -16,18 +17,11 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
-
-const allLeaguesSelectValue = "__all__";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
@@ -45,6 +39,26 @@ const IndexPage = () => {
 
   const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<number>>(() => new Set());
   const selectedSeasonsCount = Array.from(selectedSeasonIds).length;
+
+  const leaguesForFilter = useMemo(() => {
+    if (!groupedSeasonsByLeagueId) return [];
+    return Object.keys(groupedSeasonsByLeagueId).map((leagueIdString) => {
+      const sportmonks_leagueId = Number(leagueIdString);
+      const league = indexedSportMonksLeagues?.[sportmonks_leagueId];
+      return {
+        sportmonks_leagueId,
+        leagueName: league?.leagueName ?? `Unknown League => ${sportmonks_leagueId}`,
+      };
+    });
+  }, [groupedSeasonsByLeagueId, indexedSportMonksLeagues]);
+
+  const effectiveSelectedLeagueId = useMemo(() => {
+    if (selectedLeagueId === undefined) return undefined;
+    if (leaguesForFilter.some((league) => league.sportmonks_leagueId === selectedLeagueId)) {
+      return selectedLeagueId;
+    }
+    return undefined;
+  }, [selectedLeagueId, leaguesForFilter]);
 
   const configStore = useConfigStore();
 
@@ -72,36 +86,14 @@ const IndexPage = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span>League:</span>
-            <Select
-              value={leagueIdString ?? allLeaguesSelectValue}
-              onValueChange={(value) => {
-                if (value === allLeaguesSelectValue) setSearchParams({});
-                else setSearchParams({ leagueId: value });
+            <SportMonksLeagueSelect
+              leagues={leaguesForFilter}
+              value={effectiveSelectedLeagueId}
+              onValueChange={(sportmonksLeagueId) => {
+                if (sportmonksLeagueId === undefined) setSearchParams({});
+                else setSearchParams({ leagueId: String(sportmonksLeagueId) });
               }}
-            >
-              <SelectTrigger className="w-[min(100%,28rem)]">
-                <SelectValue placeholder="All leagues" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
-                {Object.entries(groupedSeasonsByLeagueId ?? {})
-                  .sort(([leagueIdAString], [leagueIdBString]) => {
-                    const leagueIdA = Number(leagueIdAString);
-                    const leagueIdB = Number(leagueIdBString);
-                    return leagueIdA < leagueIdB ? -1 : 1;
-                  })
-                  .map(([leagueIdString]) => {
-                    const leagueId = Number(leagueIdString);
-                    const league = indexedSportMonksLeagues?.[leagueId];
-                    const label = `${league?.leagueName ?? `Unknown League => ${leagueId}`} (${leagueId})`;
-                    return (
-                      <SelectItem key={leagueIdString} value={leagueIdString}>
-                        {label}
-                      </SelectItem>
-                    );
-                  })}
-              </SelectContent>
-            </Select>
+            />
           </div>
 
           <div className="flex  gap-1 items-center justify-end">
@@ -179,8 +171,8 @@ const IndexPage = () => {
         <div className="flex flex-col gap-8">
           {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueIdString, seasons]) => {
             const leagueId = Number(leagueIdString);
-            const isSelected = selectedLeagueId === leagueId;
-            if (!isSelected && selectedLeagueId !== undefined) {
+            const isSelected = effectiveSelectedLeagueId === leagueId;
+            if (!isSelected && effectiveSelectedLeagueId !== undefined) {
               return <React.Fragment key={leagueIdString} />;
             }
 
