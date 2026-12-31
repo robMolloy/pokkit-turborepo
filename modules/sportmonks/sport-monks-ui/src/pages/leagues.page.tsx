@@ -1,6 +1,6 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
-import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
+import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";

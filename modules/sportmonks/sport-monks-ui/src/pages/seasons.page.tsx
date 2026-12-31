@@ -1,6 +1,7 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
-import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
+import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
+import { useAppSearchParams } from "@/modules/appHelpers/appSearchParams";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
@@ -25,7 +26,6 @@ import {
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
 import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
 const allLeaguesSelectValue = "__all__";
@@ -34,13 +34,13 @@ const LeagueSelect = (p1: {
   onChange: (value: TSportMonksLeague | undefined) => void;
   leagues: TSportMonksLeague[];
 }) => {
-  const parsedValue = p1.value === undefined ? "__all__" : p1.value.toString();
+  const parsedValue = p1.value === undefined ? allLeaguesSelectValue : p1.value.toString();
 
   return (
     <Select
       value={parsedValue}
       onValueChange={(value) => {
-        if (value === "__all__") return p1.onChange(undefined);
+        if (value === allLeaguesSelectValue) return p1.onChange(undefined);
 
         const newLeague = p1.leagues.find((league) => league.sportmonks_leagueId === Number(value));
         p1.onChange(newLeague);
@@ -50,7 +50,7 @@ const LeagueSelect = (p1: {
         <SelectValue placeholder="All leagues" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="__all__">All leagues</SelectItem>
+        <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
         {p1.leagues.map((league) => (
           <SelectItem key={league.id} value={league.sportmonks_leagueId.toString()}>
             {league.leagueName}
@@ -63,10 +63,7 @@ const LeagueSelect = (p1: {
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const leagueIdString = searchParams.get("leagueId");
-  const parsedLeagueId = leagueIdString === null ? Number.NaN : Number(leagueIdString);
-  const selectedLeagueId = Number.isNaN(parsedLeagueId) ? undefined : parsedLeagueId;
+  const appSearchParams = useAppSearchParams();
 
   const {
     groupedSeasonsByLeagueId,
@@ -97,8 +94,8 @@ const IndexPage = () => {
             <span>Filters:</span>
             <Button
               variant="link"
-              onClick={() => setSearchParams({})}
-              disabled={leagueIdString === null}
+              onClick={() => appSearchParams.clearParams()}
+              disabled={!appSearchParams.leagueId}
             >
               Clear all filters
             </Button>
@@ -106,11 +103,9 @@ const IndexPage = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span>League:</span>
             <LeagueSelect
-              value={selectedLeagueId}
+              value={appSearchParams.leagueId}
               onChange={(newLeague) => {
-                if (!newLeague) return setSearchParams({});
-
-                setSearchParams({ leagueId: newLeague.sportmonks_leagueId.toString() });
+                appSearchParams.setLeagueId(newLeague?.sportmonks_leagueId);
               }}
               leagues={
                 sportMonksLeaguesStore.data?.sort((leagueA, leagueB) => {
@@ -198,10 +193,9 @@ const IndexPage = () => {
         <div className="flex flex-col gap-8">
           {Object.entries(groupedSeasonsByLeagueId ?? {}).map(([leagueIdString, seasons]) => {
             const leagueId = Number(leagueIdString);
-            const isSelected = selectedLeagueId === leagueId;
-            if (!isSelected && selectedLeagueId !== undefined) {
+            const isSelected = appSearchParams.leagueId === leagueId;
+            if (!isSelected && appSearchParams.leagueId !== undefined)
               return <React.Fragment key={leagueIdString} />;
-            }
 
             const league = indexedSportMonksLeagues?.[leagueId];
 

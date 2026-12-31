@@ -7,12 +7,11 @@ export const useAppNavigation = () => {
     navigate("/leagues");
   };
 
-  const navigateToSeasons = (p: { leagueId: string }) => {
+  const navigateToSeasons = (p: { leagueId: string }) =>
     navigate(`/seasons?leagueId=${p.leagueId}`);
-  };
-  const navigateToFixtures = (p: { seasonId: string }) => {
+
+  const navigateToFixtures = (p: { seasonId: string }) =>
     navigate(`/fixtures?seasonId=${p.seasonId}`);
-  };
 
   return {
     navigateToLeagues,
