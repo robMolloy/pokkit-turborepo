@@ -121,36 +121,6 @@ const IndexPage = () => {
                 }) ?? []
               }
             />
-            <Select
-              value={leagueIdString ?? allLeaguesSelectValue}
-              onValueChange={(value) => {
-                if (value === allLeaguesSelectValue) setSearchParams({});
-                else setSearchParams({ leagueId: value });
-              }}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="All leagues" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={allLeaguesSelectValue}>All leagues</SelectItem>
-                {Object.entries(groupedSeasonsByLeagueId ?? {})
-                  .sort(([leagueIdAString], [leagueIdBString]) => {
-                    const leagueIdA = Number(leagueIdAString);
-                    const leagueIdB = Number(leagueIdBString);
-                    return leagueIdA < leagueIdB ? -1 : 1;
-                  })
-                  .map(([leagueIdString]) => {
-                    const leagueId = Number(leagueIdString);
-                    const league = indexedSportMonksLeagues?.[leagueId];
-                    const label = `${league?.leagueName ?? `Unknown League => ${leagueId}`} (${leagueId})`;
-                    return (
-                      <SelectItem key={leagueIdString} value={leagueIdString}>
-                        {label}
-                      </SelectItem>
-                    );
-                  })}
-              </SelectContent>
-            </Select>
           </div>
 
           <div className="flex  gap-1 items-center justify-end">
