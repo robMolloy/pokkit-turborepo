@@ -4,6 +4,7 @@ import { useAppNavigation } from "@/modules/appNavigation/appNavigation";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
+import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
 import { DisplaySeasonCard } from "@/modules/sportMonksSeasons/DisplaySeasonCard";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
 import { createSportMonksTeamsBySeasonIdRequest } from "@/modules/sportMonksTeamsBySeasonIdRequests/sportMonksTeamsBySeasonIdRequestsApi";
@@ -28,6 +29,37 @@ import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
 const allLeaguesSelectValue = "__all__";
+const LeagueSelect = (p1: {
+  value: number | undefined;
+  onChange: (value: TSportMonksLeague | undefined) => void;
+  leagues: TSportMonksLeague[];
+}) => {
+  const parsedValue = p1.value === undefined ? "__all__" : p1.value.toString();
+
+  return (
+    <Select
+      value={parsedValue}
+      onValueChange={(value) => {
+        if (value === "__all__") return p1.onChange(undefined);
+
+        const newLeague = p1.leagues.find((league) => league.sportmonks_leagueId === Number(value));
+        p1.onChange(newLeague);
+      }}
+    >
+      <SelectTrigger className="w-full">
+        <SelectValue placeholder="All leagues" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="__all__">All leagues</SelectItem>
+        {p1.leagues.map((league) => (
+          <SelectItem key={league.id} value={league.sportmonks_leagueId.toString()}>
+            {league.leagueName}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+};
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
@@ -41,6 +73,7 @@ const IndexPage = () => {
     indexedSportMonksLeagues,
     groupedFixturesBySeasonId,
     sportMonksSeasonsStore,
+    sportMonksLeaguesStore,
   } = useSportMonksData();
 
   const [selectedSeasonIds, setSelectedSeasonIds] = useState<Set<number>>(() => new Set());
@@ -72,6 +105,22 @@ const IndexPage = () => {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span>League:</span>
+            <LeagueSelect
+              value={selectedLeagueId}
+              onChange={(newLeague) => {
+                if (!newLeague) return setSearchParams({});
+
+                setSearchParams({ leagueId: newLeague.sportmonks_leagueId.toString() });
+              }}
+              leagues={
+                sportMonksLeaguesStore.data?.sort((leagueA, leagueB) => {
+                  const leagueIdA = leagueA.sportmonks_leagueId;
+                  const leagueIdB = leagueB.sportmonks_leagueId;
+
+                  return leagueIdA < leagueIdB ? -1 : 1;
+                }) ?? []
+              }
+            />
             <Select
               value={leagueIdString ?? allLeaguesSelectValue}
               onValueChange={(value) => {
@@ -79,7 +128,7 @@ const IndexPage = () => {
                 else setSearchParams({ leagueId: value });
               }}
             >
-              <SelectTrigger className="w-[min(100%,28rem)]">
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="All leagues" />
               </SelectTrigger>
               <SelectContent>
