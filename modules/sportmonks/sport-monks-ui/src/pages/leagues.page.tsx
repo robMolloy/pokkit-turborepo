@@ -3,46 +3,11 @@ import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
-import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
+import { DisplayLeagueCard } from "@/modules/sportMonksLeagues/DisplayLeagueCard";
 import { createSportMonksLeaguesRequest } from "@/modules/sportMonksLeaguesRequests/sportMonksLeaguesRequestsApi";
-import { TSportMonksSeason } from "@/modules/sportMonksSeasons/sportMonksSeasonsCollection";
 import { createSportMonksSeasonsRequest } from "@/modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsApi";
-import {
-  Button,
-  Card,
-  DisplayAnything,
-  MainLayout,
-  SimpleHoverCard,
-} from "@repo/pokkit-components";
-import { CardContent, CardFooter, CardHeader, CardTitle } from "@repo/pokkit-shadcn";
+import { Button, DisplayAnything, MainLayout, SimpleHoverCard } from "@repo/pokkit-components";
 import { toast } from "sonner";
-
-const DisplayLeagueCard = (p: {
-  league: TSportMonksLeague;
-  seasons?: TSportMonksSeason[];
-  onClick: () => void;
-  bottomLeft?: React.ReactNode;
-}) => {
-  return (
-    <Card
-      className="hover:bg-secondary cursor-pointer"
-      onClick={p.onClick}
-      bottomLeft={p.bottomLeft}
-    >
-      <CardHeader>
-        <CardTitle>{p.league.leagueName}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="bg-white rounded-sm p-2">
-          <img src={p.league.leagueImageUrl} />
-        </div>
-      </CardContent>
-      <CardFooter>
-        <div>Seasons: {p.seasons?.length ?? 0}</div>
-      </CardFooter>
-    </Card>
-  );
-};
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
@@ -61,7 +26,6 @@ const IndexPage = () => {
             <Button
               onClick={async () => {
                 const resp = await createSportMonksLeaguesRequest({ pb });
-                console.log("resp", resp);
                 const toastFn = resp.success ? toast.success : toast.error;
                 toastFn(...createToastProps(resp.messages));
               }}
