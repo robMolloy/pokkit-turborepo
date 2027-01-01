@@ -57,7 +57,7 @@ const FixturesPage = () => {
     <MainLayout>
       <div className="flex flex-col gap-4">
         <div className="flex justify-between">
-          <h1>Fixtures</h1>
+          <h1>Manage Fixtures</h1>
 
           <Button
             disabled={!appSearchParams.seasonId}

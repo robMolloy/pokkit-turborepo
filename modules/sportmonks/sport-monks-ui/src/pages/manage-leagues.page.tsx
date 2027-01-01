@@ -22,7 +22,7 @@ const IndexPage = () => {
     <MainLayout>
       <div className="flex flex-col gap-4">
         <div className="flex justify-between">
-          <h1>Leagues </h1>
+          <h1>Manage Leagues</h1>
 
           <div className="flex gap-2">
             <Button

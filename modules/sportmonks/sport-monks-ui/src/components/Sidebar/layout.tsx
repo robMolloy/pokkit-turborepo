@@ -29,6 +29,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const SidebarNavLink = (p: {
@@ -55,6 +56,7 @@ const AppSidebar = (p: { pb: PocketBase }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const configStore = useConfigStore();
+  const { pathnames } = useAppNavigation();
   const pathname = location.pathname;
 
   return (
@@ -75,21 +77,21 @@ const AppSidebar = (p: { pb: PocketBase }) => {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarNavLink
-                href="/leagues"
-                label="Leagues"
-                isActive={pathname === "/leagues"}
+                href={pathnames.leagues}
+                label="Manage Leagues"
+                isActive={pathname === pathnames.leagues}
                 icon={Trophy}
               />
               <SidebarNavLink
-                href="/seasons"
-                label="Seasons"
-                isActive={pathname === "/seasons"}
+                href={pathnames.seasons}
+                label="Manage Seasons"
+                isActive={pathname === pathnames.seasons}
                 icon={CalendarRange}
               />
               <SidebarNavLink
-                href="/fixtures"
-                label="Fixtures"
-                isActive={pathname === "/fixtures"}
+                href={pathnames.fixtures}
+                label="Manage Fixtures"
+                isActive={pathname === pathnames.fixtures}
                 icon={CalendarCheck}
               />
               <SidebarNavLink
