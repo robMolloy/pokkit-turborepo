@@ -1,3 +1,4 @@
+import { useAppSearchParams } from "@/modules/appHelpers/appSearchParams";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
@@ -6,7 +7,6 @@ import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMo
 import { TSportMonksTeam } from "@/modules/sportMonksTeams/sportMonksTeamsCollection";
 import { Button, DisplayAnything, MainLayout } from "@repo/pokkit-components";
 import { Football } from "lucide-react";
-import { useSearchParams } from "react-router-dom";
 
 const dateToYmd = (dt: Date) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
 
@@ -91,20 +91,8 @@ const TeamCrest = (p: { team: TSportMonksTeam | undefined }) => {
   return <div className="size-12 shrink-0 rounded-sm bg-muted" aria-hidden />;
 };
 
-const isSameDay = (p: { dt1: Date; dt2: Date }) =>
-  p.dt1.getFullYear() === p.dt2.getFullYear() &&
-  p.dt1.getMonth() === p.dt2.getMonth() &&
-  p.dt1.getDate() === p.dt2.getDate();
-
 const TodaysFixturesPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const selectedDate = searchParams.get("date");
-
-  const todayDt = new Date();
-  const parsedDate = new Date(selectedDate ?? "");
-
-  const dt = isNaN(parsedDate.valueOf()) ? todayDt : parsedDate;
-  const dtString = dt.toISOString().split("T")[0]!;
+  const appSearchParams = useAppSearchParams();
 
   const {
     sportMonksFixturesStore,
@@ -116,52 +104,35 @@ const TodaysFixturesPage = () => {
 
   const configStore = useConfigStore();
 
+  const dateString = appSearchParams.date.toISOString().split("T")[0]!;
   const fixturesData = sportMonksFixturesStore.data;
   const fixturesOnDate = !fixturesData
     ? fixturesData
-    : fixturesData.filter((fixture) => fixture.starting_at.startsWith(dtString));
+    : fixturesData.filter((fixture) => fixture.starting_at.startsWith(dateString));
 
   return (
     <MainLayout>
       <div className="flex flex-col gap-4 max-w-3xl mx-auto">
-        <h1>fixtures for {selectedDate}</h1>
+        <h1>fixtures for {dateToYmd(appSearchParams.date)}</h1>
         <div className="flex gap-2">
           {(() => {
-            const dtCopy = new Date(dt);
+            const dtCopy = new Date(appSearchParams.date);
             const previousDt = new Date(dtCopy.setDate(dtCopy.getDate() - 1));
-            const isPreviousDaySameAsToday = isSameDay({ dt1: previousDt, dt2: todayDt });
             return (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearchParams({
-                    date: isPreviousDaySameAsToday ? "today" : dateToYmd(previousDt),
-                  });
-                }}
-              >
+              <Button variant="outline" onClick={() => appSearchParams.setDate(previousDt)}>
                 Previous day
               </Button>
             );
           })()}
-          <Button
-            variant="outline"
-            onClick={() => {
-              setSearchParams({ date: dateToYmd(new Date()) });
-            }}
-          >
+          <Button variant="outline" onClick={() => appSearchParams.setDate(new Date())}>
             Today
           </Button>
           {(() => {
-            const dtCopy = new Date(dt);
+            const dtCopy = new Date(appSearchParams.date);
             const nextDt = new Date(dtCopy.setDate(dtCopy.getDate() + 1));
-            const isNextDaySameAsToday = isSameDay({ dt1: nextDt, dt2: todayDt });
+
             return (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearchParams({ date: isNextDaySameAsToday ? "today" : dateToYmd(nextDt) });
-                }}
-              >
+              <Button variant="outline" onClick={() => appSearchParams.setDate(nextDt)}>
                 Next day
               </Button>
             );

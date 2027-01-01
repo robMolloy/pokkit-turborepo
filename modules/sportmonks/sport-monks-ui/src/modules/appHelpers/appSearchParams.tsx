@@ -20,11 +20,21 @@ export const useAppSearchParams = () => {
   const parsedSeasonId = allSearchParams.seasonId ? Number(allSearchParams.seasonId) : Number.NaN;
   const seasonId = Number.isNaN(parsedSeasonId) ? undefined : parsedSeasonId;
 
+  const setDate = (date?: Date) => {
+    const { date: dateString, ...rest } = allSearchParams;
+    setSearchParams(date ? { ...rest, date: date.toISOString().split("T")[0]! } : rest);
+  };
+
+  const naiveDate = new Date(allSearchParams.date ?? "");
+  const date = isNaN(naiveDate.valueOf()) ? new Date() : naiveDate;
+
   return {
     leagueId,
     setLeagueId,
     seasonId,
     setSeasonId,
+    date,
+    setDate,
     clearParams: () => setSearchParams({}),
   };
 };
