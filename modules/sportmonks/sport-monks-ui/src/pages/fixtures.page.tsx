@@ -28,7 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 const FixturesPage = () => {
@@ -61,11 +61,13 @@ const FixturesPage = () => {
 
           <Button
             disabled={!appSearchParams.seasonId}
-            onClick={() => {
-              createSportMonksFixturesBySeasonIdRequest({
+            onClick={async () => {
+              const response = await createSportMonksFixturesBySeasonIdRequest({
                 pb,
                 data: { sportmonks_seasonId: appSearchParams.seasonId! }, // disabled if no appSearchParams.seasonId
               });
+              const toastFn = response.success ? toast.success : toast.error;
+              toastFn(...createToastProps(response.messages));
             }}
           >
             Create Fixtures By Season Id Request{" "}
@@ -101,7 +103,7 @@ const FixturesPage = () => {
               onChange={(newSeason) => appSearchParams.setSeasonId(newSeason?.sportmonks_season_id)}
               seasons={(sportMonksSeasonsStore.data ?? [])
                 ?.filter((season) => season.sportmonks_league_id === appSearchParams.leagueId)
-                .sort((a, b) => (a.sportmonks_season_id > b.sportmonks_season_id ? -1 : 1))}
+                .sort((a, b) => (a.starting_at > b.starting_at ? -1 : 1))}
             />
           </div>
 
@@ -149,96 +151,93 @@ const FixturesPage = () => {
           </div>
         </div>
 
-        {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonIdString, fixtures]) => {
-          const seasonId = Number(seasonIdString);
-          const isSeasonSelected = appSearchParams.seasonId === seasonId;
-          if (!isSeasonSelected && appSearchParams.seasonId !== undefined) {
-            return <React.Fragment key={seasonIdString} />;
-          }
+        {(() => {
+          if (appSearchParams.leagueId === undefined) return <div>No league selected</div>;
 
-          const season = indexedSportMonksSeasons?.[seasonId];
-          const league =
-            season?.sportmonks_league_id !== undefined
-              ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
-              : undefined;
+          if (appSearchParams.seasonId === undefined) return <div>No season selected</div>;
+
+          const season = appSearchParams.seasonId
+            ? indexedSportMonksSeasons?.[appSearchParams.seasonId]
+            : undefined;
+          const league = season?.sportmonks_league_id
+            ? indexedSportMonksLeagues?.[season.sportmonks_league_id]
+            : undefined;
+          const fixtures = groupedFixturesBySeasonId?.[appSearchParams.seasonId];
+
+          if (fixtures === undefined) return <div>No fixtures found</div>;
 
           return (
-            <div key={seasonIdString}>
-              <h2>
-                {league?.leagueName}: {season?.season_name}
-              </h2>
-              <CardGrid>
-                {fixtures.map((fixture) => {
-                  const matchDetail =
-                    indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
+            <CardGrid>
+              {fixtures?.map((fixture) => {
+                const matchDetail =
+                  indexedSportMonksMatchDetailsByFixtureId?.[fixture.sportmonks_fixture_id];
 
-                  return (
-                    <DisplayFixtureCard
-                      key={fixture.id}
-                      fixture={fixture}
-                      league={league}
-                      matchDetail={matchDetail}
-                      topLeft={
-                        configStore.data.isDev && (
-                          <div className="p-2">
-                            {(() => {
-                              const messages: string[] = [];
-                              if (!league) messages.push("League is missing");
-                              if (!season) messages.push("Season is missing");
-                              if (matchDetail === undefined)
-                                messages.push("Match details are missing");
-                              const hasMissingData = messages.length > 0;
-                              if (!hasMissingData) {
-                                messages.push("League, season, and match details loaded");
-                              }
-                              return (
-                                <ErrorIndicator
-                                  status={hasMissingData ? "error" : "success"}
-                                  messages={messages}
-                                />
-                              );
-                            })()}
-                          </div>
-                        )
-                      }
-                      topRight={
-                        <Checkbox
-                          className={cn(
-                            "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow-md",
-                          )}
-                          checked={selectedFixtureIds.has(fixture.id)}
-                          onCheckedChange={() => {
-                            setSelectedFixtureIds((previous) => {
-                              const next = new Set(previous);
-                              if (next.has(fixture.id)) next.delete(fixture.id);
-                              else next.add(fixture.id);
+                return (
+                  <DisplayFixtureCard
+                    key={fixture.id}
+                    fixture={fixture}
+                    league={league}
+                    matchDetail={matchDetail}
+                    topLeft={
+                      configStore.data.isDev && (
+                        <div className="p-2">
+                          {(() => {
+                            const messages: string[] = [];
+                            if (!league) messages.push("League is missing");
+                            if (!season) messages.push("Season is missing");
+                            if (matchDetail === undefined)
+                              messages.push("Match details are missing");
+                            const hasMissingData = messages.length > 0;
+                            if (!hasMissingData) {
+                              messages.push("League, season, and match details loaded");
+                            }
+                            return (
+                              <ErrorIndicator
+                                status={hasMissingData ? "error" : "success"}
+                                messages={messages}
+                              />
+                            );
+                          })()}
+                        </div>
+                      )
+                    }
+                    topRight={
+                      <Checkbox
+                        className={cn(
+                          "size-8 translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow-md",
+                        )}
+                        checked={selectedFixtureIds.has(fixture.id)}
+                        onCheckedChange={() => {
+                          setSelectedFixtureIds((previous) => {
+                            const next = new Set(previous);
+                            if (next.has(fixture.id)) next.delete(fixture.id);
+                            else next.add(fixture.id);
 
-                              return next;
-                            });
-                          }}
-                          aria-label={`Select ${fixture.fixture_name}`}
-                          onClick={(event) => event.stopPropagation()}
-                        />
-                      }
-                      bottomLeft={
-                        configStore.data.isDev && (
-                          <SimpleHoverCard trigger="Check Data">
-                            <DisplayAnything
-                              data={{ league, season, fixture }}
-                              title={""}
-                              hideFunctions
-                              expandLevel={1}
-                            />
-                          </SimpleHoverCard>
-                        )
-                      }
-                    />
-                  );
-                })}
-              </CardGrid>
-            </div>
+                            return next;
+                          });
+                        }}
+                        aria-label={`Select ${fixture.fixture_name}`}
+                        onClick={(event) => event.stopPropagation()}
+                      />
+                    }
+                    bottomLeft={
+                      configStore.data.isDev && (
+                        <SimpleHoverCard trigger="Check Data">
+                          <DisplayAnything
+                            data={{ league, season, fixture }}
+                            title={""}
+                            hideFunctions
+                            expandLevel={1}
+                          />
+                        </SimpleHoverCard>
+                      )
+                    }
+                  />
+                );
+              })}
+            </CardGrid>
           );
-        })}
+        })()}
       </div>
     </MainLayout>
   );

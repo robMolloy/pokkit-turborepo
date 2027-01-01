@@ -4,6 +4,7 @@ import {
   sportMonksFixturesBySeasonIdRequestsCollectionName,
   TSportMonksFixturesBySeasonIdRequest,
 } from "./sportMonksFixturesBySeasonIdRequestsCollection";
+import { extractMessageFromPbError } from "@repo/pokkit-auth";
 
 export const createSportMonksFixturesBySeasonIdRequest = async (p: {
   pb: PocketBase;
@@ -31,12 +32,12 @@ export const createSportMonksFixturesBySeasonIdRequest = async (p: {
       ] as string[],
     };
   } catch (error) {
-    return {
-      success: false,
-      error,
-      messages: [
-        "Failed to create sport monks fixtures by season id request in createSportMonksFixturesBySeasonIdRequest",
-      ] as string[],
-    };
+    const messagesResp = extractMessageFromPbError({ error });
+    const messages = [
+      "Failed to create sport monks fixtures by season id request in createSportMonksFixturesBySeasonIdRequest",
+      ...(messagesResp ?? []),
+    ];
+
+    return { success: false, error, messages } as const;
   }
 };

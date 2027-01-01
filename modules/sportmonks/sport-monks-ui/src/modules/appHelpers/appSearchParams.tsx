@@ -36,7 +36,7 @@ export const useAppSearchParams = () => {
   const setDate = (date?: Date) => setSearchParams({ ...allSearchParams, date });
   const getDate = () => {
     const parsedDate = allSearchParams.date ? new Date(allSearchParams.date) : new Date();
-    return isNaN(parsedDate.valueOf()) ? undefined : parsedDate;
+    return isNaN(parsedDate.valueOf()) ? new Date() : parsedDate;
   };
   const date = getDate();
 
