@@ -1,32 +1,44 @@
 import { useSearchParams } from "react-router-dom";
 
 export const useAppSearchParams = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParamsInit] = useSearchParams();
   const allSearchParams = Object.fromEntries(searchParams.entries());
 
-  const setLeagueId = (leagueId?: number) => {
-    const { leagueId: leagueIdString, ...rest } = allSearchParams;
-    setSearchParams(leagueId ? { ...rest, leagueId: leagueId.toString() } : rest);
+  const setSearchParams = (
+    newSearchParams: Partial<{
+      leagueId?: number;
+      seasonId?: number;
+      date?: Date;
+    }>,
+  ) => {
+    const { leagueId, seasonId, date } = newSearchParams;
+    const params: Record<string, string> = {};
+    if (leagueId) params.leagueId = leagueId.toString();
+    if (seasonId) params.seasonId = seasonId.toString();
+    if (date) params.date = date.toISOString().split("T")[0]!;
+    setSearchParamsInit(params);
   };
 
-  const parsedLeagueId = allSearchParams.leagueId ? Number(allSearchParams.leagueId) : Number.NaN;
-  const leagueId = Number.isNaN(parsedLeagueId) ? undefined : parsedLeagueId;
-
-  const setSeasonId = (seasonId?: number) => {
-    const { seasonId: seasonIdString, ...rest } = allSearchParams;
-    setSearchParams(seasonId ? { ...rest, seasonId: seasonId.toString() } : rest);
+  const setLeagueId = (leagueId?: number) => setSearchParams({ ...allSearchParams, leagueId });
+  const getLeagueId = () => {
+    const parsedLeagueId = allSearchParams.leagueId ? Number(allSearchParams.leagueId) : Number.NaN;
+    return Number.isNaN(parsedLeagueId) ? undefined : parsedLeagueId;
   };
+  const leagueId = getLeagueId();
 
-  const parsedSeasonId = allSearchParams.seasonId ? Number(allSearchParams.seasonId) : Number.NaN;
-  const seasonId = Number.isNaN(parsedSeasonId) ? undefined : parsedSeasonId;
-
-  const setDate = (date?: Date) => {
-    const { date: dateString, ...rest } = allSearchParams;
-    setSearchParams(date ? { ...rest, date: date.toISOString().split("T")[0]! } : rest);
+  const setSeasonId = (seasonId?: number) => setSearchParams({ ...allSearchParams, seasonId });
+  const getSeasonId = () => {
+    const parsedSeasonId = allSearchParams.seasonId ? Number(allSearchParams.seasonId) : Number.NaN;
+    return Number.isNaN(parsedSeasonId) ? undefined : parsedSeasonId;
   };
+  const seasonId = getSeasonId();
 
-  const naiveDate = new Date(allSearchParams.date ?? "");
-  const date = isNaN(naiveDate.valueOf()) ? new Date() : naiveDate;
+  const setDate = (date?: Date) => setSearchParams({ ...allSearchParams, date });
+  const getDate = () => {
+    const parsedDate = allSearchParams.date ? new Date(allSearchParams.date) : new Date();
+    return isNaN(parsedDate.valueOf()) ? undefined : parsedDate;
+  };
+  const date = getDate();
 
   return {
     leagueId,
@@ -36,5 +48,6 @@ export const useAppSearchParams = () => {
     date,
     setDate,
     clearParams: () => setSearchParams({}),
+    setSearchParams,
   };
 };

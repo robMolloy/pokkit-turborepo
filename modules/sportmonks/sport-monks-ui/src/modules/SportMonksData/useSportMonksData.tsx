@@ -64,6 +64,11 @@ export const useSportMonksData = () => {
     return indexSportMonksTeamsByTeamId(sportMonksTeamsStore.data);
   }, [sportMonksTeamsStore.data]);
 
+  const indexedSportMonksFixtures = useMemo(() => {
+    if (!sportMonksFixturesStore.data) return undefined;
+    return Object.fromEntries(sportMonksFixturesStore.data.map((fixture) => [fixture.id, fixture]));
+  }, [sportMonksFixturesStore.data]);
+
   return {
     sportMonksFixturesStore,
     sportMonksSeasonsStore,
@@ -78,5 +83,6 @@ export const useSportMonksData = () => {
     indexedSportMonksMatchDetailsByFixtureId,
     indexedSportMonksTeamsById,
     indexedSportMonksTeamsByTeamId,
+    indexedSportMonksFixtures,
   };
 };

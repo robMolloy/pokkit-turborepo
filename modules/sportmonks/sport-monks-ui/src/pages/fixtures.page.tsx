@@ -5,6 +5,10 @@ import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { DisplayFixtureCard } from "@/modules/sportMonksFixtures/DisplayFixtureCard";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
+import {
+  DisplayLeagueSelect,
+  DisplaySeasonSelect,
+} from "@/modules/sportMonksLeagues/DisplayLeagueSelect";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import {
   Button,
@@ -24,13 +28,11 @@ import {
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { toast } from "sonner";
 
 const FixturesPage = () => {
   const appSearchParams = useAppSearchParams();
-
-  const selectedSeasonId = appSearchParams.seasonId;
 
   const {
     sportMonksSeasonsStore,
@@ -39,14 +41,11 @@ const FixturesPage = () => {
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
     indexedSportMonksMatchDetailsByFixtureId,
+    sportMonksLeaguesStore,
+    indexedSportMonksFixtures,
   } = useSportMonksData();
 
   const configStore = useConfigStore();
-
-  const indexedSportMonksFixtures = useMemo(() => {
-    if (!sportMonksFixturesStore.data) return undefined;
-    return Object.fromEntries(sportMonksFixturesStore.data.map((fixture) => [fixture.id, fixture]));
-  }, [sportMonksFixturesStore.data]);
 
   const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
   const selectedFixtureIdsCount = Array.from(selectedFixtureIds).length;
@@ -61,15 +60,16 @@ const FixturesPage = () => {
           <h1>Fixtures</h1>
 
           <Button
-            disabled={!selectedSeasonId}
+            disabled={!appSearchParams.seasonId}
             onClick={() => {
               createSportMonksFixturesBySeasonIdRequest({
                 pb,
-                data: { sportmonks_seasonId: selectedSeasonId! }, // disabled if no selectedSeasonId
+                data: { sportmonks_seasonId: appSearchParams.seasonId! }, // disabled if no appSearchParams.seasonId
               });
             }}
           >
-            Create Fixtures By Season Id Request {selectedSeasonId ? `(${selectedSeasonId})` : ""}
+            Create Fixtures By Season Id Request{" "}
+            {appSearchParams.seasonId ? `(${appSearchParams.seasonId})` : ""}
           </Button>
         </div>
 
@@ -80,30 +80,29 @@ const FixturesPage = () => {
             <Button
               variant="link"
               onClick={() => appSearchParams.clearParams()}
-              disabled={!selectedSeasonId}
+              disabled={!appSearchParams.seasonId}
             >
               Clear all filters
             </Button>
           </div>
 
-          <div className="flex gap-4 flex-wrap">
-            {sportMonksSeasonsStore.data
-              ?.sort((a, b) => (a.sportmonks_league_id < b.sportmonks_league_id ? -1 : 1))
-              .map((season) => {
-                const seasonId = season.sportmonks_season_id;
-                const seasonFixtures = groupedFixturesBySeasonId?.[seasonId];
-                return (
-                  <Button
-                    key={season.id}
-                    onClick={() => appSearchParams.setSeasonId(seasonId)}
-                    variant={selectedSeasonId === seasonId ? "default" : "secondary"}
-                  >
-                    {indexedSportMonksLeagues?.[season.sportmonks_league_id]?.leagueName}:{" "}
-                    {season.season_name}{" "}
-                    {seasonFixtures?.length ? `(${seasonFixtures.length})` : ""}
-                  </Button>
-                );
-              })}
+          <div>
+            <span>League:</span>
+            <DisplayLeagueSelect
+              value={appSearchParams.leagueId}
+              onChange={(newLeague) =>
+                appSearchParams.setSearchParams({ leagueId: newLeague?.sportmonks_leagueId })
+              }
+              leagues={sportMonksLeaguesStore.data ?? []}
+            />
+            <span>Season:</span>
+            <DisplaySeasonSelect
+              value={appSearchParams.seasonId}
+              onChange={(newSeason) => appSearchParams.setSeasonId(newSeason?.sportmonks_season_id)}
+              seasons={(sportMonksSeasonsStore.data ?? [])
+                ?.filter((season) => season.sportmonks_league_id === appSearchParams.leagueId)
+                .sort((a, b) => (a.sportmonks_season_id > b.sportmonks_season_id ? -1 : 1))}
+            />
           </div>
 
           <div className="flex gap-1 items-center justify-end">
@@ -152,8 +151,8 @@ const FixturesPage = () => {
 
         {Object.entries(groupedFixturesBySeasonId ?? {}).map(([seasonIdString, fixtures]) => {
           const seasonId = Number(seasonIdString);
-          const isSeasonSelected = selectedSeasonId === seasonId;
-          if (!isSeasonSelected && selectedSeasonId !== undefined) {
+          const isSeasonSelected = appSearchParams.seasonId === seasonId;
+          if (!isSeasonSelected && appSearchParams.seasonId !== undefined) {
             return <React.Fragment key={seasonIdString} />;
           }
 
