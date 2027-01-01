@@ -68,7 +68,7 @@ const sportmonksRequestDeleteActionPayloadsByCollectionName = {
   sportmonks_teams_by_season_id_requests: {
     createPayload: { sportmonks_seasonId: 1 },
   },
-  sportmonks_standings_requests: { createPayload: {} },
+  sportmonks_standings_requests: { createPayload: { sportmonks_seasonId: 1 } },
 };
 
 const setupTestFn = async () => {

@@ -77,7 +77,10 @@ const sportmonksRequestUpdateActionPayloadsByCollectionName = {
     createPayload: { sportmonks_seasonId: 1 },
     updatePayload: { sportmonks_seasonId: 2 },
   },
-  sportmonks_standings_requests: { createPayload: {}, updatePayload: {} },
+  sportmonks_standings_requests: {
+    createPayload: { sportmonks_seasonId: 1 },
+    updatePayload: {},
+  },
 };
 
 const setupTestFn = async () => {

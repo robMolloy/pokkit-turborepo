@@ -60,7 +60,7 @@ const sportmonksRequestCreateActionPayloadsByCollectionName = {
     sportmonks_league_id: 1,
   },
   sportmonks_teams_by_season_id_requests: { sportmonks_seasonId: 1 },
-  sportmonks_standings_requests: {},
+  sportmonks_standings_requests: { sportmonks_seasonId: 1 },
 } as const;
 
 const testFn = (p: { pb: PocketBase }) => {

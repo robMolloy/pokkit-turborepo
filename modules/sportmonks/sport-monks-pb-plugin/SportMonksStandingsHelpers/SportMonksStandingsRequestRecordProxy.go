@@ -12,6 +12,14 @@ type SportMonksStandingsRequestRecordProxy struct {
 	pbCore.BaseRecordProxy
 }
 
+func (a *SportMonksStandingsRequestRecordProxy) SportmonksSeasonId() int {
+	return a.GetInt("sportmonks_seasonId")
+}
+
+func (a *SportMonksStandingsRequestRecordProxy) SetSportmonksSeasonId(seasonId int) {
+	a.Set("sportmonks_seasonId", seasonId)
+}
+
 func CreateSportMonksStandingsRequestRecordProxy(app pbCore.App) (*SportMonksStandingsRequestRecordProxy, error) {
 	collection, err := app.FindCollectionByNameOrId(SportMonksStandingsRequestsCollectionName)
 	if err != nil {
