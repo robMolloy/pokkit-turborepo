@@ -1,11 +1,13 @@
 import { PocketBase } from "@/config/pocketbaseConfig";
 import { SignedInRouteProtector, SignedOutRouteProtector, signOut } from "@repo/pokkit-auth";
 import { LeftSidebar as LeftSidebarTemplate, SidebarButton } from "@repo/pokkit-components";
+import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export const LeftSidebar = (p: { pb: PocketBase }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { pathnames } = useAppNavigation();
 
   return (
     <LeftSidebarTemplate
@@ -61,22 +63,22 @@ export const LeftSidebar = (p: { pb: PocketBase }) => {
             Manage User Global Permissions
           </SidebarButton>
           <SidebarButton
-            href="/leagues"
-            isHighlighted={location.pathname === "/leagues"}
+            href={pathnames.leagues}
+            isHighlighted={location.pathname === pathnames.leagues}
             iconName="Home"
           >
             Manage Leagues
           </SidebarButton>
           <SidebarButton
-            href="/seasons"
-            isHighlighted={location.pathname === "/seasons"}
+            href={pathnames.seasons}
+            isHighlighted={location.pathname === pathnames.seasons}
             iconName="Home"
           >
             Manage Seasons
           </SidebarButton>
           <SidebarButton
-            href="/fixtures"
-            isHighlighted={location.pathname === "/fixtures"}
+            href={pathnames.fixtures}
+            isHighlighted={location.pathname === pathnames.fixtures}
             iconName="Home"
           >
             Manage Fixtures
