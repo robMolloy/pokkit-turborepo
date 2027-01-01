@@ -15,6 +15,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,
+  useSidebar,
 } from "@repo/pokkit-shadcn";
 import {
   CalendarCheck,
@@ -30,6 +31,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const SidebarNavLink = (p: {
@@ -58,6 +60,13 @@ const AppSidebar = (p: { pb: PocketBase }) => {
   const configStore = useConfigStore();
   const { pathnames } = useAppNavigation();
   const pathname = location.pathname;
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  useEffect(() => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  }, [pathname, isMobile, setOpenMobile]);
 
   return (
     <Sidebar collapsible="icon">
