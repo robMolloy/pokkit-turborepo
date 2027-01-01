@@ -4,34 +4,20 @@ import {
   DisplayLeagueSelect,
   DisplaySeasonSelect,
 } from "@/modules/sportMonksLeagues/DisplayLeagueSelect";
-import { useSportMonksStandingsStore } from "@/modules/sportMonksStandings/sportMonksStandingsStore";
 import { Button, MainLayout } from "@repo/pokkit-components";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@repo/pokkit-shadcn";
-import { useMemo } from "react";
 
 const StandingsPage = () => {
   const appSearchParams = useAppSearchParams();
-  const standings = useSportMonksStandingsStore((s) => s.data);
-  const { indexedSportMonksTeamsById, sportMonksLeaguesStore, sportMonksSeasonsStore } =
-    useSportMonksData();
+  const {
+    indexedSportMonksTeamsById,
+    sportMonksLeaguesStore,
+    sportMonksSeasonsStore,
+    sportMonksStandingsStore,
+    groupedStandingsByLeagueIdAndSeasonId,
+  } = useSportMonksData();
 
-  const filteredStandings = useMemo(() => {
-    if (
-      !standings ||
-      appSearchParams.leagueId === undefined ||
-      appSearchParams.seasonId === undefined
-    ) {
-      return undefined;
-    }
-    return [...standings]
-      .filter(
-        (row) =>
-          row.sportmonks_league_id === appSearchParams.leagueId &&
-          row.sportmonks_season_id === appSearchParams.seasonId,
-      )
-      .sort((a, b) => a.position - b.position);
-  }, [standings, appSearchParams.leagueId, appSearchParams.seasonId]);
-
+  const standings = sportMonksStandingsStore.data;
   const isLoading = standings === undefined || indexedSportMonksTeamsById === undefined;
 
   return (
@@ -85,7 +71,12 @@ const StandingsPage = () => {
 
           if (standings === null) return <p>Standings could not be loaded.</p>;
 
-          if (filteredStandings!.length === 0) {
+          const standingsRows =
+            groupedStandingsByLeagueIdAndSeasonId?.[appSearchParams.leagueId]?.[
+              appSearchParams.seasonId
+            ];
+
+          if (standingsRows === undefined) {
             return (
               <p>
                 No standings for league {appSearchParams.leagueId}, season {appSearchParams.seasonId}{" "}
@@ -96,7 +87,7 @@ const StandingsPage = () => {
 
           return (
             <>
-              <p className="text-muted-foreground">{filteredStandings!.length} row(s)</p>
+              <p className="text-muted-foreground">{standingsRows.length} row(s)</p>
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -106,7 +97,7 @@ const StandingsPage = () => {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredStandings!.map((row) => {
+                  {standingsRows.map((row) => {
                     const participantIdKey = String(row.sportmonks_participant_id);
                     const team = indexedSportMonksTeamsById?.[participantIdKey];
 
