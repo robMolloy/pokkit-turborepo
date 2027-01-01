@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
 
 const appNavigationPathnames = {
-  leagues: "/leagues",
-  seasons: "/seasons",
-  fixtures: "/fixtures",
+  leagues: "/manage-leagues",
+  seasons: "/manage-seasons",
+  fixtures: "/manage-fixtures",
 } as const;
 
 export const useAppNavigation = () => {
