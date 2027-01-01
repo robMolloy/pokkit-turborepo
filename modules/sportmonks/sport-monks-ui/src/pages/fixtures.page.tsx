@@ -91,6 +91,8 @@ const FixturesPage = () => {
           <div>
             <span>League:</span>
             <DisplayLeagueSelect
+              placeholder="Select a league"
+              undefinedLabel="Select a league"
               value={appSearchParams.leagueId}
               onChange={(newLeague) =>
                 appSearchParams.setSearchParams({ leagueId: newLeague?.sportmonks_leagueId })
@@ -99,6 +101,8 @@ const FixturesPage = () => {
             />
             <span>Season:</span>
             <DisplaySeasonSelect
+              placeholder="Select a season"
+              undefinedLabel="Select a season"
               value={appSearchParams.seasonId}
               onChange={(newSeason) => appSearchParams.setSeasonId(newSeason?.sportmonks_season_id)}
               seasons={(sportMonksSeasonsStore.data ?? [])

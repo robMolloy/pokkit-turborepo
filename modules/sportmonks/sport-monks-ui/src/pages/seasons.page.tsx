@@ -65,6 +65,8 @@ const IndexPage = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span>League:</span>
             <DisplayLeagueSelect
+              placeholder="Select a league"
+              undefinedLabel="Select a league"
               value={appSearchParams.leagueId}
               onChange={(newLeague) => appSearchParams.setLeagueId(newLeague?.sportmonks_leagueId)}
               leagues={
