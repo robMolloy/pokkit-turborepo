@@ -172,9 +172,7 @@ const IndexPage = () => {
                         league={league}
                         season={season}
                         fixtures={groupedFixturesBySeasonId?.[seasonId]}
-                        onClick={() =>
-                          appNavigation.navigateToFixtures({ seasonId: String(seasonId) })
-                        }
+                        onClick={() => appNavigation.navigateToFixtures({ leagueId, seasonId })}
                         topRight={
                           <Checkbox
                             className={cn(

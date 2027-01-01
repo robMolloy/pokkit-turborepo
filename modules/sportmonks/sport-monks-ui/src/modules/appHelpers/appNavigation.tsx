@@ -7,11 +7,18 @@ export const useAppNavigation = () => {
     navigate("/leagues");
   };
 
-  const navigateToSeasons = (p: { leagueId: string }) =>
-    navigate(`/seasons?leagueId=${p.leagueId}`);
+  const navigateToSeasons = (p: { leagueId?: number }) => {
+    const params = new URLSearchParams();
+    if (p.leagueId) params.set("leagueId", p.leagueId.toString());
+    navigate(`/seasons?${params}`);
+  };
 
-  const navigateToFixtures = (p: { seasonId: string }) =>
-    navigate(`/fixtures?seasonId=${p.seasonId}`);
+  const navigateToFixtures = (p: { leagueId?: number; seasonId?: number }) => {
+    const params = new URLSearchParams();
+    if (p.leagueId) params.set("leagueId", p.leagueId.toString());
+    if (p.seasonId) params.set("seasonId", p.seasonId.toString());
+    navigate(`/fixtures?${params}`);
+  };
 
   return {
     navigateToLeagues,

@@ -1,6 +1,7 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
+import { useAppSearchParams } from "@/modules/appHelpers/appSearchParams";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { DisplayLeagueCard } from "@/modules/sportMonksLeagues/DisplayLeagueCard";
@@ -11,6 +12,7 @@ import { toast } from "sonner";
 
 const IndexPage = () => {
   const appNavigation = useAppNavigation();
+  const appSearchParams = useAppSearchParams();
 
   const { groupedSeasonsByLeagueId, sportMonksLeaguesStore } = useSportMonksData();
 
@@ -51,9 +53,7 @@ const IndexPage = () => {
               league={league}
               seasons={groupedSeasonsByLeagueId?.[league.sportmonks_leagueId]}
               onClick={() =>
-                appNavigation.navigateToSeasons({
-                  leagueId: String(league.sportmonks_leagueId),
-                })
+                appNavigation.navigateToSeasons({ leagueId: appSearchParams.leagueId })
               }
               bottomLeft={
                 configStore.data.isDev && (
