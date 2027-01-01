@@ -28,7 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 const FixturesPage = () => {
@@ -36,7 +36,6 @@ const FixturesPage = () => {
 
   const {
     sportMonksSeasonsStore,
-    sportMonksFixturesStore,
     groupedFixturesBySeasonId,
     indexedSportMonksLeagues,
     indexedSportMonksSeasons,
@@ -48,7 +47,18 @@ const FixturesPage = () => {
   const configStore = useConfigStore();
 
   const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
-  const selectedFixtureIdsCount = Array.from(selectedFixtureIds).length;
+
+  const visibleFixtureIds = useMemo(() => {
+    if (appSearchParams.seasonId === undefined) return [];
+    const fixtures = groupedFixturesBySeasonId?.[appSearchParams.seasonId];
+    return fixtures?.map((fixture) => fixture.id) ?? [];
+  }, [appSearchParams.seasonId, groupedFixturesBySeasonId]);
+
+  useEffect(() => {
+    setSelectedFixtureIds(new Set());
+  }, [appSearchParams.leagueId, appSearchParams.seasonId]);
+
+  const selectedFixtureIdsCount = selectedFixtureIds.size;
   const selectedFixtures = Array.from(selectedFixtureIds)
     .map((fixtureId) => indexedSportMonksFixtures?.[fixtureId])
     .filter((fixture) => fixture !== undefined);
@@ -97,13 +107,13 @@ const FixturesPage = () => {
           </div>
 
           <div className="flex gap-1 items-center justify-end">
+            <span className="mr-auto text-muted-foreground text-sm">
+              {selectedFixtureIdsCount} fixture{selectedFixtureIdsCount === 1 ? "" : "s"} selected
+            </span>
             <Button
               variant="link"
-              onClick={() =>
-                setSelectedFixtureIds(
-                  new Set(sportMonksFixturesStore.data?.map((fixture) => fixture.id) ?? []),
-                )
-              }
+              disabled={visibleFixtureIds.length === 0}
+              onClick={() => setSelectedFixtureIds(new Set(visibleFixtureIds))}
             >
               Select all
             </Button>
