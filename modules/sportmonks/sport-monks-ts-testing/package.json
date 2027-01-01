@@ -23,18 +23,18 @@
     "@vitest/ui": "4.0.18",
     "dotenv": "^17.2.3",
     "fs-extra": "^11.3.3",
-    "typescript": "~5.9.3",
-    "vite": "^7.2.4",
-    "vitest": "^4.0.18"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@repo/pocketbase-ts-helpers": "workspace:^",
+    "@repo/pokkit-db-blog-ts-helpers": "workspace:^",
+    "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",
+    "@repo/pokkit-testing": "workspace:^",
+    "@repo/pokkit-utils": "workspace:^",
     "@repo/sport-monks-ts-helpers": "workspace:^",
     "@repo/user-permissions-global-pb-ts-helpers": "workspace:^",
-    "@repo/pocketbase-ts-helpers": "workspace:^",
-    "@repo/pokkit-testing": "workspace:^",
-    "@repo/pokkit-db-deployments-ts-helpers": "workspace:^",
-    "@repo/pokkit-db-blog-ts-helpers": "workspace:^",
-    "@repo/pokkit-utils": "workspace:^",
     "pocketbase": "^0.26.6",
     "zod": "^4.3.6"
   }

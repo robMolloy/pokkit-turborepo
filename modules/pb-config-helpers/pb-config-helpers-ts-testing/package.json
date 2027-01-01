@@ -23,7 +23,7 @@
     "@vitest/ui": "4.0.18",
     "dotenv": "^17.2.3",
     "fs-extra": "^11.3.3",
-    "typescript": "~5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^7.2.4",
     "vitest": "^4.0.18"
   },

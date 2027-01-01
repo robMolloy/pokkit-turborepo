@@ -14,8 +14,8 @@
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
     "@repo/pokkit-utils": "workspace:^",
+    "@repo/typescript-config": "workspace:*",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -26,8 +26,8 @@
     "eslint": "^8.57.0",
     "fs-extra": "^11.3.3",
     "jsdom": "^28.1.0",
-    "typescript": "5.9.2",
-    "vite": "^5.1.4",
-    "vitest": "^4.0.18"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.0"
   }
 }
