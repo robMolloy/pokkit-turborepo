@@ -76,19 +76,19 @@ const AppSidebar = (p: { pb: PocketBase }) => {
             <SidebarMenu>
               <SidebarNavLink
                 href="/leagues"
-                label="Leagues"
+                label="Manage Leagues"
                 isActive={pathname === "/leagues"}
                 icon={Trophy}
               />
               <SidebarNavLink
                 href="/seasons"
-                label="Seasons"
+                label="Manage Seasons"
                 isActive={pathname === "/seasons"}
                 icon={CalendarRange}
               />
               <SidebarNavLink
                 href="/fixtures"
-                label="Fixtures"
+                label="Manage Fixtures"
                 isActive={pathname === "/fixtures"}
                 icon={CalendarCheck}
               />

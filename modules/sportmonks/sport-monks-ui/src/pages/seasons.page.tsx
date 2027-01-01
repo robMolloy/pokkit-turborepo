@@ -44,7 +44,7 @@ const IndexPage = () => {
     <MainLayout>
       <div className="flex flex-col gap-4">
         <div className="flex justify-between">
-          <h1>Seasons</h1>
+          <h1>Manage Seasons</h1>
 
           <Button onClick={() => createSportMonksSeasonsRequest({ pb })}>
             Create Seasons Request
