@@ -4,19 +4,19 @@ export const testsContext = {
     name: "addDefaultSuperuser",
   },
   collectionTests: {
-    portNumber: 11901,
+    portNumber: 11902,
     name: "collectionTests",
   },
   requestCollectionsTests: {
-    portNumber: 11902,
+    portNumber: 11903,
     name: "requestCollectionsTests",
   },
   requestCollectionsUpdateTests: {
-    portNumber: 11903,
+    portNumber: 11904,
     name: "requestCollectionsUpdateTests",
   },
   requestCollectionsDeleteTests: {
-    portNumber: 11904,
+    portNumber: 11905,
     name: "requestCollectionsDeleteTests",
   },
 };
