@@ -40,7 +40,7 @@ const SidebarNavLink = (p: {
   icon: LucideIcon;
 }) => {
   const Icon = p.icon;
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { setOpenMobile } = useSidebar();
 
   return (
     <SidebarMenuItem>
@@ -48,11 +48,7 @@ const SidebarNavLink = (p: {
         asChild
         isActive={p.isActive}
         tooltip={p.label}
-        onClick={() => {
-          if (isMobile) {
-            setOpenMobile(false);
-          }
-        }}
+        onClick={() => setOpenMobile(false)}
       >
         <Link to={p.href}>
           <Icon />
@@ -69,13 +65,7 @@ const AppSidebar = (p: { pb: PocketBase }) => {
   const configStore = useConfigStore();
   const { pathnames } = useAppNavigation();
   const pathname = location.pathname;
-  const { isMobile, setOpenMobile } = useSidebar();
-
-  const closeMobileSidebar = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-    }
-  };
+  const { setOpenMobile } = useSidebar();
 
   return (
     <Sidebar collapsible="icon">
@@ -170,7 +160,7 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                     isActive={pathname.startsWith("/auth/sign-up")}
                     tooltip="Sign Up"
                     onClick={() => {
-                      closeMobileSidebar();
+                      setOpenMobile(false);
                       navigate("/auth/sign-up");
                     }}
                   >
@@ -183,7 +173,7 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                     isActive={pathname.startsWith("/auth/sign-in")}
                     tooltip="Sign In"
                     onClick={() => {
-                      closeMobileSidebar();
+                      setOpenMobile(false);
                       navigate("/auth/sign-in");
                     }}
                   >
