@@ -195,10 +195,11 @@ const FixturesPage = () => {
                             if (!season) messages.push("Season is missing");
                             if (matchDetail === undefined)
                               messages.push("Match details are missing");
+
                             const hasMissingData = messages.length > 0;
-                            if (!hasMissingData) {
+                            if (!hasMissingData)
                               messages.push("League, season, and match details loaded");
-                            }
+
                             return (
                               <ErrorIndicator
                                 status={hasMissingData ? "error" : "success"}

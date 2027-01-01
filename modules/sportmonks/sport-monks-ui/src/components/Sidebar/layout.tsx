@@ -32,6 +32,19 @@ import {
 } from "lucide-react";
 import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { forwardRef } from "react";
+
+type TLinkProps = React.ComponentProps<typeof Link>;
+type TKeepParamsLinkProps = Omit<TLinkProps, "to"> & { href: string };
+
+const KeepParamsLink = forwardRef<HTMLAnchorElement, TKeepParamsLinkProps>(
+  ({ href, ...rest }, ref) => {
+    const location = useLocation();
+
+    return <Link ref={ref} to={{ pathname: href, search: location.search }} {...rest} />;
+  },
+);
+KeepParamsLink.displayName = "AppLink";
 
 const SidebarNavLink = (p: {
   href: string;
@@ -45,10 +58,10 @@ const SidebarNavLink = (p: {
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={p.isActive} tooltip={p.label}>
-        <Link to={p.href} onClick={p.onClick}>
+        <KeepParamsLink href={p.href} onClick={p.onClick}>
           <Icon />
           <span>{p.label}</span>
-        </Link>
+        </KeepParamsLink>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );
