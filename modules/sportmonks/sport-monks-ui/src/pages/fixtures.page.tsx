@@ -1,6 +1,7 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
 import { formatDateAndTime } from "@/lib/dateUtils";
+import { useAppSearchParams } from "@/modules/appHelpers/appSearchParams";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
 import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
@@ -33,7 +34,6 @@ import {
 } from "@repo/pokkit-shadcn";
 import { ChevronDown } from "lucide-react";
 import React, { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
 const DisplayFixtureCard = (p: {
@@ -83,10 +83,9 @@ const DisplayFixtureCard = (p: {
 };
 
 const FixturesPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const seasonIdString = searchParams.get("seasonId");
-  const parsedSeasonId = seasonIdString === null ? Number.NaN : Number(seasonIdString);
-  const selectedSeasonId = Number.isNaN(parsedSeasonId) ? undefined : parsedSeasonId;
+  const appSearchParams = useAppSearchParams();
+
+  const selectedSeasonId = appSearchParams.seasonId;
 
   const {
     sportMonksSeasonsStore,
@@ -133,7 +132,11 @@ const FixturesPage = () => {
           <div className="flex gap-2 items-center">
             <span>Season filters:</span>
 
-            <Button variant="link" onClick={() => setSearchParams({})} disabled={!selectedSeasonId}>
+            <Button
+              variant="link"
+              onClick={() => appSearchParams.clearParams()}
+              disabled={!selectedSeasonId}
+            >
               Clear all filters
             </Button>
           </div>
@@ -147,11 +150,7 @@ const FixturesPage = () => {
                 return (
                   <Button
                     key={season.id}
-                    onClick={() =>
-                      setSearchParams(
-                        selectedSeasonId === seasonId ? {} : { seasonId: String(seasonId) },
-                      )
-                    }
+                    onClick={() => appSearchParams.setSeasonId(seasonId)}
                     variant={selectedSeasonId === seasonId ? "default" : "secondary"}
                   >
                     {indexedSportMonksLeagues?.[season.sportmonks_league_id]?.leagueName}:{" "}

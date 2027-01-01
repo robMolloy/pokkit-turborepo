@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 
 export const useAppSearchParams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const allSearchParams = Object.fromEntries(searchParams);
+  const allSearchParams = Object.fromEntries(searchParams.entries());
 
   const setLeagueId = (leagueId?: number) => {
     const { leagueId: leagueIdString, ...rest } = allSearchParams;
@@ -12,9 +12,19 @@ export const useAppSearchParams = () => {
   const parsedLeagueId = allSearchParams.leagueId ? Number(allSearchParams.leagueId) : Number.NaN;
   const leagueId = Number.isNaN(parsedLeagueId) ? undefined : parsedLeagueId;
 
+  const setSeasonId = (seasonId?: number) => {
+    const { seasonId: seasonIdString, ...rest } = allSearchParams;
+    setSearchParams(seasonId ? { ...rest, seasonId: seasonId.toString() } : rest);
+  };
+
+  const parsedSeasonId = allSearchParams.seasonId ? Number(allSearchParams.seasonId) : Number.NaN;
+  const seasonId = Number.isNaN(parsedSeasonId) ? undefined : parsedSeasonId;
+
   return {
     leagueId,
     setLeagueId,
+    seasonId,
+    setSeasonId,
     clearParams: () => setSearchParams({}),
   };
 };
