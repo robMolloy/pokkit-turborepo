@@ -1,17 +1,13 @@
 import { pb } from "@/config/pocketbaseConfig";
 import { createToastProps } from "@/lib/createToastProps";
-import { formatDateAndTime } from "@/lib/dateUtils";
 import { useAppSearchParams } from "@/modules/appHelpers/appSearchParams";
 import { useConfigStore } from "@/modules/sportMonksConfig/sportMonksConfigStore";
 import { useSportMonksData } from "@/modules/SportMonksData/useSportMonksData";
-import { TSportMonksFixture } from "@/modules/sportMonksFixtures/sportMonksFixturesCollection";
+import { DisplayFixtureCard } from "@/modules/sportMonksFixtures/DisplayFixtureCard";
 import { createSportMonksFixturesBySeasonIdRequest } from "@/modules/sportMonksFixturesBySeasonIdRequests/sportMonksFixturesBySeasonIdRequestsApi";
-import { TSportMonksLeague } from "@/modules/sportMonksLeagues/sportMonksLeaguesCollection";
-import { TSportMonksMatchDetail } from "@/modules/sportMonksMatchDetails/sportMonksMatchDetailsCollection";
 import { bulkCreateSportMonksMatchDetailsByFixtureIdRequest } from "@/modules/sportMonksMatchDetailsByFixtureIdRequests/sportMonksMatchDetailsByFixtureIdRequestsApi";
 import {
   Button,
-  Card,
   CardGrid,
   DisplayAnything,
   ErrorIndicator,
@@ -20,11 +16,6 @@ import {
 } from "@repo/pokkit-components";
 import {
   buttonVariants,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
   Checkbox,
   cn,
   DropdownMenu,
@@ -35,52 +26,6 @@ import {
 import { ChevronDown } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import { toast } from "sonner";
-
-const DisplayFixtureCard = (p: {
-  fixture: TSportMonksFixture;
-  league?: TSportMonksLeague;
-  matchDetail?: TSportMonksMatchDetail;
-  topLeft?: React.ReactNode;
-  topRight?: React.ReactNode;
-  bottomLeft?: React.ReactNode;
-  bottomRight?: React.ReactNode;
-}) => {
-  const startingAtLabel = formatDateAndTime(p.fixture.starting_at);
-  return (
-    <Card
-      topLeft={p.topLeft}
-      topRight={p.topRight}
-      bottomLeft={p.bottomLeft}
-      bottomRight={p.bottomRight}
-    >
-      <CardHeader>
-        <CardTitle>
-          <div className="text-center">{p.fixture.fixture_name}</div>
-          {startingAtLabel ? (
-            <div className="text-center text-sm font-normal text-muted-foreground mt-1">
-              {startingAtLabel}
-            </div>
-          ) : null}
-          {!!p.matchDetail && (
-            <div className="text-center text-lg font-semibold mt-1">
-              {`${p.matchDetail.home_team_score} - ${p.matchDetail.away_team_score}`}
-            </div>
-          )}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <CardDescription>
-          <div className="rounded-md p-2 bg-white">
-            {p.league?.leagueImageUrl ? <img src={p.league.leagueImageUrl} /> : null}
-          </div>
-        </CardDescription>
-      </CardContent>
-      <CardFooter>
-        <div className="text-center">{p.fixture.result_info}</div>
-      </CardFooter>
-    </Card>
-  );
-};
 
 const FixturesPage = () => {
   const appSearchParams = useAppSearchParams();
