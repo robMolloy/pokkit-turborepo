@@ -48,7 +48,7 @@ const FixturesPage = () => {
   const configStore = useConfigStore();
 
   const [selectedFixtureIds, setSelectedFixtureIds] = useState<Set<string>>(() => new Set());
-  const selectedFixtureIdsCount = Array.from(selectedFixtureIds).length;
+  const selectedFixtureIdsCount = selectedFixtureIds.size;
   const selectedFixtures = Array.from(selectedFixtureIds)
     .map((fixtureId) => indexedSportMonksFixtures?.[fixtureId])
     .filter((fixture) => fixture !== undefined);
@@ -97,6 +97,9 @@ const FixturesPage = () => {
           </div>
 
           <div className="flex gap-1 items-center justify-end">
+            <span className="mr-auto text-muted-foreground text-sm">
+              {selectedFixtureIdsCount} fixture{selectedFixtureIdsCount === 1 ? "" : "s"} selected
+            </span>
             <Button
               variant="link"
               onClick={() =>
