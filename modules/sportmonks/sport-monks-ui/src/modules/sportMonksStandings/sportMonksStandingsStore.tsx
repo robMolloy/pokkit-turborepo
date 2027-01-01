@@ -36,3 +36,18 @@ export const useSportMonksStandingsStoreSync = (p: { pb: PocketBase }) => {
     };
   }, [reactiveAuthStore?.record.id]);
 };
+
+export const groupStandingsBySeasonId = (standings: TSportMonksStanding[]) => {
+  const result: Record<number, TSportMonksStanding[]> = {};
+
+  standings.forEach((standing) => {
+    const seasonId = standing.sportmonks_season_id;
+    result[seasonId] = [];
+  });
+  standings.forEach((standing) => {
+    const seasonId = standing.sportmonks_season_id;
+    result[seasonId]!.push(standing);
+  });
+
+  return result;
+};
