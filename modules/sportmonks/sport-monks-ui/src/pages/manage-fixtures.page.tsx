@@ -58,21 +58,6 @@ const FixturesPage = () => {
       <div className="flex flex-col gap-4">
         <div className="flex justify-between">
           <h1>Manage Fixtures</h1>
-
-          <Button
-            disabled={!appSearchParams.seasonId}
-            onClick={async () => {
-              const response = await createSportMonksFixturesBySeasonIdRequest({
-                pb,
-                data: { sportmonks_seasonId: appSearchParams.seasonId! }, // disabled if no appSearchParams.seasonId
-              });
-              const toastFn = response.success ? toast.success : toast.error;
-              toastFn(...createToastProps(response.messages));
-            }}
-          >
-            Create Fixtures By Season Id Request{" "}
-            {appSearchParams.seasonId ? `(${appSearchParams.seasonId})` : ""}
-          </Button>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -168,7 +153,26 @@ const FixturesPage = () => {
             : undefined;
           const fixtures = groupedFixturesBySeasonId?.[appSearchParams.seasonId];
 
-          if (fixtures === undefined) return <div>No fixtures found</div>;
+          if (fixtures === undefined)
+            return (
+              <div>
+                No fixtures found{" "}
+                <Button
+                  disabled={!appSearchParams.seasonId}
+                  onClick={async () => {
+                    const response = await createSportMonksFixturesBySeasonIdRequest({
+                      pb,
+                      data: { sportmonks_seasonId: appSearchParams.seasonId! }, // disabled if no appSearchParams.seasonId
+                    });
+                    const toastFn = response.success ? toast.success : toast.error;
+                    toastFn(...createToastProps(response.messages));
+                  }}
+                >
+                  Create Fixtures By Season Id Request{" "}
+                  {appSearchParams.seasonId ? `(${appSearchParams.seasonId})` : ""}
+                </Button>
+              </div>
+            );
 
           return (
             <CardGrid>
