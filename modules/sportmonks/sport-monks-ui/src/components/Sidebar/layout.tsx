@@ -31,7 +31,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAppNavigation } from "@/modules/appHelpers/appNavigation";
-import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const SidebarNavLink = (p: {
@@ -41,10 +40,20 @@ const SidebarNavLink = (p: {
   icon: LucideIcon;
 }) => {
   const Icon = p.icon;
+  const { isMobile, setOpenMobile } = useSidebar();
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={p.isActive} tooltip={p.label}>
+      <SidebarMenuButton
+        asChild
+        isActive={p.isActive}
+        tooltip={p.label}
+        onClick={() => {
+          if (isMobile) {
+            setOpenMobile(false);
+          }
+        }}
+      >
         <Link to={p.href}>
           <Icon />
           <span>{p.label}</span>
@@ -62,11 +71,11 @@ const AppSidebar = (p: { pb: PocketBase }) => {
   const pathname = location.pathname;
   const { isMobile, setOpenMobile } = useSidebar();
 
-  useEffect(() => {
+  const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
     }
-  }, [pathname, isMobile, setOpenMobile]);
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -160,7 +169,10 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                   <SidebarMenuButton
                     isActive={pathname.startsWith("/auth/sign-up")}
                     tooltip="Sign Up"
-                    onClick={() => navigate("/auth/sign-up")}
+                    onClick={() => {
+                      closeMobileSidebar();
+                      navigate("/auth/sign-up");
+                    }}
                   >
                     <UserPlus />
                     <span>Sign Up</span>
@@ -170,7 +182,10 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                   <SidebarMenuButton
                     isActive={pathname.startsWith("/auth/sign-in")}
                     tooltip="Sign In"
-                    onClick={() => navigate("/auth/sign-in")}
+                    onClick={() => {
+                      closeMobileSidebar();
+                      navigate("/auth/sign-in");
+                    }}
                   >
                     <LogIn />
                     <span>Sign In</span>
