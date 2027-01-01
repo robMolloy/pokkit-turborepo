@@ -38,19 +38,14 @@ const SidebarNavLink = (p: {
   label: string;
   isActive: boolean;
   icon: LucideIcon;
+  onClick: () => void;
 }) => {
   const Icon = p.icon;
-  const { setOpenMobile } = useSidebar();
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton
-        asChild
-        isActive={p.isActive}
-        tooltip={p.label}
-        onClick={() => setOpenMobile(false)}
-      >
-        <Link to={p.href}>
+      <SidebarMenuButton asChild isActive={p.isActive} tooltip={p.label}>
+        <Link to={p.href} onClick={p.onClick}>
           <Icon />
           <span>{p.label}</span>
         </Link>
@@ -74,7 +69,13 @@ const AppSidebar = (p: { pb: PocketBase }) => {
         <SidebarGroup className="p-0">
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarNavLink href="/" label="Home" isActive={pathname === "/"} icon={Home} />
+              <SidebarNavLink
+                href="/"
+                label="Home"
+                isActive={pathname === "/"}
+                icon={Home}
+                onClick={() => setOpenMobile(false)}
+              />
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -89,36 +90,42 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                 label="Manage Leagues"
                 isActive={pathname === pathnames.leagues}
                 icon={Trophy}
+                onClick={() => setOpenMobile(false)}
               />
               <SidebarNavLink
                 href={pathnames.seasons}
                 label="Manage Seasons"
                 isActive={pathname === pathnames.seasons}
                 icon={CalendarRange}
+                onClick={() => setOpenMobile(false)}
               />
               <SidebarNavLink
                 href={pathnames.fixtures}
                 label="Manage Fixtures"
                 isActive={pathname === pathnames.fixtures}
                 icon={CalendarCheck}
+                onClick={() => setOpenMobile(false)}
               />
               <SidebarNavLink
                 href="/todays-fixtures"
                 label="Today's fixtures"
                 isActive={pathname === "/todays-fixtures"}
                 icon={CalendarClock}
+                onClick={() => setOpenMobile(false)}
               />
               <SidebarNavLink
                 href="/teams"
                 label="Teams"
                 isActive={pathname === "/teams"}
                 icon={Users}
+                onClick={() => setOpenMobile(false)}
               />
               <SidebarNavLink
                 href="/standings"
                 label="Standings"
                 isActive={pathname === "/standings"}
                 icon={ListOrdered}
+                onClick={() => setOpenMobile(false)}
               />
               {configStore.data.isDev && (
                 <>
@@ -127,12 +134,14 @@ const AppSidebar = (p: { pb: PocketBase }) => {
                     label="view-stores"
                     isActive={pathname === "/view-stores"}
                     icon={Home}
+                    onClick={() => setOpenMobile(false)}
                   />
                   <SidebarNavLink
                     href="/view-env"
                     label="view-env"
                     isActive={pathname === "/view-env"}
                     icon={Home}
+                    onClick={() => setOpenMobile(false)}
                   />
                 </>
               )}
