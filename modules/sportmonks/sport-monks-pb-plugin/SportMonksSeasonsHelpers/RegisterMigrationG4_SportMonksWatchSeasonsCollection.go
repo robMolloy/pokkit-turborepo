@@ -12,8 +12,8 @@ const SportMonksWatchSeasonsCollectionName = "sportmonks_watch_seasons"
 
 func CreateSportMonksWatchSeasonsCollection(app core.App) error {
 	jsonData := `{
-			"createRule": null,
-			"deleteRule": "",
+			"createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
+			"deleteRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
 			"fields": [
 				{
 					"autogeneratePattern": "[a-z0-9]{15}",
@@ -72,7 +72,7 @@ func CreateSportMonksWatchSeasonsCollection(app core.App) error {
 			"name": "` + SportMonksWatchSeasonsCollectionName + `",
 			"system": false,
 			"type": "base",
-			"updateRule": "",
+			"updateRule": null,
 			"viewRule": ""
 		}`
 
