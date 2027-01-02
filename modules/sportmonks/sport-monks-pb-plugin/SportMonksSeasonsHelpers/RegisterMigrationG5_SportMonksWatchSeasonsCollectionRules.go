@@ -15,7 +15,7 @@ func UpdateSportMonksWatchSeasonsCollectionRules(app core.App) error {
 
 	if err := json.Unmarshal([]byte(`{
 "createRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
-"deleteRule": null,
+"deleteRule": "@collection.globalUserPermissions.userId ?= @request.auth.id \n&& @collection.globalUserPermissions.role ?= \"superadmin\"\n&& @collection.globalUserPermissions.status ?= \"approved\"",
 "updateRule": null,
 "listRule": "",
 "viewRule": ""
