@@ -16,6 +16,7 @@ func FetchStandingsBySeasonId(apiToken string, seasonId int) (*FetchStandingsByS
 
 	params := url.Values{}
 	params.Set("api_token", apiToken)
+	params.Set("filter", "populate")
 
 	req, err := http.NewRequest(http.MethodGet, base+"?"+params.Encode(), nil)
 	if err != nil {
