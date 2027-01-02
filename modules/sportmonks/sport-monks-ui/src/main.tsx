@@ -20,6 +20,7 @@ import { useSportMonksLeaguesStoreSync } from "./modules/sportMonksLeagues/sport
 import { useSportMonksSeasonsRequestsStoreSync } from "./modules/sportMonksSeasonsRequests/sportMonksSeasonsRequestsStore";
 import { useSportMonksSeasonsResponsesStoreSync } from "./modules/sportMonksSeasonsResponses/sportMonksSeasonsResponsesStore";
 import { useSportMonksSeasonsStoreSync } from "./modules/sportMonksSeasons/sportMonksSeasonsStore";
+import { useSportMonksWatchSeasonsStoreSync } from "./modules/sportMonksWatchSeasons/sportMonksWatchSeasonsStore";
 import { useSportMonksLeaguesResponsesStoreSync } from "./modules/sportMonksLeaguesResponses/sportMonksLeaguesResponsesStore";
 import { useSportMonksMatchDetailSingularResponsesStoreSync } from "./modules/sportMonksMatchDetailSingularResponses/sportMonksMatchDetailSingularResponsesStore";
 import { useSportMonksMatchDetailsStoreSync } from "./modules/sportMonksMatchDetails/sportMonksMatchDetailsStore";
@@ -45,6 +46,7 @@ const App = () => {
   useSportMonksSeasonsStoreSync({ pb });
   useSportMonksSeasonsRequestsStoreSync({ pb });
   useSportMonksSeasonsResponsesStoreSync({ pb });
+  useSportMonksWatchSeasonsStoreSync({ pb });
   useSportMonksMatchDetailSingularResponsesStoreSync({ pb });
   useSportMonksMatchDetailsStoreSync({ pb });
   useSportMonksTeamsBySeasonIdResponsesStoreSync({ pb });
