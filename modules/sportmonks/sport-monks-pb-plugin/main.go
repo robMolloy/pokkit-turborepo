@@ -210,7 +210,7 @@ func Bind(app pbCore.App, getSportMonksApiToken func() (string, error)) {
 	})
 
 	app.Cron().MustAdd("sportmonks_standings_requests", "* * * * *", func() {
-		err := SportMonksStandingsHelpers.CreateSportMonksStandingsRequestRecord(app)
+		err := SportMonksStandingsHelpers.CreateSportMonksStandingsRequestRecordForEachSeasonRecord(app)
 		if err != nil {
 			log.Println(err)
 		}

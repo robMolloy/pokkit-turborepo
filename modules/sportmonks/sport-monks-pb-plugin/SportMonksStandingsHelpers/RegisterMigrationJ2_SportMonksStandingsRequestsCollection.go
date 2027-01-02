@@ -31,6 +31,19 @@ func CreateSportMonksStandingsRequestsCollection(app core.App) error {
 					"type": "text"
 				},
 				{
+					"help": "",
+					"hidden": false,
+					"id": "number1011161192",
+					"max": null,
+					"min": null,
+					"name": "sportmonks_seasonId",
+					"onlyInt": true,
+					"presentable": false,
+					"required": true,
+					"system": false,
+					"type": "number"
+				},
+				{
 					"hidden": false,
 					"id": "autodate2990389176",
 					"name": "created",

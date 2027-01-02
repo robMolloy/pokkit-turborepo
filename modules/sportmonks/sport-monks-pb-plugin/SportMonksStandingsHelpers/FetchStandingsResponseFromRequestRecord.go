@@ -20,7 +20,7 @@ func FetchStandingsResponseFromRequestRecord(app pbCore.App, standingsRequestRec
 		return fmt.Errorf("save error in FetchStandingsResponseFromRequestRecord: %w", err)
 	}
 
-	standings, err := SportMonksApi.FetchStandings(apiToken)
+	standings, err := SportMonksApi.FetchStandingsBySeasonId(apiToken, standingsRequestRecordProxy.SportmonksSeasonId())
 	if err != nil {
 		standingsResponseRecordProxy.SetRawData(err.Error())
 		standingsResponseRecordProxy.SetStatus("failed")
